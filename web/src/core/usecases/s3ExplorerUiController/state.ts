@@ -42,49 +42,37 @@ export namespace State {
     };
 
     /** One rename, copy, or move request, potentially covering many objects. */
-    export type FileOperation =
-        | FileOperation.Rename
-        | FileOperation.Copy
-        | FileOperation.Move;
+    export type FileOperation = {
+        operationId: string;
+        profileName: string;
+        operationStartTime: number;
+        status: "running" | "completed" | "errored" | "canceled";
+        /** Totals remain unknown until recursive enumeration finishes. */
+        isListingComplete: boolean;
+        objects: FileOperation.Object[];
+        erroredErrorMessage: string | undefined;
+        request: FileOperation.Request;
+    };
 
     export namespace FileOperation {
-        type Common = {
-            operationId: string;
-            profileName: string;
-            operationStartTime: number;
-            status: "running" | "completed" | "errored" | "canceled";
-            /** Totals remain unknown until recursive enumeration finishes. */
-            isListingComplete: boolean;
-            objects: FileOperation.Object[];
-            erroredErrorMessage: string | undefined;
-        };
-
-        export type Rename = Common & Request.Rename;
-
-        export type Copy = Common & Request.Copy;
-
-        export type Move = Common & Request.Move;
-
         export type Request = Request.Rename | Request.Copy | Request.Move;
-
         export namespace Request {
-            type Common = {
-                s3Uris: S3Uri[];
-                destinationS3Uri: S3Uri.TerminatedByDelimiter;
-            };
-
             export type Rename = {
                 type: "rename";
                 s3Uri: S3Uri;
                 newBasename: string;
             };
 
-            export type Copy = Common & {
+            export type Copy = {
                 type: "copy";
+                s3Uris: S3Uri[];
+                destinationS3Uri: S3Uri.TerminatedByDelimiter;
             };
 
-            export type Move = Common & {
+            export type Move = {
                 type: "move";
+                s3Uris: S3Uri[];
+                destinationS3Uri: S3Uri.TerminatedByDelimiter;
             };
         }
 
@@ -154,22 +142,25 @@ export const { reducer, actions } = createUsecaseActions({
             {
                 payload
             }: {
-                payload: State.FileOperation.Request & {
+                payload: {
                     operationId: string;
                     profileName: string;
+                    request: State.FileOperation.Request;
                 };
             }
         ) => {
-            assert(
-                !state.fileOperations.some(op => op.operationId === payload.operationId)
-            );
+            const { operationId, profileName, request } = payload;
+
+            assert(!state.fileOperations.some(op => op.operationId === operationId));
             state.fileOperations.push({
-                ...payload,
+                operationId,
+                profileName,
                 operationStartTime: Date.now(),
                 status: "running",
                 isListingComplete: false,
                 objects: [],
-                erroredErrorMessage: undefined
+                erroredErrorMessage: undefined,
+                request
             });
         },
         fileOperationObjectsListed: (
@@ -221,7 +212,10 @@ export const { reducer, actions } = createUsecaseActions({
                 operation.objects.push(entry);
                 objectsBySource.set(key, entry);
 
-                if (operation.type === "move" || operation.type === "rename") {
+                if (
+                    operation.request.type === "move" ||
+                    operation.request.type === "rename"
+                ) {
                     state.uploads
                         .filter(
                             upload =>

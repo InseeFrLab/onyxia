@@ -56,7 +56,7 @@ export type FileOperationConflict =
 export namespace FileOperationConflict {
     type Common = {
         operationId: string;
-        operationType: State.FileOperation["type"];
+        operationType: State.FileOperation.Request["type"];
     };
 
     export type Directory = Common & {

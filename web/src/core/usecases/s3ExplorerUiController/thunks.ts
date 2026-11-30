@@ -1101,9 +1101,7 @@ export const privateThunks = {
                 () => evtCancel.post()
             );
 
-            dispatch(
-                actions.fileOperationStarted({ ...request, operationId, profileName })
-            );
+            dispatch(actions.fileOperationStarted({ operationId, profileName, request }));
 
             const throwIfCanceled = () => {
                 if (evtCancel.postCount !== 0) {
