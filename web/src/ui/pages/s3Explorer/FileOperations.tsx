@@ -75,24 +75,23 @@ function FileOperationsInner() {
             <S3FileOperations
                 className={classes.panel}
                 operations={operations.map(operation => {
+                    const { request } = operation;
                     const sources =
-                        operation.type === "rename"
-                            ? [operation.s3Uri]
-                            : operation.s3Uris;
+                        request.type === "rename" ? [request.s3Uri] : request.s3Uris;
                     const destination =
-                        operation.type === "rename"
+                        request.type === "rename"
                             ? stringifyS3Uri({
-                                  ...operation.s3Uri,
+                                  ...request.s3Uri,
                                   keySegments: [
-                                      ...operation.s3Uri.keySegments.slice(0, -1),
-                                      operation.newBasename
+                                      ...request.s3Uri.keySegments.slice(0, -1),
+                                      request.newBasename
                                   ]
                               })
-                            : stringifyS3Uri(operation.destinationS3Uri);
+                            : stringifyS3Uri(request.destinationS3Uri);
                     return {
                         id: operation.operationId,
                         profileName: operation.profileName,
-                        operation: operation.type,
+                        operation: request.type,
                         name: sources
                             .map(source => source.keySegments.at(-1) ?? source.bucket)
                             .join(", "),

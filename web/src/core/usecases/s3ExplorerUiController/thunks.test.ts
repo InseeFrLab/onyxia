@@ -422,8 +422,11 @@ describe("recursive execution and rename", () => {
             expect(s.objects.get(target)).toBe("a");
             expect(s.objects.has("s3://bucket/foo/a.csv")).toBe(false);
             expect(s.operations()[0]).toMatchObject({
-                type: "rename",
-                newBasename: "renamed",
+                request: {
+                    type: "rename",
+                    s3Uri: uri(source),
+                    newBasename: "renamed"
+                },
                 status: "completed"
             });
             if (source.endsWith("/")) {

@@ -84,28 +84,27 @@ function view() {
 }
 
 function start(
-    type: State.FileOperation["type"] = "copy",
+    type: State.FileOperation.Request["type"] = "copy",
     operationId = "operation",
     profileName = "default"
 ) {
     dispatch(
-        actions.fileOperationStarted(
-            type === "rename"
-                ? {
-                      operationId,
-                      profileName,
-                      type,
-                      s3Uri: sourcePrefix,
-                      newBasename: "renamed"
-                  }
-                : {
-                      operationId,
-                      profileName,
-                      type,
-                      s3Uris: [sourcePrefix],
-                      destinationS3Uri: destinationPrefix
-                  }
-        )
+        actions.fileOperationStarted({
+            operationId,
+            profileName,
+            request:
+                type === "rename"
+                    ? {
+                          type,
+                          s3Uri: sourcePrefix,
+                          newBasename: "renamed"
+                      }
+                    : {
+                          type,
+                          s3Uris: [sourcePrefix],
+                          destinationS3Uri: destinationPrefix
+                      }
+        })
     );
 }
 
@@ -155,7 +154,14 @@ describe("S3 file operation feedback", () => {
             expect(view()).toMatchObject({
                 operationId: "operation",
                 profileName: "default",
-                type,
+                request:
+                    type === "rename"
+                        ? { type, s3Uri: sourcePrefix, newBasename: "renamed" }
+                        : {
+                              type,
+                              s3Uris: [sourcePrefix],
+                              destinationS3Uri: destinationPrefix
+                          },
                 status: "running",
                 phase: "listing",
                 isOngoing: true,
@@ -226,6 +232,24 @@ describe("S3 file operation feedback", () => {
             });
         }
     );
+
+    it("keeps a copy in the copying phase until object completion is recorded", () => {
+        start("copy");
+        list([smallObject]);
+        finishListing();
+        progress(smallObject, 100);
+
+        expect(view()).toMatchObject({
+            phase: "copying",
+            completionPercent: 99,
+            completedObjectCount: 0
+        });
+
+        completeObject(smallObject);
+        dispatch(actions.fileOperationCompleted({ operationId: "operation" }));
+
+        expect(view()).toMatchObject({ phase: "completed", completionPercent: 100 });
+    });
 
     it.each(["rename", "move"] as const)(
         "does not finish %s until source deletions complete",

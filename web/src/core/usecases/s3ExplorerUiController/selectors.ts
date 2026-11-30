@@ -110,38 +110,19 @@ export type MainView = {
 };
 
 export namespace MainView {
-    export type FileOperation =
-        | FileOperation.Rename
-        | FileOperation.Copy
-        | FileOperation.Move;
-
-    export namespace FileOperation {
-        type Common = {
-            phase:
-                | "listing"
-                | "copying"
-                | "deleting"
-                | "completed"
-                | "errored"
-                | "canceled";
-            isOngoing: boolean;
-            /** Undefined while enumeration is incomplete, including if it fails or is canceled. */
-            totalObjectCount: number | undefined;
-            discoveredObjectCount: number;
-            completedObjectCount: number;
-            erroredObjectCount: number;
-            totalSize: number | undefined;
-            copiedSize: number;
-            /** Byte-weighted copying progress; 100 is reserved for successful completion. */
-            completionPercent: number | undefined;
-        };
-
-        export type Rename = Common & State.FileOperation.Rename;
-
-        export type Copy = Common & State.FileOperation.Copy;
-
-        export type Move = Common & State.FileOperation.Move;
-    }
+    export type FileOperation = State.FileOperation & {
+        phase: "listing" | "copying" | "deleting" | "completed" | "errored" | "canceled";
+        isOngoing: boolean;
+        /** Undefined while enumeration is incomplete, including if it fails or is canceled. */
+        totalObjectCount: number | undefined;
+        discoveredObjectCount: number;
+        completedObjectCount: number;
+        erroredObjectCount: number;
+        totalSize: number | undefined;
+        copiedSize: number;
+        /** Byte-weighted copying progress; 100 is reserved for successful completion. */
+        completionPercent: number | undefined;
+    };
 
     export type Item = Item.PrefixSegment | Item.Object;
 
@@ -536,7 +517,7 @@ const fileOperations_allProfiles = createSelector(
                     return "listing";
                 }
                 if (
-                    operation.type !== "copy" &&
+                    operation.request.type !== "copy" &&
                     objects.some(
                         object =>
                             !object.isCompleted &&
