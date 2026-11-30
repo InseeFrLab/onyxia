@@ -111,8 +111,10 @@ The API RBAC and the onboarding are derived from `api.regions[0].services`. With
 with `serviceAccount` authentication: the API gets a `RoleBinding` to `admin` in the
 release namespace, and nothing is created at the cluster level.
 
-To switch to multi namespace, set these two values in your region. The chart then
-deploys the onboarding and creates the required `ClusterRole` and `ClusterRoleBinding`.
+To switch to multi namespace, set `singleNamespace: false` in your region. The chart
+then defaults the authentication mode to `serviceAccountInTargetNamespace`, passes it
+to the API, deploys the onboarding and creates the required `ClusterRole` and
+`ClusterRoleBinding`:
 
 ```yaml
 api:
@@ -120,16 +122,23 @@ api:
     - id: kub
       services:
         singleNamespace: false
-        authenticationMode: serviceAccountInTargetNamespace
 ```
 
-| `singleNamespace` | `authenticationMode`              | API service account                                 | Onboarding |
-| ----------------- | --------------------------------- | --------------------------------------------------- | ---------- |
-| `true` (default)  | `serviceAccount` (default)        | `RoleBinding` to `admin`, in the release namespace  | disabled   |
-| `false`           | `serviceAccountInTargetNamespace` | `ClusterRole` + `ClusterRoleBinding`, impersonation | enabled    |
-| `false`           | `serviceAccount`                  | `ClusterRoleBinding` to `cluster-admin`             | enabled    |
-| `false`           | not set                           | the chart fails, the mode has to be explicit        |            |
-| any               | `impersonate`, `tokenPassthrough` | nothing, configure it with the values below         | if `false` |
+With `serviceAccountInTargetNamespace`, the onboarding creates an `onyxia-local`
+service account bound to `admin` in each user and group namespace, and the API only
+has the right to impersonate it. The API never gets cluster wide permissions on the
+workloads.
+
+| `singleNamespace` | `authenticationMode`                         | API service account                                 | Onboarding |
+| ----------------- | -------------------------------------------- | --------------------------------------------------- | ---------- |
+| `true` (default)  | not set or `serviceAccount`                  | `RoleBinding` to `admin`, in the release namespace  | disabled   |
+| `false`           | not set or `serviceAccountInTargetNamespace` | `ClusterRole` + `ClusterRoleBinding`, impersonation | enabled    |
+| `false`           | `serviceAccount`                             | `ClusterRoleBinding` to `cluster-admin`             | enabled    |
+| any               | `impersonate`, `tokenPassthrough`            | nothing, configure it with the values below         | if `false` |
+
+If you change `targetNamespaceServiceAccount` in the region, change the service account
+name in `onboarding.env.onboarding.namespaceResources` and in the `resourceNames` of
+`api.clusterRole.rules` accordingly.
 
 To override what is derived, set `api.roleBinding.create`, `api.clusterRole.create`,
 `api.clusterRoleBinding.create` or `onboarding.enabled` to `true` or `false`.

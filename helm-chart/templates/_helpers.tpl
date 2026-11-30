@@ -177,16 +177,36 @@ true
 {{- end -}}
 
 {{/*
-Authentication mode of the first region, with the same default and alias as the API.
+Authentication mode of the first region. Unlike the API, whose default is always serviceAccount, the
+chart defaults a multi namespace region to serviceAccountInTargetNamespace and passes it to the API
+(see onyxia.api.regions), so that the API never gets cluster-admin unless explicitly asked for.
 */}}
 {{- define "onyxia.region.authenticationMode" -}}
 {{- $services := include "onyxia.region.services" . | fromJson -}}
-{{- $mode := $services.authenticationMode | default "serviceAccount" -}}
+{{- $default := ternary "serviceAccountInTargetNamespace" "serviceAccount" (eq (include "onyxia.region.multiNamespace" .) "true") -}}
+{{- $mode := $services.authenticationMode | default $default -}}
 {{- if eq $mode "admin" -}}
 serviceAccount
 {{- else -}}
 {{- $mode -}}
 {{- end -}}
+{{- end -}}
+
+{{/*
+Regions passed to the API, as JSON: api.regions with the authentication mode resolved by the chart
+set on the first region, so that the API and its RBAC always agree.
+*/}}
+{{- define "onyxia.api.regions" -}}
+{{- $regions := deepCopy (.Values.api.regions | default list) -}}
+{{- if $regions -}}
+{{- $first := index $regions 0 -}}
+{{- $services := $first.services | default dict -}}
+{{- if not $services.authenticationMode -}}
+{{- $_ := set $services "authenticationMode" (include "onyxia.region.authenticationMode" .) -}}
+{{- $_ := set $first "services" $services -}}
+{{- end -}}
+{{- end -}}
+{{- toJson $regions -}}
 {{- end -}}
 
 {{/*
@@ -233,19 +253,6 @@ when the API acts with its own service account on several namespaces (cluster-ad
 {{- $mode := include "onyxia.region.authenticationMode" . -}}
 {{- $auto := or (eq $mode "serviceAccountInTargetNamespace") (and (include "onyxia.region.multiNamespace" .) (eq $mode "serviceAccount")) -}}
 {{- include "onyxia.autoBool" (dict "value" .Values.api.clusterRoleBinding.create "auto" $auto) -}}
-{{- end -}}
-
-{{/*
-Fail rather than silently granting cluster-admin to the API: without authenticationMode, a multi
-namespace region uses the API service account. Explicitly setting the mode or the binding is enough.
-*/}}
-{{- define "onyxia.api.rbac.checkMultiNamespaceMode" -}}
-{{- if and .Values.api.enabled (include "onyxia.region.multiNamespace" .) -}}
-{{- $services := include "onyxia.region.services" . | fromJson -}}
-{{- if not (or $services.authenticationMode (kindIs "bool" .Values.api.clusterRoleBinding.create)) -}}
-{{- fail "api.regions[0].services.authenticationMode is required when singleNamespace is false. Use serviceAccountInTargetNamespace (recommended) or serviceAccount (grants cluster-admin to the API)." -}}
-{{- end -}}
-{{- end -}}
 {{- end -}}
 
 {{- define "onyxia.api.clusterRoleName" -}}

@@ -337,12 +337,13 @@ api:
   #   ----------------+---------------------------------+------------------------------------------
   #   true (default)  | serviceAccount (default)        | RoleBinding to admin, in the release namespace
   #   false           | serviceAccountInTargetNamespace | ClusterRole + ClusterRoleBinding: impersonation only
+  #                   | (default when multi namespace)  |
   #   false           | serviceAccount                  | ClusterRoleBinding to cluster-admin
   #   any             | impersonate, tokenPassthrough   | nothing, to be configured with the values below
   #
   # To switch to multi namespace (it also enables the onboarding), set in api.regions[0].services:
   #   singleNamespace: false
-  #   authenticationMode: serviceAccountInTargetNamespace
+  # Without authenticationMode, the chart then uses serviceAccountInTargetNamespace and passes it to the API.
   #
   # The ClusterRole referenced by the bindings below is resolved in this order:
   # binding.clusterRoleName > the ClusterRole created by clusterRole.create > built-in default
