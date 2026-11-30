@@ -123,6 +123,7 @@ export type XOnyxiaContext = {
                * are undefined.
                */
               isAnonymous: boolean;
+              bookmarks: string[];
           }
         | undefined;
     s3_array: {
@@ -140,6 +141,7 @@ export type XOnyxiaContext = {
          * are undefined.
          */
         isAnonymous: boolean;
+        bookmarks: string[];
     }[];
     region: {
         defaultIpProtection: boolean | undefined;
