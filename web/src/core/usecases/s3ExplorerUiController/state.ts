@@ -186,8 +186,10 @@ export const { reducer, actions } = createUsecaseActions({
                 };
             }
         ) => {
+            const { operationId, objects } = payload;
+
             const operation = state.fileOperations.find(
-                operation => operation.operationId === payload.operationId
+                operation => operation.operationId === operationId
             );
             assert(operation !== undefined);
             assert(operation.status === "running");
@@ -199,7 +201,7 @@ export const { reducer, actions } = createUsecaseActions({
                 ])
             );
 
-            for (const object of payload.objects) {
+            for (const object of objects) {
                 assert(Number.isSafeInteger(object.size) && object.size >= 0);
                 const key = stringifyS3Uri(object.sourceS3Uri);
                 const existing = objectsBySource.get(key);
@@ -218,6 +220,23 @@ export const { reducer, actions } = createUsecaseActions({
                 };
                 operation.objects.push(entry);
                 objectsBySource.set(key, entry);
+
+                if (operation.type === "move" || operation.type === "rename") {
+                    state.uploads
+                        .filter(
+                            upload =>
+                                upload.profileName === operation.profileName &&
+                                same(object.sourceS3Uri, upload.s3Uri) &&
+                                upload.completionPercent === 100
+                        )
+                        .forEach(upload => {
+                            const index = state.uploads.indexOf(upload);
+
+                            assert(index !== -1);
+
+                            state.uploads.splice(index, 1);
+                        });
+                }
             }
         },
         fileOperationListingCompleted: (
@@ -272,13 +291,15 @@ export const { reducer, actions } = createUsecaseActions({
                 };
             }
         ) => {
+            const { operationId, sourceS3Uri } = payload;
+
             const operation = state.fileOperations.find(
-                operation => operation.operationId === payload.operationId
+                operation => operation.operationId === operationId
             );
             assert(operation !== undefined);
             assert(operation.status === "running");
             const object = operation.objects.find(object =>
-                same(object.sourceS3Uri, payload.sourceS3Uri)
+                same(object.sourceS3Uri, sourceS3Uri)
             );
             assert(object !== undefined);
             assert(!object.isCompleted && object.erroredErrorMessage === undefined);
@@ -730,8 +751,12 @@ export const { reducer, actions } = createUsecaseActions({
                         upload =>
                             upload.profileName === profileName &&
                             (same(s3Uri, upload.s3Uri) ||
-                                getIsInside({ s3UriPrefix: s3Uri, s3Uri: upload.s3Uri })
-                                    .isInside)
+                                (s3Uri.isDelimiterTerminated &&
+                                    getIsInside({
+                                        s3UriPrefix: s3Uri,
+                                        s3Uri: upload.s3Uri
+                                    }).isInside)) &&
+                            upload.completionPercent === 100
                     )
                     .forEach(upload => {
                         const index = state.uploads.indexOf(upload);
