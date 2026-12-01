@@ -41,7 +41,7 @@ export namespace State {
         s3Uri: S3Uri;
     };
 
-    /** One rename, copy, or move request, potentially covering many objects. */
+    /** One rename, duplicate, or move request, potentially covering many objects. */
     export type FileOperation = {
         operationId: string;
         profileName: string;
@@ -55,7 +55,7 @@ export namespace State {
     };
 
     export namespace FileOperation {
-        export type Request = Request.Rename | Request.Copy | Request.Move;
+        export type Request = Request.Rename | Request.Duplicate | Request.Move;
         export namespace Request {
             export type Rename = {
                 type: "rename";
@@ -63,10 +63,10 @@ export namespace State {
                 newBasename: string;
             };
 
-            export type Copy = {
-                type: "copy";
-                s3Uris: S3Uri[];
-                destinationS3Uri: S3Uri.TerminatedByDelimiter;
+            export type Duplicate = {
+                type: "duplicate";
+                s3Uri: S3Uri;
+                duplicationTargetBasename: string;
             };
 
             export type Move = {

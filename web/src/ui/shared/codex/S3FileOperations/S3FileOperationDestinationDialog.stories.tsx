@@ -15,7 +15,6 @@ const meta = {
     component: S3FileOperationDestinationDialog,
     args: {
         isOpen: true,
-        operation: "move",
         itemCount: 2,
         initialDestination: "s3://analytics/",
         delimiter: "/",
@@ -28,7 +27,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Move: Story = {};
-export const Copy: Story = { args: { operation: "copy" } };
 export const Empty: Story = { args: { initialDestination: "s3://analytics/empty/" } };
 export const Loading: Story = { args: { loadDirectories: () => new Promise(() => {}) } };
 export const AccessDenied: Story = {

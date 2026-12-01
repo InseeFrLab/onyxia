@@ -90,7 +90,7 @@ export type S3ExplorerMainViewProps = {
     onCreateDirectory: (params: { prefixSegment: string }) => void;
 
     onDelete: (params: { s3Uris: S3Uri[] }) => void;
-    onCopy?: (params: { s3Uris: S3Uri[] }) => void;
+    onDuplicate?: (params: { s3Uris: S3Uri[] }) => void;
     onMove?: (params: { s3Uris: S3Uri[] }) => void;
     onRename?: (params: { s3Uri: S3Uri }) => void;
 
@@ -164,7 +164,7 @@ export function S3ExplorerMainView(props: S3ExplorerMainViewProps) {
         onPutObjects,
         onCreateDirectory,
         onDelete,
-        onCopy,
+        onDuplicate,
         onMove,
         onRename,
         onDownload,
@@ -816,13 +816,13 @@ export function S3ExplorerMainView(props: S3ExplorerMainViewProps) {
                     {selectedItems.length > 0 && (
                         <S3SelectionActionBar
                             selectionCount={selectedItems.length}
-                            copy={
-                                onCopy === undefined ||
+                            duplicate={
+                                onDuplicate === undefined ||
                                 !selectedItems.every(getIsItemActionAvailable)
                                     ? undefined
                                     : {
                                           callback: () =>
-                                              onCopy({
+                                              onDuplicate({
                                                   s3Uris: selectedItems.map(
                                                       item => item.s3Uri
                                                   )
@@ -1301,7 +1301,7 @@ export function S3ExplorerMainView(props: S3ExplorerMainViewProps) {
                                                         itemKey
                                                     )}
                                                     onDelete={onDeleteFactory(itemKey)}
-                                                    onCopy={onCopy}
+                                                    onDuplicate={onDuplicate}
                                                     onMove={onMove}
                                                     onRename={onRename}
                                                     onShare={
@@ -2032,7 +2032,7 @@ const useStyles = tss
     }));
 
 const { i18n } = declareComponentKeys<
-    | "copy to"
+    | "duplicate"
     | "move to"
     | "rename"
     | "create prefix dialog title"
@@ -2511,7 +2511,7 @@ type ItemRowProps = {
     onRowClick: (event: MouseEvent<HTMLTableRowElement>) => void;
     onNavigate: () => void;
     onDelete: () => void;
-    onCopy?: S3ExplorerMainViewProps["onCopy"];
+    onDuplicate?: S3ExplorerMainViewProps["onDuplicate"];
     onMove?: S3ExplorerMainViewProps["onMove"];
     onRename?: S3ExplorerMainViewProps["onRename"];
     onShare: (() => void) | undefined;
@@ -2546,7 +2546,7 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
         onNavigate,
         onDelete,
         onShare,
-        onCopy,
+        onDuplicate,
         onMove,
         onRename,
         onRequestFiles,
@@ -2605,16 +2605,6 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
     }, [isS3UriCopied]);
 
     const actionCandidates: (ItemRowAction | undefined)[] = [
-        onCopy === undefined
-            ? undefined
-            : {
-                  key: "copy-object",
-                  label: t("copy to"),
-                  icon: getIconUrlByName("ContentCopy"),
-                  onClick: isItemActionAvailable
-                      ? () => onCopy({ s3Uris: [item.s3Uri] })
-                      : undefined
-              },
         onMove === undefined
             ? undefined
             : {
@@ -2633,6 +2623,16 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
                   icon: getIconUrlByName("DriveFileRenameOutline"),
                   onClick: isItemActionAvailable
                       ? () => onRename({ s3Uri: item.s3Uri })
+                      : undefined
+              },
+        onDuplicate === undefined
+            ? undefined
+            : {
+                  key: "duplicate-object",
+                  label: t("duplicate"),
+                  icon: getIconUrlByName("ContentCopy"),
+                  onClick: isItemActionAvailable
+                      ? () => onDuplicate({ s3Uris: [item.s3Uri] })
                       : undefined
               },
         onDownload === undefined
@@ -3097,7 +3097,7 @@ function areItemRowPropsEqual(
         previousProps.onRowClick === nextProps.onRowClick &&
         previousProps.onNavigate === nextProps.onNavigate &&
         previousProps.onDelete === nextProps.onDelete &&
-        previousProps.onCopy === nextProps.onCopy &&
+        previousProps.onDuplicate === nextProps.onDuplicate &&
         previousProps.onMove === nextProps.onMove &&
         previousProps.onRename === nextProps.onRename &&
         previousProps.onShare === nextProps.onShare &&

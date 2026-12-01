@@ -23,6 +23,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Copying: Story = {};
+export const Duplicating: Story = {
+    args: {
+        operations: [
+            {
+                ...operation,
+                id: "duplicate",
+                operation: "duplicate",
+                destination: "s3://bucket/nyr_data_copy.csv"
+            }
+        ]
+    },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await expect(canvas.getByText("Duplicate nyr_data.csv")).toBeVisible();
+        await expect(canvas.getByText("s3://bucket/nyr_data_copy.csv")).toBeVisible();
+    }
+};
 export const Discovering: Story = {
     args: {
         operations: [
@@ -63,8 +80,8 @@ export const Mixed: Story = {
             operation,
             {
                 ...operation,
-                id: "copy",
-                operation: "copy",
+                id: "duplicate",
+                operation: "duplicate",
                 phase: "completed",
                 percent: 100
             },

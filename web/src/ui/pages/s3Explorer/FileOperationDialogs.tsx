@@ -10,7 +10,7 @@ import {
 } from "ui/shared/codex/S3FileOperations";
 
 export type FileOperationDialogsProps = {
-    evtOpen: Evt<{ type: "copy" | "move" | "rename"; s3Uris: S3Uri[] }>;
+    evtOpen: Evt<{ type: "move" | "rename"; s3Uris: S3Uri[] }>;
     profileName: string | undefined;
     currentLocation: S3Uri | undefined;
 };
@@ -21,7 +21,7 @@ export function FileOperationDialogs({
     currentLocation
 }: FileOperationDialogsProps) {
     const [request, setRequest] = useState<{
-        type: "copy" | "move" | "rename";
+        type: "move" | "rename";
         s3Uris: S3Uri[];
         profileName: string;
         initialDestination: string;
@@ -101,7 +101,6 @@ export function FileOperationDialogs({
     return (
         <S3FileOperationDestinationDialog
             isOpen
-            operation={request.type}
             itemCount={request.s3Uris.length}
             initialDestination={request.initialDestination}
             delimiter={source.delimiter}
@@ -118,7 +117,7 @@ export function FileOperationDialogs({
                 });
                 assert(destinationS3Uri.isDelimiterTerminated);
                 setRequest(undefined);
-                void s3ExplorerUiController[request.type === "copy" ? "copy" : "move"]({
+                void s3ExplorerUiController.move({
                     s3Uris: request.s3Uris,
                     destinationS3Uri
                 });

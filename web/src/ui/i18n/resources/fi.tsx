@@ -8,7 +8,6 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"fi"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": undefined,
         "move title": undefined,
         "destination path": undefined,
         "edit path": undefined,
@@ -24,7 +23,6 @@ export const translations: Translations<"fi"> = {
         create: undefined,
         "create folder": undefined,
         cancel: undefined,
-        "copy items": undefined,
         "move items": undefined
     },
     S3RenameDialog: {
@@ -55,7 +53,7 @@ export const translations: Translations<"fi"> = {
         expand: undefined,
         collapse: undefined,
         close: undefined,
-        copy: undefined,
+        duplicate: undefined,
         move: undefined,
         rename: undefined,
         listing: undefined,
@@ -439,7 +437,7 @@ export const translations: Translations<"fi"> = {
         "new s3 profile": "Uusi S3-profiili"
     },
     S3SelectionActionBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Lisää toimintoja",
@@ -548,7 +546,7 @@ export const translations: Translations<"fi"> = {
         "make private": "Tee yksityiseksi"
     },
     S3ExplorerMainView: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Lisää toimintoja",
@@ -1504,7 +1502,7 @@ Tutustu vapaasti ja ota hallintaan Kubernetes-julkaisusi!
         "datasets parsing error": "Katalogin datasettejä ei voitu jäsentää."
     },
     S3UriBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         explore: "Selaa..",

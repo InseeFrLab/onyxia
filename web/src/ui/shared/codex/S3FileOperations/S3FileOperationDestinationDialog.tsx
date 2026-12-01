@@ -23,7 +23,6 @@ import {
 export type S3FileOperationDestinationDialogProps = {
     className?: string;
     isOpen: boolean;
-    operation: "copy" | "move";
     itemCount: number;
     initialDestination: string;
     delimiter: string;
@@ -39,7 +38,6 @@ export function S3FileOperationDestinationDialog(
     const {
         className,
         isOpen,
-        operation,
         itemCount,
         initialDestination,
         delimiter,
@@ -154,7 +152,7 @@ export function S3FileOperationDestinationDialog(
             isOpen={isOpen}
             onClose={onClose}
             showCloseButton={true}
-            title={t(operation === "copy" ? "copy title" : "move title", {
+            title={t("move title", {
                 count: itemCount
             })}
             body={
@@ -346,7 +344,7 @@ export function S3FileOperationDestinationDialog(
                         }
                         onClick={() => onConfirm(directory)}
                     >
-                        {t(operation === "copy" ? "copy items" : "move items")}
+                        {t("move items")}
                     </Button>
                 </>
             }
@@ -463,7 +461,6 @@ const useStyles = tss
     }));
 
 const { i18n } = declareComponentKeys<
-    | { K: "copy title"; P: { count: number }; R: string }
     | { K: "move title"; P: { count: number }; R: string }
     | "destination path"
     | "edit path"
@@ -479,7 +476,6 @@ const { i18n } = declareComponentKeys<
     | "create"
     | "create folder"
     | "cancel"
-    | "copy items"
     | "move items"
 >()({ S3FileOperationDestinationDialog });
 export type I18n = typeof i18n;

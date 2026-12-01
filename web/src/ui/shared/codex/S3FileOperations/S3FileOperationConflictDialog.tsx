@@ -16,7 +16,7 @@ export type S3FileOperationConflictDialogProps = {
     /** Changes for every question, including consecutive conflicts with the same destination. */
     questionId: string;
     kind: "directory" | "object";
-    operation: "copy" | "move" | "rename";
+    operation: "duplicate" | "move" | "rename";
     name: string;
     source: string;
     destination: string;

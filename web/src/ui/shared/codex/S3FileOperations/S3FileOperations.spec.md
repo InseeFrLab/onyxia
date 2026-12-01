@@ -2,7 +2,7 @@
 
 ## Intent
 
-A core-independent progress panel for current and finished rename, copy, and move requests, using the Figma compact tracking panel as a reference.
+A core-independent progress panel for current and finished rename, duplicate, and move requests, using the Figma compact tracking panel as a reference.
 
 ## Contract
 
@@ -23,4 +23,4 @@ Receives operation rows with names, destination strings, phases, optional totals
 
 ## Storybook
 
-Preparation, copying, deletion, completion, partial failures, mixed operations, cancellation, close confirmation, and collapse/expand.
+Preparation, duplication, copying, deletion, completion, partial failures, mixed operations, cancellation, close confirmation, and collapse/expand.

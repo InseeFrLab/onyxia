@@ -65,7 +65,7 @@ export type S3UriBarProps = {
     onRequestFiles: (params: { s3Uri: S3Uri.TerminatedByDelimiter }) => void;
     uploadFiles?: { callback: () => void; disabled: boolean };
     createDirectory?: { callback: () => void; disabled: boolean };
-    onCopy?: (s3Uri: S3Uri) => void;
+    onDuplicate?: (s3Uri: S3Uri) => void;
     onMove?: (s3Uri: S3Uri) => void;
     onRename?: (s3Uri: S3Uri) => void;
     evtAction: NonPostableEvt<{
@@ -91,7 +91,7 @@ export function S3UriBar(props: S3UriBarProps) {
         onRequestFiles,
         uploadFiles,
         createDirectory,
-        onCopy,
+        onDuplicate,
         onMove,
         onRename,
         evtAction
@@ -995,16 +995,6 @@ export function S3UriBar(props: S3UriBarProps) {
                   currentS3Uri.keySegments.length === 0
                       ? []
                       : [
-                            ...(onCopy === undefined
-                                ? []
-                                : [
-                                      {
-                                          id: "copy-object",
-                                          label: t("copy to"),
-                                          icon: getIconUrlByName("ContentCopy"),
-                                          onClick: () => onCopy(currentS3Uri)
-                                      }
-                                  ]),
                             ...(onMove === undefined
                                 ? []
                                 : [
@@ -1025,6 +1015,16 @@ export function S3UriBar(props: S3UriBarProps) {
                                               "DriveFileRenameOutline"
                                           ),
                                           onClick: () => onRename(currentS3Uri)
+                                      }
+                                  ]),
+                            ...(onDuplicate === undefined
+                                ? []
+                                : [
+                                      {
+                                          id: "duplicate-object",
+                                          label: t("duplicate"),
+                                          icon: getIconUrlByName("ContentCopy"),
+                                          onClick: () => onDuplicate(currentS3Uri)
                                       }
                                   ])
                         ],
@@ -2226,7 +2226,7 @@ const useStyles = tss
     });
 
 const { i18n } = declareComponentKeys<
-    | "copy to"
+    | "duplicate"
     | "move to"
     | "rename"
     | "explore"

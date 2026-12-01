@@ -8,7 +8,6 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"de"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": undefined,
         "move title": undefined,
         "destination path": undefined,
         "edit path": undefined,
@@ -24,7 +23,6 @@ export const translations: Translations<"de"> = {
         create: undefined,
         "create folder": undefined,
         cancel: undefined,
-        "copy items": undefined,
         "move items": undefined
     },
     S3RenameDialog: {
@@ -55,7 +53,7 @@ export const translations: Translations<"de"> = {
         expand: undefined,
         collapse: undefined,
         close: undefined,
-        copy: undefined,
+        duplicate: undefined,
         move: undefined,
         rename: undefined,
         listing: undefined,
@@ -451,7 +449,7 @@ export const translations: Translations<"de"> = {
         "new s3 profile": "Neues S3-Profil"
     },
     S3SelectionActionBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Weitere Aktionen",
@@ -566,7 +564,7 @@ export const translations: Translations<"de"> = {
         "make private": "Privat machen"
     },
     S3ExplorerMainView: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Weitere Aktionen",
@@ -1538,7 +1536,7 @@ Fühlen Sie sich frei, Ihre Kubernetes-Bereitstellungen zu erkunden und die Kont
             "Die Datensätze des Katalogs konnten nicht analysiert werden."
     },
     S3UriBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         explore: "Erkunden..",

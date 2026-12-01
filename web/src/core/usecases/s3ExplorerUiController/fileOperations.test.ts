@@ -84,7 +84,7 @@ function view() {
 }
 
 function start(
-    type: State.FileOperation.Request["type"] = "copy",
+    type: State.FileOperation.Request["type"] = "duplicate",
     operationId = "operation",
     profileName = "default"
 ) {
@@ -99,11 +99,13 @@ function start(
                           s3Uri: sourcePrefix,
                           newBasename: "renamed"
                       }
-                    : {
-                          type,
-                          s3Uris: [sourcePrefix],
-                          destinationS3Uri: destinationPrefix
-                      }
+                    : type === "duplicate"
+                      ? { type, s3Uri: sourcePrefix, duplicationTargetBasename: "target" }
+                      : {
+                            type,
+                            s3Uris: [sourcePrefix],
+                            destinationS3Uri: destinationPrefix
+                        }
         })
     );
 }
@@ -146,7 +148,7 @@ describe("S3 file operation feedback", () => {
         expect(selectors.mainView(root("default")).fileOperations).toEqual([]);
     });
 
-    it.each(["rename", "copy", "move"] as const)(
+    it.each(["rename", "duplicate", "move"] as const)(
         "tracks the %s request and start time",
         type => {
             const before = Date.now();
@@ -157,11 +159,17 @@ describe("S3 file operation feedback", () => {
                 request:
                     type === "rename"
                         ? { type, s3Uri: sourcePrefix, newBasename: "renamed" }
-                        : {
-                              type,
-                              s3Uris: [sourcePrefix],
-                              destinationS3Uri: destinationPrefix
-                          },
+                        : type === "duplicate"
+                          ? {
+                                type,
+                                s3Uri: sourcePrefix,
+                                duplicationTargetBasename: "target"
+                            }
+                          : {
+                                type,
+                                s3Uris: [sourcePrefix],
+                                destinationS3Uri: destinationPrefix
+                            },
                 status: "running",
                 phase: "listing",
                 isOngoing: true,
@@ -213,7 +221,7 @@ describe("S3 file operation feedback", () => {
         expect(view().copiedSize).toBe(50);
     });
 
-    it.each(["rename", "copy", "move"] as const)(
+    it.each(["rename", "duplicate", "move"] as const)(
         "weights %s progress by bytes instead of averaging files",
         type => {
             start(type);
@@ -233,8 +241,8 @@ describe("S3 file operation feedback", () => {
         }
     );
 
-    it("keeps a copy in the copying phase until object completion is recorded", () => {
-        start("copy");
+    it("keeps a duplicate in the copying phase until object completion is recorded", () => {
+        start("duplicate");
         list([smallObject]);
         finishListing();
         progress(smallObject, 100);
@@ -395,7 +403,7 @@ describe("S3 file operation feedback", () => {
     });
 
     it("keeps ongoing operations when flushing finished feedback", () => {
-        start("copy", "finished");
+        start("duplicate", "finished");
         dispatch(actions.fileOperationCanceled({ operationId: "finished" }));
         start("move", "running");
         dispatch(actions.fileOperationsFlushed());
@@ -405,7 +413,7 @@ describe("S3 file operation feedback", () => {
     });
 
     it("isolates progress by operation ID and filters feedback by the ambient profile", () => {
-        start("copy", "first", "default");
+        start("duplicate", "first", "default");
         start("move", "second", "other");
         list([smallObject], "first");
         list([smallObject], "second");
