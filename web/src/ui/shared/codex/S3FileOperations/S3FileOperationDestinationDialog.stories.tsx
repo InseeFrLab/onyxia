@@ -1,210 +1,231 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, fn, userEvent, within, waitFor } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
 import {
     S3FileOperationDestinationDialog,
     type S3FileOperationDestinationDialogProps
 } from "./S3FileOperationDestinationDialog";
 
-const directories: Record<string, { name: string; uri: string }[]> = {
-    "s3://analytics/": ["exports", "raw", "reports", "archive", "models"].map(name => ({
-        name,
-        uri: `s3://analytics/${name}/`
-    })),
-    "s3://analytics/archive/": [{ name: "2026", uri: "s3://analytics/archive/2026/" }]
+const baseArgs: S3FileOperationDestinationDialogProps = {
+    isOpen: true,
+    itemCount: 2,
+    directory: undefined,
+    delimiter: "/",
+    bookmarkGroups: [
+        {
+            type: "bookmarks",
+            items: [
+                {
+                    displayName: "Archive",
+                    uri: "s3://analytics/archive/",
+                    isReadonly: false
+                }
+            ]
+        },
+        {
+            type: "storage locations",
+            items: [
+                {
+                    displayName: "Personal Bucket",
+                    uri: "s3://analytics/",
+                    isReadonly: true
+                }
+            ]
+        }
+    ],
+    breadcrumbs: [],
+    parentDirectory: undefined,
+    directories: [],
+    pathInput: undefined,
+    newFolderName: undefined,
+    isLoading: false,
+    listingError: undefined,
+    isForbiddenDestination: false,
+    canCreateDirectory: false,
+    canConfirm: false,
+    onNavigate: fn(),
+    onStartPathEditing: fn(),
+    onPathInputChange: fn(),
+    onSubmitPathInput: fn(),
+    onStartDirectoryCreation: fn(),
+    onNewFolderNameChange: fn(),
+    onCancelDirectoryCreation: fn(),
+    onCreateDirectory: fn(),
+    onRetry: fn(),
+    onConfirm: fn(),
+    onClose: fn()
 };
+const directoryArgs = {
+    directory: "s3://analytics/archive/",
+    breadcrumbs: [
+        { label: "analytics", uri: "s3://analytics/" },
+        { label: "archive", uri: "s3://analytics/archive/" }
+    ],
+    parentDirectory: "s3://analytics/",
+    directories: [{ name: "2026", uri: "s3://analytics/archive/2026/" }],
+    canCreateDirectory: true,
+    canConfirm: true
+} satisfies Partial<S3FileOperationDestinationDialogProps>;
 const meta = {
     tags: ["s3-file-operations"],
     title: "Shared/S3FileOperations/DestinationDialog",
     component: S3FileOperationDestinationDialog,
-    args: {
-        isOpen: true,
-        itemCount: 2,
-        bookmarks: [
-            { name: "Personal Bucket", uri: "s3://analytics/", isReadonly: true },
-            { name: "Archive", uri: "s3://analytics/archive/", isReadonly: false }
-        ],
-        delimiter: "/",
-        sources: [{ uri: "s3://analytics/incoming/report.csv", isDirectory: false }],
-        loadDirectories: fn(async (directory: string) => directories[directory] ?? []),
-        onConfirm: fn(),
-        onClose: fn()
-    }
+    args: baseArgs
 } satisfies Meta<typeof S3FileOperationDestinationDialog>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Move: Story = {
-    play: async ({ canvasElement, args }) => {
+    play: async ({ canvasElement }) => {
         const page = within(canvasElement.ownerDocument.body);
         await expect(page.getByRole("button", { name: "Personal Bucket" })).toBeVisible();
         await expect(page.getByRole("button", { name: "Archive" })).toBeVisible();
         await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
         await expect(page.queryByRole("alert")).not.toBeInTheDocument();
-        await expect(args.loadDirectories).not.toHaveBeenCalled();
     }
 };
 export const NoBookmarks: Story = {
-    args: { bookmarks: [] },
+    args: { bookmarkGroups: [] },
     play: async ({ canvasElement }) => {
-        const page = within(canvasElement.ownerDocument.body);
         await expect(
-            page.getByText("No bookmarked directories in this bucket.")
+            within(canvasElement.ownerDocument.body).getByText(
+                "No bookmarked directories in this bucket."
+            )
         ).toBeVisible();
-        await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
-    }
-};
-export const Empty: Story = {
-    args: {
-        bookmarks: [{ name: "Empty", uri: "s3://analytics/empty/", isReadonly: false }]
-    },
-    play: async ({ canvasElement }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Empty" }));
-        await page.findByText("No subfolders. You can use this destination.");
-    }
-};
-export const Loading: Story = {
-    args: {
-        loadDirectories: fn<S3FileOperationDestinationDialogProps["loadDirectories"]>(
-            () => new Promise(() => {})
-        )
-    },
-    play: async ({ canvasElement }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
-        await page.findByLabelText("Loading folders…");
-    }
-};
-export const AccessDenied: Story = {
-    args: {
-        loadDirectories: fn<S3FileOperationDestinationDialogProps["loadDirectories"]>(
-            async () => {
-                throw new Error("Access denied to this directory");
-            }
-        )
-    },
-    play: async ({ canvasElement }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
-        await page.findByRole("alert");
-    }
-};
-export const LongPath: Story = {
-    args: {
-        bookmarks: [
-            {
-                name: "Reports",
-                uri: "s3://analytics/very-long-directory-name/another-long-directory-name/2026/reports/",
-                isReadonly: false
-            }
-        ]
-    },
-    play: async ({ canvasElement }) => {
-        await userEvent.click(
-            within(canvasElement.ownerDocument.body).getByRole("button", {
-                name: "Reports"
-            })
-        );
-    }
-};
-export const BrowseAndConfirm: Story = {
-    play: async ({ canvasElement, args }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
-        await userEvent.click(await page.findByRole("button", { name: "archive" }));
-        await page.findByRole("button", { name: "2026" });
-        await userEvent.click(page.getByRole("button", { name: "Move items" }));
-        await expect(args.onConfirm).toHaveBeenCalledWith("s3://analytics/archive/");
     }
 };
 export const BookmarkAsDestination: Story = {
     play: async ({ canvasElement, args }) => {
         const page = within(canvasElement.ownerDocument.body);
         await userEvent.click(page.getByRole("button", { name: "Archive" }));
-        await waitFor(() =>
-            expect(page.getByRole("button", { name: "Move items" })).toBeEnabled()
+        await expect(args.onNavigate).toHaveBeenCalledWith("s3://analytics/archive/");
+        // Navigation is a signal: only a new view model can enable confirmation.
+        await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
+    }
+};
+export const Empty: Story = { args: { ...directoryArgs, directories: [] } };
+export const Loading: Story = {
+    args: {
+        ...directoryArgs,
+        isLoading: true,
+        canCreateDirectory: false,
+        canConfirm: false
+    }
+};
+export const AccessDenied: Story = {
+    args: {
+        ...directoryArgs,
+        listingError: "Access denied to this directory",
+        canCreateDirectory: false,
+        canConfirm: false
+    },
+    play: async ({ canvasElement, args }) => {
+        await userEvent.click(
+            within(canvasElement.ownerDocument.body).getByRole("button", {
+                name: "Retry"
+            })
+        );
+        await expect(args.onRetry).toHaveBeenCalledTimes(1);
+    }
+};
+export const LongPath: Story = {
+    args: {
+        ...directoryArgs,
+        directory:
+            "s3://analytics/very-long-directory-name/another-long-directory-name/2026/reports/",
+        parentDirectory:
+            "s3://analytics/very-long-directory-name/another-long-directory-name/2026/",
+        directories: [],
+        breadcrumbs: [
+            { label: "analytics", uri: "s3://analytics/" },
+            {
+                label: "very-long-directory-name",
+                uri: "s3://analytics/very-long-directory-name/"
+            },
+            {
+                label: "another-long-directory-name",
+                uri: "s3://analytics/very-long-directory-name/another-long-directory-name/"
+            },
+            {
+                label: "2026",
+                uri: "s3://analytics/very-long-directory-name/another-long-directory-name/2026/"
+            },
+            {
+                label: "reports",
+                uri: "s3://analytics/very-long-directory-name/another-long-directory-name/2026/reports/"
+            }
+        ]
+    }
+};
+export const BrowseAndConfirm: Story = {
+    args: directoryArgs,
+    play: async ({ canvasElement, args }) => {
+        const page = within(canvasElement.ownerDocument.body);
+        await userEvent.click(page.getByRole("button", { name: "2026" }));
+        await expect(args.onNavigate).toHaveBeenCalledWith(
+            "s3://analytics/archive/2026/"
         );
         await userEvent.click(page.getByRole("button", { name: "Move items" }));
-        await expect(args.onConfirm).toHaveBeenCalledWith("s3://analytics/archive/");
+        await expect(args.onConfirm).toHaveBeenCalledTimes(1);
     }
 };
 export const BackToBookmarks: Story = {
-    play: async ({ canvasElement }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Archive" }));
-        await page.findByRole("button", { name: "2026" });
-        await userEvent.click(page.getByRole("button", { name: "Back to bookmarks" }));
-        await expect(page.getByRole("button", { name: "Archive" })).toBeVisible();
-        await expect(page.getByRole("button", { name: "Personal Bucket" })).toBeVisible();
-        await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
-        await expect(page.queryByRole("alert")).not.toBeInTheDocument();
+    args: directoryArgs,
+    play: async ({ canvasElement, args }) => {
+        await userEvent.click(
+            within(canvasElement.ownerDocument.body).getByRole("button", {
+                name: "Back to bookmarks"
+            })
+        );
+        await expect(args.onNavigate).toHaveBeenCalledWith(undefined);
     }
 };
 export const InvalidSelfDestination: Story = {
-    args: { sources: [{ uri: "s3://analytics/reports/", isDirectory: true }] },
+    args: { ...directoryArgs, isForbiddenDestination: true, canConfirm: false },
     play: async ({ canvasElement }) => {
         const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
-        await userEvent.click(await page.findByRole("button", { name: "reports" }));
-        await page.findByRole("alert");
+        await expect(page.getByRole("alert")).toBeVisible();
         await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
     }
 };
 export const CreatePrefixAndConfirm: Story = {
+    args: {
+        ...directoryArgs,
+        newFolderName: { value: "new-destination", isValid: true },
+        canConfirm: false
+    },
     play: async ({ canvasElement, args }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
-        await waitFor(() =>
-            expect(page.getByRole("button", { name: "Create new prefix" })).toBeEnabled()
+        await userEvent.click(
+            within(canvasElement.ownerDocument.body).getByRole("button", {
+                name: "Create"
+            })
         );
-        await userEvent.click(page.getByRole("button", { name: "Create new prefix" }));
-        await userEvent.type(
-            page.getByRole("textbox", { name: "New folder name" }),
-            "new-destination"
-        );
-        await userEvent.click(page.getByRole("button", { name: "Create" }));
-        await waitFor(() =>
-            expect(page.getByRole("button", { name: "Move items" })).toBeEnabled()
-        );
-        await userEvent.click(page.getByRole("button", { name: "Move items" }));
-        await expect(args.onConfirm).toHaveBeenCalledWith(
-            "s3://analytics/new-destination/"
-        );
+        await expect(args.onCreateDirectory).toHaveBeenCalledTimes(1);
     }
 };
 export const EditDestination: Story = {
+    args: {
+        ...directoryArgs,
+        pathInput: { value: "s3://analytics/another/archive", isValid: true },
+        canCreateDirectory: false,
+        canConfirm: false
+    },
     play: async ({ canvasElement, args }) => {
-        const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
         await userEvent.click(
-            page.getByRole("button", { name: "Edit destination path" })
+            within(canvasElement.ownerDocument.body).getByRole("button", { name: "Go" })
         );
-        const input = page.getByRole("textbox", { name: "Destination path" });
-        await userEvent.clear(input);
-        await userEvent.type(input, "s3://analytics/another/archive{Enter}");
-        await waitFor(() =>
-            expect(page.getByRole("button", { name: "Move items" })).toBeEnabled()
-        );
-        await userEvent.click(page.getByRole("button", { name: "Move items" }));
-        await expect(args.onConfirm).toHaveBeenCalledWith(
-            "s3://analytics/another/archive/"
-        );
+        await expect(args.onSubmitPathInput).toHaveBeenCalledTimes(1);
     }
 };
 export const RejectCrossBucketPath: Story = {
-    play: async ({ canvasElement, args }) => {
+    args: {
+        ...directoryArgs,
+        pathInput: { value: "s3://another-bucket/archive", isValid: false },
+        canCreateDirectory: false,
+        canConfirm: false
+    },
+    play: async ({ canvasElement }) => {
         const page = within(canvasElement.ownerDocument.body);
-        await userEvent.click(page.getByRole("button", { name: "Personal Bucket" }));
-        await waitFor(() => expect(args.loadDirectories).toHaveBeenCalledTimes(1));
-        await userEvent.click(
-            page.getByRole("button", { name: "Edit destination path" })
-        );
-        const input = page.getByRole("textbox", { name: "Destination path" });
-        await userEvent.clear(input);
-        await userEvent.type(input, "s3://another-bucket/archive{Enter}");
         await expect(page.getByRole("button", { name: "Go" })).toBeDisabled();
         await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
-        await expect(args.loadDirectories).toHaveBeenCalledTimes(1);
-        await expect(args.onConfirm).not.toHaveBeenCalled();
     }
 };

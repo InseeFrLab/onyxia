@@ -2,16 +2,19 @@
 
 ## Intent
 
-A core-independent destination browser for copy and move, matching the Figma move dialog.
+A core-independent view of the move destination browser, matching the Figma move dialog.
 
 ## Contract
 
-Plain string URIs, a delimiter, source descriptions, and a `loadDirectories` callback are supplied by the caller. `onConfirm` returns the selected directory; `onClose` makes no changes. `className` overrides the root styling.
+The caller supplies the complete view model: bookmark groups, directory rows, breadcrumbs, input values and validity, loading and error states, and action availability. Callbacks are synchronous interaction signals. The component performs no fetching, navigation state management, or destination validation. `className` overrides the root styling.
+
+`MoveDialog` initializes `s3MoveDialogUiController` through its loader, subscribes to `mainView`, and forwards signals to its thunks. The controller owns the behavior below and delegates confirmed moves to `s3ExplorerUiController`.
 
 ## Behavior
 
+- Start with directory bookmarks from the sources' bucket, grouped into bookmarks and storage locations. Home returns to this entry point.
 - Navigate through folder rows, parent-folder controls, or clickable breadcrumbs.
-- Edit a complete S3 URI, including a different bucket; Enter or Go applies it.
+- Edit a complete S3 URI within the source bucket; Enter or Go applies it.
 - Preserve literal S3 key characters, repeated delimiters, spaces, and percent signs.
 - Disable confirmation while editing, loading, creating a prefix, listing an inaccessible destination, or targeting a source itself/its descendants.
 - Ignore responses from obsolete directory requests and requests resolved after closing.
@@ -22,4 +25,4 @@ Plain string URIs, a delimiter, source descriptions, and a `loadDirectories` cal
 
 ## Storybook
 
-Move, copy, loading, empty, error, long paths, folder navigation, URI editing, invalid destinations, and prefix creation. Interaction stories verify the returned destination and disabled states.
+Bookmark entry point, loading, empty, error, long paths, folder navigation, URI editing, invalid destinations, and prefix creation. Interaction stories verify emitted signals and disabled states. Core tests cover filtering, validation, asynchronous requests, and workflow transitions.

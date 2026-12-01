@@ -18,7 +18,7 @@ import {
     S3BookmarksBar,
     type S3BookmarksBarProps
 } from "ui/shared/codex/S3Bookmarks/S3BookmarksBar";
-import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
+import { stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
 import { Deferred } from "evt/tools/Deferred";
 import { S3ProfileSelect } from "ui/shared/codex/S3ProfileSelect";
 import { S3ExplorerMainView } from "ui/shared/codex/S3ExplorerMainView";
@@ -325,52 +325,8 @@ function S3Explorer() {
     };
 
     const openMoveDialog = ({ s3Uris }: { s3Uris: S3Uri[] }) => {
-        const profileName = mainView.profileSelect?.selectedProfile.name;
-        const source = s3Uris[0];
-
-        if (profileName === undefined || source === undefined) {
-            return;
-        }
-
-        dialogProps.evtMoveDialogOpen.post({
-            s3Uris,
-            bookmarks: mainView.bookmarks.items,
-            loadDirectories: async directory => {
-                const s3Uri = parseS3Uri({
-                    value: directory,
-                    delimiter: source.delimiter
-                });
-                assert(s3Uri.isDelimiterTerminated);
-                const result = await s3ExplorerUiController.listFileOperationDestination({
-                    profileName,
-                    s3Uri
-                });
-
-                if (!result.isSuccess) {
-                    throw new Error(
-                        `${directory}: ${result.isKnownError ? result.errorCase : result.errorMessage}`
-                    );
-                }
-
-                return result.prefixes.map(s3Uri => ({
-                    name: s3Uri.keySegments.at(-1) ?? s3Uri.bucket,
-                    uri: stringifyS3Uri(s3Uri)
-                }));
-            },
-            resolveDoProceed: result => {
-                if (
-                    !result.doProceed ||
-                    getMainView().profileSelect?.selectedProfile.name !== profileName
-                ) {
-                    return;
-                }
-
-                void s3ExplorerUiController.move({
-                    s3Uris,
-                    destinationS3Uri: result.destinationS3Uri
-                });
-            }
-        });
+        if (s3Uris.length === 0) return;
+        dialogProps.evtMoveDialogOpen.post({ s3Uris });
     };
 
     const onRequestFiles = ({ s3Uri }: { s3Uri: S3Uri.TerminatedByDelimiter }) =>

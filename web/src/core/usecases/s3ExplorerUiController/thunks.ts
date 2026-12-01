@@ -804,18 +804,6 @@ export const thunks = {
             );
         },
 
-    /** Reads a destination for the picker without changing explorer navigation or state. */
-    listFileOperationDestination:
-        (params: { profileName: string; s3Uri: S3Uri.TerminatedByDelimiter }) =>
-        async (...args): Promise<S3Client.ListObjectsReturn> => {
-            const [dispatch] = args;
-            const s3Client = await dispatch(
-                s3ProfilesManagement.protectedThunks.getS3Client({
-                    profileName: params.profileName
-                })
-            );
-            return s3Client.listObjects({ s3Uri: params.s3Uri });
-        },
     /** Renames one object or directory within its current parent. */
     rename:
         (params: {

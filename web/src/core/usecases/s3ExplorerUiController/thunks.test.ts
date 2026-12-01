@@ -704,26 +704,6 @@ describe("duplicate", () => {
 });
 
 describe("recursive execution and rename", () => {
-    it("lists a picker destination with its captured profile without changing explorer state", async () => {
-        const s = setup();
-        s.dispatch(
-            actions.listingStarted({
-                profileName: "default",
-                s3Uri: prefix("s3://bucket/")
-            })
-        );
-        const before = s.store.getState();
-        const result = await s.dispatch(
-            thunks.listFileOperationDestination({
-                profileName: "captured-profile",
-                s3Uri: prefix("s3://bucket/xxx/")
-            })
-        );
-        expect(result.isSuccess).toBe(true);
-        expect(mocks.getS3Client).toHaveBeenCalledWith("captured-profile");
-        expect(s.store.getState()).toBe(before);
-        expect(s.copyObject).not.toHaveBeenCalled();
-    });
     it("recursively moves across buckets, keeping relative paths and deduplicating overlapping selections", async () => {
         const s = setup({
             "s3://bucket/foo/a.csv": "a",
