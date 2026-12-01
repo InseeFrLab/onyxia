@@ -31,6 +31,9 @@ export function isForbiddenDestination(params: {
     sources: { uri: string; isDirectory: boolean }[];
 }): boolean {
     const { directory, delimiter, sources } = params;
+    if (!isDestinationInSourceBucket({ directory, sources })) {
+        return true;
+    }
     return sources.some(source => {
         const root = source.uri.indexOf("/", "s3://".length);
         const segments = source.uri.slice(root + 1).split(delimiter);
@@ -43,4 +46,17 @@ export function isForbiddenDestination(params: {
             directory + basename + (source.isDirectory ? delimiter : "") === source.uri
         );
     });
+}
+
+export function isDestinationInSourceBucket(params: {
+    directory: string;
+    sources: { uri: string }[];
+}): boolean {
+    const { directory, sources } = params;
+    const bucketRoot = directory.match(/^s3:\/\/[^/]+\//)?.[0];
+
+    return (
+        bucketRoot !== undefined &&
+        sources.every(source => source.uri.startsWith(bucketRoot))
+    );
 }

@@ -9,10 +9,16 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 export const translations: Translations<"en"> = {
     S3FileOperationDestinationDialog: {
         "move title": ({ count }) => `Move ${count} item${count === 1 ? "" : "s"} to…`,
+        bookmarks: "Bookmarks",
+        "storage locations": "Storage locations",
+        "choose storage location": "Choose a storage location",
+        "back to bookmarks": "Back to bookmarks",
+        "no available bookmarks": "No bookmarked directories in this bucket.",
         "destination path": "Destination path",
         "edit path": "Edit destination path",
         go: "Go",
-        "invalid path": "Enter an S3 directory, for example s3://bucket/folder/.",
+        "invalid path":
+            "Enter an S3 directory in the same bucket, for example s3://bucket/folder/.",
         "invalid destination":
             "Choose a different destination. An item cannot be moved onto itself or inside its own directory.",
         loading: "Loading folders…",

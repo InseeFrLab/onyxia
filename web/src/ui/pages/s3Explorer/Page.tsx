@@ -332,20 +332,9 @@ function S3Explorer() {
             return;
         }
 
-        const location = mainView.uriBar.s3Uri?.s3Uri ?? source;
-        const useParent =
-            !location.isDelimiterTerminated ||
-            s3Uris.some(s3Uri => stringifyS3Uri(s3Uri) === stringifyS3Uri(location));
-
         dialogProps.evtMoveDialogOpen.post({
             s3Uris,
-            initialDestination: stringifyS3Uri({
-                ...location,
-                isDelimiterTerminated: true,
-                keySegments: useParent
-                    ? location.keySegments.slice(0, -1)
-                    : location.keySegments
-            }),
+            bookmarks: mainView.bookmarks.items,
             loadDirectories: async directory => {
                 const s3Uri = parseS3Uri({
                     value: directory,

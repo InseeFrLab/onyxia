@@ -24,3 +24,12 @@ Receives operation rows with names, destination strings, phases, optional totals
 ## Storybook
 
 Preparation, duplication, copying, deletion, completion, partial failures, mixed operations, cancellation, close confirmation, and collapse/expand.
+
+## Move destination picker
+
+- Start on bookmark cards, with no destination selected and no folder listing request.
+- The React integration filters `mainView.bookmarks` to directory URIs in the source bucket. All selected sources must share that bucket.
+- Selecting a bookmark opens its directory. Users can choose that directory, browse its children or parents, or return to bookmarks with the Home button.
+- Keep Move disabled until a valid directory is selected. Retain the checks against moving onto the source or inside a source directory.
+- Manual path entry also stays in the source bucket. Show an empty state when no matching directory bookmarks exist.
+- Keep destination filtering and navigation in React; no additional core selector or thunk is needed.

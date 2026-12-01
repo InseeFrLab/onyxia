@@ -9,6 +9,11 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 export const translations: Translations<"no"> = {
     S3FileOperationDestinationDialog: {
         "move title": undefined,
+        bookmarks: undefined,
+        "storage locations": undefined,
+        "choose storage location": undefined,
+        "back to bookmarks": undefined,
+        "no available bookmarks": undefined,
         "destination path": undefined,
         "edit path": undefined,
         go: undefined,
