@@ -3,7 +3,7 @@ import { assert } from "tsafe/assert";
 import type { State as RootState } from "core/bootstrap";
 import { parseS3Uri, type S3Uri } from "core/tools/S3Uri";
 import { actions, reducer, name, type State } from "./state";
-import { selectors, privateSelectors } from "./selectors";
+import { selectors, privateSelectors, exposedForTestingSelectors } from "./selectors";
 
 vi.mock("core/usecases/s3ProfilesManagement", () => ({
     selectors: {
@@ -80,7 +80,7 @@ function root(profileName: string | undefined): RootState {
 }
 
 function view() {
-    return selectors.fileOperations(root("default"))[0];
+    return selectors.mainView(root("default")).fileOperations[0];
 }
 
 function start(
@@ -144,7 +144,9 @@ function completeObject(object: typeof smallObject, operationId = "operation") {
 describe("S3 file operation feedback", () => {
     it("starts with no feedback entries", () => {
         expect(state.fileOperations).toEqual([]);
-        expect(selectors.fileOperations(root("default"))).toEqual([]);
+        expect(
+            exposedForTestingSelectors.fileOperations_profile(root("default"))
+        ).toEqual([]);
         expect(selectors.mainView(root("default")).fileOperations).toEqual([]);
     });
 
@@ -182,7 +184,7 @@ describe("S3 file operation feedback", () => {
             });
             expect(view().operationStartTime).toBeGreaterThanOrEqual(before);
             expect(selectors.mainView(root("default")).fileOperations).toBe(
-                selectors.fileOperations(root("default"))
+                exposedForTestingSelectors.fileOperations_profile(root("default"))
             );
         }
     );
@@ -420,21 +422,52 @@ describe("S3 file operation feedback", () => {
         finishListing("first");
         finishListing("second");
         progress(smallObject, 50, "first");
-        expect(selectors.fileOperations(root("default"))).toMatchObject([
-            { operationId: "first", completionPercent: 50 }
-        ]);
-        expect(selectors.fileOperations(root("other"))).toMatchObject([
+        expect(
+            exposedForTestingSelectors.fileOperations_profile(root("default"))
+        ).toMatchObject([{ operationId: "first", completionPercent: 50 }]);
+        expect(
+            exposedForTestingSelectors.fileOperations_profile(root("other"))
+        ).toMatchObject([{ operationId: "second", completionPercent: 0 }]);
+        expect(
+            exposedForTestingSelectors.fileOperations_profile(root(undefined))
+        ).toEqual([]);
+        expect(privateSelectors.fileOperations(root("default"))).toMatchObject([
+            { operationId: "first", completionPercent: 50 },
             { operationId: "second", completionPercent: 0 }
         ]);
-        expect(selectors.fileOperations(root(undefined))).toEqual([]);
-        expect(privateSelectors.fileOperations(root("default"))).toHaveLength(2);
-        expect(selectors.fileOperations_allProfiles(root(undefined))).toMatchObject([
+        expect(exposedForTestingSelectors.fileOperations(root(undefined))).toMatchObject([
             { operationId: "first", completionPercent: 50 },
             { operationId: "second", completionPercent: 0 }
         ]);
         expect(selectors.mainView(root("other")).fileOperations[0].operationId).toBe(
             "second"
         );
+    });
+
+    it("scopes uploads and file operations in mainView to the same profile", () => {
+        start("duplicate", "first", "default");
+        start("move", "second", "other");
+        dispatch(
+            actions.putObjectStarted({
+                objects: ["default", "other"].map(profileName => ({
+                    profileName,
+                    s3Uri: smallObject.sourceS3Uri,
+                    size: smallObject.size
+                }))
+            })
+        );
+
+        for (const profileName of ["default", "other", undefined]) {
+            const mainView = selectors.mainView(root(profileName));
+            const expectedProfiles = profileName === undefined ? [] : [profileName];
+
+            expect(mainView.uploads.map(upload => upload.profileName)).toEqual(
+                expectedProfiles
+            );
+            expect(
+                mainView.fileOperations.map(operation => operation.profileName)
+            ).toEqual(expectedProfiles);
+        }
     });
 
     it.each([-1, 101, NaN, Infinity])("rejects invalid copy progress %s", percent => {
