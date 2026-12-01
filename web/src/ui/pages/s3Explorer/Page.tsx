@@ -18,7 +18,7 @@ import {
     S3BookmarksBar,
     type S3BookmarksBarProps
 } from "ui/shared/codex/S3Bookmarks/S3BookmarksBar";
-import { stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
+import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
 import { Deferred } from "evt/tools/Deferred";
 import { S3ProfileSelect } from "ui/shared/codex/S3ProfileSelect";
 import { S3ExplorerMainView } from "ui/shared/codex/S3ExplorerMainView";
@@ -32,10 +32,6 @@ import { CodeTextEditor } from "ui/shared/textEditor/CodeTextEditor";
 import { Icon } from "onyxia-ui/Icon";
 import { Button } from "onyxia-ui/Button";
 import { getFileBasenameFromUrl } from "core/tools/triggerBrowserDownload";
-import {
-    FileOperationDialogs,
-    type FileOperationDialogsProps
-} from "./FileOperationDialogs";
 
 const Page = withLoader({
     loader,
@@ -101,6 +97,8 @@ function S3Explorer() {
             evtConfirmCustomS3ConfigDeletionDialogOpen: new Evt(),
             evtCreateOrRenameBookmarkDialogOpen: new Evt(),
             evtDirectoryCreationDialogOpen: new Evt(),
+            evtMoveDialogOpen: new Evt(),
+            evtRenameDialogOpen: new Evt(),
             evtMakePrefixPublicDialogOpen: new Evt(),
             evtDisplayErrorDialogOpen: new Evt(),
             evtS3ProfileDialogOpen: new Evt(),
@@ -122,12 +120,11 @@ function S3Explorer() {
         }>()
     );
 
-    const evtFileOperationDialogOpen = useConst<FileOperationDialogsProps["evtOpen"]>(
-        () => new Evt()
-    );
-
     const {
         functions: { s3ExplorerUiController },
+        states: {
+            s3ExplorerUiController: { getMainView }
+        },
         evts: { evtS3ExplorerUiController }
     } = getCoreSync();
 
@@ -302,6 +299,91 @@ function S3Explorer() {
         s3ExplorerUiController.createDirectory({ prefixSegment });
     };
 
+    const openRenameDialog = ({ s3Uri }: { s3Uri: S3Uri }) => {
+        const profileName = mainView.profileSelect?.selectedProfile.name;
+
+        if (profileName === undefined) {
+            return;
+        }
+
+        dialogProps.evtRenameDialogOpen.post({
+            s3Uri,
+            resolveDoProceed: result => {
+                if (
+                    !result.doProceed ||
+                    getMainView().profileSelect?.selectedProfile.name !== profileName
+                ) {
+                    return;
+                }
+
+                void s3ExplorerUiController.rename({
+                    s3Uri,
+                    newBasename: result.newBasename
+                });
+            }
+        });
+    };
+
+    const openMoveDialog = ({ s3Uris }: { s3Uris: S3Uri[] }) => {
+        const profileName = mainView.profileSelect?.selectedProfile.name;
+        const source = s3Uris[0];
+
+        if (profileName === undefined || source === undefined) {
+            return;
+        }
+
+        const location = mainView.uriBar.s3Uri?.s3Uri ?? source;
+        const useParent =
+            !location.isDelimiterTerminated ||
+            s3Uris.some(s3Uri => stringifyS3Uri(s3Uri) === stringifyS3Uri(location));
+
+        dialogProps.evtMoveDialogOpen.post({
+            s3Uris,
+            initialDestination: stringifyS3Uri({
+                ...location,
+                isDelimiterTerminated: true,
+                keySegments: useParent
+                    ? location.keySegments.slice(0, -1)
+                    : location.keySegments
+            }),
+            loadDirectories: async directory => {
+                const s3Uri = parseS3Uri({
+                    value: directory,
+                    delimiter: source.delimiter
+                });
+                assert(s3Uri.isDelimiterTerminated);
+                const result = await s3ExplorerUiController.listFileOperationDestination({
+                    profileName,
+                    s3Uri
+                });
+
+                if (!result.isSuccess) {
+                    throw new Error(
+                        `${directory}: ${result.isKnownError ? result.errorCase : result.errorMessage}`
+                    );
+                }
+
+                return result.prefixes.map(s3Uri => ({
+                    name: s3Uri.keySegments.at(-1) ?? s3Uri.bucket,
+                    uri: stringifyS3Uri(s3Uri)
+                }));
+            },
+            resolveDoProceed: result => {
+                if (
+                    !result.doProceed ||
+                    getMainView().profileSelect?.selectedProfile.name !== profileName
+                ) {
+                    return;
+                }
+
+                void s3ExplorerUiController.move({
+                    s3Uris,
+                    destinationS3Uri: result.destinationS3Uri
+                });
+            }
+        });
+    };
+
     const onRequestFiles = ({ s3Uri }: { s3Uri: S3Uri.TerminatedByDelimiter }) =>
         dialogProps.evtS3FileRequestCreationDialogOpen.post({
             s3Uri,
@@ -313,11 +395,6 @@ function S3Explorer() {
     return (
         <>
             <S3ExplorerDialogs {...dialogProps} />
-            <FileOperationDialogs
-                evtOpen={evtFileOperationDialogOpen}
-                profileName={mainView.profileSelect?.selectedProfile.name}
-                currentLocation={mainView.uriBar.s3Uri?.s3Uri}
-            />
             <div
                 ref={ref_root}
                 className={css({
@@ -631,18 +708,8 @@ function S3Explorer() {
                                     onDuplicate={s3Uri =>
                                         s3ExplorerUiController.duplicate({ s3Uri })
                                     }
-                                    onMove={s3Uri =>
-                                        evtFileOperationDialogOpen.post({
-                                            type: "move",
-                                            s3Uris: [s3Uri]
-                                        })
-                                    }
-                                    onRename={s3Uri =>
-                                        evtFileOperationDialogOpen.post({
-                                            type: "rename",
-                                            s3Uris: [s3Uri]
-                                        })
-                                    }
+                                    onMove={s3Uri => openMoveDialog({ s3Uris: [s3Uri] })}
+                                    onRename={s3Uri => openRenameDialog({ s3Uri })}
                                 />
                                 <S3ContextActionButton
                                     icon={getIconUrlByName("UploadFileOutlined")}
@@ -736,18 +803,8 @@ function S3Explorer() {
                                             });
                                         }
                                     }}
-                                    onMove={({ s3Uris }) =>
-                                        evtFileOperationDialogOpen.post({
-                                            type: "move",
-                                            s3Uris
-                                        })
-                                    }
-                                    onRename={({ s3Uri }) =>
-                                        evtFileOperationDialogOpen.post({
-                                            type: "rename",
-                                            s3Uris: [s3Uri]
-                                        })
-                                    }
+                                    onMove={openMoveDialog}
+                                    onRename={openRenameDialog}
                                     onDownload={onDownload}
                                     onChangePrefixPolicy={async ({ action, s3Uri }) => {
                                         const dDoProceed = new Deferred<boolean>();

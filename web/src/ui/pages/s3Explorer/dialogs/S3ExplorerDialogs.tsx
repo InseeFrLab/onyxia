@@ -19,6 +19,8 @@ import {
     DirectoryCreationDialog,
     type DirectoryCreationDialogProps
 } from "./DirectoryCreationDialog";
+import { MoveDialog, type MoveDialogProps } from "./MoveDialog";
+import { RenameDialog, type RenameDialogProps } from "./RenameDialog";
 import {
     MakePrefixPublicDialog,
     type MakePrefixPublicDialogProps
@@ -48,6 +50,8 @@ export type S3ExplorerDialogsProps = {
     evtConfirmOverwriteDialogOpen: ConfirmOverwriteDialogProps["evtOpen"];
     evtCreateOrRenameBookmarkDialogOpen: CreateOrRenameBookmarkDialogProps["evtOpen"];
     evtDirectoryCreationDialogOpen: DirectoryCreationDialogProps["evtOpen"];
+    evtMoveDialogOpen: MoveDialogProps["evtOpen"];
+    evtRenameDialogOpen: RenameDialogProps["evtOpen"];
     evtMakePrefixPublicDialogOpen: MakePrefixPublicDialogProps["evtOpen"];
     evtDisplayErrorDialogOpen: DisplayErrorDialogProps["evtOpen"];
     evtS3ShareObjectDialogOpen: S3ShareObjectDialogProps["evtOpen"];
@@ -64,6 +68,8 @@ export function S3ExplorerDialogs(props: S3ExplorerDialogsProps) {
         evtConfirmOverwriteDialogOpen,
         evtCreateOrRenameBookmarkDialogOpen,
         evtDirectoryCreationDialogOpen,
+        evtMoveDialogOpen,
+        evtRenameDialogOpen,
         evtMakePrefixPublicDialogOpen,
         evtDisplayErrorDialogOpen,
         evtS3ShareObjectDialogOpen,
@@ -84,6 +90,8 @@ export function S3ExplorerDialogs(props: S3ExplorerDialogsProps) {
             <ConfirmOverwriteDialog evtOpen={evtConfirmOverwriteDialogOpen} />
             <CreateOrRenameBookmarkDialog evtOpen={evtCreateOrRenameBookmarkDialogOpen} />
             <DirectoryCreationDialog evtOpen={evtDirectoryCreationDialogOpen} />
+            <MoveDialog evtOpen={evtMoveDialogOpen} />
+            <RenameDialog evtOpen={evtRenameDialogOpen} />
             <MakePrefixPublicDialog evtOpen={evtMakePrefixPublicDialogOpen} />
             <DisplayErrorDialog evtOpen={evtDisplayErrorDialogOpen} />
             <S3ShareObjectDialog evtOpen={evtS3ShareObjectDialogOpen} />
