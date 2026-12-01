@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import { alpha } from "@mui/material/styles";
 import { Dialog } from "onyxia-ui/Dialog";
@@ -8,28 +7,52 @@ import { Icon } from "onyxia-ui/Icon";
 import bucketIcon from "ui/assets/svg/S3UriBucket.svg";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";
-import { declareComponentKeys, useTranslation } from "ui/i18n";
+import {
+    declareComponentKeys,
+    useTranslation,
+    useResolveLocalizedString,
+    type LocalizedString
+} from "ui/i18n";
 import {
     S3DialogItemSummary,
     S3DialogTextInput,
     useS3DialogClasses
 } from "ui/shared/codex/S3DialogPrimitives";
-import {
-    directoryBreadcrumbs,
-    isDestinationInSourceBucket,
-    isForbiddenDestination,
-    normalizeDirectory
-} from "./paths";
 
 export type S3FileOperationDestinationDialogProps = {
     className?: string;
     isOpen: boolean;
     itemCount: number;
-    bookmarks: { name: string; uri: string; isReadonly: boolean }[];
+    directory: string | undefined;
     delimiter: string;
-    sources: { uri: string; isDirectory: boolean }[];
-    loadDirectories: (directory: string) => Promise<{ name: string; uri: string }[]>;
-    onConfirm: (directory: string) => void;
+    bookmarkGroups: {
+        type: "bookmarks" | "storage locations";
+        items: {
+            displayName: LocalizedString | undefined;
+            uri: string;
+            isReadonly: boolean;
+        }[];
+    }[];
+    breadcrumbs: { label: string; uri: string }[];
+    parentDirectory: string | undefined;
+    directories: { name: string; uri: string }[];
+    pathInput: { value: string; isValid: boolean } | undefined;
+    newFolderName: { value: string; isValid: boolean } | undefined;
+    isLoading: boolean;
+    listingError: string | undefined;
+    isForbiddenDestination: boolean;
+    canCreateDirectory: boolean;
+    canConfirm: boolean;
+    onNavigate: (directory: string | undefined) => void;
+    onStartPathEditing: () => void;
+    onPathInputChange: (value: string) => void;
+    onSubmitPathInput: () => void;
+    onStartDirectoryCreation: () => void;
+    onNewFolderNameChange: (value: string) => void;
+    onCancelDirectoryCreation: () => void;
+    onCreateDirectory: () => void;
+    onRetry: () => void;
+    onConfirm: () => void;
     onClose: () => void;
 };
 
@@ -40,134 +63,41 @@ export function S3FileOperationDestinationDialog(
         className,
         isOpen,
         itemCount,
-        bookmarks,
+        directory,
         delimiter,
-        sources,
-        loadDirectories,
+        bookmarkGroups,
+        breadcrumbs,
+        parentDirectory,
+        directories,
+        pathInput,
+        newFolderName,
+        isLoading,
+        listingError,
+        isForbiddenDestination,
+        canCreateDirectory,
+        canConfirm,
+        onNavigate,
+        onStartPathEditing,
+        onPathInputChange,
+        onSubmitPathInput,
+        onStartDirectoryCreation,
+        onNewFolderNameChange,
+        onCancelDirectoryCreation,
+        onCreateDirectory,
+        onRetry,
         onConfirm,
         onClose
     } = props;
     const { classes, cx } = useStyles();
     const dialogClasses = useS3DialogClasses();
     const { t } = useTranslation({ S3FileOperationDestinationDialog });
-    const [directory, setDirectory] = useState<string>();
-    const [pathInput, setPathInput] = useState("");
-    const [isEditingPath, setIsEditingPath] = useState(false);
-    const [newFolderName, setNewFolderName] = useState<string>();
-    const [virtualFolders, setVirtualFolders] = useState<
-        Record<string, { name: string; uri: string }[]>
-    >({});
-    const [reload, setReload] = useState(0);
-    const [listing, setListing] = useState<{
-        directory: string | undefined;
-        directories: { name: string; uri: string }[];
-        isLoading: boolean;
-        error: string | undefined;
-    }>({ directory, directories: [], isLoading: false, error: undefined });
-
-    useEffect(() => {
-        if (!isOpen) return;
-        setDirectory(undefined);
-        setPathInput("");
-        setIsEditingPath(false);
-        setNewFolderName(undefined);
-        setVirtualFolders({});
-    }, [isOpen]);
-
-    useEffect(() => {
-        if (!isOpen || directory === undefined) return;
-        let isCurrent = true;
-        setListing({ directory, directories: [], isLoading: true, error: undefined });
-        loadDirectories(directory).then(
-            directories => {
-                if (isCurrent)
-                    setListing({
-                        directory,
-                        directories,
-                        isLoading: false,
-                        error: undefined
-                    });
-            },
-            error => {
-                if (isCurrent)
-                    setListing({
-                        directory,
-                        directories: [],
-                        isLoading: false,
-                        error: error instanceof Error ? error.message : String(error)
-                    });
-            }
-        );
-        return () => {
-            isCurrent = false;
-        };
-    }, [isOpen, directory, loadDirectories, reload]);
-
-    const breadcrumbs =
-        directory === undefined ? [] : directoryBreadcrumbs(directory, delimiter);
-    const isLoading =
-        directory !== undefined && (listing.directory !== directory || listing.isLoading);
-    const folders = [
-        ...(listing.directory === directory ? listing.directories : []),
-        ...(directory === undefined ? [] : (virtualFolders[directory] ?? []))
-    ]
-        .filter(
-            (folder, i, all) => all.findIndex(other => other.uri === folder.uri) === i
-        )
-        .sort((a, b) => a.name.localeCompare(b.name));
-    const pathCandidate = normalizeDirectory(pathInput, delimiter);
-    const pathError =
-        pathCandidate === undefined ||
-        !isDestinationInSourceBucket({ directory: pathCandidate, sources })
-            ? t("invalid path")
-            : undefined;
-    const isForbidden =
-        directory !== undefined &&
-        isForbiddenDestination({ directory, delimiter, sources });
-    const folderError =
-        newFolderName === undefined ||
-        (newFolderName.trim() !== "" &&
-            !newFolderName.includes(delimiter) &&
-            !newFolderName.includes("/") &&
-            !folders.some(folder => folder.name === newFolderName.trim()))
-            ? undefined
-            : t("invalid folder name");
-    const navigate = (uri: string | undefined) => {
-        if (
-            uri !== undefined &&
-            !isDestinationInSourceBucket({ directory: uri, sources })
-        )
-            return;
-        setDirectory(uri);
-        setPathInput(uri ?? "");
-        setIsEditingPath(false);
-        setNewFolderName(undefined);
-    };
-    const createFolder = () => {
-        if (
-            directory === undefined ||
-            newFolderName === undefined ||
-            folderError !== undefined
-        )
-            return;
-        const name = newFolderName.trim();
-        const uri = directory + name + delimiter;
-        setVirtualFolders(previous => ({
-            ...previous,
-            [directory]: [...(previous[directory] ?? []), { name, uri }]
-        }));
-        navigate(uri);
-    };
-    const bookmarkGroups = [
-        {
-            label: "bookmarks" as const,
-            items: bookmarks.filter(bookmark => !bookmark.isReadonly)
-        },
-        {
-            label: "storage locations" as const,
-            items: bookmarks.filter(bookmark => bookmark.isReadonly)
-        }
-    ].filter(group => group.items.length > 0);
+    const { resolveLocalizedString } = useResolveLocalizedString();
+    const getBookmarkName = (
+        bookmark: S3FileOperationDestinationDialogProps["bookmarkGroups"][number]["items"][number]
+    ) =>
+        bookmark.displayName === undefined
+            ? bookmark.uri
+            : resolveLocalizedString(bookmark.displayName).trim() || bookmark.uri;
 
     return (
         <Dialog
@@ -198,32 +128,22 @@ export function S3FileOperationDestinationDialog(
                                     {t("choose storage location")}
                                 </span>
                             </>
-                        ) : isEditingPath ? (
+                        ) : pathInput !== undefined ? (
                             <div className={classes.editPath}>
                                 <S3DialogTextInput
                                     label={t("destination path")}
-                                    value={pathInput}
-                                    onChange={setPathInput}
+                                    value={pathInput.value}
+                                    onChange={onPathInputChange}
                                     autoFocus
-                                    error={pathError}
-                                    onEnterKeyDown={() => {
-                                        if (
-                                            pathCandidate !== undefined &&
-                                            pathError === undefined
-                                        )
-                                            navigate(pathCandidate);
-                                    }}
+                                    error={
+                                        pathInput.isValid ? undefined : t("invalid path")
+                                    }
+                                    onEnterKeyDown={onSubmitPathInput}
                                 />
                                 <Button
                                     variant="secondary"
-                                    disabled={pathError !== undefined}
-                                    onClick={() => {
-                                        if (
-                                            pathCandidate !== undefined &&
-                                            pathError === undefined
-                                        )
-                                            navigate(pathCandidate);
-                                    }}
+                                    disabled={!pathInput.isValid}
+                                    onClick={onSubmitPathInput}
                                 >
                                     {t("go")}
                                 </Button>
@@ -233,7 +153,7 @@ export function S3FileOperationDestinationDialog(
                                 <IconButton
                                     icon={getIconUrlByName("HomeOutlined")}
                                     aria-label={t("back to bookmarks")}
-                                    onClick={() => navigate(undefined)}
+                                    onClick={() => onNavigate(undefined)}
                                 />
                                 <nav
                                     className={classes.breadcrumbs}
@@ -248,7 +168,7 @@ export function S3FileOperationDestinationDialog(
                                             )}
                                             <button
                                                 type="button"
-                                                onClick={() => navigate(crumb.uri)}
+                                                onClick={() => onNavigate(crumb.uri)}
                                                 aria-current={
                                                     i === breadcrumbs.length - 1
                                                         ? "location"
@@ -276,12 +196,12 @@ export function S3FileOperationDestinationDialog(
                                 <IconButton
                                     icon={getIconUrlByName("Edit")}
                                     aria-label={t("edit path")}
-                                    onClick={() => setIsEditingPath(true)}
+                                    onClick={onStartPathEditing}
                                 />
                             </>
                         )}
                     </div>
-                    {isForbidden && (
+                    {isForbiddenDestination && (
                         <p role="alert" className={classes.error}>
                             {t("invalid destination")}
                         </p>
@@ -295,12 +215,9 @@ export function S3FileOperationDestinationDialog(
                                     </p>
                                 )}
                                 {bookmarkGroups.map(group => (
-                                    <section
-                                        key={group.label}
-                                        aria-label={t(group.label)}
-                                    >
+                                    <section key={group.type} aria-label={t(group.type)}>
                                         <h3 className={classes.bookmarkHeading}>
-                                            {t(group.label)}
+                                            {t(group.type)}
                                         </h3>
                                         <div className={classes.bookmarkGrid}>
                                             {group.items.map(bookmark => (
@@ -308,9 +225,11 @@ export function S3FileOperationDestinationDialog(
                                                     key={bookmark.uri}
                                                     type="button"
                                                     className={classes.bookmarkCard}
-                                                    aria-label={bookmark.name}
+                                                    aria-label={getBookmarkName(bookmark)}
                                                     title={bookmark.uri}
-                                                    onClick={() => navigate(bookmark.uri)}
+                                                    onClick={() =>
+                                                        onNavigate(bookmark.uri)
+                                                    }
                                                 >
                                                     <Icon
                                                         icon={getIconUrlByName(
@@ -323,7 +242,7 @@ export function S3FileOperationDestinationDialog(
                                                     <span
                                                         className={classes.bookmarkName}
                                                     >
-                                                        {bookmark.name}
+                                                        {getBookmarkName(bookmark)}
                                                     </span>
                                                     <span className={classes.bookmarkUri}>
                                                         {bookmark.uri}
@@ -339,42 +258,35 @@ export function S3FileOperationDestinationDialog(
                                 <CircularProgress size={24} aria-label={t("loading")} />
                                 {t("loading")}
                             </div>
-                        ) : listing.error !== undefined ? (
+                        ) : listingError !== undefined ? (
                             <div className={classes.message} role="alert">
-                                <span>{listing.error}</span>
-                                <Button
-                                    variant="secondary"
-                                    onClick={() => setReload(value => value + 1)}
-                                >
+                                <span>{listingError}</span>
+                                <Button variant="secondary" onClick={onRetry}>
                                     {t("retry")}
                                 </Button>
                             </div>
                         ) : (
                             <>
-                                {breadcrumbs.length > 1 && (
+                                {parentDirectory !== undefined && (
                                     <button
                                         type="button"
                                         className={classes.folder}
-                                        onClick={() =>
-                                            navigate(
-                                                breadcrumbs[breadcrumbs.length - 2].uri
-                                            )
-                                        }
+                                        onClick={() => onNavigate(parentDirectory)}
                                     >
                                         {t("parent folder")}
                                     </button>
                                 )}
-                                {folders.length === 0 && (
+                                {directories.length === 0 && (
                                     <p className={classes.message}>
                                         {t("empty directory")}
                                     </p>
                                 )}
-                                {folders.map(folder => (
+                                {directories.map(folder => (
                                     <button
                                         type="button"
                                         className={classes.folder}
                                         key={folder.uri}
-                                        onClick={() => navigate(folder.uri)}
+                                        onClick={() => onNavigate(folder.uri)}
                                     >
                                         <S3DialogItemSummary
                                             name={folder.name}
@@ -389,23 +301,24 @@ export function S3FileOperationDestinationDialog(
                         <div className={classes.newFolder}>
                             <S3DialogTextInput
                                 label={t("folder name")}
-                                value={newFolderName}
-                                onChange={setNewFolderName}
+                                value={newFolderName.value}
+                                onChange={onNewFolderNameChange}
                                 autoFocus
-                                error={folderError}
-                                onEnterKeyDown={createFolder}
+                                error={
+                                    newFolderName.isValid
+                                        ? undefined
+                                        : t("invalid folder name")
+                                }
+                                onEnterKeyDown={onCreateDirectory}
                             />
                             <Button
                                 variant="secondary"
-                                disabled={folderError !== undefined}
-                                onClick={createFolder}
+                                disabled={!newFolderName.isValid}
+                                onClick={onCreateDirectory}
                             >
                                 {t("create")}
                             </Button>
-                            <Button
-                                variant="ternary"
-                                onClick={() => setNewFolderName(undefined)}
-                            >
+                            <Button variant="ternary" onClick={onCancelDirectoryCreation}>
                                 {t("cancel")}
                             </Button>
                         </div>
@@ -419,10 +332,8 @@ export function S3FileOperationDestinationDialog(
                             className={classes.createButton}
                             variant="secondary"
                             startIcon={getIconUrlByName("CreateNewFolderOutlined")}
-                            disabled={
-                                isLoading || listing.error !== undefined || isEditingPath
-                            }
-                            onClick={() => setNewFolderName("")}
+                            disabled={!canCreateDirectory}
+                            onClick={onStartDirectoryCreation}
                         >
                             {t("create folder")}
                         </Button>
@@ -430,19 +341,7 @@ export function S3FileOperationDestinationDialog(
                     <Button variant="ternary" onClick={onClose}>
                         {t("cancel")}
                     </Button>
-                    <Button
-                        disabled={
-                            directory === undefined ||
-                            isLoading ||
-                            listing.error !== undefined ||
-                            isForbidden ||
-                            isEditingPath ||
-                            newFolderName !== undefined
-                        }
-                        onClick={() => {
-                            if (directory !== undefined) onConfirm(directory);
-                        }}
-                    >
+                    <Button disabled={!canConfirm} onClick={onConfirm}>
                         {t("move items")}
                     </Button>
                 </>
