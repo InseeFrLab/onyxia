@@ -238,7 +238,7 @@ for the current selection:
   `publicAccessAction === "make public"`
 - make private is available when the selected prefix has
   `publicAccessAction === "make private"`
-- copy S3 path is available only for one selected item
+- copy S3 URI is available only for one selected item
 - delete is available when at least one item is selected
 
 The visual and interaction behavior of this bar is defined in the dedicated `S3SelectionActionBar` spec and must not be redefined here.
@@ -270,7 +270,7 @@ Typical row actions include:
 - Make public
 - Make private
 - Download
-- Copy S3 path
+- Copy S3 URI
 - Delete
 - Overflow menu
 - Bookmark, rendered disabled when `onBookmark` is undefined

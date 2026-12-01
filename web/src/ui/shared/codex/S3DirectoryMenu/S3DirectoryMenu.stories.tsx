@@ -50,7 +50,7 @@ const baseArgs: S3DirectoryMenuProps = {
         [
             {
                 id: "copy",
-                label: "Copy S3 path",
+                label: "Copy S3 URI",
                 icon: getIconUrlByName("ContentCopy"),
                 onClick: fn()
             },
@@ -199,9 +199,9 @@ export const KeyboardNavigation: Story = {
         const menu = within(
             await within(canvasElement.ownerDocument.body).findByRole("menu")
         );
-        await expect(menu.getByRole("menuitem", { name: "Copy S3 path" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Copy S3 URI" })).toHaveFocus();
         await userEvent.keyboard("{ArrowDown}");
-        await expect(menu.getByRole("menuitem", { name: "Copy S3 path" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Copy S3 URI" })).toHaveFocus();
         await userEvent.keyboard("{Escape}");
         await waitFor(() => expect(trigger).toHaveFocus());
         await expect(args.onClose).toHaveBeenCalledTimes(1);
