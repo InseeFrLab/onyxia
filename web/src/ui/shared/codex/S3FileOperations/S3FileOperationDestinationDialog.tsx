@@ -16,6 +16,7 @@ import {
 } from "ui/shared/codex/S3DialogPrimitives";
 import {
     directoryBreadcrumbs,
+    isDestinationInSourceBucket,
     isForbiddenDestination,
     normalizeDirectory
 } from "./paths";
@@ -24,7 +25,7 @@ export type S3FileOperationDestinationDialogProps = {
     className?: string;
     isOpen: boolean;
     itemCount: number;
-    initialDestination: string;
+    bookmarks: { name: string; uri: string; isReadonly: boolean }[];
     delimiter: string;
     sources: { uri: string; isDirectory: boolean }[];
     loadDirectories: (directory: string) => Promise<{ name: string; uri: string }[]>;
@@ -39,7 +40,7 @@ export function S3FileOperationDestinationDialog(
         className,
         isOpen,
         itemCount,
-        initialDestination,
+        bookmarks,
         delimiter,
         sources,
         loadDirectories,
@@ -49,8 +50,8 @@ export function S3FileOperationDestinationDialog(
     const { classes, cx } = useStyles();
     const dialogClasses = useS3DialogClasses();
     const { t } = useTranslation({ S3FileOperationDestinationDialog });
-    const [directory, setDirectory] = useState(initialDestination);
-    const [pathInput, setPathInput] = useState(initialDestination);
+    const [directory, setDirectory] = useState<string>();
+    const [pathInput, setPathInput] = useState("");
     const [isEditingPath, setIsEditingPath] = useState(false);
     const [newFolderName, setNewFolderName] = useState<string>();
     const [virtualFolders, setVirtualFolders] = useState<
@@ -58,23 +59,23 @@ export function S3FileOperationDestinationDialog(
     >({});
     const [reload, setReload] = useState(0);
     const [listing, setListing] = useState<{
-        directory: string;
+        directory: string | undefined;
         directories: { name: string; uri: string }[];
         isLoading: boolean;
         error: string | undefined;
-    }>({ directory, directories: [], isLoading: true, error: undefined });
+    }>({ directory, directories: [], isLoading: false, error: undefined });
 
     useEffect(() => {
         if (!isOpen) return;
-        setDirectory(initialDestination);
-        setPathInput(initialDestination);
+        setDirectory(undefined);
+        setPathInput("");
         setIsEditingPath(false);
         setNewFolderName(undefined);
         setVirtualFolders({});
-    }, [isOpen, initialDestination]);
+    }, [isOpen]);
 
     useEffect(() => {
-        if (!isOpen) return;
+        if (!isOpen || directory === undefined) return;
         let isCurrent = true;
         setListing({ directory, directories: [], isLoading: true, error: undefined });
         loadDirectories(directory).then(
@@ -102,18 +103,27 @@ export function S3FileOperationDestinationDialog(
         };
     }, [isOpen, directory, loadDirectories, reload]);
 
-    const breadcrumbs = directoryBreadcrumbs(directory, delimiter);
-    const isLoading = listing.directory !== directory || listing.isLoading;
+    const breadcrumbs =
+        directory === undefined ? [] : directoryBreadcrumbs(directory, delimiter);
+    const isLoading =
+        directory !== undefined && (listing.directory !== directory || listing.isLoading);
     const folders = [
         ...(listing.directory === directory ? listing.directories : []),
-        ...(virtualFolders[directory] ?? [])
+        ...(directory === undefined ? [] : (virtualFolders[directory] ?? []))
     ]
         .filter(
             (folder, i, all) => all.findIndex(other => other.uri === folder.uri) === i
         )
         .sort((a, b) => a.name.localeCompare(b.name));
     const pathCandidate = normalizeDirectory(pathInput, delimiter);
-    const isForbidden = isForbiddenDestination({ directory, delimiter, sources });
+    const pathError =
+        pathCandidate === undefined ||
+        !isDestinationInSourceBucket({ directory: pathCandidate, sources })
+            ? t("invalid path")
+            : undefined;
+    const isForbidden =
+        directory !== undefined &&
+        isForbiddenDestination({ directory, delimiter, sources });
     const folderError =
         newFolderName === undefined ||
         (newFolderName.trim() !== "" &&
@@ -122,14 +132,24 @@ export function S3FileOperationDestinationDialog(
             !folders.some(folder => folder.name === newFolderName.trim()))
             ? undefined
             : t("invalid folder name");
-    const navigate = (uri: string) => {
+    const navigate = (uri: string | undefined) => {
+        if (
+            uri !== undefined &&
+            !isDestinationInSourceBucket({ directory: uri, sources })
+        )
+            return;
         setDirectory(uri);
-        setPathInput(uri);
+        setPathInput(uri ?? "");
         setIsEditingPath(false);
         setNewFolderName(undefined);
     };
     const createFolder = () => {
-        if (newFolderName === undefined || folderError !== undefined) return;
+        if (
+            directory === undefined ||
+            newFolderName === undefined ||
+            folderError !== undefined
+        )
+            return;
         const name = newFolderName.trim();
         const uri = directory + name + delimiter;
         setVirtualFolders(previous => ({
@@ -138,6 +158,16 @@ export function S3FileOperationDestinationDialog(
         }));
         navigate(uri);
     };
+    const bookmarkGroups = [
+        {
+            label: "bookmarks" as const,
+            items: bookmarks.filter(bookmark => !bookmark.isReadonly)
+        },
+        {
+            label: "storage locations" as const,
+            items: bookmarks.filter(bookmark => bookmark.isReadonly)
+        }
+    ].filter(group => group.items.length > 0);
 
     return (
         <Dialog
@@ -158,28 +188,40 @@ export function S3FileOperationDestinationDialog(
             body={
                 <div className={classes.body}>
                     <div className={classes.path}>
-                        {isEditingPath ? (
+                        {directory === undefined ? (
+                            <>
+                                <Icon
+                                    icon={getIconUrlByName("HomeOutlined")}
+                                    size="small"
+                                />
+                                <span className={classes.entryPointHint}>
+                                    {t("choose storage location")}
+                                </span>
+                            </>
+                        ) : isEditingPath ? (
                             <div className={classes.editPath}>
                                 <S3DialogTextInput
                                     label={t("destination path")}
                                     value={pathInput}
                                     onChange={setPathInput}
                                     autoFocus
-                                    error={
-                                        pathCandidate === undefined
-                                            ? t("invalid path")
-                                            : undefined
-                                    }
+                                    error={pathError}
                                     onEnterKeyDown={() => {
-                                        if (pathCandidate !== undefined)
+                                        if (
+                                            pathCandidate !== undefined &&
+                                            pathError === undefined
+                                        )
                                             navigate(pathCandidate);
                                     }}
                                 />
                                 <Button
                                     variant="secondary"
-                                    disabled={pathCandidate === undefined}
+                                    disabled={pathError !== undefined}
                                     onClick={() => {
-                                        if (pathCandidate !== undefined)
+                                        if (
+                                            pathCandidate !== undefined &&
+                                            pathError === undefined
+                                        )
                                             navigate(pathCandidate);
                                     }}
                                 >
@@ -188,6 +230,11 @@ export function S3FileOperationDestinationDialog(
                             </div>
                         ) : (
                             <>
+                                <IconButton
+                                    icon={getIconUrlByName("HomeOutlined")}
+                                    aria-label={t("back to bookmarks")}
+                                    onClick={() => navigate(undefined)}
+                                />
                                 <nav
                                     className={classes.breadcrumbs}
                                     aria-label={t("destination path")}
@@ -240,7 +287,54 @@ export function S3FileOperationDestinationDialog(
                         </p>
                     )}
                     <div className={classes.folders} aria-busy={isLoading}>
-                        {isLoading ? (
+                        {directory === undefined ? (
+                            <div className={classes.bookmarkGroups}>
+                                {bookmarkGroups.length === 0 && (
+                                    <p className={classes.message} role="status">
+                                        {t("no available bookmarks")}
+                                    </p>
+                                )}
+                                {bookmarkGroups.map(group => (
+                                    <section
+                                        key={group.label}
+                                        aria-label={t(group.label)}
+                                    >
+                                        <h3 className={classes.bookmarkHeading}>
+                                            {t(group.label)}
+                                        </h3>
+                                        <div className={classes.bookmarkGrid}>
+                                            {group.items.map(bookmark => (
+                                                <button
+                                                    key={bookmark.uri}
+                                                    type="button"
+                                                    className={classes.bookmarkCard}
+                                                    aria-label={bookmark.name}
+                                                    title={bookmark.uri}
+                                                    onClick={() => navigate(bookmark.uri)}
+                                                >
+                                                    <Icon
+                                                        icon={getIconUrlByName(
+                                                            bookmark.isReadonly
+                                                                ? "Domain"
+                                                                : "Star"
+                                                        )}
+                                                        size="small"
+                                                    />
+                                                    <span
+                                                        className={classes.bookmarkName}
+                                                    >
+                                                        {bookmark.name}
+                                                    </span>
+                                                    <span className={classes.bookmarkUri}>
+                                                        {bookmark.uri}
+                                                    </span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </section>
+                                ))}
+                            </div>
+                        ) : isLoading ? (
                             <div className={classes.message} role="status">
                                 <CircularProgress size={24} aria-label={t("loading")} />
                                 {t("loading")}
@@ -320,29 +414,34 @@ export function S3FileOperationDestinationDialog(
             }
             buttons={
                 <>
-                    <Button
-                        className={classes.createButton}
-                        variant="secondary"
-                        startIcon={getIconUrlByName("CreateNewFolderOutlined")}
-                        disabled={
-                            isLoading || listing.error !== undefined || isEditingPath
-                        }
-                        onClick={() => setNewFolderName("")}
-                    >
-                        {t("create folder")}
-                    </Button>
+                    {directory !== undefined && (
+                        <Button
+                            className={classes.createButton}
+                            variant="secondary"
+                            startIcon={getIconUrlByName("CreateNewFolderOutlined")}
+                            disabled={
+                                isLoading || listing.error !== undefined || isEditingPath
+                            }
+                            onClick={() => setNewFolderName("")}
+                        >
+                            {t("create folder")}
+                        </Button>
+                    )}
                     <Button variant="ternary" onClick={onClose}>
                         {t("cancel")}
                     </Button>
                     <Button
                         disabled={
+                            directory === undefined ||
                             isLoading ||
                             listing.error !== undefined ||
                             isForbidden ||
                             isEditingPath ||
                             newFolderName !== undefined
                         }
-                        onClick={() => onConfirm(directory)}
+                        onClick={() => {
+                            if (directory !== undefined) onConfirm(directory);
+                        }}
                     >
                         {t("move items")}
                     </Button>
@@ -375,6 +474,53 @@ const useStyles = tss
             borderRadius: 12,
             background: theme.colors.useCases.surfaces.surface2,
             minWidth: 0
+        },
+        entryPointHint: {
+            padding: theme.spacing(2),
+            color: theme.colors.useCases.typography.textSecondary
+        },
+        bookmarkGroups: {
+            display: "flex",
+            flexDirection: "column",
+            gap: theme.spacing(4)
+        },
+        bookmarkHeading: {
+            margin: `0 0 ${theme.spacing(3)}px`,
+            fontSize: 16,
+            fontWeight: 600,
+            color: theme.colors.useCases.typography.textSecondary
+        },
+        bookmarkGrid: {
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 240px), 280px))",
+            gap: theme.spacing(3)
+        },
+        bookmarkCard: {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: theme.spacing(3),
+            minWidth: 0,
+            minHeight: 144,
+            padding: theme.spacing(4),
+            border: 0,
+            borderRadius: 16,
+            background: theme.colors.useCases.surfaces.surface2,
+            color: theme.colors.useCases.typography.textPrimary,
+            textAlign: "left",
+            font: "inherit",
+            cursor: "pointer",
+            "&:hover": { background: theme.colors.useCases.surfaces.surface3 },
+            "&:focus-visible": {
+                outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                outlineOffset: 2
+            }
+        },
+        bookmarkName: { fontWeight: 600, overflowWrap: "anywhere" },
+        bookmarkUri: {
+            fontSize: 12,
+            color: theme.colors.useCases.typography.textSecondary,
+            overflowWrap: "anywhere"
         },
         breadcrumbs: { display: "flex", flex: 1, minWidth: 0, overflowX: "auto" },
         crumb: {
@@ -454,6 +600,7 @@ const useStyles = tss
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
+            justifyContent: "flex-end",
             gap: theme.spacing(1),
             marginTop: 32
         },
@@ -463,6 +610,11 @@ const useStyles = tss
 const { i18n } = declareComponentKeys<
     | { K: "move title"; P: { count: number }; R: string }
     | "destination path"
+    | "bookmarks"
+    | "storage locations"
+    | "choose storage location"
+    | "back to bookmarks"
+    | "no available bookmarks"
     | "edit path"
     | "go"
     | "invalid path"
