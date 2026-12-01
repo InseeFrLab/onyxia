@@ -843,6 +843,27 @@ describe("recursive execution and rename", () => {
 });
 
 describe("failures and cancellation", () => {
+    it("can cancel an operation belonging to another profile", () => {
+        const s = setup();
+        s.dispatch(
+            actions.fileOperationStarted({
+                operationId: "other-profile-operation",
+                profileName: "other",
+                request: {
+                    type: "duplicate",
+                    s3Uri: uri("s3://bucket/x.csv"),
+                    duplicationTargetBasename: "x_copy.csv"
+                }
+            })
+        );
+
+        s.dispatch(
+            thunks.cancelFileOperation({ operationId: "other-profile-operation" })
+        );
+
+        expect(s.operations()[0].status).toBe("canceled");
+    });
+
     it("cancels immediately when requested from the operation-start notification", async () => {
         const s = setup();
         s.store.evtAction.attach(

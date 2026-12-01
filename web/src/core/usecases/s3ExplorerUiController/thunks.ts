@@ -1,5 +1,5 @@
 import type { Thunks } from "core/bootstrap";
-import { selectors, privateSelectors, protectedSelectors } from "./selectors";
+import { privateSelectors, protectedSelectors } from "./selectors";
 import * as s3ProfilesManagement from "core/usecases/s3ProfilesManagement";
 import type { RouteParams } from "./selectors";
 import { assert, type Equals } from "tsafe/assert";
@@ -866,9 +866,7 @@ export const thunks = {
                     ].map(s3Uri => s3Uri.keySegments.at(-1))
                 );
                 // Reserve names before their server-side copies become visible in S3.
-                for (const operation of selectors.fileOperations_allProfiles(
-                    getState()
-                )) {
+                for (const operation of protectedSelectors.fileOperations(getState())) {
                     const { request } = operation;
                     if (
                         operation.profileName !== profileName ||

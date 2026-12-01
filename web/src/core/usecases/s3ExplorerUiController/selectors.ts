@@ -309,8 +309,10 @@ const isListing = createSelector(
     }
 );
 
+const uploads = createSelector(state, state => state.uploads);
+
 const uploads_profile = createSelector(
-    createSelector(state, state => state.uploads),
+    uploads,
     profileName,
     (uploads, profileName): State.Upload[] => {
         if (profileName === undefined) {
@@ -488,12 +490,7 @@ const items = createSelector(
     }
 );
 
-const uploads = createSelector(
-    uploads_profile,
-    (uploads_profile): MainView["uploads"] => uploads_profile
-);
-
-const fileOperations_allProfiles = createSelector(
+const fileOperations = createSelector(
     createSelector(state, state => state.fileOperations),
     (operations): MainView["fileOperations"] => {
         return operations.map(operation => {
@@ -565,11 +562,16 @@ const fileOperations_allProfiles = createSelector(
     }
 );
 
-const fileOperations = createSelector(
-    fileOperations_allProfiles,
+const fileOperations_profile = createSelector(
+    fileOperations,
     profileName,
-    (operations, profileName) =>
-        operations.filter(operation => operation.profileName === profileName)
+    (operations, profileName): MainView["fileOperations"] => {
+        if (profileName === undefined) {
+            return [];
+        }
+
+        return operations.filter(operation => operation.profileName === profileName);
+    }
 );
 
 const listedPrefix = createSelector(
@@ -927,8 +929,8 @@ const isReloadButtonDisabled = createSelector(
 const mainView = createSelector(
     profileSelect,
     bookmarks,
-    uploads,
-    fileOperations,
+    uploads_profile,
+    fileOperations_profile,
     uriBar,
     isBackButtonDisabled,
     isReloadButtonDisabled,
@@ -973,9 +975,12 @@ const mainView = createSelector(
 );
 
 export const selectors = {
-    mainView,
+    mainView
+};
+
+export const exposedForTestingSelectors = {
     fileOperations,
-    fileOperations_allProfiles
+    fileOperations_profile
 };
 
 const s3Uri_currentlyListing = createSelector(listedPrefix_state, listedPrefix_state => {
@@ -1023,11 +1028,11 @@ export const privateSelectors = {
     doesListedPrefixHaveOngoingUpload,
     listedPrefix_state,
     objectRendering_computeMaterial,
-    uploads: createSelector(state, state => state.uploads),
-    fileOperations: createSelector(state, state => state.fileOperations)
+    fileOperations
 };
 
 export const protectedSelectors = {
     profileName,
+    fileOperations,
     bucketPoliciesByBucket: createSelector(state, state => state.bucketPoliciesByBucket)
 };

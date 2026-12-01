@@ -18,10 +18,7 @@ export function FileOperations() {
 }
 
 function FileOperationsInner() {
-    const operations = useCoreState(
-        "s3ExplorerUiController",
-        "fileOperations_allProfiles"
-    );
+    const { fileOperations } = useCoreState("s3ExplorerUiController", "mainView");
     const {
         functions: { s3ExplorerUiController },
         evts: { evtS3ExplorerUiController }
@@ -52,7 +49,7 @@ function FileOperationsInner() {
     useEffect(() => {
         const obsolete = questions.filter(
             ({ conflict }) =>
-                !operations.some(
+                !fileOperations.some(
                     operation =>
                         operation.operationId === conflict.operationId &&
                         operation.isOngoing
@@ -68,13 +65,13 @@ function FileOperationsInner() {
         setQuestions(previous =>
             previous.filter(question => !obsolete.includes(question))
         );
-    }, [questions, operations]);
+    }, [questions, fileOperations]);
     const question = questions[0];
     return (
         <>
             <S3FileOperations
                 className={classes.panel}
-                operations={operations.map(operation => {
+                operations={fileOperations.map(operation => {
                     const { request } = operation;
                     const sources =
                         request.type === "move" ? request.s3Uris : [request.s3Uri];
