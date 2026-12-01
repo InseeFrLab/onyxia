@@ -86,7 +86,7 @@ type S3 = {
    *       "bucketNamePrefixGroup": "project-",
    *   }
    *
-   * In this configuration Onyxia will assumes that Bob has read/wite access to the 
+   * In this configuration Onyxia will assume that Bob has read/write access to the 
    * entire "user-bob" and "project-exploration" buckets.
    *
    * If STS is enabled and a bucket doesn't exist, Onyxia will try to create it.
