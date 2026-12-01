@@ -8,7 +8,6 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"it"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": undefined,
         "move title": undefined,
         "destination path": undefined,
         "edit path": undefined,
@@ -24,7 +23,6 @@ export const translations: Translations<"it"> = {
         create: undefined,
         "create folder": undefined,
         cancel: undefined,
-        "copy items": undefined,
         "move items": undefined
     },
     S3RenameDialog: {
@@ -55,7 +53,7 @@ export const translations: Translations<"it"> = {
         expand: undefined,
         collapse: undefined,
         close: undefined,
-        copy: undefined,
+        duplicate: undefined,
         move: undefined,
         rename: undefined,
         listing: undefined,
@@ -441,7 +439,7 @@ export const translations: Translations<"it"> = {
         "new s3 profile": "Nuovo profilo S3"
     },
     S3SelectionActionBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Altre azioni",
@@ -552,7 +550,7 @@ export const translations: Translations<"it"> = {
         "make private": "Rendi privato"
     },
     S3ExplorerMainView: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Altre azioni",
@@ -1516,7 +1514,7 @@ Sentiti libero di esplorare e prendere il controllo dei tuoi deployment Kubernet
         "datasets parsing error": "Impossibile analizzare i dataset del catalogo."
     },
     S3UriBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         explore: "Esplora..",

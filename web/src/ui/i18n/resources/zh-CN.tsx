@@ -8,7 +8,6 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"zh-CN"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": undefined,
         "move title": undefined,
         "destination path": undefined,
         "edit path": undefined,
@@ -24,7 +23,6 @@ export const translations: Translations<"zh-CN"> = {
         create: undefined,
         "create folder": undefined,
         cancel: undefined,
-        "copy items": undefined,
         "move items": undefined
     },
     S3RenameDialog: {
@@ -55,7 +53,7 @@ export const translations: Translations<"zh-CN"> = {
         expand: undefined,
         collapse: undefined,
         close: undefined,
-        copy: undefined,
+        duplicate: undefined,
         move: undefined,
         rename: undefined,
         listing: undefined,
@@ -410,7 +408,7 @@ export const translations: Translations<"zh-CN"> = {
         "new s3 profile": "新建 S3 配置文件"
     },
     S3SelectionActionBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "更多操作",
@@ -517,7 +515,7 @@ export const translations: Translations<"zh-CN"> = {
         "make private": "设为私有"
     },
     S3ExplorerMainView: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "更多操作",
@@ -1433,7 +1431,7 @@ ${
         "datasets parsing error": "无法解析目录中的数据集。"
     },
     S3UriBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         explore: "浏览..",

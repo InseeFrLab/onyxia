@@ -8,7 +8,6 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"no"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": undefined,
         "move title": undefined,
         "destination path": undefined,
         "edit path": undefined,
@@ -24,7 +23,6 @@ export const translations: Translations<"no"> = {
         create: undefined,
         "create folder": undefined,
         cancel: undefined,
-        "copy items": undefined,
         "move items": undefined
     },
     S3RenameDialog: {
@@ -55,7 +53,7 @@ export const translations: Translations<"no"> = {
         expand: undefined,
         collapse: undefined,
         close: undefined,
-        copy: undefined,
+        duplicate: undefined,
         move: undefined,
         rename: undefined,
         listing: undefined,
@@ -440,7 +438,7 @@ export const translations: Translations<"no"> = {
         "new s3 profile": "Ny S3-profil"
     },
     S3SelectionActionBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Flere handlinger",
@@ -550,7 +548,7 @@ export const translations: Translations<"no"> = {
         "make private": "Gjør privat"
     },
     S3ExplorerMainView: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         "more actions": "Flere handlinger",
@@ -1512,7 +1510,7 @@ Utforsk gjerne og ta kontroll over tjenestene du kjører på Kubernetes!
         "datasets parsing error": "Kunne ikke tolke datasett fra katalogen."
     },
     S3UriBar: {
-        "copy to": undefined,
+        duplicate: undefined,
         "move to": undefined,
         rename: undefined,
         explore: "Utforsk..",

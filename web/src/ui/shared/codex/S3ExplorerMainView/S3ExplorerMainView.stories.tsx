@@ -808,15 +808,21 @@ export const AccessDenied: Story = {
 
 export const FileOperations: Story = {
     ...RowActionOverflow,
-    args: { ...RowActionOverflow.args, onCopy: fn(), onMove: fn(), onRename: fn() },
+    args: { ...RowActionOverflow.args, onDuplicate: fn(), onMove: fn(), onRename: fn() },
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
         const checkbox = await canvas.findByRole("checkbox", { name: "Select exports" });
         await userEvent.click(checkbox);
         const row = within(checkbox.closest("tr")!);
         await expect(row.getAllByRole("button")).toHaveLength(5);
-        await userEvent.click(row.getByRole("button", { name: "Copy to…" }));
-        await expect(args.onCopy).toHaveBeenCalledWith({
+        await expect(
+            row
+                .getAllByRole("button")
+                .slice(0, 3)
+                .map(button => button.getAttribute("aria-label"))
+        ).toEqual(["Move to…", "Rename", "Duplicate…"]);
+        await userEvent.click(row.getByRole("button", { name: "Duplicate…" }));
+        await expect(args.onDuplicate).toHaveBeenCalledWith({
             s3Uris: [parsePrefixOrThrow("s3://analytics-data/exports/")]
         });
         await userEvent.click(row.getByRole("button", { name: "Rename" }));

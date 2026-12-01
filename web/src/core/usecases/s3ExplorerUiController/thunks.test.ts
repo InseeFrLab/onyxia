@@ -122,7 +122,7 @@ function setup(contents: Record<string, string> = initialObjects) {
         }
     });
     const dispatch = store.dispatch as unknown as Parameters<
-        ReturnType<typeof thunks.copy>
+        ReturnType<typeof thunks.duplicate>
     >[0];
     const operations = () => store.getState().s3ExplorerUiController.fileOperations;
     return {
@@ -140,89 +140,83 @@ function setup(contents: Record<string, string> = initialObjects) {
 }
 
 describe("file operation conflict preparation", () => {
-    for (const operationType of ["copy", "move"] as const) {
-        it.each([
-            { directoryChoice: "merge", objectChoice: "overwrite" },
-            { directoryChoice: "skip", objectChoice: "overwrite" },
-            { directoryChoice: "skip", objectChoice: "skip" }
-        ] as const)(
-            `${operationType}: $directoryChoice directory, $objectChoice object`,
-            async ({ directoryChoice, objectChoice }) => {
-                const s = setup();
-                const questions: FileOperationConflict[] = [];
-                evtFileOperationConflict.attach(ctx, conflict => {
-                    expect(s.copyObject).not.toHaveBeenCalled();
-                    expect(s.deleteObject).not.toHaveBeenCalled();
-                    questions.push(conflict);
-                    if (conflict.type === "directory") {
-                        conflict.resolveResponse({
-                            action: directoryChoice,
-                            doRememberChoice: false
-                        });
-                    } else {
-                        conflict.resolveResponse({
-                            action: objectChoice,
-                            doRememberChoice: false
-                        });
-                    }
-                });
-                await s.dispatch(
-                    thunks[operationType]({
-                        s3Uris: [uri("s3://bucket/foo/"), uri("s3://bucket/x.csv")],
-                        destinationS3Uri: prefix("s3://bucket/xxx/")
-                    })
-                );
-
-                expect(
-                    questions.map(q => [
-                        q.type,
-                        stringifyS3Uri(q.destinationS3Uri),
-                        q.operationType
-                    ])
-                ).toEqual([
-                    ["directory", "s3://bucket/xxx/foo/", operationType],
-                    ["object", "s3://bucket/xxx/x.csv", operationType]
-                ]);
-                expect(s.objects.get("s3://bucket/xxx/foo/a.csv")).toBe(
-                    directoryChoice === "merge" ? "source a" : "original a"
-                );
-                expect(s.objects.get("s3://bucket/xxx/foo/b.csv")).toBe(
-                    directoryChoice === "merge" ? "source b" : undefined
-                );
-                expect(s.objects.get("s3://bucket/xxx/foo/c.csv")).toBe("original c");
-                expect(s.objects.get("s3://bucket/xxx/x.csv")).toBe(
-                    objectChoice === "overwrite" ? "source x" : "original x"
-                );
-                expect(s.objects.has("s3://bucket/foo/a.csv")).toBe(
-                    operationType === "copy" || directoryChoice === "skip"
-                );
-                expect(s.objects.has("s3://bucket/foo/b.csv")).toBe(
-                    operationType === "copy" || directoryChoice === "skip"
-                );
-                expect(s.objects.has("s3://bucket/x.csv")).toBe(
-                    operationType === "copy" || objectChoice === "skip"
-                );
-                const [operation] = s.operations();
-                expect(operation.status).toBe("completed");
-                expect(operation.objects).toHaveLength(
-                    (directoryChoice === "merge" ? 2 : 0) +
-                        (objectChoice === "overwrite" ? 1 : 0)
-                );
-                expect(operation.objects.every(object => object.isCompleted)).toBe(true);
-                expect(s.errors).toEqual([]);
-                if (operationType === "move" && s.deleteObject.mock.calls.length !== 0) {
-                    const firstDelete = s.timeline.findIndex(entry =>
-                        entry.startsWith("delete ")
-                    );
-                    expect(
-                        s.timeline
-                            .slice(firstDelete)
-                            .some(entry => entry.startsWith("copy "))
-                    ).toBe(false);
+    it.each([
+        { directoryChoice: "merge", objectChoice: "overwrite" },
+        { directoryChoice: "skip", objectChoice: "overwrite" },
+        { directoryChoice: "skip", objectChoice: "skip" }
+    ] as const)(
+        "move: $directoryChoice directory, $objectChoice object",
+        async ({ directoryChoice, objectChoice }) => {
+            const s = setup();
+            const questions: FileOperationConflict[] = [];
+            evtFileOperationConflict.attach(ctx, conflict => {
+                expect(s.copyObject).not.toHaveBeenCalled();
+                expect(s.deleteObject).not.toHaveBeenCalled();
+                questions.push(conflict);
+                if (conflict.type === "directory") {
+                    conflict.resolveResponse({
+                        action: directoryChoice,
+                        doRememberChoice: false
+                    });
+                } else {
+                    conflict.resolveResponse({
+                        action: objectChoice,
+                        doRememberChoice: false
+                    });
                 }
+            });
+            await s.dispatch(
+                thunks.move({
+                    s3Uris: [uri("s3://bucket/foo/"), uri("s3://bucket/x.csv")],
+                    destinationS3Uri: prefix("s3://bucket/xxx/")
+                })
+            );
+
+            expect(
+                questions.map(q => [
+                    q.type,
+                    stringifyS3Uri(q.destinationS3Uri),
+                    q.operationType
+                ])
+            ).toEqual([
+                ["directory", "s3://bucket/xxx/foo/", "move"],
+                ["object", "s3://bucket/xxx/x.csv", "move"]
+            ]);
+            expect(s.objects.get("s3://bucket/xxx/foo/a.csv")).toBe(
+                directoryChoice === "merge" ? "source a" : "original a"
+            );
+            expect(s.objects.get("s3://bucket/xxx/foo/b.csv")).toBe(
+                directoryChoice === "merge" ? "source b" : undefined
+            );
+            expect(s.objects.get("s3://bucket/xxx/foo/c.csv")).toBe("original c");
+            expect(s.objects.get("s3://bucket/xxx/x.csv")).toBe(
+                objectChoice === "overwrite" ? "source x" : "original x"
+            );
+            expect(s.objects.has("s3://bucket/foo/a.csv")).toBe(
+                directoryChoice === "skip"
+            );
+            expect(s.objects.has("s3://bucket/foo/b.csv")).toBe(
+                directoryChoice === "skip"
+            );
+            expect(s.objects.has("s3://bucket/x.csv")).toBe(objectChoice === "skip");
+            const [operation] = s.operations();
+            expect(operation.status).toBe("completed");
+            expect(operation.objects).toHaveLength(
+                (directoryChoice === "merge" ? 2 : 0) +
+                    (objectChoice === "overwrite" ? 1 : 0)
+            );
+            expect(operation.objects.every(object => object.isCompleted)).toBe(true);
+            expect(s.errors).toEqual([]);
+            if (s.deleteObject.mock.calls.length !== 0) {
+                const firstDelete = s.timeline.findIndex(entry =>
+                    entry.startsWith("delete ")
+                );
+                expect(
+                    s.timeline.slice(firstDelete).some(entry => entry.startsWith("copy "))
+                ).toBe(false);
             }
-        );
-    }
+        }
+    );
 
     it("waits for every answer, then cancels everything even after earlier approvals and nonconflicting items", async () => {
         const s = setup({ ...initialObjects, "s3://bucket/free.csv": "free" });
@@ -266,7 +260,7 @@ describe("file operation conflict preparation", () => {
             conflict.resolveResponse({ action: "cancel" });
         });
         await s.dispatch(
-            thunks.copy({
+            thunks.move({
                 s3Uris: [uri("s3://bucket/foo/"), uri("s3://bucket/x.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -311,7 +305,7 @@ describe("file operation conflict preparation", () => {
                 ],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             };
-            await s.dispatch(thunks.copy(request));
+            await s.dispatch(thunks.move(request));
             expect(questions).toEqual(["directory", "object"]);
             expect(s.objects.get("s3://bucket/xxx/bar/nested/z.csv")).toBe(
                 directoryChoice === "merge" ? "source z" : "original z"
@@ -319,7 +313,17 @@ describe("file operation conflict preparation", () => {
             expect(s.objects.get("s3://bucket/xxx/y.csv")).toBe(
                 objectChoice === "skip" ? "original y" : "source y"
             );
-            await s.dispatch(thunks.copy(request));
+            // Restore the sources to exercise a second independent move request.
+            for (const [source, content] of Object.entries({
+                "s3://bucket/foo/a.csv": "source a",
+                "s3://bucket/foo/b.csv": "source b",
+                "s3://bucket/bar/nested/z.csv": "source z",
+                "s3://bucket/x.csv": "source x",
+                "s3://bucket/y.csv": "source y"
+            })) {
+                s.objects.set(source, content);
+            }
+            await s.dispatch(thunks.move(request));
             expect(questions).toEqual(["directory", "object", "directory", "object"]);
         }
     );
@@ -340,7 +344,7 @@ describe("file operation conflict preparation", () => {
             });
         });
         await s.dispatch(
-            thunks.copy({
+            thunks.move({
                 s3Uris: [uri("s3://bucket/x.csv"), uri("s3://bucket/y.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -348,6 +352,354 @@ describe("file operation conflict preparation", () => {
         expect(questions).toHaveLength(2);
         expect(s.objects.get("s3://bucket/xxx/x.csv")).toBe("source x");
         expect(s.objects.get("s3://bucket/xxx/y.csv")).toBe("original y");
+    });
+});
+
+describe("duplicate", () => {
+    it.each([
+        {
+            source: "s3://bucket/dir/file.txt",
+            targetBasename: "file_copy.txt",
+            target: "s3://bucket/dir/file_copy.txt"
+        },
+        {
+            source: "s3://bucket/dir/foo/",
+            targetBasename: "foo_copy",
+            target: "s3://bucket/dir/foo_copy/a.txt"
+        },
+        {
+            source: "s3://bucket/dir/archive.tar.gz",
+            targetBasename: "archive.tar_copy.gz",
+            target: "s3://bucket/dir/archive.tar_copy.gz"
+        },
+        {
+            source: "s3://bucket/dir/README",
+            targetBasename: "README_copy",
+            target: "s3://bucket/dir/README_copy"
+        },
+        {
+            source: "s3://bucket/dir/.env",
+            targetBasename: ".env_copy",
+            target: "s3://bucket/dir/.env_copy"
+        },
+        {
+            source: "s3://bucket/dir/foo.txt/",
+            targetBasename: "foo.txt_copy",
+            target: "s3://bucket/dir/foo.txt_copy/a.txt"
+        }
+    ])(
+        "duplicates $source beside its source",
+        async ({ source, targetBasename, target }) => {
+            const sourceObject = source.endsWith("/") ? `${source}a.txt` : source;
+            const contents = { [sourceObject]: "content" };
+            const s = setup(contents);
+            const s3Uri = uri(source);
+            await s.dispatch(thunks.duplicate({ s3Uri }));
+
+            expect(Object.fromEntries(s.objects)).toEqual({
+                ...contents,
+                [target]: "content"
+            });
+            expect(s.deleteObject).not.toHaveBeenCalled();
+            expect(s.operations()[0]).toMatchObject({
+                request: {
+                    type: "duplicate",
+                    s3Uri,
+                    duplicationTargetBasename: targetBasename
+                },
+                status: "completed",
+                objects: [
+                    {
+                        sourceS3Uri: object(sourceObject),
+                        destinationS3Uri: object(target),
+                        isCompleted: true
+                    }
+                ]
+            });
+            expect(s3Uri).toEqual(uri(source));
+            expect(s.errors).toEqual([]);
+        }
+    );
+
+    it.each([
+        { source: "file.txt", existing: ["file_copy.txt"], expected: "file_copy_2.txt" },
+        {
+            source: "file.txt",
+            existing: ["file_copy.txt", "file_copy_2.txt", "file_copy_3.txt"],
+            expected: "file_copy_4.txt"
+        },
+        {
+            source: "file.txt",
+            existing: ["file_copy.txt", "file_copy_3.txt"],
+            expected: "file_copy_2.txt"
+        },
+        { source: "README", existing: ["README_copy"], expected: "README_copy_2" },
+        { source: "bar/", existing: ["bar_copy/a"], expected: "bar_copy_1" },
+        {
+            source: "bar/",
+            existing: ["bar_copy/a", "bar_copy_1/a", "bar_copy_2/a"],
+            expected: "bar_copy_3"
+        },
+        {
+            source: "bar/",
+            existing: ["bar_copy/a", "bar_copy_2/a"],
+            expected: "bar_copy_1"
+        },
+        {
+            source: "file.txt",
+            existing: ["file_copy.txt/a"],
+            expected: "file_copy_2.txt"
+        },
+        { source: "bar/", existing: ["bar_copy"], expected: "bar_copy_1" }
+    ])(
+        "chooses $expected for $source without replacing siblings",
+        async ({ source, existing, expected }) => {
+            const sourceUri = `s3://bucket/dir/${source}`;
+            const sourceObject = source.endsWith("/") ? `${sourceUri}a` : sourceUri;
+            const contents = {
+                [sourceObject]: "source",
+                ...Object.fromEntries(
+                    existing.map(name => [`s3://bucket/dir/${name}`, "keep"])
+                )
+            };
+            const s = setup(contents);
+            const conflict = vi.fn();
+            evtFileOperationConflict.attach(ctx, conflict);
+
+            await s.dispatch(thunks.duplicate({ s3Uri: uri(sourceUri) }));
+
+            const target = `s3://bucket/dir/${expected}${source.endsWith("/") ? "/a" : ""}`;
+            expect(Object.fromEntries(s.objects)).toEqual({
+                ...contents,
+                [target]: "source"
+            });
+            expect(s.operations()[0].request).toMatchObject({
+                duplicationTargetBasename: expected
+            });
+            expect(conflict).not.toHaveBeenCalled();
+            expect(s.deleteObject).not.toHaveBeenCalled();
+        }
+    );
+
+    it("reserves names for concurrent duplicates before their copies become visible", async () => {
+        const s = setup({ "s3://bucket/file.txt": "source" });
+        const started = new Deferred<void>();
+        const release = new Deferred<void>();
+        const implementation = s.copyObject.getMockImplementation()!;
+        s.copyObject.mockImplementationOnce(async params => {
+            started.resolve();
+            await release.pr;
+            return implementation(params);
+        });
+        const first = s.dispatch(
+            thunks.duplicate({ s3Uri: uri("s3://bucket/file.txt") })
+        );
+        await started.pr;
+        try {
+            await s.dispatch(thunks.duplicate({ s3Uri: uri("s3://bucket/file.txt") }));
+            expect(s.operations().map(operation => operation.request)).toMatchObject([
+                { duplicationTargetBasename: "file_copy.txt" },
+                { duplicationTargetBasename: "file_copy_2.txt" }
+            ]);
+        } finally {
+            release.resolve();
+            await first;
+        }
+        expect(Object.fromEntries(s.objects)).toEqual({
+            "s3://bucket/file.txt": "source",
+            "s3://bucket/file_copy.txt": "source",
+            "s3://bucket/file_copy_2.txt": "source"
+        });
+    });
+
+    it("reports a failed sibling listing without starting a copy", async () => {
+        const s = setup();
+        s.listObjects.mockResolvedValueOnce({
+            isSuccess: false,
+            isKnownError: true,
+            errorCase: "access denied"
+        });
+        await s.dispatch(thunks.duplicate({ s3Uri: uri("s3://bucket/foo/") }));
+        expect(s.errors[0]).toContain("access denied");
+        expect(s.copyObject).not.toHaveBeenCalled();
+        expect(s.deleteObject).not.toHaveBeenCalled();
+    });
+
+    it("duplicates a folder recursively, preserving relative paths and zero-byte objects", async () => {
+        const contents = {
+            "s3://bucket/dir/foo/a.txt": "a",
+            "s3://bucket/dir/foo/nested/deep/b.txt": "bbb",
+            "s3://bucket/dir/foo/nested/zero": ""
+        };
+        const s = setup(contents);
+        await s.dispatch(
+            thunks.duplicate({
+                s3Uri: uri("s3://bucket/dir/foo/")
+            })
+        );
+
+        expect(Object.fromEntries(s.objects)).toEqual({
+            ...contents,
+            "s3://bucket/dir/foo_copy/a.txt": "a",
+            "s3://bucket/dir/foo_copy/nested/deep/b.txt": "bbb",
+            "s3://bucket/dir/foo_copy/nested/zero": ""
+        });
+        expect(s.copyObject).toHaveBeenCalledTimes(3);
+        expect(s.deleteObject).not.toHaveBeenCalled();
+        expect(s.operations()[0].objects.every(object => object.isCompleted)).toBe(true);
+    });
+
+    it.each(["overwrite", "skip", "cancel"] as const)(
+        "handles an existing file with %s",
+        async action => {
+            const contents = {
+                "s3://bucket/file.txt": "new",
+                "s3://bucket/file_copy.txt": "old"
+            };
+            const s = setup(contents);
+            const questions: FileOperationConflict[] = [];
+            evtFileOperationConflict.attach(ctx, conflict => {
+                expect(s.copyObject).not.toHaveBeenCalled();
+                expect(conflict.operationType).toBe("duplicate");
+                assert(conflict.type === "object");
+                questions.push(conflict);
+                conflict.resolveResponse(
+                    action === "cancel" ? { action } : { action, doRememberChoice: false }
+                );
+            });
+            await s.dispatch(
+                privateThunks.runFileOperation({
+                    type: "duplicate",
+                    s3Uri: uri("s3://bucket/file.txt"),
+                    duplicationTargetBasename: "file_copy.txt"
+                })
+            );
+
+            expect(questions).toHaveLength(1);
+            expect(Object.fromEntries(s.objects)).toEqual({
+                ...contents,
+                "s3://bucket/file_copy.txt": action === "overwrite" ? "new" : "old"
+            });
+            expect(s.copyObject).toHaveBeenCalledTimes(action === "overwrite" ? 1 : 0);
+            expect(s.deleteObject).not.toHaveBeenCalled();
+            expect(s.operations()[0].status).toBe(
+                action === "cancel" ? "canceled" : "completed"
+            );
+        }
+    );
+
+    it.each(["merge", "skip", "cancel"] as const)(
+        "handles an existing directory with %s",
+        async action => {
+            const contents = {
+                "s3://bucket/foo/a": "new",
+                "s3://bucket/foo/nested/b": "b",
+                "s3://bucket/foo_copy/a": "old",
+                "s3://bucket/foo_copy/keep": "keep"
+            };
+            const s = setup(contents);
+            const questions: FileOperationConflict[] = [];
+            evtFileOperationConflict.attach(ctx, conflict => {
+                expect(s.copyObject).not.toHaveBeenCalled();
+                expect(conflict.operationType).toBe("duplicate");
+                assert(conflict.type === "directory");
+                questions.push(conflict);
+                conflict.resolveResponse(
+                    action === "cancel" ? { action } : { action, doRememberChoice: false }
+                );
+            });
+            await s.dispatch(
+                privateThunks.runFileOperation({
+                    type: "duplicate",
+                    s3Uri: uri("s3://bucket/foo/"),
+                    duplicationTargetBasename: "foo_copy"
+                })
+            );
+
+            expect(questions).toHaveLength(1);
+            expect(Object.fromEntries(s.objects)).toEqual(
+                action === "merge"
+                    ? {
+                          ...contents,
+                          "s3://bucket/foo_copy/a": "new",
+                          "s3://bucket/foo_copy/nested/b": "b"
+                      }
+                    : contents
+            );
+            expect(s.deleteObject).not.toHaveBeenCalled();
+            expect(s.operations()[0].status).toBe(
+                action === "cancel" ? "canceled" : "completed"
+            );
+        }
+    );
+
+    it.each(["", "nested/file_copy.txt"])(
+        "rejects an invalid target basename %j",
+        async duplicationTargetBasename => {
+            const s = setup({ "s3://bucket/file.txt": "content" });
+            await s.dispatch(
+                privateThunks.runFileOperation({
+                    type: "duplicate",
+                    s3Uri: uri("s3://bucket/file.txt"),
+                    duplicationTargetBasename
+                })
+            );
+            expect(s.errors[0]).toContain("single nonempty path segment");
+            expect(s.copyObject).not.toHaveBeenCalled();
+            expect(s.deleteObject).not.toHaveBeenCalled();
+        }
+    );
+
+    it.each(["s3://bucket/file.txt", "s3://bucket/foo/"])(
+        "rejects duplicating %s onto itself",
+        async source => {
+            const s = setup();
+            await s.dispatch(
+                privateThunks.runFileOperation({
+                    type: "duplicate",
+                    s3Uri: uri(source),
+                    duplicationTargetBasename: uri(source).keySegments.at(-1)!
+                })
+            );
+            expect(s.errors[0]).toContain("different");
+            expect(s.copyObject).not.toHaveBeenCalled();
+            expect(s.deleteObject).not.toHaveBeenCalled();
+        }
+    );
+
+    it("rejects duplicating a bucket", async () => {
+        const s = setup();
+        await s.dispatch(
+            thunks.duplicate({
+                s3Uri: prefix("s3://bucket/")
+            })
+        );
+        expect(s.errors[0]).toContain("bucket");
+        expect(s.copyObject).not.toHaveBeenCalled();
+    });
+
+    it("retains every source when duplicating a directory partially fails", async () => {
+        const contents = { "s3://bucket/foo/a": "a", "s3://bucket/foo/b": "b" };
+        const s = setup(contents);
+        s.copyObject.mockResolvedValueOnce({
+            status: "failed",
+            error: new Error("copy denied")
+        });
+        await s.dispatch(
+            thunks.duplicate({
+                s3Uri: prefix("s3://bucket/foo/")
+            })
+        );
+
+        expect(Object.fromEntries(s.objects)).toEqual({
+            ...contents,
+            "s3://bucket/foo_copy/b": "b"
+        });
+        expect(s.deleteObject).not.toHaveBeenCalled();
+        expect(s.operations()[0]).toMatchObject({
+            status: "errored",
+            objects: [{ isCompleted: false }, { isCompleted: true }]
+        });
     });
 });
 
@@ -372,14 +724,14 @@ describe("recursive execution and rename", () => {
         expect(s.store.getState()).toBe(before);
         expect(s.copyObject).not.toHaveBeenCalled();
     });
-    it("recursively copies across buckets, keeping relative paths and deduplicating overlapping selections", async () => {
+    it("recursively moves across buckets, keeping relative paths and deduplicating overlapping selections", async () => {
         const s = setup({
             "s3://bucket/foo/a.csv": "a",
             "s3://bucket/foo/nested/deep/b.csv": "bbb",
             "s3://bucket/foo/nested/zero": ""
         });
         await s.dispatch(
-            thunks.copy({
+            thunks.move({
                 s3Uris: [
                     uri("s3://bucket/foo/"),
                     uri("s3://bucket/foo/nested/"),
@@ -392,7 +744,10 @@ describe("recursive execution and rename", () => {
         expect(s.copyObject).toHaveBeenCalledTimes(3);
         expect(s.objects.get("s3://other/target/foo/nested/deep/b.csv")).toBe("bbb");
         expect(s.objects.get("s3://other/target/foo/nested/zero")).toBe("");
-        expect(s.deleteObject).not.toHaveBeenCalled();
+        expect(s.deleteObject).toHaveBeenCalledTimes(3);
+        expect(s.objects.has("s3://bucket/foo/a.csv")).toBe(false);
+        expect(s.objects.has("s3://bucket/foo/nested/deep/b.csv")).toBe(false);
+        expect(s.objects.has("s3://bucket/foo/nested/zero")).toBe(false);
         const [operation] = s.operations();
         expect(operation).toMatchObject({
             status: "completed",
@@ -459,24 +814,23 @@ describe("recursive execution and rename", () => {
     });
 
     it("does not mistake a key sharing the target name's prefix for an existing target", async () => {
-        const s = setup({ "s3://bucket/x": "new", "s3://bucket/target/x.extra": "keep" });
+        const s = setup({ "s3://bucket/x": "new", "s3://bucket/x_copy.extra": "keep" });
         const handler = vi.fn();
         evtFileOperationConflict.attach(ctx, handler);
         await s.dispatch(
-            thunks.copy({
-                s3Uris: [uri("s3://bucket/x")],
-                destinationS3Uri: prefix("s3://bucket/target/")
+            thunks.duplicate({
+                s3Uri: uri("s3://bucket/x")
             })
         );
         expect(handler).not.toHaveBeenCalled();
-        expect(s.objects.get("s3://bucket/target/x.extra")).toBe("keep");
-        expect(s.objects.get("s3://bucket/target/x")).toBe("new");
+        expect(s.objects.get("s3://bucket/x_copy.extra")).toBe("keep");
+        expect(s.objects.get("s3://bucket/x_copy")).toBe("new");
     });
 
     it("renaming to the same name and an empty selection perform no mutations", async () => {
         const s = setup();
         await s.dispatch(
-            thunks.copy({ s3Uris: [], destinationS3Uri: prefix("s3://bucket/xxx/") })
+            thunks.move({ s3Uris: [], destinationS3Uri: prefix("s3://bucket/xxx/") })
         );
         await s.dispatch(
             thunks.rename({ s3Uri: uri("s3://bucket/x.csv"), newBasename: "x.csv" })
@@ -544,9 +898,10 @@ describe("failures and cancellation", () => {
         const s = setup();
         mocks.getS3Client.mockRejectedValueOnce(new Error("credentials expired"));
         await s.dispatch(
-            thunks.copy({
-                s3Uris: [uri("s3://bucket/foo/")],
-                destinationS3Uri: prefix("s3://other/")
+            privateThunks.runFileOperation({
+                type: "duplicate",
+                s3Uri: uri("s3://bucket/foo/"),
+                duplicationTargetBasename: "foo_copy"
             })
         );
         expect(s.operations()[0]).toMatchObject({
@@ -616,7 +971,7 @@ describe("failures and cancellation", () => {
             s.listObjects.mockImplementation(async params => {
                 if (
                     stringifyS3Uri(params.s3Uri) ===
-                    (which === "source" ? "s3://bucket/foo/" : "s3://bucket/xxx/")
+                    (which === "source" ? "s3://bucket/foo/" : "s3://bucket/")
                 ) {
                     return {
                         isSuccess: false,
@@ -627,9 +982,10 @@ describe("failures and cancellation", () => {
                 return implementation(params);
             });
             await s.dispatch(
-                thunks.copy({
-                    s3Uris: [uri("s3://bucket/foo/")],
-                    destinationS3Uri: prefix("s3://bucket/xxx/")
+                privateThunks.runFileOperation({
+                    type: "duplicate",
+                    s3Uri: uri("s3://bucket/foo/"),
+                    duplicationTargetBasename: "foo_copy"
                 })
             );
             expect(s.errors[0]).toContain("access denied");
@@ -703,7 +1059,7 @@ describe("failures and cancellation", () => {
         const dQuestion = new Deferred<FileOperationConflict>();
         evtFileOperationConflict.attach(ctx, conflict => dQuestion.resolve(conflict));
         const pr = s.dispatch(
-            thunks.copy({
+            thunks.move({
                 s3Uris: [uri("s3://bucket/x.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -752,15 +1108,14 @@ describe("failures and cancellation", () => {
     it("flushes finished operations without discarding an active operation", async () => {
         const s = setup();
         await s.dispatch(
-            thunks.copy({
-                s3Uris: [uri("s3://bucket/x.csv")],
-                destinationS3Uri: prefix("s3://other/")
+            thunks.duplicate({
+                s3Uri: uri("s3://bucket/x.csv")
             })
         );
         const dQuestion = new Deferred<FileOperationConflict>();
         evtFileOperationConflict.attach(ctx, conflict => dQuestion.resolve(conflict));
         const pr = s.dispatch(
-            thunks.copy({
+            thunks.move({
                 s3Uris: [uri("s3://bucket/x.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -821,7 +1176,7 @@ describe("failures and cancellation", () => {
         expect(s.errors).toEqual([]);
     });
 
-    it("reports progress while copying and refreshes the location displayed at completion", async () => {
+    it("reports progress while duplicating and refreshes the location displayed at completion", async () => {
         const s = setup({ "s3://bucket/a": "a" });
         s.dispatch(
             actions.listingStarted({
@@ -843,9 +1198,8 @@ describe("failures and cancellation", () => {
         });
         try {
             const pr = s.dispatch(
-                thunks.copy({
-                    s3Uris: [uri("s3://bucket/a")],
-                    destinationS3Uri: prefix("s3://other/")
+                thunks.duplicate({
+                    s3Uri: uri("s3://bucket/a")
                 })
             );
             await dStarted.pr;

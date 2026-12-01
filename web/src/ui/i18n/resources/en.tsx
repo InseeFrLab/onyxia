@@ -8,14 +8,13 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"en"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": ({ count }) => `Copy ${count} item${count === 1 ? "" : "s"} to…`,
         "move title": ({ count }) => `Move ${count} item${count === 1 ? "" : "s"} to…`,
         "destination path": "Destination path",
         "edit path": "Edit destination path",
         go: "Go",
         "invalid path": "Enter an S3 directory, for example s3://bucket/folder/.",
         "invalid destination":
-            "Choose a different destination. An item cannot be copied or moved onto itself or inside its own directory.",
+            "Choose a different destination. An item cannot be moved onto itself or inside its own directory.",
         loading: "Loading folders…",
         retry: "Retry",
         "parent folder": "Go to parent folder",
@@ -25,7 +24,6 @@ export const translations: Translations<"en"> = {
         create: "Create",
         "create folder": "Create new prefix",
         cancel: "Cancel",
-        "copy items": "Copy items",
         "move items": "Move items"
     },
     S3RenameDialog: {
@@ -61,7 +59,7 @@ export const translations: Translations<"en"> = {
         expand: "Expand operations",
         collapse: "Collapse operations",
         close: "Close operations",
-        copy: "Copy",
+        duplicate: "Duplicate",
         move: "Move",
         rename: "Rename",
         listing: "Preparing and checking conflicts…",
@@ -76,7 +74,7 @@ export const translations: Translations<"en"> = {
         errors: ({ count }) => `${count} error${count === 1 ? "" : "s"}`,
         "cancel all title": "Cancel ongoing operations?",
         "cancel all body":
-            "Completed copies and moves will be kept. Canceling does not undo changes already made.",
+            "Completed duplicates, moves, and renames will be kept. Canceling does not undo changes already made.",
         continue: "Continue operations",
         "cancel all": "Cancel all"
     },
@@ -417,7 +415,7 @@ export const translations: Translations<"en"> = {
         "make private": "Make private"
     },
     S3ExplorerMainView: {
-        "copy to": "Copy to…",
+        duplicate: "Duplicate…",
         "move to": "Move to…",
         rename: "Rename",
         "more actions": "More actions",
@@ -610,7 +608,7 @@ export const translations: Translations<"en"> = {
         "new s3 profile": "New S3 Profile"
     },
     S3SelectionActionBar: {
-        "copy to": "Copy to…",
+        duplicate: "Duplicate…",
         "move to": "Move to…",
         rename: "Rename",
         "more actions": "More actions",
@@ -1513,7 +1511,7 @@ Feel free to explore and take charge of your Kubernetes deployments!
         ok: "Ok"
     },
     S3UriBar: {
-        "copy to": "Copy to…",
+        duplicate: "Duplicate…",
         "move to": "Move to…",
         rename: "Rename",
         explore: "Explore..",

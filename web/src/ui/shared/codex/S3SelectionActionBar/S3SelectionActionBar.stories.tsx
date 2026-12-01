@@ -202,13 +202,15 @@ export const MultipleSelection: Story = {
 export const FileOperations: Story = {
     args: {
         ...baseArgs,
-        copy: { callback: fn() },
+        duplicate: { callback: fn() },
         move: { callback: fn() },
         rename: { callback: fn() }
     },
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
         await expect(canvas.getAllByRole("button")).toHaveLength(7);
+        await userEvent.click(canvas.getByRole("button", { name: "Duplicate…" }));
+        await expect(args.duplicate?.callback).toHaveBeenCalledTimes(1);
         await userEvent.click(canvas.getByRole("button", { name: "Move to…" }));
         await expect(args.move?.callback).toHaveBeenCalledTimes(1);
         await userEvent.click(canvas.getByRole("button", { name: "More actions" }));
@@ -216,5 +218,20 @@ export const FileOperations: Story = {
             await within(canvasElement.ownerDocument.body).findByRole("menu")
         );
         await expect(menu.getByRole("menuitem", { name: "Copy S3 URI" })).toBeVisible();
+    }
+};
+
+export const DuplicateMultipleSelection: Story = {
+    args: {
+        ...MultipleSelection.args,
+        duplicate: { callback: fn() }
+    },
+    play: async ({ canvasElement, args }) => {
+        const canvas = within(canvasElement);
+        await expect(
+            canvas.queryByRole("button", { name: "Rename" })
+        ).not.toBeInTheDocument();
+        await userEvent.click(canvas.getByRole("button", { name: "Duplicate…" }));
+        await expect(args.duplicate?.callback).toHaveBeenCalledTimes(1);
     }
 };

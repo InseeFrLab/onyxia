@@ -517,7 +517,7 @@ const fileOperations_allProfiles = createSelector(
                     return "listing";
                 }
                 if (
-                    operation.request.type !== "copy" &&
+                    operation.request.type !== "duplicate" &&
                     objects.some(
                         object =>
                             !object.isCompleted &&
@@ -1028,5 +1028,6 @@ export const privateSelectors = {
 };
 
 export const protectedSelectors = {
+    profileName,
     bucketPoliciesByBucket: createSelector(state, state => state.bucketPoliciesByBucket)
 };

@@ -12,7 +12,7 @@ import StarIcon from "@mui/icons-material/Star";
 export type S3SelectionActionBarProps = {
     className?: string;
     selectionCount: number;
-    copy?: { callback: () => void };
+    duplicate?: { callback: () => void };
     move?: { callback: () => void };
     rename?: { callback: () => void };
     /** Function to clear the selection and hide the selection action bar. Undefined when the selection is locked. */
@@ -73,7 +73,7 @@ export function S3SelectionActionBar(props: S3SelectionActionBarProps) {
     const {
         className,
         selectionCount,
-        copy,
+        duplicate,
         move,
         rename,
         onClear,
@@ -121,14 +121,14 @@ export function S3SelectionActionBar(props: S3SelectionActionBarProps) {
     const actionCandidates: (Action | undefined)[] = [
         ...(
             [
-                ["copy to", "copy-object", "ContentCopy", copy],
                 ["move to", "move-object", "DriveFileMove", move],
                 [
                     "rename",
                     "rename-object",
                     "DriveFileRenameOutline",
                     selectionCount === 1 ? rename : undefined
-                ]
+                ],
+                ["duplicate", "duplicate-object", "ContentCopy", duplicate]
             ] as const
         ).map(([label, key, icon, action]) =>
             action === undefined
@@ -650,7 +650,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
 });
 
 const { i18n } = declareComponentKeys<
-    | "copy to"
+    | "duplicate"
     | "move to"
     | "rename"
     | "download"

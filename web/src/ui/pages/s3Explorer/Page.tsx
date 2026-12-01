@@ -628,11 +628,8 @@ function S3Explorer() {
                                         }
                                     }}
                                     evtAction={evtS3UriBarAction}
-                                    onCopy={s3Uri =>
-                                        evtFileOperationDialogOpen.post({
-                                            type: "copy",
-                                            s3Uris: [s3Uri]
-                                        })
+                                    onDuplicate={s3Uri =>
+                                        s3ExplorerUiController.duplicate({ s3Uri })
                                     }
                                     onMove={s3Uri =>
                                         evtFileOperationDialogOpen.post({
@@ -732,12 +729,13 @@ function S3Explorer() {
                                         s3ExplorerUiController.createDirectory
                                     }
                                     onDelete={s3ExplorerUiController.delete}
-                                    onCopy={({ s3Uris }) =>
-                                        evtFileOperationDialogOpen.post({
-                                            type: "copy",
-                                            s3Uris
-                                        })
-                                    }
+                                    onDuplicate={({ s3Uris }) => {
+                                        for (const s3Uri of s3Uris) {
+                                            void s3ExplorerUiController.duplicate({
+                                                s3Uri
+                                            });
+                                        }
+                                    }}
                                     onMove={({ s3Uris }) =>
                                         evtFileOperationDialogOpen.post({
                                             type: "move",

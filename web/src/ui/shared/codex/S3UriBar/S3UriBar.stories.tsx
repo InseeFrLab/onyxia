@@ -1024,7 +1024,7 @@ export const FileOperations: Story = {
     args: {
         ...baseArgs,
         s3Uri: parseS3UriBarS3Uri({ s3Uri: "s3://analytics-data/exports/" }),
-        onCopy: fn(),
+        onDuplicate: fn(),
         onMove: fn(),
         onRename: fn()
     },
@@ -1038,8 +1038,14 @@ export const FileOperations: Story = {
         const menu = within(
             await within(canvasElement.ownerDocument.body).findByRole("menu")
         );
-        await userEvent.click(menu.getByRole("menuitem", { name: "Move to…" }));
-        await expect(args.onMove).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
+        await expect(
+            menu
+                .getAllByRole("menuitem")
+                .slice(0, 3)
+                .map(item => item.textContent?.trim())
+        ).toEqual(["Move to…", "Rename", "Duplicate…"]);
+        await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate…" }));
+        await expect(args.onDuplicate).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
     }
 };
 export const BucketRootWithoutFileOperations: Story = {
@@ -1062,6 +1068,9 @@ export const BucketRootWithoutFileOperations: Story = {
         ).not.toBeInTheDocument();
         await expect(
             menu.queryByRole("menuitem", { name: "Move to…" })
+        ).not.toBeInTheDocument();
+        await expect(
+            menu.queryByRole("menuitem", { name: "Duplicate…" })
         ).not.toBeInTheDocument();
     }
 };

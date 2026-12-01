@@ -1,5 +1,5 @@
 import type { Thunks } from "core/bootstrap";
-import { privateSelectors, protectedSelectors } from "./selectors";
+import { selectors, privateSelectors, protectedSelectors } from "./selectors";
 import * as s3ProfilesManagement from "core/usecases/s3ProfilesManagement";
 import type { RouteParams } from "./selectors";
 import { assert, type Equals } from "tsafe/assert";
@@ -827,12 +827,88 @@ export const thunks = {
             const [dispatch] = args;
             await dispatch(privateThunks.runFileOperation({ type: "rename", ...params }));
         },
-    /** Copies objects or directories into the destination directory, retaining their names. */
-    copy:
-        (params: { s3Uris: S3Uri[]; destinationS3Uri: S3Uri.TerminatedByDelimiter }) =>
+    /** Duplicates one object or directory beside its source with an available copy name. */
+    duplicate:
+        (params: { s3Uri: S3Uri }) =>
         async (...args): Promise<void> => {
-            const [dispatch] = args;
-            await dispatch(privateThunks.runFileOperation({ type: "copy", ...params }));
+            const { s3Uri } = params;
+            const [dispatch, getState] = args;
+            const profileName = protectedSelectors.profileName(getState());
+            assert(profileName !== undefined);
+
+            try {
+                const basename = s3Uri.keySegments.at(-1);
+                assert(
+                    basename !== undefined,
+                    "A bucket cannot be duplicated as a directory"
+                );
+                const parentS3Uri: S3Uri.TerminatedByDelimiter = {
+                    ...s3Uri,
+                    keySegments: s3Uri.keySegments.slice(0, -1),
+                    isDelimiterTerminated: true
+                };
+                const s3Client = await dispatch(
+                    s3ProfilesManagement.protectedThunks.getS3Client({ profileName })
+                );
+                const listing = await s3Client.listObjects({ s3Uri: parentS3Uri });
+                if (!listing.isSuccess) {
+                    throw new Error(
+                        `Cannot list ${stringifyS3Uri(parentS3Uri)}: ${listing.isKnownError ? listing.errorCase : listing.errorMessage}`
+                    );
+                }
+                if (protectedSelectors.profileName(getState()) !== profileName) {
+                    return;
+                }
+                const usedBasenames = new Set(
+                    [
+                        ...listing.objects.map(object => object.s3Uri),
+                        ...listing.prefixes
+                    ].map(s3Uri => s3Uri.keySegments.at(-1))
+                );
+                // Reserve names before their server-side copies become visible in S3.
+                for (const operation of selectors.fileOperations_allProfiles(
+                    getState()
+                )) {
+                    const { request } = operation;
+                    if (
+                        operation.profileName !== profileName ||
+                        !operation.isOngoing ||
+                        request.type !== "duplicate"
+                    ) {
+                        continue;
+                    }
+                    const { isInside, isTopLevel } = getIsInside({
+                        s3UriPrefix: parentS3Uri,
+                        s3Uri: request.s3Uri
+                    });
+                    if (isInside && isTopLevel) {
+                        usedBasenames.add(request.duplicationTargetBasename);
+                    }
+                }
+                const extensionIndex = s3Uri.isDelimiterTerminated
+                    ? -1
+                    : basename.lastIndexOf(".");
+                const stem =
+                    extensionIndex > 0 ? basename.slice(0, extensionIndex) : basename;
+                const extension =
+                    extensionIndex > 0 ? basename.slice(extensionIndex) : "";
+                let duplicationTargetBasename = `${stem}_copy${extension}`;
+                let suffix = s3Uri.isDelimiterTerminated ? 1 : 2;
+                while (usedBasenames.has(duplicationTargetBasename)) {
+                    duplicationTargetBasename = `${stem}_copy_${suffix++}${extension}`;
+                }
+                await dispatch(
+                    privateThunks.runFileOperation({
+                        type: "duplicate",
+                        s3Uri,
+                        duplicationTargetBasename
+                    })
+                );
+            } catch (error) {
+                evtDisplayError.post({
+                    errorMessage: error instanceof Error ? error.message : String(error)
+                });
+            }
         },
     /** Moves objects or directories into the destination directory, retaining their names. */
     move:
@@ -1081,7 +1157,7 @@ export const privateThunks = {
         (request: State.FileOperation.Request) =>
         async (...args): Promise<void> => {
             const [dispatch, getState, { evtAction }] = args;
-            if (request.type !== "rename" && request.s3Uris.length === 0) {
+            if (request.type === "move" && request.s3Uris.length === 0) {
                 return;
             }
 
@@ -1113,7 +1189,7 @@ export const privateThunks = {
             try {
                 throwIfCanceled();
                 const sources =
-                    request.type === "rename" ? [request.s3Uri] : request.s3Uris;
+                    request.type === "move" ? request.s3Uris : [request.s3Uri];
                 const roots = sources
                     .filter(
                         (source, i) =>
@@ -1128,25 +1204,29 @@ export const privateThunks = {
                     .map(sourceS3Uri => {
                         assert(
                             sourceS3Uri.keySegments.length !== 0,
-                            "A bucket cannot be renamed, copied, or moved as a directory"
+                            "A bucket cannot be renamed, duplicated, or moved as a directory"
                         );
-                        if (request.type === "rename") {
+                        const targetBasename =
+                            request.type === "move"
+                                ? sourceS3Uri.keySegments.at(-1)!
+                                : request.type === "rename"
+                                  ? request.newBasename
+                                  : request.duplicationTargetBasename;
+                        if (request.type !== "move") {
                             assert(
-                                request.newBasename !== "" &&
-                                    !request.newBasename.includes(
-                                        sourceS3Uri.delimiter
-                                    ) &&
-                                    !request.newBasename.includes("/"),
+                                targetBasename !== "" &&
+                                    !targetBasename.includes(sourceS3Uri.delimiter) &&
+                                    !targetBasename.includes("/"),
                                 "The new name must be a single nonempty path segment"
                             );
                         }
                         const destinationS3Uri: S3Uri =
-                            request.type === "rename"
+                            request.type !== "move"
                                 ? {
                                       ...sourceS3Uri,
                                       keySegments: [
                                           ...sourceS3Uri.keySegments.slice(0, -1),
-                                          request.newBasename
+                                          targetBasename
                                       ]
                                   }
                                 : {
@@ -1155,10 +1235,10 @@ export const privateThunks = {
                                           sourceS3Uri.isDelimiterTerminated,
                                       keySegments: [
                                           ...request.destinationS3Uri.keySegments,
-                                          sourceS3Uri.keySegments.at(-1)!
+                                          targetBasename
                                       ]
                                   };
-                        // Renaming to the existing name is harmless; copying/moving onto oneself is an error.
+                        // Renaming to the existing name is harmless; duplicating/moving onto oneself is an error.
                         if (
                             request.type === "rename" &&
                             same(sourceS3Uri, destinationS3Uri)
@@ -1176,7 +1256,7 @@ export const privateThunks = {
                                     s3UriPrefix: sourceS3Uri,
                                     s3Uri: destinationS3Uri
                                 }).isInside,
-                                "A directory cannot be copied or moved inside itself"
+                                "A directory cannot be duplicated or moved inside itself"
                             );
                         }
                         return { sourceS3Uri, destinationS3Uri };
@@ -1464,7 +1544,7 @@ export const privateThunks = {
                                 resp: `Copied ${stringifyS3Uri(sourceS3Uri)} to ${stringifyS3Uri(destinationS3Uri)}`
                             })
                         );
-                        if (request.type === "copy") {
+                        if (request.type === "duplicate") {
                             dispatch(
                                 actions.fileOperationObjectCompleted({
                                     operationId,

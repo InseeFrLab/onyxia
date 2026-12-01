@@ -8,8 +8,6 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"fr"> = {
     S3FileOperationDestinationDialog: {
-        "copy title": ({ count }) =>
-            `Copier ${count} élément${count === 1 ? "" : "s"} vers…`,
         "move title": ({ count }) =>
             `Déplacer ${count} élément${count === 1 ? "" : "s"} vers…`,
         "destination path": "Chemin de destination",
@@ -17,7 +15,7 @@ export const translations: Translations<"fr"> = {
         go: "Ouvrir",
         "invalid path": "Saisissez un répertoire S3, par exemple s3://bucket/dossier/.",
         "invalid destination":
-            "Choisissez une autre destination. Un élément ne peut pas être copié ou déplacé sur lui-même ou dans son propre répertoire.",
+            "Choisissez une autre destination. Un élément ne peut pas être déplacé sur lui-même ou dans son propre répertoire.",
         loading: "Chargement des dossiers…",
         retry: "Réessayer",
         "parent folder": "Dossier parent",
@@ -28,7 +26,6 @@ export const translations: Translations<"fr"> = {
         create: "Créer",
         "create folder": "Créer un préfixe",
         cancel: "Annuler",
-        "copy items": "Copier les éléments",
         "move items": "Déplacer les éléments"
     },
     S3RenameDialog: {
@@ -64,7 +61,7 @@ export const translations: Translations<"fr"> = {
         expand: "Développer les opérations",
         collapse: "Réduire les opérations",
         close: "Fermer les opérations",
-        copy: "Copie",
+        duplicate: "Duplication",
         move: "Déplacement",
         rename: "Renommage",
         listing: "Préparation et vérification des conflits…",
@@ -79,7 +76,7 @@ export const translations: Translations<"fr"> = {
         errors: ({ count }) => `${count} erreur${count === 1 ? "" : "s"}`,
         "cancel all title": "Annuler les opérations en cours ?",
         "cancel all body":
-            "Les copies et déplacements terminés seront conservés. L’annulation ne supprime pas les modifications déjà effectuées.",
+            "Les duplications, déplacements et renommages terminés seront conservés. L’annulation ne supprime pas les modifications déjà effectuées.",
         continue: "Continuer les opérations",
         "cancel all": "Tout annuler"
     },
@@ -455,7 +452,7 @@ export const translations: Translations<"fr"> = {
         "new s3 profile": "Nouveau profil S3"
     },
     S3SelectionActionBar: {
-        "copy to": "Copier vers…",
+        duplicate: "Dupliquer…",
         "move to": "Déplacer vers…",
         rename: "Renommer",
         "more actions": "Plus d’actions",
@@ -567,7 +564,7 @@ export const translations: Translations<"fr"> = {
         "make private": "Rendre privé"
     },
     S3ExplorerMainView: {
-        "copy to": "Copier vers…",
+        duplicate: "Dupliquer…",
         "move to": "Déplacer vers…",
         rename: "Renommer",
         "more actions": "Plus d’actions",
@@ -1540,7 +1537,7 @@ N'hésitez pas à explorer et à prendre en main vos déploiements Kubernetes !
             "Impossible d'analyser les jeux de données du catalogue."
     },
     S3UriBar: {
-        "copy to": "Copier vers…",
+        duplicate: "Dupliquer…",
         "move to": "Déplacer vers…",
         rename: "Renommer",
         explore: "Explorer..",

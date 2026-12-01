@@ -77,14 +77,16 @@ function FileOperationsInner() {
                 operations={operations.map(operation => {
                     const { request } = operation;
                     const sources =
-                        request.type === "rename" ? [request.s3Uri] : request.s3Uris;
+                        request.type === "move" ? request.s3Uris : [request.s3Uri];
                     const destination =
-                        request.type === "rename"
+                        request.type !== "move"
                             ? stringifyS3Uri({
                                   ...request.s3Uri,
                                   keySegments: [
                                       ...request.s3Uri.keySegments.slice(0, -1),
-                                      request.newBasename
+                                      request.type === "rename"
+                                          ? request.newBasename
+                                          : request.duplicationTargetBasename
                                   ]
                               })
                             : stringifyS3Uri(request.destinationS3Uri);
