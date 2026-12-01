@@ -241,7 +241,7 @@ export const CurrentDirectoryMenu: Story = {
         const body = within(canvasElement.ownerDocument.body);
         const trigger = canvas.getByRole("button", { name: /Directory actions for/ });
 
-        for (const name of ["Copy S3 path", "Add to bookmarks", "Edit S3 URI"]) {
+        for (const name of ["Copy S3 URI", "Add to bookmarks", "Edit S3 URI"]) {
             await expect(canvas.getByRole("button", { name })).toBeVisible();
         }
         for (const name of [
@@ -266,7 +266,7 @@ export const CurrentDirectoryMenu: Story = {
         await userEvent.keyboard("{ArrowDown}");
 
         const menu = within(await body.findByRole("menu"));
-        await expect(menu.getByRole("menuitem", { name: "Copy S3 path" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Copy S3 URI" })).toHaveFocus();
         await expect(
             menu.queryByRole("menuitem", { name: "Refresh" })
         ).not.toBeInTheDocument();

@@ -188,7 +188,7 @@ const { i18n } = declareComponentKeys<
     | "dialog subtitle"
     | "bookmarkName textField label"
     | "bookmarkName textField empty error"
-    | "copy s3 path aria label"
+    | "copy s3 uri aria label"
     | "cancel"
     | "ok"
     | "add to bookmarks"

@@ -212,7 +212,7 @@ export type S3UriBarProps = {
     - For `s3://bucket/a/b/c/` with public prefix `s3://bucket/a/b/`, the public marker starts on `b`, because `b/` is the last crumb of the public prefix.
     - For `s3://bucket/a/` with public prefix `s3://bucket/a/`, the public marker starts on `a`, because the current crumb is the public prefix itself.
     - Copy button click => stringify the current S3 URI and copy it with `copyToClipboard`.
-    - The trailing toolbar contains only Copy S3 path, Add/Delete bookmark (or the disabled pinned storage location), and Edit S3 URI.
+    - The trailing toolbar contains only Copy S3 URI, Add/Delete bookmark (or the disabled pinned storage location), and Edit S3 URI.
     - Share, Request files, access policy, upload, and create folder actions are available only in the current-directory menu.
     - Show Share in the menu only when `shouldShowShareAction` is `true`.
     - Show Request files in the menu only when `shouldShowRequestFilesAction` is `true` and the current URI is a delimiter-terminated prefix.

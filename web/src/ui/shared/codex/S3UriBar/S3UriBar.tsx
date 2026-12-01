@@ -1031,7 +1031,7 @@ export function S3UriBar(props: S3UriBarProps) {
                   [
                       {
                           id: "copy",
-                          label: t("copy s3 path"),
+                          label: t("copy s3 uri"),
                           icon: getIconUrlByName("ContentCopy"),
                           onClick: copyCurrentS3Uri
                       },
@@ -1249,7 +1249,7 @@ export function S3UriBar(props: S3UriBarProps) {
                     <div
                         className={classes.copiedPathDisplay}
                         data-s3-uri-ignore-edit="true"
-                        aria-label={t("copied path", {
+                        aria-label={t("copied uri", {
                             s3Uri: copyFeedback.value
                         })}
                     >
@@ -1564,10 +1564,10 @@ export function S3UriBar(props: S3UriBarProps) {
                         </span>
                     )}
                     {!isUndefinedPrefixMode && (
-                        <Tooltip title={t("copy s3 path")}>
+                        <Tooltip title={t("copy s3 uri")}>
                             <div data-s3-uri-ignore-edit="true">
                                 <IconButton
-                                    aria-label={t("copy s3 path")}
+                                    aria-label={t("copy s3 uri")}
                                     icon={getIconUrlByName("ContentCopy")}
                                     size="default"
                                     onClick={event => {
@@ -2230,9 +2230,9 @@ const { i18n } = declareComponentKeys<
     | "move to"
     | "rename"
     | "explore"
-    | "copy s3 path"
+    | "copy s3 uri"
     | "copied"
-    | { K: "copied path"; P: { s3Uri: string }; R: string }
+    | { K: "copied uri"; P: { s3Uri: string }; R: string }
     | "add to bookmarks"
     | "delete from bookmarks"
     | "pinned storage location"
