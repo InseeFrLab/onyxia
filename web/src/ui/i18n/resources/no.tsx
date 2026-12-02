@@ -8,6 +8,8 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"no"> = {
     S3FileOperationDestinationDialog: {
+        "copy title": undefined,
+        "copy items": undefined,
         "move title": undefined,
         bookmarks: undefined,
         "storage locations": undefined,
@@ -54,6 +56,7 @@ export const translations: Translations<"no"> = {
         overwrite: undefined
     },
     S3FileOperations: {
+        copy: undefined,
         "file operations": undefined,
         expand: undefined,
         collapse: undefined,

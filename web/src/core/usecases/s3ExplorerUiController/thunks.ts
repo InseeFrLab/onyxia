@@ -896,13 +896,6 @@ export const thunks = {
                 });
             }
         },
-    /** Moves objects or directories into the destination directory, retaining their names. */
-    move:
-        (params: { s3Uris: S3Uri[]; destinationS3Uri: S3Uri.TerminatedByDelimiter }) =>
-        async (...args): Promise<void> => {
-            const [dispatch] = args;
-            await dispatch(privateThunks.runFileOperation({ type: "move", ...params }));
-        },
     cancelFileOperation:
         (params: { operationId: string }) =>
         (...args) => {
@@ -1143,7 +1136,10 @@ export const privateThunks = {
         (request: State.FileOperation.Request) =>
         async (...args): Promise<void> => {
             const [dispatch, getState, { evtAction }] = args;
-            if (request.type === "move" && request.s3Uris.length === 0) {
+            if (
+                (request.type === "move" || request.type === "copy") &&
+                request.s3Uris.length === 0
+            ) {
                 return;
             }
 
@@ -1175,7 +1171,9 @@ export const privateThunks = {
             try {
                 throwIfCanceled();
                 const sources =
-                    request.type === "move" ? request.s3Uris : [request.s3Uri];
+                    request.type === "rename" || request.type === "duplicate"
+                        ? [request.s3Uri]
+                        : request.s3Uris;
                 const roots = sources
                     .filter(
                         (source, i) =>
@@ -1193,12 +1191,12 @@ export const privateThunks = {
                             "A bucket cannot be renamed, duplicated, or moved as a directory"
                         );
                         const targetBasename =
-                            request.type === "move"
-                                ? sourceS3Uri.keySegments.at(-1)!
-                                : request.type === "rename"
-                                  ? request.newBasename
-                                  : request.duplicationTargetBasename;
-                        if (request.type !== "move") {
+                            request.type === "rename"
+                                ? request.newBasename
+                                : request.type === "duplicate"
+                                  ? request.duplicationTargetBasename
+                                  : sourceS3Uri.keySegments.at(-1)!;
+                        if (request.type === "rename" || request.type === "duplicate") {
                             assert(
                                 targetBasename !== "" &&
                                     !targetBasename.includes(sourceS3Uri.delimiter) &&
@@ -1207,7 +1205,7 @@ export const privateThunks = {
                             );
                         }
                         const destinationS3Uri: S3Uri =
-                            request.type !== "move"
+                            request.type === "rename" || request.type === "duplicate"
                                 ? {
                                       ...sourceS3Uri,
                                       keySegments: [
@@ -1530,7 +1528,7 @@ export const privateThunks = {
                                 resp: `Copied ${stringifyS3Uri(sourceS3Uri)} to ${stringifyS3Uri(destinationS3Uri)}`
                             })
                         );
-                        if (request.type === "duplicate") {
+                        if (request.type === "duplicate" || request.type === "copy") {
                             dispatch(
                                 actions.fileOperationObjectCompleted({
                                     operationId,
@@ -1913,6 +1911,22 @@ export const privateThunks = {
 } satisfies Thunks;
 
 export const protectedThunks = {
+    moveOrCopy:
+        (params: {
+            s3Uris: S3Uri[];
+            destinationS3Uri: S3Uri.TerminatedByDelimiter;
+            doDeleteSource: boolean;
+        }) =>
+        async (...args): Promise<void> => {
+            const { doDeleteSource, ...request } = params;
+            const [dispatch] = args;
+            await dispatch(
+                privateThunks.runFileOperation({
+                    type: doDeleteSource ? "move" : "copy",
+                    ...request
+                })
+            );
+        },
     getObjectHttpUrl:
         (params: {
             s3Uri: S3Uri.NonTerminatedByDelimiter;

@@ -14,6 +14,7 @@ const state = (rootState: RootState): State => rootState[name];
 
 export type MainView = {
     itemCount: number;
+    doDeleteSource: boolean;
     directory: string | undefined;
     delimiter: string;
     bookmarkGroups: {
@@ -156,6 +157,9 @@ const mainView = createSelector(
             state.pathInput === undefined;
         return {
             itemCount: state.s3Uris.length,
+            doDeleteSource:
+                state.directory === undefined ||
+                state.directory.bucket === state.s3Uris[0].bucket,
             directory,
             delimiter,
             bookmarkGroups: bookmarkGroups.filter(group => group.items.length > 0),

@@ -23,6 +23,7 @@ export type S3FileOperationDestinationDialogProps = {
     className?: string;
     isOpen: boolean;
     itemCount: number;
+    doDeleteSource: boolean;
     directory: string | undefined;
     delimiter: string;
     bookmarkGroups: {
@@ -63,6 +64,7 @@ export function S3FileOperationDestinationDialog(
         className,
         isOpen,
         itemCount,
+        doDeleteSource,
         directory,
         delimiter,
         bookmarkGroups,
@@ -112,7 +114,7 @@ export function S3FileOperationDestinationDialog(
             isOpen={isOpen}
             onClose={onClose}
             showCloseButton={true}
-            title={t("move title", {
+            title={t(doDeleteSource ? "move title" : "copy title", {
                 count: itemCount
             })}
             body={
@@ -343,7 +345,9 @@ export function S3FileOperationDestinationDialog(
                         {t("cancel")}
                     </Button>
                     <Button disabled={!canConfirm} onClick={onConfirm}>
-                        {t("move items")}
+                        {t(doDeleteSource ? "move items" : "copy items", {
+                            count: itemCount
+                        })}
                     </Button>
                 </>
             }
@@ -516,6 +520,7 @@ const useStyles = tss
 
 const { i18n } = declareComponentKeys<
     | { K: "move title"; P: { count: number }; R: string }
+    | { K: "copy title"; P: { count: number }; R: string }
     | "destination path"
     | "bookmarks"
     | "storage locations"
@@ -535,6 +540,7 @@ const { i18n } = declareComponentKeys<
     | "create"
     | "create folder"
     | "cancel"
-    | "move items"
+    | { K: "move items"; P: { count: number }; R: string }
+    | { K: "copy items"; P: { count: number }; R: string }
 >()({ S3FileOperationDestinationDialog });
 export type I18n = typeof i18n;

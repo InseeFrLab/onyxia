@@ -9,6 +9,7 @@ import { actions, name, reducer } from "./state";
 import {
     thunks,
     privateThunks,
+    protectedThunks,
     evtFileOperationConflict,
     evtAskOverwriteConfirmation,
     evtDisplayError
@@ -166,7 +167,8 @@ describe("file operation conflict preparation", () => {
                 }
             });
             await s.dispatch(
-                thunks.move({
+                protectedThunks.moveOrCopy({
+                    doDeleteSource: true,
                     s3Uris: [uri("s3://bucket/foo/"), uri("s3://bucket/x.csv")],
                     destinationS3Uri: prefix("s3://bucket/xxx/")
                 })
@@ -229,7 +231,8 @@ describe("file operation conflict preparation", () => {
             }
         });
         const pr = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [
                     uri("s3://bucket/free.csv"),
                     uri("s3://bucket/foo/"),
@@ -260,7 +263,8 @@ describe("file operation conflict preparation", () => {
             conflict.resolveResponse({ action: "cancel" });
         });
         await s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/foo/"), uri("s3://bucket/x.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -305,7 +309,9 @@ describe("file operation conflict preparation", () => {
                 ],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             };
-            await s.dispatch(thunks.move(request));
+            await s.dispatch(
+                protectedThunks.moveOrCopy({ ...request, doDeleteSource: true })
+            );
             expect(questions).toEqual(["directory", "object"]);
             expect(s.objects.get("s3://bucket/xxx/bar/nested/z.csv")).toBe(
                 directoryChoice === "merge" ? "source z" : "original z"
@@ -323,7 +329,9 @@ describe("file operation conflict preparation", () => {
             })) {
                 s.objects.set(source, content);
             }
-            await s.dispatch(thunks.move(request));
+            await s.dispatch(
+                protectedThunks.moveOrCopy({ ...request, doDeleteSource: true })
+            );
             expect(questions).toEqual(["directory", "object", "directory", "object"]);
         }
     );
@@ -344,7 +352,8 @@ describe("file operation conflict preparation", () => {
             });
         });
         await s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/x.csv"), uri("s3://bucket/y.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -704,42 +713,53 @@ describe("duplicate", () => {
 });
 
 describe("recursive execution and rename", () => {
-    it("recursively moves across buckets, keeping relative paths and deduplicating overlapping selections", async () => {
-        const s = setup({
-            "s3://bucket/foo/a.csv": "a",
-            "s3://bucket/foo/nested/deep/b.csv": "bbb",
-            "s3://bucket/foo/nested/zero": ""
-        });
-        await s.dispatch(
-            thunks.move({
-                s3Uris: [
-                    uri("s3://bucket/foo/"),
-                    uri("s3://bucket/foo/nested/"),
-                    uri("s3://bucket/foo/a.csv"),
-                    uri("s3://bucket/foo/")
-                ],
-                destinationS3Uri: prefix("s3://other/target/")
-            })
-        );
-        expect(s.copyObject).toHaveBeenCalledTimes(3);
-        expect(s.objects.get("s3://other/target/foo/nested/deep/b.csv")).toBe("bbb");
-        expect(s.objects.get("s3://other/target/foo/nested/zero")).toBe("");
-        expect(s.deleteObject).toHaveBeenCalledTimes(3);
-        expect(s.objects.has("s3://bucket/foo/a.csv")).toBe(false);
-        expect(s.objects.has("s3://bucket/foo/nested/deep/b.csv")).toBe(false);
-        expect(s.objects.has("s3://bucket/foo/nested/zero")).toBe(false);
-        const [operation] = s.operations();
-        expect(operation).toMatchObject({
-            status: "completed",
-            isListingComplete: true,
-            profileName: "default"
-        });
-        expect(operation.objects.map(object => object.size).sort()).toEqual([0, 1, 3]);
-        expect(
-            new Set(s.listObjects.mock.calls.map(([{ s3Uri }]) => stringifyS3Uri(s3Uri)))
-                .size
-        ).toBe(s.listObjects.mock.calls.length);
-    });
+    it.each([true, false])(
+        "recursively transfers with doDeleteSource=%s, keeping relative paths and deduplicating overlapping selections",
+        async doDeleteSource => {
+            const s = setup({
+                "s3://bucket/foo/a.csv": "a",
+                "s3://bucket/foo/nested/deep/b.csv": "bbb",
+                "s3://bucket/foo/nested/zero": ""
+            });
+            await s.dispatch(
+                protectedThunks.moveOrCopy({
+                    doDeleteSource,
+                    s3Uris: [
+                        uri("s3://bucket/foo/"),
+                        uri("s3://bucket/foo/nested/"),
+                        uri("s3://bucket/foo/a.csv"),
+                        uri("s3://bucket/foo/")
+                    ],
+                    destinationS3Uri: prefix("s3://other/target/")
+                })
+            );
+            expect(s.copyObject).toHaveBeenCalledTimes(3);
+            expect(s.objects.get("s3://other/target/foo/nested/deep/b.csv")).toBe("bbb");
+            expect(s.objects.get("s3://other/target/foo/nested/zero")).toBe("");
+            expect(s.deleteObject).toHaveBeenCalledTimes(doDeleteSource ? 3 : 0);
+            expect(s.objects.has("s3://bucket/foo/a.csv")).toBe(!doDeleteSource);
+            expect(s.objects.has("s3://bucket/foo/nested/deep/b.csv")).toBe(
+                !doDeleteSource
+            );
+            expect(s.objects.has("s3://bucket/foo/nested/zero")).toBe(!doDeleteSource);
+            const [operation] = s.operations();
+            expect(operation).toMatchObject({
+                status: "completed",
+                isListingComplete: true,
+                profileName: "default"
+            });
+            expect(operation.request.type).toBe(doDeleteSource ? "move" : "copy");
+            expect(operation.objects.every(object => object.isCompleted)).toBe(true);
+            expect(operation.objects.map(object => object.size).sort()).toEqual([
+                0, 1, 3
+            ]);
+            expect(
+                new Set(
+                    s.listObjects.mock.calls.map(([{ s3Uri }]) => stringifyS3Uri(s3Uri))
+                ).size
+            ).toBe(s.listObjects.mock.calls.length);
+        }
+    );
 
     it.each(["s3://bucket/foo/a.csv", "s3://bucket/foo/"])(
         "renames %s within its current parent",
@@ -810,7 +830,11 @@ describe("recursive execution and rename", () => {
     it("renaming to the same name and an empty selection perform no mutations", async () => {
         const s = setup();
         await s.dispatch(
-            thunks.move({ s3Uris: [], destinationS3Uri: prefix("s3://bucket/xxx/") })
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
+                s3Uris: [],
+                destinationS3Uri: prefix("s3://bucket/xxx/")
+            })
         );
         await s.dispatch(
             thunks.rename({ s3Uri: uri("s3://bucket/x.csv"), newBasename: "x.csv" })
@@ -855,7 +879,8 @@ describe("failures and cancellation", () => {
                 )
         );
         await s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/foo/")],
                 destinationS3Uri: prefix("s3://other/")
             })
@@ -878,7 +903,8 @@ describe("failures and cancellation", () => {
             return implementation(params);
         });
         const pr = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/foo/")],
                 destinationS3Uri: prefix("s3://other/")
             })
@@ -945,7 +971,8 @@ describe("failures and cancellation", () => {
                 "s3://bucket/two/x": "two"
             });
             await s.dispatch(
-                thunks.move({
+                protectedThunks.moveOrCopy({
+                    doDeleteSource: true,
                     s3Uris: sources.map(uri),
                     destinationS3Uri: prefix(target)
                 })
@@ -1002,7 +1029,8 @@ describe("failures and cancellation", () => {
             error: new Error("copy denied")
         });
         await s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/foo/")],
                 destinationS3Uri: prefix("s3://bucket/target/")
             })
@@ -1044,7 +1072,8 @@ describe("failures and cancellation", () => {
         const s = setup({ "s3://bucket/a": "a" });
         s.copyObject.mockRejectedValueOnce(new Error("connection lost"));
         await s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/a")],
                 destinationS3Uri: prefix("s3://other/")
             })
@@ -1060,7 +1089,8 @@ describe("failures and cancellation", () => {
         const dQuestion = new Deferred<FileOperationConflict>();
         evtFileOperationConflict.attach(ctx, conflict => dQuestion.resolve(conflict));
         const pr = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/x.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -1087,7 +1117,8 @@ describe("failures and cancellation", () => {
             return { status: "canceled" };
         });
         const pr = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/foo/")],
                 destinationS3Uri: prefix("s3://bucket/target/")
             })
@@ -1116,7 +1147,8 @@ describe("failures and cancellation", () => {
         const dQuestion = new Deferred<FileOperationConflict>();
         evtFileOperationConflict.attach(ctx, conflict => dQuestion.resolve(conflict));
         const pr = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/x.csv")],
                 destinationS3Uri: prefix("s3://bucket/xxx/")
             })
@@ -1149,13 +1181,15 @@ describe("failures and cancellation", () => {
             return implementation(params);
         });
         const first = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/a")],
                 destinationS3Uri: prefix("s3://other/")
             })
         );
         const second = s.dispatch(
-            thunks.move({
+            protectedThunks.moveOrCopy({
+                doDeleteSource: true,
                 s3Uris: [uri("s3://bucket/b")],
                 destinationS3Uri: prefix("s3://other/")
             })

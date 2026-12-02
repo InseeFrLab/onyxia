@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, fn, userEvent, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
 import {
     S3FileOperationDestinationDialog,
     type S3FileOperationDestinationDialogProps
@@ -8,6 +8,7 @@ import {
 const baseArgs: S3FileOperationDestinationDialogProps = {
     isOpen: true,
     itemCount: 2,
+    doDeleteSource: true,
     directory: undefined,
     delimiter: "/",
     bookmarkGroups: [
@@ -77,8 +78,12 @@ type Story = StoryObj<typeof meta>;
 export const Move: Story = {
     play: async ({ canvasElement }) => {
         const page = within(canvasElement.ownerDocument.body);
-        await expect(page.getByRole("button", { name: "Personal Bucket" })).toBeVisible();
-        await expect(page.getByRole("button", { name: "Archive" })).toBeVisible();
+        await waitFor(() =>
+            expect(page.getByRole("button", { name: "Personal Bucket" })).toBeVisible()
+        );
+        await waitFor(() =>
+            expect(page.getByRole("button", { name: "Archive" })).toBeVisible()
+        );
         await expect(page.getByRole("button", { name: "Move items" })).toBeDisabled();
         await expect(page.queryByRole("alert")).not.toBeInTheDocument();
     }
@@ -86,11 +91,13 @@ export const Move: Story = {
 export const NoBookmarks: Story = {
     args: { bookmarkGroups: [] },
     play: async ({ canvasElement }) => {
-        await expect(
-            within(canvasElement.ownerDocument.body).getByText(
-                "No bookmarked directories."
-            )
-        ).toBeVisible();
+        await waitFor(() =>
+            expect(
+                within(canvasElement.ownerDocument.body).getByText(
+                    "No bookmarked directories."
+                )
+            ).toBeVisible()
+        );
     }
 };
 export const BookmarkAsDestination: Story = {
@@ -165,6 +172,36 @@ export const BrowseAndConfirm: Story = {
             "s3://analytics/archive/2026/"
         );
         await userEvent.click(page.getByRole("button", { name: "Move items" }));
+        await expect(args.onConfirm).toHaveBeenCalledTimes(1);
+    }
+};
+
+export const SingleItemMove: Story = {
+    args: { ...directoryArgs, itemCount: 1 },
+    play: async ({ canvasElement, args }) => {
+        const page = within(canvasElement.ownerDocument.body);
+        await waitFor(() => expect(page.getByText("Move 1 item to…")).toBeVisible());
+        await userEvent.click(page.getByRole("button", { name: "Move item" }));
+        await expect(args.onConfirm).toHaveBeenCalledTimes(1);
+    }
+};
+
+export const CrossBucketCopy: Story = {
+    args: { ...directoryArgs, doDeleteSource: false },
+    play: async ({ canvasElement, args }) => {
+        const page = within(canvasElement.ownerDocument.body);
+        await waitFor(() => expect(page.getByText("Copy 2 items to…")).toBeVisible());
+        await userEvent.click(page.getByRole("button", { name: "Copy items" }));
+        await expect(args.onConfirm).toHaveBeenCalledTimes(1);
+    }
+};
+
+export const SingleItemCopy: Story = {
+    args: { ...directoryArgs, itemCount: 1, doDeleteSource: false },
+    play: async ({ canvasElement, args }) => {
+        const page = within(canvasElement.ownerDocument.body);
+        await waitFor(() => expect(page.getByText("Copy 1 item to…")).toBeVisible());
+        await userEvent.click(page.getByRole("button", { name: "Copy item" }));
         await expect(args.onConfirm).toHaveBeenCalledTimes(1);
     }
 };
