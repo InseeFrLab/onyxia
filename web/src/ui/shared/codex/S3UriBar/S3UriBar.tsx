@@ -1023,7 +1023,7 @@ export function S3UriBar(props: S3UriBarProps) {
                                       {
                                           id: "duplicate-object",
                                           label: t("duplicate"),
-                                          icon: getIconUrlByName("ContentCopy"),
+                                          icon: getIconUrlByName("ControlPointDuplicate"),
                                           onClick: () => onDuplicate(currentS3Uri)
                                       }
                                   ])

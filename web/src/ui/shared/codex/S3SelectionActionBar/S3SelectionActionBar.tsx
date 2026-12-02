@@ -128,7 +128,7 @@ export function S3SelectionActionBar(props: S3SelectionActionBarProps) {
                     "DriveFileRenameOutline",
                     selectionCount === 1 ? rename : undefined
                 ],
-                ["duplicate", "duplicate-object", "ContentCopy", duplicate]
+                ["duplicate", "duplicate-object", "ControlPointDuplicate", duplicate]
             ] as const
         ).map(([label, key, icon, action]) =>
             action === undefined
