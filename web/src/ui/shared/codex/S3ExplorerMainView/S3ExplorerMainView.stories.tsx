@@ -486,16 +486,19 @@ export const RowActionOverflow: Story = {
         const row = within(checkbox.closest("tr")!);
         // Filename, three inline actions, and the separate overflow trigger.
         await expect(row.getAllByRole("button")).toHaveLength(5);
-        for (const name of ["Download", "Delete", "Copy S3 URI"]) {
+        for (const name of ["Copy S3 URI", "Add to bookmarks", "Share"]) {
             await waitFor(() => expect(row.getByRole("button", { name })).toBeVisible());
         }
         await expect(
-            row.queryByRole("button", { name: "Add to bookmarks" })
-        ).not.toBeInTheDocument();
+            row
+                .getAllByRole("button")
+                .filter(button => button.hasAttribute("aria-label"))
+                .map(button => button.getAttribute("aria-label"))
+        ).toEqual(["Copy S3 URI", "Add to bookmarks", "Share", "More actions"]);
         await userEvent.click(row.getByRole("button", { name: "More actions" }));
         const menu = within(await body.findByRole("menu", { name: "More actions" }));
         await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
-            ["Add to bookmarks", "Share", "Request files", "Make private"]
+            ["Download", "Delete", "Request files", "Make private"]
         );
         await expect(checkbox).toBeChecked();
         await userEvent.click(menu.getByRole("menuitem", { name: "Request files" }));
@@ -526,11 +529,17 @@ export const ObjectRowOverflow: Story = {
         });
         await userEvent.click(checkbox);
         const row = within(checkbox.closest("tr")!);
-        await expect(row.getAllByRole("button")).toHaveLength(5);
+        await expect(row.getAllByRole("button")).toHaveLength(4);
+        await expect(
+            row
+                .getAllByRole("button")
+                .filter(button => button.hasAttribute("aria-label"))
+                .map(button => button.getAttribute("aria-label"))
+        ).toEqual(["Copy S3 URI", "Share", "More actions"]);
         await userEvent.click(row.getByRole("button", { name: "More actions" }));
         const menu = within(await body.findByRole("menu", { name: "More actions" }));
         await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
-            ["Add to bookmarks", "Share"]
+            ["Download", "Delete", "Add to bookmarks"]
         );
         await userEvent.click(menu.getByRole("menuitem", { name: "Add to bookmarks" }));
         await expect(args.onBookmark).toHaveBeenCalledTimes(1);
@@ -558,27 +567,28 @@ export const RowOverflowKeyboardNavigation: Story = {
         await userEvent.click(checkbox);
         const row = within(checkbox.closest("tr")!);
         const trigger = row.getByRole("button", { name: "More actions" });
-        for (let i = 0; i < 5; i++) {
+        await expect(
+            row.getByRole("button", { name: "Delete from bookmarks" })
+        ).toBeDisabled();
+        for (let i = 0; i < 4; i++) {
             await userEvent.tab();
         }
         await expect(trigger).toHaveFocus();
         await userEvent.keyboard("{ArrowDown}");
         let menu = within(await body.findByRole("menu", { name: "More actions" }));
-        await expect(
-            menu.getByRole("menuitem", { name: "Delete from bookmarks" })
-        ).toHaveAttribute("aria-disabled", "true");
-        await expect(menu.getByRole("menuitem", { name: "Share" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Download" })).toHaveFocus();
         await userEvent.keyboard("{Escape}");
         await waitFor(() => expect(trigger).toHaveFocus());
         await expect(args.onSharePrefix).not.toHaveBeenCalled();
         await userEvent.keyboard("{Enter}");
         menu = within(await body.findByRole("menu", { name: "More actions" }));
-        await expect(menu.getByRole("menuitem", { name: "Share" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Download" })).toHaveFocus();
+        await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+        await expect(menu.getByRole("menuitem", { name: "Request files" })).toHaveFocus();
         await userEvent.keyboard("{Enter}");
-        await expect(args.onSharePrefix).toHaveBeenCalledTimes(1);
-        await expect(args.onSharePrefix).toHaveBeenCalledWith({
-            s3Uri: parsePrefixOrThrow("s3://analytics-data/exports/"),
-            anonymousProfileName: "anonymous"
+        await expect(args.onRequestFiles).toHaveBeenCalledTimes(1);
+        await expect(args.onRequestFiles).toHaveBeenCalledWith({
+            s3Uri: parsePrefixOrThrow("s3://analytics-data/exports/")
         });
         await expect(checkbox).toBeChecked();
     }
@@ -600,11 +610,15 @@ export const BusyRowOverflow: Story = {
         });
         await userEvent.click(checkbox);
         const row = within(checkbox.closest("tr")!);
-        await expect(row.getByRole("button", { name: "Download" })).toBeDisabled();
+        await expect(row.getByRole("button", { name: "Share" })).toBeDisabled();
+        await expect(row.getByRole("button", { name: "Copy S3 URI" })).toBeEnabled();
         await userEvent.click(row.getByRole("button", { name: "More actions" }));
         const menu = within(await body.findByRole("menu", { name: "More actions" }));
-        for (const item of menu.getAllByRole("menuitem")) {
-            await expect(item).toHaveAttribute("aria-disabled", "true");
+        for (const name of ["Download", "Add to bookmarks"]) {
+            await expect(menu.getByRole("menuitem", { name })).toHaveAttribute(
+                "aria-disabled",
+                "true"
+            );
         }
         await expect(args.onShareObject).not.toHaveBeenCalled();
         await expect(args.onBookmark).not.toHaveBeenCalled();
@@ -811,6 +825,7 @@ export const FileOperations: Story = {
     args: { ...RowActionOverflow.args, onDuplicate: fn(), onMove: fn(), onRename: fn() },
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
+        const body = within(canvasElement.ownerDocument.body);
         const checkbox = await canvas.findByRole("checkbox", { name: "Select exports" });
         await userEvent.click(checkbox);
         const row = within(checkbox.closest("tr")!);
@@ -818,14 +833,30 @@ export const FileOperations: Story = {
         await expect(
             row
                 .getAllByRole("button")
-                .slice(0, 3)
+                .filter(button => button.hasAttribute("aria-label"))
                 .map(button => button.getAttribute("aria-label"))
-        ).toEqual(["Move to…", "Rename", "Duplicate"]);
-        await userEvent.click(row.getByRole("button", { name: "Duplicate" }));
+        ).toEqual(["Copy S3 URI", "Add to bookmarks", "Share", "More actions"]);
+        await userEvent.click(row.getByRole("button", { name: "More actions" }));
+        let menu = within(await body.findByRole("menu", { name: "More actions" }));
+        await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
+            [
+                "Move to…",
+                "Rename",
+                "Duplicate",
+                "Download",
+                "Delete",
+                "Request files",
+                "Make private"
+            ]
+        );
+        await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate" }));
         await expect(args.onDuplicate).toHaveBeenCalledWith({
             s3Uris: [parsePrefixOrThrow("s3://analytics-data/exports/")]
         });
-        await userEvent.click(row.getByRole("button", { name: "Rename" }));
+        await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
+        await userEvent.click(row.getByRole("button", { name: "More actions" }));
+        menu = within(await body.findByRole("menu", { name: "More actions" }));
+        await userEvent.click(menu.getByRole("menuitem", { name: "Rename" }));
         await expect(args.onRename).toHaveBeenCalledWith({
             s3Uri: parsePrefixOrThrow("s3://analytics-data/exports/")
         });
