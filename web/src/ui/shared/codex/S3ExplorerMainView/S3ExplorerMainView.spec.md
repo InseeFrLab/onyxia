@@ -287,10 +287,13 @@ Typical row actions include:
 
 - Inline actions are Copy S3 URI, Bookmark for directories, and Share when
   available, in that order. Keep defined but disabled actions in their positions.
-- A `MoreVert` icon button labelled `More actions` opens the remaining actions:
-  Move to, Rename, Duplicate, Download, Delete, Bookmark for objects, Request files,
-  and Access policy. Omit undefined actions without promoting any menu action
-  into the inline buttons.
+- A `MoreVert` icon button labelled `More actions` opens three groups separated
+  by the same divider lines as the S3 URI bar menu:
+    - Access policy, Bookmark for objects, Download, and Request files.
+    - Move to, Rename, and Duplicate, in that order.
+    - Delete.
+- Omit undefined actions and empty groups, with dividers only between nonempty
+  groups. Do not promote any menu action into the inline buttons.
 - The popup preserves the actions' labels, icons, bookmark state, and callbacks.
   No additional S3 operations are introduced.
 - Use the same rounded, themed popup appearance as the directory and selection

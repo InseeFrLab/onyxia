@@ -21,6 +21,7 @@ import Checkbox from "@mui/material/Checkbox";
 import MuiTooltip from "@mui/material/Tooltip";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
+import Divider from "@mui/material/Divider";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import { alpha } from "@mui/material/styles";
@@ -1909,6 +1910,12 @@ const useStyles = tss
                 backgroundColor: theme.colors.useCases.surfaces.surface2
             }
         },
+        rowMenuDivider: {
+            "&.MuiDivider-root": {
+                margin: 0,
+                borderColor: theme.colors.useCases.surfaces.surface2
+            }
+        },
         rowMenuIcon: {
             width: 16,
             height: 16,
@@ -2633,82 +2640,92 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
                   onClick: isShareAvailable ? onShare : undefined
               }
     ];
-    const overflowActionCandidates: (ItemRowAction | undefined)[] = [
-        onMove === undefined
-            ? undefined
-            : {
-                  key: "move-object",
-                  label: t("move to"),
-                  icon: getIconUrlByName("DriveFileMove"),
-                  onClick: isItemActionAvailable
-                      ? () => onMove({ s3Uris: [item.s3Uri] })
-                      : undefined
-              },
-        onRename === undefined
-            ? undefined
-            : {
-                  key: "rename-object",
-                  label: t("rename"),
-                  icon: getIconUrlByName("DriveFileRenameOutline"),
-                  onClick: isItemActionAvailable
-                      ? () => onRename({ s3Uri: item.s3Uri })
-                      : undefined
-              },
-        onDuplicate === undefined
-            ? undefined
-            : {
-                  key: "duplicate-object",
-                  label: t("duplicate"),
-                  icon: getIconUrlByName("ControlPointDuplicate"),
-                  onClick: isItemActionAvailable
-                      ? () => onDuplicate({ s3Uris: [item.s3Uri] })
-                      : undefined
-              },
-        onDownload === undefined
-            ? undefined
-            : {
-                  key: "download",
-                  label: t("download"),
-                  icon: getIconUrlByName("FileDownload"),
-                  onClick: isDownloadAvailable ? onDownload : undefined
-              },
-        {
-            key: "delete",
-            label: t("delete"),
-            icon: getIconUrlByName("Delete"),
-            onClick: item.isDeleting ? undefined : onDelete
-        },
-        item.type === "object" ? bookmarkAction : undefined,
-        onRequestFiles === undefined
-            ? undefined
-            : {
-                  key: "request-files",
-                  label: t("request files"),
-                  icon: getIconUrlByName("DriveFolderUpload"),
-                  onClick: isRequestFilesAvailable ? onRequestFiles : undefined
-              },
-        prefixPolicyAction === undefined || onChangePrefixPolicy === undefined
-            ? undefined
-            : {
-                  key: "access-policy",
-                  label: getPrefixPolicyActionLabel(prefixPolicyAction, t),
-                  icon: getIconUrlByName(
-                      getPrefixPolicyActionIconName(prefixPolicyAction)
-                  ),
-                  onClick: isPrefixPolicyActionAvailable
-                      ? onChangePrefixPolicy
-                      : undefined
-              }
+    const overflowActionCandidates: (ItemRowAction | undefined)[][] = [
+        [
+            prefixPolicyAction === undefined || onChangePrefixPolicy === undefined
+                ? undefined
+                : {
+                      key: "access-policy",
+                      label: getPrefixPolicyActionLabel(prefixPolicyAction, t),
+                      icon: getIconUrlByName(
+                          getPrefixPolicyActionIconName(prefixPolicyAction)
+                      ),
+                      onClick: isPrefixPolicyActionAvailable
+                          ? onChangePrefixPolicy
+                          : undefined
+                  },
+            item.type === "object" ? bookmarkAction : undefined,
+            onDownload === undefined
+                ? undefined
+                : {
+                      key: "download",
+                      label: t("download"),
+                      icon: getIconUrlByName("FileDownload"),
+                      onClick: isDownloadAvailable ? onDownload : undefined
+                  },
+            onRequestFiles === undefined
+                ? undefined
+                : {
+                      key: "request-files",
+                      label: t("request files"),
+                      icon: getIconUrlByName("DriveFolderUpload"),
+                      onClick: isRequestFilesAvailable ? onRequestFiles : undefined
+                  }
+        ],
+        [
+            onMove === undefined
+                ? undefined
+                : {
+                      key: "move-object",
+                      label: t("move to"),
+                      icon: getIconUrlByName("DriveFileMove"),
+                      onClick: isItemActionAvailable
+                          ? () => onMove({ s3Uris: [item.s3Uri] })
+                          : undefined
+                  },
+            onRename === undefined
+                ? undefined
+                : {
+                      key: "rename-object",
+                      label: t("rename"),
+                      icon: getIconUrlByName("DriveFileRenameOutline"),
+                      onClick: isItemActionAvailable
+                          ? () => onRename({ s3Uri: item.s3Uri })
+                          : undefined
+                  },
+            onDuplicate === undefined
+                ? undefined
+                : {
+                      key: "duplicate-object",
+                      label: t("duplicate"),
+                      icon: getIconUrlByName("ControlPointDuplicate"),
+                      onClick: isItemActionAvailable
+                          ? () => onDuplicate({ s3Uris: [item.s3Uri] })
+                          : undefined
+                  }
+        ],
+        [
+            {
+                key: "delete",
+                label: t("delete"),
+                icon: getIconUrlByName("Delete"),
+                onClick: item.isDeleting ? undefined : onDelete
+            }
+        ]
     ];
     const visibleActions = inlineActionCandidates.filter(
         (action): action is ItemRowAction => action !== undefined
     );
-    const overflowActions = overflowActionCandidates.filter(
-        (action): action is ItemRowAction => action !== undefined
-    );
-    const overflowActionKeys = overflowActions.map(action => action.key).join("|");
+    const overflowActionGroups = overflowActionCandidates
+        .map(group =>
+            group.filter((action): action is ItemRowAction => action !== undefined)
+        )
+        .filter(group => group.length > 0);
+    const overflowActionKeys = overflowActionGroups
+        .map(group => group.map(action => action.key).join("|"))
+        .join("||");
     const isOverflowOpen =
-        showRowActions && overflowAnchorEl !== null && overflowActions.length > 0;
+        showRowActions && overflowAnchorEl !== null && overflowActionGroups.length > 0;
 
     useEffect(() => {
         setOverflowAnchorEl(null);
@@ -2954,7 +2971,7 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
                                         </Tooltip>
                                     );
                                 })}
-                                {overflowActions.length > 0 && (
+                                {overflowActionGroups.length > 0 && (
                                     <Tooltip title={t("more actions")}>
                                         <span
                                             className={classes.inlineActionWrapper}
@@ -3017,27 +3034,39 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
                                 className: classes.rowMenuList
                             }}
                         >
-                            {overflowActions.map(action => (
-                                <MenuItem
-                                    key={action.key}
-                                    className={classes.rowMenuItem}
-                                    disabled={action.onClick === undefined}
-                                    onClick={event => {
-                                        event.stopPropagation();
-                                        setOverflowAnchorEl(null);
-                                        action.onClick?.();
-                                    }}
-                                >
-                                    <Icon
-                                        className={cx(
-                                            classes.rowMenuIcon,
-                                            action.isActive && classes.rowMenuIconActive
-                                        )}
-                                        icon={action.icon}
-                                    />
-                                    {action.label}
-                                </MenuItem>
-                            ))}
+                            {overflowActionGroups.flatMap((group, groupIndex) => [
+                                ...(groupIndex === 0
+                                    ? []
+                                    : [
+                                          <Divider
+                                              key={`divider-${groupIndex}`}
+                                              component="li"
+                                              className={classes.rowMenuDivider}
+                                          />
+                                      ]),
+                                ...group.map(action => (
+                                    <MenuItem
+                                        key={action.key}
+                                        className={classes.rowMenuItem}
+                                        disabled={action.onClick === undefined}
+                                        onClick={event => {
+                                            event.stopPropagation();
+                                            setOverflowAnchorEl(null);
+                                            action.onClick?.();
+                                        }}
+                                    >
+                                        <Icon
+                                            className={cx(
+                                                classes.rowMenuIcon,
+                                                action.isActive &&
+                                                    classes.rowMenuIconActive
+                                            )}
+                                            icon={action.icon}
+                                        />
+                                        {action.label}
+                                    </MenuItem>
+                                ))
+                            ])}
                         </Menu>
                     </div>
                 </div>

@@ -498,8 +498,9 @@ export const RowActionOverflow: Story = {
         await userEvent.click(row.getByRole("button", { name: "More actions" }));
         const menu = within(await body.findByRole("menu", { name: "More actions" }));
         await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
-            ["Download", "Delete", "Request files", "Make private"]
+            ["Make private", "Download", "Request files", "Delete"]
         );
+        await expect(menu.getAllByRole("separator")).toHaveLength(1);
         await expect(checkbox).toBeChecked();
         await userEvent.click(menu.getByRole("menuitem", { name: "Request files" }));
         await expect(args.onRequestFiles).toHaveBeenCalledTimes(1);
@@ -539,8 +540,9 @@ export const ObjectRowOverflow: Story = {
         await userEvent.click(row.getByRole("button", { name: "More actions" }));
         const menu = within(await body.findByRole("menu", { name: "More actions" }));
         await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
-            ["Download", "Delete", "Add to bookmarks"]
+            ["Add to bookmarks", "Download", "Delete"]
         );
+        await expect(menu.getAllByRole("separator")).toHaveLength(1);
         await userEvent.click(menu.getByRole("menuitem", { name: "Add to bookmarks" }));
         await expect(args.onBookmark).toHaveBeenCalledTimes(1);
         await expect(args.onBookmark).toHaveBeenCalledWith({
@@ -576,13 +578,13 @@ export const RowOverflowKeyboardNavigation: Story = {
         await expect(trigger).toHaveFocus();
         await userEvent.keyboard("{ArrowDown}");
         let menu = within(await body.findByRole("menu", { name: "More actions" }));
-        await expect(menu.getByRole("menuitem", { name: "Download" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Make private" })).toHaveFocus();
         await userEvent.keyboard("{Escape}");
         await waitFor(() => expect(trigger).toHaveFocus());
         await expect(args.onSharePrefix).not.toHaveBeenCalled();
         await userEvent.keyboard("{Enter}");
         menu = within(await body.findByRole("menu", { name: "More actions" }));
-        await expect(menu.getByRole("menuitem", { name: "Download" })).toHaveFocus();
+        await expect(menu.getByRole("menuitem", { name: "Make private" })).toHaveFocus();
         await userEvent.keyboard("{ArrowDown}{ArrowDown}");
         await expect(menu.getByRole("menuitem", { name: "Request files" })).toHaveFocus();
         await userEvent.keyboard("{Enter}");
@@ -840,15 +842,21 @@ export const FileOperations: Story = {
         let menu = within(await body.findByRole("menu", { name: "More actions" }));
         await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
             [
+                "Make private",
+                "Download",
+                "Request files",
                 "Move to…",
                 "Rename",
                 "Duplicate",
-                "Download",
-                "Delete",
-                "Request files",
-                "Make private"
+                "Delete"
             ]
         );
+        await expect(menu.getAllByRole("separator")).toHaveLength(2);
+        for (const name of ["Move to…", "Delete"]) {
+            await expect(
+                menu.getByRole("menuitem", { name }).previousElementSibling
+            ).toHaveAttribute("role", "separator");
+        }
         await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate" }));
         await expect(args.onDuplicate).toHaveBeenCalledWith({
             s3Uris: [parsePrefixOrThrow("s3://analytics-data/exports/")]
