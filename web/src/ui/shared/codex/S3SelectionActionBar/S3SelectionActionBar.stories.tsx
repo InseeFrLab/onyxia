@@ -209,7 +209,7 @@ export const FileOperations: Story = {
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
         await expect(canvas.getAllByRole("button")).toHaveLength(7);
-        await userEvent.click(canvas.getByRole("button", { name: "Duplicate…" }));
+        await userEvent.click(canvas.getByRole("button", { name: "Duplicate" }));
         await expect(args.duplicate?.callback).toHaveBeenCalledTimes(1);
         await userEvent.click(canvas.getByRole("button", { name: "Move to…" }));
         await expect(args.move?.callback).toHaveBeenCalledTimes(1);
@@ -231,7 +231,7 @@ export const DuplicateMultipleSelection: Story = {
         await expect(
             canvas.queryByRole("button", { name: "Rename" })
         ).not.toBeInTheDocument();
-        await userEvent.click(canvas.getByRole("button", { name: "Duplicate…" }));
+        await userEvent.click(canvas.getByRole("button", { name: "Duplicate" }));
         await expect(args.duplicate?.callback).toHaveBeenCalledTimes(1);
     }
 };
