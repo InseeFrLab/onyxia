@@ -421,7 +421,7 @@ export const translations: Translations<"en"> = {
         "make private": "Make private"
     },
     S3ExplorerMainView: {
-        duplicate: "Duplicate…",
+        duplicate: "Duplicate",
         "move to": "Move to…",
         rename: "Rename",
         "more actions": "More actions",
@@ -614,7 +614,7 @@ export const translations: Translations<"en"> = {
         "new s3 profile": "New S3 Profile"
     },
     S3SelectionActionBar: {
-        duplicate: "Duplicate…",
+        duplicate: "Duplicate",
         "move to": "Move to…",
         rename: "Rename",
         "more actions": "More actions",
@@ -1517,7 +1517,7 @@ Feel free to explore and take charge of your Kubernetes deployments!
         ok: "Ok"
     },
     S3UriBar: {
-        duplicate: "Duplicate…",
+        duplicate: "Duplicate",
         "move to": "Move to…",
         rename: "Rename",
         explore: "Explore..",

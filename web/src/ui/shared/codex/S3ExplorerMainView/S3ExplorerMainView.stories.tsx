@@ -820,8 +820,8 @@ export const FileOperations: Story = {
                 .getAllByRole("button")
                 .slice(0, 3)
                 .map(button => button.getAttribute("aria-label"))
-        ).toEqual(["Move to…", "Rename", "Duplicate…"]);
-        await userEvent.click(row.getByRole("button", { name: "Duplicate…" }));
+        ).toEqual(["Move to…", "Rename", "Duplicate"]);
+        await userEvent.click(row.getByRole("button", { name: "Duplicate" }));
         await expect(args.onDuplicate).toHaveBeenCalledWith({
             s3Uris: [parsePrefixOrThrow("s3://analytics-data/exports/")]
         });

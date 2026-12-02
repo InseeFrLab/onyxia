@@ -458,7 +458,7 @@ export const translations: Translations<"fr"> = {
         "new s3 profile": "Nouveau profil S3"
     },
     S3SelectionActionBar: {
-        duplicate: "Dupliquer…",
+        duplicate: "Dupliquer",
         "move to": "Déplacer vers…",
         rename: "Renommer",
         "more actions": "Plus d’actions",
@@ -570,7 +570,7 @@ export const translations: Translations<"fr"> = {
         "make private": "Rendre privé"
     },
     S3ExplorerMainView: {
-        duplicate: "Dupliquer…",
+        duplicate: "Dupliquer",
         "move to": "Déplacer vers…",
         rename: "Renommer",
         "more actions": "Plus d’actions",
@@ -1543,7 +1543,7 @@ N'hésitez pas à explorer et à prendre en main vos déploiements Kubernetes !
             "Impossible d'analyser les jeux de données du catalogue."
     },
     S3UriBar: {
-        duplicate: "Dupliquer…",
+        duplicate: "Dupliquer",
         "move to": "Déplacer vers…",
         rename: "Renommer",
         explore: "Explorer..",

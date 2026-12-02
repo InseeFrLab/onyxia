@@ -1043,8 +1043,8 @@ export const FileOperations: Story = {
                 .getAllByRole("menuitem")
                 .slice(0, 3)
                 .map(item => item.textContent?.trim())
-        ).toEqual(["Move to…", "Rename", "Duplicate…"]);
-        await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate…" }));
+        ).toEqual(["Move to…", "Rename", "Duplicate"]);
+        await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate" }));
         await expect(args.onDuplicate).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
     }
 };
@@ -1070,7 +1070,7 @@ export const BucketRootWithoutFileOperations: Story = {
             menu.queryByRole("menuitem", { name: "Move to…" })
         ).not.toBeInTheDocument();
         await expect(
-            menu.queryByRole("menuitem", { name: "Duplicate…" })
+            menu.queryByRole("menuitem", { name: "Duplicate" })
         ).not.toBeInTheDocument();
     }
 };
