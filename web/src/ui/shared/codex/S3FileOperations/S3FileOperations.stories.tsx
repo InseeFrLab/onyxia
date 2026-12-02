@@ -18,7 +18,15 @@ const meta = {
     tags: ["s3-file-operations"],
     title: "Shared/S3FileOperations/Progress",
     component: S3FileOperations,
-    args: { operations: [operation], onCancel: fn(), onDismissCompleted: fn() }
+    args: {
+        operations: [operation],
+        onCancel: fn(),
+        onDismissCompleted: fn(),
+        getDestinationLink: ({ destination, profileName }) => ({
+            href: `/s3/${destination.slice("s3://".length)}${profileName === undefined ? "" : `?profile=${encodeURIComponent(profileName)}`}`,
+            onClick: event => event.preventDefault()
+        })
+    }
 } satisfies Meta<typeof S3FileOperations>;
 export default meta;
 type Story = StoryObj<typeof meta>;

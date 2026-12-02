@@ -8,6 +8,8 @@ A core-independent progress panel for current and finished rename, duplicate, mo
 
 Receives operation rows with names, destination strings, phases, optional totals/percentages, byte counts, and errors. Callbacks cancel an operation or dismiss finished operations. No core state or hooks are imported. `className` controls positioning.
 
+`getDestinationLink` supplies a routing-library link for each destination and profile. The destination URI is rendered with `MuiLink`, while the profile label remains plain text. The page constructs the link with `routes.s3Explorer`.
+
 ## Behavior
 
 - Render nothing when there are no operations.
