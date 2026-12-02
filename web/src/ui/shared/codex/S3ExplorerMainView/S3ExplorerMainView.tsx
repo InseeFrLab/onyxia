@@ -149,7 +149,6 @@ export namespace S3ExplorerMainViewProps {
 }
 
 const S3_EXPLORER_ROW_ESTIMATED_HEIGHT = 58;
-const S3_EXPLORER_MAX_INLINE_ROW_ACTIONS = 3;
 const S3_EXPLORER_ITEM_ICON_SIZE_FACTOR = 4 / 3;
 
 export function S3ExplorerMainView(props: S3ExplorerMainViewProps) {
@@ -2604,7 +2603,37 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
         return () => window.clearTimeout(timeoutId);
     }, [isS3UriCopied]);
 
-    const actionCandidates: (ItemRowAction | undefined)[] = [
+    const bookmarkAction: ItemRowAction = {
+        key: "bookmark",
+        label: isBookmarked ? t("delete from bookmarks") : t("add to bookmarks"),
+        icon: isBookmarked ? StarIcon : StarBorderIcon,
+        isActive: isBookmarked,
+        onClick: isItemActionAvailable ? onBookmark : undefined
+    };
+    const inlineActionCandidates: (ItemRowAction | undefined)[] = [
+        {
+            key: "copy",
+            label: t("copy s3 uri"),
+            icon: getIconUrlByName("ContentCopy"),
+            onClick: !isCopyAvailable
+                ? undefined
+                : async () => {
+                      await copyToClipboard(s3UriStr);
+                      setIsS3UriCopied(true);
+                      onDisplayCopyFeedback({ s3Uri: item.s3Uri });
+                  }
+        },
+        item.type === "prefix segment" ? bookmarkAction : undefined,
+        onShare === undefined
+            ? undefined
+            : {
+                  key: "share",
+                  label: t("share"),
+                  icon: getIconUrlByName("Share"),
+                  onClick: isShareAvailable ? onShare : undefined
+              }
+    ];
+    const overflowActionCandidates: (ItemRowAction | undefined)[] = [
         onMove === undefined
             ? undefined
             : {
@@ -2649,33 +2678,7 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
             icon: getIconUrlByName("Delete"),
             onClick: item.isDeleting ? undefined : onDelete
         },
-        {
-            key: "copy",
-            label: t("copy s3 uri"),
-            icon: getIconUrlByName("ContentCopy"),
-            onClick: !isCopyAvailable
-                ? undefined
-                : async () => {
-                      await copyToClipboard(s3UriStr);
-                      setIsS3UriCopied(true);
-                      onDisplayCopyFeedback({ s3Uri: item.s3Uri });
-                  }
-        },
-        {
-            key: "bookmark",
-            label: isBookmarked ? t("delete from bookmarks") : t("add to bookmarks"),
-            icon: isBookmarked ? StarIcon : StarBorderIcon,
-            isActive: isBookmarked,
-            onClick: isItemActionAvailable ? onBookmark : undefined
-        },
-        onShare === undefined
-            ? undefined
-            : {
-                  key: "share",
-                  label: t("share"),
-                  icon: getIconUrlByName("Share"),
-                  onClick: isShareAvailable ? onShare : undefined
-              },
+        item.type === "object" ? bookmarkAction : undefined,
         onRequestFiles === undefined
             ? undefined
             : {
@@ -2697,11 +2700,12 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
                       : undefined
               }
     ];
-    const actions = actionCandidates.filter(
+    const visibleActions = inlineActionCandidates.filter(
         (action): action is ItemRowAction => action !== undefined
     );
-    const visibleActions = actions.slice(0, S3_EXPLORER_MAX_INLINE_ROW_ACTIONS);
-    const overflowActions = actions.slice(S3_EXPLORER_MAX_INLINE_ROW_ACTIONS);
+    const overflowActions = overflowActionCandidates.filter(
+        (action): action is ItemRowAction => action !== undefined
+    );
     const overflowActionKeys = overflowActions.map(action => action.key).join("|");
     const isOverflowOpen =
         showRowActions && overflowAnchorEl !== null && overflowActions.length > 0;

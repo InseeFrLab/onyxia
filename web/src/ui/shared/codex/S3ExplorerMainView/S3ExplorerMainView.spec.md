@@ -285,13 +285,14 @@ Typical row actions include:
 
 ### Row action overflow
 
-- Show at most three contextual action buttons inline, followed by a `MoreVert`
-  icon button labelled `More actions` when there are additional actions.
-- Preserve the existing order: Download, Delete, Copy S3 URI, Bookmark, Share,
-  Request files, Access policy. Omit undefined actions before splitting the list;
-  defined but disabled actions retain their position and disabled state.
-- The popup lists only the remaining actions, in order, with the same labels,
-  icons, bookmark state, and callbacks. No additional S3 operations are introduced.
+- Inline actions are Copy S3 URI, Bookmark for directories, and Share when
+  available, in that order. Keep defined but disabled actions in their positions.
+- A `MoreVert` icon button labelled `More actions` opens the remaining actions:
+  Move to, Rename, Duplicate, Download, Delete, Bookmark for objects, Request files,
+  and Access policy. Omit undefined actions without promoting any menu action
+  into the inline buttons.
+- The popup preserves the actions' labels, icons, bookmark state, and callbacks.
+  No additional S3 operations are introduced.
 - Use the same rounded, themed popup appearance as the directory and selection
   action menus. Render it in a portal so the table cell and virtualized scroller
   cannot clip it.
@@ -581,4 +582,4 @@ Rules:
 
 ## File operations
 
-Optional callbacks expose Move to, Rename, and Duplicate in that order through the existing action menu. Duplicate uses the ControlPointDuplicate icon and immediately duplicates beside the source using an automatically generated name; it does not open a destination dialog. Copy S3 URI remains a separate clipboard action. Multi-selection supports duplicate/move; rename is offered only for one item. Existing action overflow limits remain unchanged. Bucket roots cannot be renamed, moved, or duplicated as a selected directory.
+Optional callbacks expose Move to, Rename, and Duplicate in that order through the existing action menu. Duplicate uses the ControlPointDuplicate icon and immediately duplicates beside the source using an automatically generated name; it does not open a destination dialog. Copy S3 URI remains a separate clipboard action. Multi-selection supports duplicate/move; rename is offered only for one item. Row actions follow the inline and dropdown placement described above. Bucket roots cannot be renamed, moved, or duplicated as a selected directory.
