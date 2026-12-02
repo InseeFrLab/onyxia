@@ -8,6 +8,8 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"en"> = {
     S3FileOperationDestinationDialog: {
+        "copy title": ({ count }) => `Copy ${count} item${count === 1 ? "" : "s"} to…`,
+        "copy items": ({ count }) => `Copy item${count === 1 ? "" : "s"}`,
         "move title": ({ count }) => `Move ${count} item${count === 1 ? "" : "s"} to…`,
         bookmarks: "Bookmarks",
         "storage locations": "Storage locations",
@@ -29,7 +31,7 @@ export const translations: Translations<"en"> = {
         create: "Create",
         "create folder": "Create new prefix",
         cancel: "Cancel",
-        "move items": "Move items"
+        "move items": ({ count }) => `Move item${count === 1 ? "" : "s"}`
     },
     S3RenameDialog: {
         "rename folder": "Rename directory",
@@ -60,6 +62,7 @@ export const translations: Translations<"en"> = {
         overwrite: "Overwrite"
     },
     S3FileOperations: {
+        copy: "Copy",
         "file operations": "File operations",
         expand: "Expand operations",
         collapse: "Collapse operations",

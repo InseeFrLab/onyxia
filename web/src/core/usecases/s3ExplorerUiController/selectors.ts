@@ -515,6 +515,7 @@ const fileOperations = createSelector(
                 }
                 if (
                     operation.request.type !== "duplicate" &&
+                    operation.request.type !== "copy" &&
                     objects.some(
                         object =>
                             !object.isCompleted &&

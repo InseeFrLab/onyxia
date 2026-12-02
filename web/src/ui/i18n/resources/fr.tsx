@@ -8,6 +8,10 @@ import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"fr"> = {
     S3FileOperationDestinationDialog: {
+        "copy title": ({ count }) =>
+            `Copier ${count} élément${count === 1 ? "" : "s"} vers…`,
+        "copy items": ({ count }) =>
+            count === 1 ? "Copier l'élément" : "Copier les éléments",
         "move title": ({ count }) =>
             `Déplacer ${count} élément${count === 1 ? "" : "s"} vers…`,
         bookmarks: "Favoris",
@@ -31,7 +35,8 @@ export const translations: Translations<"fr"> = {
         create: "Créer",
         "create folder": "Créer un préfixe",
         cancel: "Annuler",
-        "move items": "Déplacer les éléments"
+        "move items": ({ count }) =>
+            count === 1 ? "Déplacer l'élément" : "Déplacer les éléments"
     },
     S3RenameDialog: {
         "rename folder": "Renommer le répertoire",
@@ -62,6 +67,7 @@ export const translations: Translations<"fr"> = {
         overwrite: "Écraser"
     },
     S3FileOperations: {
+        copy: "Copie",
         "file operations": "Opérations sur les fichiers",
         expand: "Développer les opérations",
         collapse: "Réduire les opérations",

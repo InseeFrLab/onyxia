@@ -14,7 +14,7 @@ export type S3FileOperationsProps = {
     operations: {
         id: string;
         profileName?: string;
-        operation: "duplicate" | "move" | "rename";
+        operation: "duplicate" | "move" | "rename" | "copy";
         name: string;
         isDirectory?: boolean;
         destination: string;
@@ -247,6 +247,7 @@ const { i18n } = declareComponentKeys<
     | "close"
     | "duplicate"
     | "move"
+    | "copy"
     | "rename"
     | "listing"
     | "copying"

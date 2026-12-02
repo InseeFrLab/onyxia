@@ -2,7 +2,7 @@
 
 ## Intent
 
-A core-independent progress panel for current and finished rename, duplicate, and move requests, using the Figma compact tracking panel as a reference.
+A core-independent progress panel for current and finished rename, duplicate, move, and cross-bucket copy operations, using the Figma compact tracking panel as a reference.
 
 ## Contract
 
@@ -28,9 +28,9 @@ Preparation, duplication, copying, deletion, completion, partial failures, mixed
 ## Move destination picker
 
 - Start on bookmark cards, with no destination selected and no folder listing request.
-- `s3MoveDialogUiController` filters the active profile's bookmarks to directory URIs, including all buckets. Sources may belong to different buckets.
+- `s3MoveDialogUiController` filters the active profile's bookmarks to directory URIs, including all buckets. Selected sources belong to the same bucket.
 - Selecting a bookmark opens its directory. Users can choose that directory, browse its children or parents, or return to bookmarks with the Home button.
-- Keep Move disabled until a valid directory is selected. Retain the checks against moving onto the source or inside a source directory.
+- Keep the confirmation disabled until a valid directory is selected. The dialog compares the destination bucket with the source bucket and passes `doDeleteSource` to `protectedThunks.moveOrCopy`. Use Move within the source bucket and Copy to another bucket, keeping the sources. Use the singular label for one item and the plural for multiple items. Retain the checks against moving onto the source or inside a source directory.
 - Manual path entry accepts any bucket in the active profile. Show an empty state when no directory bookmarks exist.
 - The UI loader initializes the controller. Its `mainView` supplies bookmark groups, breadcrumbs, directories, input values, validation, loading/error state, and button availability.
 - UI callbacks only signal controller thunks. The shared component has no asynchronous props, fetching effects, navigation state, or destination validation logic.

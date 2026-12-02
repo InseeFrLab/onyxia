@@ -131,16 +131,21 @@ export const thunks = {
         (...args) => {
             const [dispatch, getState] = args;
             const state = privateSelectors.state(getState());
+            const mainView = selectors.mainView(getState());
             if (
                 state.stateDescription !== "open" ||
                 state.directory === undefined ||
-                !selectors.mainView(getState())?.canConfirm
+                !mainView?.canConfirm
             )
                 return;
             const { s3Uris, directory: destinationS3Uri } = state;
             dispatch(actions.closed());
             void dispatch(
-                s3ExplorerUiController.thunks.move({ s3Uris, destinationS3Uri })
+                s3ExplorerUiController.protectedThunks.moveOrCopy({
+                    s3Uris,
+                    destinationS3Uri,
+                    doDeleteSource: mainView.doDeleteSource
+                })
             );
         }
 } satisfies Thunks;

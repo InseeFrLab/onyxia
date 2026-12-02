@@ -8,7 +8,7 @@ A core-independent view of the move destination browser, matching the Figma move
 
 The caller supplies the complete view model: bookmark groups, directory rows, breadcrumbs, input values and validity, loading and error states, and action availability. Callbacks are synchronous interaction signals. The component performs no fetching, navigation state management, or destination validation. `className` overrides the root styling.
 
-`MoveDialog` initializes `s3MoveDialogUiController` through its loader, subscribes to `mainView`, and forwards signals to its thunks. The controller owns the behavior below and delegates confirmed moves to `s3ExplorerUiController`.
+`MoveDialog` initializes `s3MoveDialogUiController` through its loader, subscribes to `mainView`, and forwards signals to its thunks. The controller owns the behavior below and delegates confirmed transfers to `s3ExplorerUiController`. Same-bucket selections move; a selection crossing a bucket boundary copies every item without deleting any source. The dialog title, confirmation button, conflict dialogs, and progress panel reflect this mode. Confirmation labels use the singular for one item and plural otherwise.
 
 ## Behavior
 

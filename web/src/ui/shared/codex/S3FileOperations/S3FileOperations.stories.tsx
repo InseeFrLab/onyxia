@@ -23,6 +23,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Copying: Story = {};
+export const CrossBucketCopy: Story = {
+    args: { operations: [{ ...operation, operation: "copy" }] },
+    play: async ({ canvasElement }) => {
+        await expect(within(canvasElement).getByText("Copy nyr_data.csv")).toBeVisible();
+    }
+};
 export const Duplicating: Story = {
     args: {
         operations: [

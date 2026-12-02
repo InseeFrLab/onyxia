@@ -150,7 +150,7 @@ describe("S3 file operation feedback", () => {
         expect(selectors.mainView(root("default")).fileOperations).toEqual([]);
     });
 
-    it.each(["rename", "duplicate", "move"] as const)(
+    it.each(["rename", "duplicate", "move", "copy"] as const)(
         "tracks the %s request and start time",
         type => {
             const before = Date.now();
@@ -223,7 +223,7 @@ describe("S3 file operation feedback", () => {
         expect(view().copiedSize).toBe(50);
     });
 
-    it.each(["rename", "duplicate", "move"] as const)(
+    it.each(["rename", "duplicate", "move", "copy"] as const)(
         "weights %s progress by bytes instead of averaging files",
         type => {
             start(type);
@@ -243,23 +243,26 @@ describe("S3 file operation feedback", () => {
         }
     );
 
-    it("keeps a duplicate in the copying phase until object completion is recorded", () => {
-        start("duplicate");
-        list([smallObject]);
-        finishListing();
-        progress(smallObject, 100);
+    it.each(["duplicate", "copy"] as const)(
+        "keeps %s in the copying phase until object completion is recorded",
+        type => {
+            start(type);
+            list([smallObject]);
+            finishListing();
+            progress(smallObject, 100);
 
-        expect(view()).toMatchObject({
-            phase: "copying",
-            completionPercent: 99,
-            completedObjectCount: 0
-        });
+            expect(view()).toMatchObject({
+                phase: "copying",
+                completionPercent: 99,
+                completedObjectCount: 0
+            });
 
-        completeObject(smallObject);
-        dispatch(actions.fileOperationCompleted({ operationId: "operation" }));
+            completeObject(smallObject);
+            dispatch(actions.fileOperationCompleted({ operationId: "operation" }));
 
-        expect(view()).toMatchObject({ phase: "completed", completionPercent: 100 });
-    });
+            expect(view()).toMatchObject({ phase: "completed", completionPercent: 100 });
+        }
+    );
 
     it.each(["rename", "move"] as const)(
         "does not finish %s until source deletions complete",

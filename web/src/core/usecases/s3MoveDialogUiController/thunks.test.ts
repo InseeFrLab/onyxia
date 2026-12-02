@@ -9,7 +9,7 @@ import * as s3MoveDialogUiController from "./index";
 import { selectors } from "./selectors";
 import { thunks } from "./thunks";
 
-const mocks = vi.hoisted(() => ({ getS3Client: vi.fn(), move: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getS3Client: vi.fn(), moveOrCopy: vi.fn() }));
 let profile:
     | {
           profileName: string;
@@ -30,7 +30,7 @@ vi.mock("core/usecases/s3ProfilesManagement", () => ({
     }
 }));
 vi.mock("core/usecases/s3ExplorerUiController", () => ({
-    thunks: { move: (params: unknown) => () => mocks.move(params) }
+    protectedThunks: { moveOrCopy: (params: unknown) => () => mocks.moveOrCopy(params) }
 }));
 
 const uri = (value: string) => parseS3Uri({ value, delimiter: "/" });
@@ -162,11 +162,11 @@ describe("S3 move dialog", () => {
         ]);
         expect(s.listObjects).not.toHaveBeenCalled();
         s.dispatch(thunks.confirm());
-        expect(mocks.move).not.toHaveBeenCalled();
+        expect(mocks.moveOrCopy).not.toHaveBeenCalled();
     });
 
-    it("shows all directory bookmarks and allows moving sources from different buckets", async () => {
-        const sources = [uri("s3://bucket/file"), uri("s3://other/another-file")];
+    it("shows all directory bookmarks for a selection from one bucket", async () => {
+        const sources = [uri("s3://bucket/file"), uri("s3://bucket/another-file")];
         const s = setup(sources);
         expect(
             s.view().bookmarkGroups.flatMap(group => group.items.map(item => item.uri))
@@ -174,9 +174,10 @@ describe("S3 move dialog", () => {
         await s.navigate("s3://other/archive/");
         expect(s.view().canConfirm).toBe(true);
         s.dispatch(thunks.confirm());
-        expect(mocks.move).toHaveBeenCalledWith({
+        expect(mocks.moveOrCopy).toHaveBeenCalledWith({
             s3Uris: sources,
-            destinationS3Uri: directory("s3://other/archive/")
+            destinationS3Uri: directory("s3://other/archive/"),
+            doDeleteSource: false
         });
     });
 
@@ -227,7 +228,7 @@ describe("S3 move dialog", () => {
             expect(s.view().listingError).toContain("access denied");
             expect(s.view().canConfirm).toBe(false);
             s.dispatch(thunks.confirm());
-            expect(mocks.move).not.toHaveBeenCalled();
+            expect(mocks.moveOrCopy).not.toHaveBeenCalled();
             s.dispatch(thunks.retryListing());
             expect(s.view()).toMatchObject({ isLoading: true, listingError: undefined });
             await vi.waitFor(() => expect(s.view().canConfirm).toBe(true));
@@ -326,23 +327,25 @@ describe("S3 move dialog", () => {
         profile = { ...profile, profileName: "other" };
         s.changeProfile(profile);
         s.dispatch(thunks.confirm());
-        expect(mocks.move).not.toHaveBeenCalled();
+        expect(mocks.moveOrCopy).not.toHaveBeenCalled();
         expect(s.mainView()).toBeUndefined();
         await vi.waitFor(() => expect(s.closed).toHaveBeenCalledTimes(1));
     });
 
     it.each(["s3://bucket/archive/", "s3://other/archive/"])(
-        "confirms target %s once through the existing move thunk and closes",
+        "confirms target %s once with the correct source-deletion flag and closes",
         async target => {
             const sources = [uri("s3://bucket/incoming/file.csv")];
             const s = setup(sources);
             await s.navigate(target);
+            expect(s.view().doDeleteSource).toBe(target.startsWith("s3://bucket/"));
             s.dispatch(thunks.confirm());
             s.dispatch(thunks.confirm());
-            expect(mocks.move).toHaveBeenCalledTimes(1);
-            expect(mocks.move).toHaveBeenCalledWith({
+            expect(mocks.moveOrCopy).toHaveBeenCalledTimes(1);
+            expect(mocks.moveOrCopy).toHaveBeenCalledWith({
                 s3Uris: sources,
-                destinationS3Uri: directory(target)
+                destinationS3Uri: directory(target),
+                doDeleteSource: target.startsWith("s3://bucket/")
             });
             await vi.waitFor(() => expect(s.closed).toHaveBeenCalledTimes(1));
             expect(s.mainView()).toBeUndefined();
@@ -359,7 +362,7 @@ describe("S3 move dialog", () => {
                 canConfirm: false
             });
             s.dispatch(thunks.confirm());
-            expect(mocks.move).not.toHaveBeenCalled();
+            expect(mocks.moveOrCopy).not.toHaveBeenCalled();
         }
     );
 
@@ -449,7 +452,7 @@ describe("S3 move dialog", () => {
         expect(s.view().newFolderName).toMatchObject({ isValid: false, hasError: true });
         s.dispatch(thunks.cancelDirectoryCreation());
         expect(s.view().newFolderName).toBeUndefined();
-        expect(mocks.move).not.toHaveBeenCalled();
+        expect(mocks.moveOrCopy).not.toHaveBeenCalled();
         s.dispatch(thunks.load({ s3Uris: [uri("s3://bucket/incoming/file.csv")] }));
         await s.navigate("s3://bucket/archive/");
         expect(s.view().directories.map(folder => folder.name)).toEqual(["existing"]);
