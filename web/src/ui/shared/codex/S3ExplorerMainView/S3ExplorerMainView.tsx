@@ -2630,7 +2630,7 @@ const ItemRow = memo(function ItemRow(props: ItemRowProps) {
             : {
                   key: "duplicate-object",
                   label: t("duplicate"),
-                  icon: getIconUrlByName("ContentCopy"),
+                  icon: getIconUrlByName("ControlPointDuplicate"),
                   onClick: isItemActionAvailable
                       ? () => onDuplicate({ s3Uris: [item.s3Uri] })
                       : undefined

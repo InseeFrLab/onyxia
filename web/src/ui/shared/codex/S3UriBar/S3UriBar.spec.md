@@ -255,4 +255,4 @@ export type S3UriBarProps = {
 
 ## File operations
 
-Optional callbacks expose Move to, Rename, and Duplicate in that order through the existing action menu. Duplicate keeps the ContentCopy icon and immediately duplicates beside the source using an automatically generated name; it does not open a destination dialog. Copy S3 URI remains a separate clipboard action. Multi-selection supports duplicate/move; rename is offered only for one item. Existing action overflow limits remain unchanged. Bucket roots cannot be renamed, moved, or duplicated as a selected directory.
+Optional callbacks expose Move to, Rename, and Duplicate in that order through the existing action menu. Duplicate uses the ControlPointDuplicate icon and immediately duplicates beside the source using an automatically generated name; it does not open a destination dialog. Copy S3 URI remains a separate clipboard action. Multi-selection supports duplicate/move; rename is offered only for one item. Existing action overflow limits remain unchanged. Bucket roots cannot be renamed, moved, or duplicated as a selected directory.
