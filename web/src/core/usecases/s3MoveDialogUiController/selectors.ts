@@ -29,7 +29,7 @@ export type MainView = {
     parentDirectory: string | undefined;
     directories: { name: string; uri: string }[];
     pathInput: { value: string; isValid: boolean } | undefined;
-    newFolderName: { value: string; isValid: boolean } | undefined;
+    newFolderName: { value: string; isValid: boolean; hasError: boolean } | undefined;
     isLoading: boolean;
     listingError: string | undefined;
     isForbiddenDestination: boolean;
@@ -191,7 +191,13 @@ const mainView = createSelector(
             newFolderName:
                 state.newFolderName === undefined
                     ? undefined
-                    : { value: state.newFolderName, isValid: newDirectory !== undefined },
+                    : {
+                          value: state.newFolderName,
+                          isValid: newDirectory !== undefined,
+                          hasError:
+                              state.newFolderName.trim() !== "" &&
+                              newDirectory === undefined
+                      },
             isLoading,
             listingError,
             isForbiddenDestination: isForbidden,

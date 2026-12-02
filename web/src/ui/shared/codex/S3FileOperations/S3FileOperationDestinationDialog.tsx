@@ -37,7 +37,7 @@ export type S3FileOperationDestinationDialogProps = {
     parentDirectory: string | undefined;
     directories: { name: string; uri: string }[];
     pathInput: { value: string; isValid: boolean } | undefined;
-    newFolderName: { value: string; isValid: boolean } | undefined;
+    newFolderName: { value: string; isValid: boolean; hasError: boolean } | undefined;
     isLoading: boolean;
     listingError: string | undefined;
     isForbiddenDestination: boolean;
@@ -304,10 +304,11 @@ export function S3FileOperationDestinationDialog(
                                 value={newFolderName.value}
                                 onChange={onNewFolderNameChange}
                                 autoFocus
+                                helperText={t("invalid folder name")}
                                 error={
-                                    newFolderName.isValid
-                                        ? undefined
-                                        : t("invalid folder name")
+                                    newFolderName.hasError
+                                        ? t("invalid folder name")
+                                        : undefined
                                 }
                                 onEnterKeyDown={onCreateDirectory}
                             />

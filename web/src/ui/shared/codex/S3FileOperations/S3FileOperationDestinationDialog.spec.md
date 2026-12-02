@@ -21,6 +21,7 @@ The caller supplies the complete view model: bookmark groups, directory rows, br
 - Show loading, empty, and error states, with a retry action.
 - Create new prefixes virtually, matching the explorer's existing directory convention. Objects are created only when the operation runs.
 - Folder creation rejects empty names, duplicate directory names, and path separators.
+- Keep the folder-name guidance visible while the form is open. It uses neutral text for empty or valid names and turns red for a path separator or an existing directory. Empty names still disable Create. The guidance occupies the same space in every validation state.
 - Close and Escape cancel without invoking `onConfirm`.
 
 ## Storybook

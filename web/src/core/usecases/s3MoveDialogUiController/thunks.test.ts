@@ -394,17 +394,22 @@ describe("S3 move dialog", () => {
         await s.navigate("s3://bucket/archive/");
         s.dispatch(thunks.startDirectoryCreation());
         expect(s.view()).toMatchObject({
-            newFolderName: { value: "", isValid: false },
+            newFolderName: { value: "", isValid: false, hasError: false },
             canConfirm: false
         });
-        for (const value of ["", "existing", "bad/name"]) {
+        for (const [value, hasError] of [
+            ["", false],
+            ["   ", false],
+            ["existing", true],
+            ["bad/name", true]
+        ] as const) {
             s.dispatch(thunks.changeNewFolderName({ value }));
-            expect(s.view().newFolderName?.isValid).toBe(false);
+            expect(s.view().newFolderName).toEqual({ value, isValid: false, hasError });
             s.dispatch(thunks.createDirectory());
             expect(s.view().directory).toBe("s3://bucket/archive/");
         }
         s.dispatch(thunks.changeNewFolderName({ value: " new-folder " }));
-        expect(s.view().newFolderName?.isValid).toBe(true);
+        expect(s.view().newFolderName).toMatchObject({ isValid: true, hasError: false });
         s.dispatch(thunks.createDirectory());
         await vi.waitFor(() => expect(s.view().isLoading).toBe(false));
         expect(s.view()).toMatchObject({
@@ -418,7 +423,7 @@ describe("S3 move dialog", () => {
         ]);
         s.dispatch(thunks.startDirectoryCreation());
         s.dispatch(thunks.changeNewFolderName({ value: "new-folder" }));
-        expect(s.view().newFolderName?.isValid).toBe(false);
+        expect(s.view().newFolderName).toMatchObject({ isValid: false, hasError: true });
         s.dispatch(thunks.cancelDirectoryCreation());
         expect(s.view().newFolderName).toBeUndefined();
         expect(mocks.move).not.toHaveBeenCalled();
