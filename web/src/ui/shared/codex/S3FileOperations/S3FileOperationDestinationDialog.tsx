@@ -120,10 +120,9 @@ export function S3FileOperationDestinationDialog(
                     <div className={classes.path}>
                         {directory === undefined ? (
                             <>
-                                <Icon
-                                    icon={getIconUrlByName("HomeOutlined")}
-                                    size="small"
-                                />
+                                <span className={classes.homeControl}>
+                                    <Icon icon={getIconUrlByName("HomeOutlined")} />
+                                </span>
                                 <span className={classes.entryPointHint}>
                                     {t("choose storage location")}
                                 </span>
@@ -151,6 +150,7 @@ export function S3FileOperationDestinationDialog(
                         ) : (
                             <>
                                 <IconButton
+                                    className={classes.homeControl}
                                     icon={getIconUrlByName("HomeOutlined")}
                                     aria-label={t("back to bookmarks")}
                                     onClick={() => onNavigate(undefined)}
@@ -374,8 +374,15 @@ const useStyles = tss
             background: theme.colors.useCases.surfaces.surface2,
             minWidth: 0
         },
+        homeControl: {
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+            padding: theme.spacing(2)
+        },
         entryPointHint: {
-            padding: theme.spacing(2),
+            padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
             color: theme.colors.useCases.typography.textSecondary
         },
         bookmarkGroups: {
