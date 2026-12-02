@@ -99,6 +99,7 @@ function S3Explorer() {
             evtDirectoryCreationDialogOpen: new Evt(),
             evtMoveDialogOpen: new Evt(),
             evtRenameDialogOpen: new Evt(),
+            evtDeleteDirectoryDialogOpen: new Evt(),
             evtMakePrefixPublicDialogOpen: new Evt(),
             evtDisplayErrorDialogOpen: new Evt(),
             evtS3ProfileDialogOpen: new Evt(),
@@ -327,6 +328,36 @@ function S3Explorer() {
     const openMoveDialog = ({ s3Uris }: { s3Uris: S3Uri[] }) => {
         if (s3Uris.length === 0) return;
         dialogProps.evtMoveDialogOpen.post({ s3Uris });
+    };
+
+    const openDeleteDirectoryDialog = (s3Uri: S3Uri.TerminatedByDelimiter) => {
+        const profileName = mainView.profileSelect?.selectedProfile.name;
+        if (profileName === undefined || s3Uri.keySegments.length === 0) return;
+
+        dialogProps.evtDeleteDirectoryDialogOpen.post({
+            s3Uri,
+            publicAccessAction: mainView.uriBar.publicAccessAction,
+            resolveDoProceed: ({ doProceed }) => {
+                const mainView = getMainView();
+                if (
+                    !doProceed ||
+                    mainView.profileSelect?.selectedProfile.name !== profileName
+                )
+                    return;
+
+                void s3ExplorerUiController.delete({ s3Uris: [s3Uri] });
+
+                if (
+                    mainView.uriBar.s3Uri !== undefined &&
+                    stringifyS3Uri(mainView.uriBar.s3Uri.s3Uri) === stringifyS3Uri(s3Uri)
+                ) {
+                    s3ExplorerUiController.listPrefix({
+                        s3Uri: { ...s3Uri, keySegments: s3Uri.keySegments.slice(0, -1) },
+                        debounce: false
+                    });
+                }
+            }
+        });
     };
 
     const onRequestFiles = ({ s3Uri }: { s3Uri: S3Uri.TerminatedByDelimiter }) =>
@@ -655,6 +686,8 @@ function S3Explorer() {
                                     }
                                     onMove={s3Uri => openMoveDialog({ s3Uris: [s3Uri] })}
                                     onRename={s3Uri => openRenameDialog({ s3Uri })}
+                                    onDownload={s3Uri => onDownload({ s3Uris: [s3Uri] })}
+                                    onDelete={openDeleteDirectoryDialog}
                                 />
                                 <S3ContextActionButton
                                     icon={getIconUrlByName("UploadFileOutlined")}

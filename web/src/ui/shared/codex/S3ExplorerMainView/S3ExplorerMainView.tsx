@@ -2109,7 +2109,13 @@ type SortState = {
 };
 
 export type DeleteDialogState = {
-    items: S3ExplorerMainViewProps.Item[];
+    items: (
+        | Pick<
+              S3ExplorerMainViewProps.Item.PrefixSegment,
+              "type" | "s3Uri" | "displayName" | "publicAccessAction"
+          >
+        | Pick<S3ExplorerMainViewProps.Item.Object, "type" | "s3Uri" | "displayName">
+    )[];
 };
 
 type PublicAccessAction = NonNullable<
@@ -2395,7 +2401,7 @@ export function DeleteSelectionDialog(props: {
                         <div className={classes.itemList}>
                             {state.items.map(item => (
                                 <S3DialogItemSummary
-                                    key={getItemKey(item)}
+                                    key={stringifyS3Uri(item.s3Uri)}
                                     name={`${item.displayName}${
                                         item.type === "prefix segment" ? "/" : ""
                                     }`}

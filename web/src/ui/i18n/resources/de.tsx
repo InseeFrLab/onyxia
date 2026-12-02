@@ -1541,6 +1541,8 @@ Fühlen Sie sich frei, Ihre Kubernetes-Bereitstellungen zu erkunden und die Kont
             "Die Datensätze des Katalogs konnten nicht analysiert werden."
     },
     S3UriBar: {
+        download: "Herunterladen",
+        delete: "Löschen",
         duplicate: undefined,
         "move to": undefined,
         rename: undefined,

@@ -35,14 +35,12 @@ surface colors, and shadows in both light and dark themes.
 ## Ownership and integration
 
 The component owns no S3 operations, clipboard writes, policy decisions, routing,
-or dialogs. `S3UriBar` supplies only actions already implemented by its parent:
-copy path, bookmark, access policy, create folder, upload, request files, and share.
-Unavailable share/request/policy actions are absent; read-only
-bookmarks and disabled upload/create actions remain disabled.
-
-The Figma-only download, delete, copy/move/paste-prefix actions and an Organize
-submenu are outside this change. Create folder is shown directly because it is
-the only currently implemented organization action for the directory.
+or dialogs. `S3UriBar` supplies these groups in order: copy/bookmark,
+policy/share, create folder/move/rename/duplicate, upload/request files,
+download, and delete. The parent owns ZIP downloads and deletion confirmation.
+Unavailable share/request/policy actions are absent; read-only bookmarks and
+disabled upload/create actions remain disabled. Bucket roots omit move, rename,
+duplicate, and delete.
 
 Only Copy S3 URI, bookmark, and Edit S3 URI remain in the trailing toolbar.
 Access policy, create folder, upload, request files, and share are available in

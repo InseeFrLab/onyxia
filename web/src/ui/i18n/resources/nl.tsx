@@ -1523,6 +1523,8 @@ Voel je vrij om te verkennen en de controle over je Kubernetes-implementaties te
             "De datasets uit de catalogus konden niet worden geparseerd."
     },
     S3UriBar: {
+        download: "Downloaden",
+        delete: "Verwijderen",
         duplicate: undefined,
         "move to": undefined,
         rename: undefined,
