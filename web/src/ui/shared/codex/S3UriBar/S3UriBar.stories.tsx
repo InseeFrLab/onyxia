@@ -278,10 +278,7 @@ export const CurrentDirectoryMenu: Story = {
                 "Add to bookmarks",
                 "Make private",
                 "Share",
-                "Create new folder",
-                "Move to…",
-                "Rename",
-                "Duplicate",
+                "Organize",
                 "Upload files",
                 "Request files",
                 "Download",
@@ -291,7 +288,7 @@ export const CurrentDirectoryMenu: Story = {
         await expect(menu.getAllByRole("separator")).toHaveLength(5);
         for (const name of [
             "Make private",
-            "Create new folder",
+            "Organize",
             "Upload files",
             "Download",
             "Delete"
@@ -307,10 +304,27 @@ export const CurrentDirectoryMenu: Story = {
             "Request files",
             "Make private",
             "Upload files",
-            "Create new folder"
+            "Organize"
         ]) {
             await expect(menu.getByRole("menuitem", { name })).toBeEnabled();
         }
+        const organize = menu.getByRole("menuitem", { name: "Organize" });
+        await userEvent.hover(organize);
+        const submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await expect(
+            submenu.getAllByRole("menuitem").map(item => item.textContent)
+        ).toEqual(["Create new folder", "Move to…", "Rename", "Duplicate"]);
+        await userEvent.click(organize);
+        await waitFor(() =>
+            expect(
+                submenu.getByRole("menuitem", { name: "Create new folder" })
+            ).toHaveFocus()
+        );
+        await userEvent.keyboard("{ArrowLeft}");
+        await expect(
+            body.queryByRole("menu", { name: "Organize" })
+        ).not.toBeInTheDocument();
+        await expect(organize).toHaveFocus();
         await userEvent.click(menu.getByRole("menuitem", { name: "Share" }));
         await expect(args.onSharePrefix).toHaveBeenCalledWith({
             s3Uri: args.s3Uri?.s3Uri
@@ -351,7 +365,8 @@ export const BucketRootDirectoryMenu: Story = {
     args: {
         ...baseArgs,
         s3Uri: parseS3UriBarS3Uri({ s3Uri: "s3://analytics-data/" }),
-        onS3UriChange: fn()
+        onS3UriChange: fn(),
+        createDirectory: { callback: fn(), disabled: false }
     },
     render: args => <StatefulS3UriBar {...args} />,
     play: async ({ canvasElement, args }) => {
@@ -367,6 +382,11 @@ export const BucketRootDirectoryMenu: Story = {
         await expect(
             menu.queryByRole("menuitem", { name: "Refresh" })
         ).not.toBeInTheDocument();
+        await userEvent.click(menu.getByRole("menuitem", { name: "Organize" }));
+        const submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await expect(
+            submenu.getAllByRole("menuitem").map(item => item.textContent)
+        ).toEqual(["Create new folder"]);
     }
 };
 
@@ -387,11 +407,7 @@ export const DirectoryMenuWithDisabledActions: Story = {
         const menu = within(
             await within(canvasElement.ownerDocument.body).findByRole("menu")
         );
-        for (const name of [
-            "Pinned storage location",
-            "Upload files",
-            "Create new folder"
-        ]) {
+        for (const name of ["Pinned storage location", "Upload files"]) {
             await expect(menu.getByRole("menuitem", { name })).toHaveAttribute(
                 "aria-disabled",
                 "true"
@@ -400,6 +416,12 @@ export const DirectoryMenuWithDisabledActions: Story = {
         for (const name of ["Make public", "Share", "Request files"]) {
             await expect(menu.queryByRole("menuitem", { name })).not.toBeInTheDocument();
         }
+        await userEvent.click(menu.getByRole("menuitem", { name: "Organize" }));
+        const body = within(canvasElement.ownerDocument.body);
+        const submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await expect(
+            submenu.getByRole("menuitem", { name: "Create new folder" })
+        ).toHaveAttribute("aria-disabled", "true");
     }
 };
 
@@ -1090,17 +1112,18 @@ export const FileOperations: Story = {
         );
         await expect(
             menu.getAllByRole("menuitem").map(item => item.textContent?.trim())
-        ).toEqual([
-            "Copy S3 URI",
-            "Add to bookmarks",
-            "Move to…",
-            "Rename",
-            "Duplicate",
-            "Download",
-            "Delete"
-        ]);
-        await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate" }));
+        ).toEqual(["Copy S3 URI", "Add to bookmarks", "Organize", "Download", "Delete"]);
+        await userEvent.hover(menu.getByRole("menuitem", { name: "Organize" }));
+        const body = within(canvasElement.ownerDocument.body);
+        const submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await expect(
+            submenu.getAllByRole("menuitem").map(item => item.textContent)
+        ).toEqual(["Move to…", "Rename", "Duplicate"]);
+        await userEvent.hover(submenu.getByRole("menuitem", { name: "Rename" }));
+        await expect(submenu.getByRole("menuitem", { name: "Duplicate" })).toBeVisible();
+        await userEvent.click(submenu.getByRole("menuitem", { name: "Duplicate" }));
         await expect(args.onDuplicate).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
+        await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
     }
 };
 export const BucketRootWithoutFileOperations: Story = {
@@ -1130,8 +1153,60 @@ export const BucketRootWithoutFileOperations: Story = {
         await expect(
             menu.queryByRole("menuitem", { name: "Delete" })
         ).not.toBeInTheDocument();
+        await expect(
+            menu.queryByRole("menuitem", { name: "Organize" })
+        ).not.toBeInTheDocument();
         await expect(menu.getAllByRole("separator")).toHaveLength(1);
         await userEvent.click(menu.getByRole("menuitem", { name: "Download" }));
         await expect(args.onDownload).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
+    }
+};
+
+export const OrganizeSubmenuKeyboardNavigation: Story = {
+    ...CurrentDirectoryMenu,
+    args: {
+        ...CurrentDirectoryMenu.args,
+        createDirectory: { callback: fn(), disabled: true }
+    },
+    play: async ({ canvasElement, args }) => {
+        const canvas = within(canvasElement);
+        const body = within(canvasElement.ownerDocument.body);
+        const trigger = canvas.getByRole("button", { name: /Directory actions for/ });
+        await userEvent.click(trigger);
+        const menu = within(await body.findByRole("menu"));
+        const organize = menu.getByRole("menuitem", { name: "Organize" });
+        await userEvent.keyboard("o");
+        await expect(organize).toHaveFocus();
+        await userEvent.keyboard("{ArrowRight}");
+        let submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await expect(organize).toHaveAttribute("aria-expanded", "true");
+        await waitFor(() =>
+            expect(submenu.getByRole("menuitem", { name: "Move to…" })).toHaveFocus()
+        );
+        await userEvent.keyboard("{ArrowDown}");
+        await expect(submenu.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
+        await userEvent.keyboard("{ArrowLeft}");
+        await expect(organize).toHaveFocus();
+        await expect(
+            body.queryByRole("menu", { name: "Organize" })
+        ).not.toBeInTheDocument();
+        await userEvent.keyboard("{Enter}");
+        submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await waitFor(() =>
+            expect(submenu.getByRole("menuitem", { name: "Move to…" })).toHaveFocus()
+        );
+        await userEvent.keyboard("{Escape}");
+        await expect(organize).toHaveFocus();
+        await userEvent.keyboard(" ");
+        submenu = within(await body.findByRole("menu", { name: "Organize" }));
+        await waitFor(() =>
+            expect(submenu.getByRole("menuitem", { name: "Move to…" })).toHaveFocus()
+        );
+        await userEvent.keyboard("{Tab}");
+        await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
+        await expect(trigger).toHaveFocus();
+        await expect(args.onMove).not.toHaveBeenCalled();
+        await expect(args.onRename).not.toHaveBeenCalled();
+        await expect(args.createDirectory?.callback).not.toHaveBeenCalled();
     }
 };

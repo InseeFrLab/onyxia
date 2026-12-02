@@ -1543,6 +1543,7 @@ N'hésitez pas à explorer et à prendre en main vos déploiements Kubernetes !
             "Impossible d'analyser les jeux de données du catalogue."
     },
     S3UriBar: {
+        organize: "Organiser",
         download: "Télécharger",
         delete: "Supprimer",
         duplicate: "Dupliquer",

@@ -1436,6 +1436,7 @@ ${
         "datasets parsing error": "无法解析目录中的数据集。"
     },
     S3UriBar: {
+        organize: "整理",
         download: "下载",
         delete: "删除",
         duplicate: undefined,
