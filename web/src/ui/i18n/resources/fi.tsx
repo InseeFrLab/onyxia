@@ -1507,6 +1507,7 @@ Tutustu vapaasti ja ota hallintaan Kubernetes-julkaisusi!
         "datasets parsing error": "Katalogin datasettejä ei voitu jäsentää."
     },
     S3UriBar: {
+        organize: "Järjestä",
         download: "Lataa",
         delete: "Poista",
         duplicate: undefined,

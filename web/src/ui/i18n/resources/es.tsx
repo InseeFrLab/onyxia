@@ -1522,6 +1522,7 @@ export const translations: Translations<"es"> = {
             "No se pudieron analizar los conjuntos de datos del catálogo."
     },
     S3UriBar: {
+        organize: "Organizar",
         download: "Descargar",
         delete: "Eliminar",
         duplicate: undefined,

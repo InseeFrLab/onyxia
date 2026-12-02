@@ -1517,6 +1517,7 @@ Feel free to explore and take charge of your Kubernetes deployments!
         ok: "Ok"
     },
     S3UriBar: {
+        organize: "Organize",
         download: "Download",
         delete: "Delete",
         duplicate: "Duplicate",

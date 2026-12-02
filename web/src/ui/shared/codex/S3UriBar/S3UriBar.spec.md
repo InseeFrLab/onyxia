@@ -229,10 +229,11 @@ export type S3UriBarProps = {
     - The menu groups actions in this order, with separators between nonempty groups:
         - Copy S3 URI and Bookmark.
         - Public access policy and Share.
-        - Create new folder, Move to, Rename, and Duplicate.
+        - Organize submenu: Create new folder, Move to, Rename, and Duplicate.
         - Upload files and Request files.
         - Download.
         - Delete.
+    - Organize opens beside its menu item on hover, click, Enter, Space, or ArrowRight. ArrowLeft or Escape closes the submenu and returns focus to Organize; Tab dismisses both menus. Empty submenus are omitted, disabled child actions stay visible, and selection closes both menus. The submenu flips to the other side when needed to fit the viewport.
     - Honor the supplied visibility and disabled states. Copy S3 URI and Bookmark remain available in the trailing toolbar too.
     - Download invokes the supplied callback with the current prefix; the page reuses the explorer ZIP download flow.
     - Delete invokes the supplied callback with the current prefix; the page opens the existing selection deletion confirmation before dispatching deletion. On confirmation, the page returns to the parent if the deleted prefix is still being viewed. Cancel leaves it untouched. A profile change invalidates the pending confirmation.

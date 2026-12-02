@@ -1519,6 +1519,7 @@ Sentiti libero di esplorare e prendere il controllo dei tuoi deployment Kubernet
         "datasets parsing error": "Impossibile analizzare i dataset del catalogo."
     },
     S3UriBar: {
+        organize: "Organizza",
         download: "Scarica",
         delete: "Elimina",
         duplicate: undefined,
