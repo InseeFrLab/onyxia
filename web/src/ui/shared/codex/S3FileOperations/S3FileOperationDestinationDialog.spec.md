@@ -12,9 +12,9 @@ The caller supplies the complete view model: bookmark groups, directory rows, br
 
 ## Behavior
 
-- Start with directory bookmarks from the sources' bucket, grouped into bookmarks and storage locations. Home returns to this entry point.
+- Start with directory bookmarks from all buckets in the active profile, grouped into bookmarks and storage locations. Home returns to this entry point.
 - Navigate through folder rows, parent-folder controls, or clickable breadcrumbs.
-- Edit a complete S3 URI within the source bucket; Enter or Go applies it.
+- Edit a complete S3 URI in any bucket; Enter or Go applies it.
 - Preserve literal S3 key characters, repeated delimiters, spaces, and percent signs.
 - Disable confirmation while editing, loading, creating a prefix, listing an inaccessible destination, or targeting a source itself/its descendants.
 - Ignore responses from obsolete directory requests and requests resolved after closing.

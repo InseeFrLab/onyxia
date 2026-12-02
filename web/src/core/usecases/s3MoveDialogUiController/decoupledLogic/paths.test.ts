@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
     directoryBreadcrumbs,
-    isDestinationInSourceBucket,
     isForbiddenDestination,
     normalizeDirectory
 } from "./paths";
@@ -31,7 +30,9 @@ describe("S3 destination paths", () => {
         ["s3://bucket/foo/nested/", true],
         ["s3://bucket/", true],
         ["s3://bucket/foobar/", false],
-        ["s3://other/foo/", true],
+        ["s3://other/foo/", false],
+        ["s3://bucket-other/foo/", false],
+        ["s3://other/", false],
         ["s3://bucket/target/", false]
     ])("checks recursive and self destinations %s", (directory, expected) => {
         expect(
@@ -58,31 +59,26 @@ describe("S3 destination paths", () => {
         ]);
     });
 
-    it("only accepts destinations in the bucket shared by every source", () => {
+    it("allows different source buckets while checking every source for self-moves", () => {
         const directory = "s3://bucket/archive/";
         expect(
-            isDestinationInSourceBucket({
+            isForbiddenDestination({
                 directory,
-                sources: [{ uri: "s3://bucket/file" }]
-            })
-        ).toBe(true);
-        expect(
-            isDestinationInSourceBucket({
-                directory,
-                sources: [{ uri: "s3://bucket-other/file" }]
-            })
-        ).toBe(false);
-        expect(
-            isDestinationInSourceBucket({
-                directory,
-                sources: [{ uri: "s3://bucket/file" }, { uri: "s3://other/file" }]
+                delimiter: "/",
+                sources: [
+                    { uri: "s3://other/archive/", isDirectory: true },
+                    { uri: "s3://bucket/file", isDirectory: false }
+                ]
             })
         ).toBe(false);
         expect(
             isForbiddenDestination({
                 directory,
                 delimiter: "/",
-                sources: [{ uri: "s3://other/file", isDirectory: false }]
+                sources: [
+                    { uri: "s3://other/file", isDirectory: false },
+                    { uri: "s3://bucket/archive/", isDirectory: true }
+                ]
             })
         ).toBe(true);
     });

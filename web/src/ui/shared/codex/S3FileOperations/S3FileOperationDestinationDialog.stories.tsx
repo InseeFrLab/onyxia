@@ -88,7 +88,7 @@ export const NoBookmarks: Story = {
     play: async ({ canvasElement }) => {
         await expect(
             within(canvasElement.ownerDocument.body).getByText(
-                "No bookmarked directories in this bucket."
+                "No bookmarked directories."
             )
         ).toBeVisible();
     }
@@ -205,7 +205,7 @@ export const CreatePrefixAndConfirm: Story = {
 export const EditDestination: Story = {
     args: {
         ...directoryArgs,
-        pathInput: { value: "s3://analytics/another/archive", isValid: true },
+        pathInput: { value: "s3://another-bucket/archive", isValid: true },
         canCreateDirectory: false,
         canConfirm: false
     },
@@ -216,10 +216,10 @@ export const EditDestination: Story = {
         await expect(args.onSubmitPathInput).toHaveBeenCalledTimes(1);
     }
 };
-export const RejectCrossBucketPath: Story = {
+export const RejectInvalidPath: Story = {
     args: {
         ...directoryArgs,
-        pathInput: { value: "s3://another-bucket/archive", isValid: false },
+        pathInput: { value: "https://another-bucket/archive", isValid: false },
         canCreateDirectory: false,
         canConfirm: false
     },

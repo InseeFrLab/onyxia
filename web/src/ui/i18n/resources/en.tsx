@@ -13,12 +13,11 @@ export const translations: Translations<"en"> = {
         "storage locations": "Storage locations",
         "choose storage location": "Choose a storage location",
         "back to bookmarks": "Back to bookmarks",
-        "no available bookmarks": "No bookmarked directories in this bucket.",
+        "no available bookmarks": "No bookmarked directories.",
         "destination path": "Destination path",
         "edit path": "Edit destination path",
         go: "Go",
-        "invalid path":
-            "Enter an S3 directory in the same bucket, for example s3://bucket/folder/.",
+        "invalid path": "Enter an S3 directory, for example s3://bucket/folder/.",
         "invalid destination":
             "Choose a different destination. An item cannot be moved onto itself or inside its own directory.",
         loading: "Loading folders…",

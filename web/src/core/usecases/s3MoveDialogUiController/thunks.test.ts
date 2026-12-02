@@ -124,7 +124,7 @@ function setup(s3Uris = [uri("s3://bucket/incoming/file.csv")]) {
 }
 
 describe("S3 move dialog", () => {
-    it("loads directory bookmarks from the source bucket without listing a directory", () => {
+    it("loads all directory bookmarks without listing a directory", () => {
         const s = setup();
         expect(s.view()).toMatchObject({
             directory: undefined,
@@ -151,6 +151,11 @@ describe("S3 move dialog", () => {
                         displayName: "Personal Bucket",
                         uri: "s3://bucket/",
                         isReadonly: true
+                    },
+                    {
+                        displayName: "Other bucket",
+                        uri: "s3://other/",
+                        isReadonly: true
                     }
                 ]
             }
@@ -160,12 +165,19 @@ describe("S3 move dialog", () => {
         expect(mocks.move).not.toHaveBeenCalled();
     });
 
-    it("shows no destinations when sources belong to different buckets", () => {
-        const s = setup([uri("s3://bucket/file"), uri("s3://other/file")]);
-        expect(s.view().bookmarkGroups).toEqual([]);
-        s.dispatch(thunks.navigate({ directory: "s3://bucket/archive/" }));
-        expect(s.view().directory).toBeUndefined();
-        expect(s.listObjects).not.toHaveBeenCalled();
+    it("shows all directory bookmarks and allows moving sources from different buckets", async () => {
+        const sources = [uri("s3://bucket/file"), uri("s3://other/another-file")];
+        const s = setup(sources);
+        expect(
+            s.view().bookmarkGroups.flatMap(group => group.items.map(item => item.uri))
+        ).toEqual(["s3://bucket/archive/", "s3://bucket/", "s3://other/"]);
+        await s.navigate("s3://other/archive/");
+        expect(s.view().canConfirm).toBe(true);
+        s.dispatch(thunks.confirm());
+        expect(mocks.move).toHaveBeenCalledWith({
+            s3Uris: sources,
+            destinationS3Uri: directory("s3://other/archive/")
+        });
     });
 
     it("publishes loading and then sorted folders, breadcrumbs, and confirmation state", async () => {
@@ -319,20 +331,23 @@ describe("S3 move dialog", () => {
         await vi.waitFor(() => expect(s.closed).toHaveBeenCalledTimes(1));
     });
 
-    it("confirms a valid target once through the existing move thunk and closes", async () => {
-        const sources = [uri("s3://bucket/incoming/file.csv")];
-        const s = setup(sources);
-        await s.navigate("s3://bucket/archive/");
-        s.dispatch(thunks.confirm());
-        s.dispatch(thunks.confirm());
-        expect(mocks.move).toHaveBeenCalledTimes(1);
-        expect(mocks.move).toHaveBeenCalledWith({
-            s3Uris: sources,
-            destinationS3Uri: directory("s3://bucket/archive/")
-        });
-        await vi.waitFor(() => expect(s.closed).toHaveBeenCalledTimes(1));
-        expect(s.mainView()).toBeUndefined();
-    });
+    it.each(["s3://bucket/archive/", "s3://other/archive/"])(
+        "confirms target %s once through the existing move thunk and closes",
+        async target => {
+            const sources = [uri("s3://bucket/incoming/file.csv")];
+            const s = setup(sources);
+            await s.navigate(target);
+            s.dispatch(thunks.confirm());
+            s.dispatch(thunks.confirm());
+            expect(mocks.move).toHaveBeenCalledTimes(1);
+            expect(mocks.move).toHaveBeenCalledWith({
+                s3Uris: sources,
+                destinationS3Uri: directory(target)
+            });
+            await vi.waitFor(() => expect(s.closed).toHaveBeenCalledTimes(1));
+            expect(s.mainView()).toBeUndefined();
+        }
+    );
 
     it.each(["s3://bucket/foo/", "s3://bucket/foo/child/", "s3://bucket/"])(
         "rejects self or recursive directory target %s",
@@ -348,16 +363,24 @@ describe("S3 move dialog", () => {
         }
     );
 
-    it("rejects moving an object into its current parent and ignores cross-bucket navigation", async () => {
+    it("rejects the current parent but allows the same key in another bucket", async () => {
         const s = setup();
         await s.navigate("s3://bucket/incoming/");
         expect(s.view()).toMatchObject({
             isForbiddenDestination: true,
             canConfirm: false
         });
-        s.dispatch(thunks.navigate({ directory: "s3://other/archive/" }));
-        expect(s.view().directory).toBe("s3://bucket/incoming/");
-        expect(s.listObjects).toHaveBeenCalledTimes(1);
+        await s.navigate("s3://other/incoming/");
+        expect(s.view()).toMatchObject({
+            directory: "s3://other/incoming/",
+            isForbiddenDestination: false,
+            canConfirm: true
+        });
+        expect(s.listObjects).toHaveBeenCalledTimes(2);
+        s.dispatch(thunks.navigate({ directory: "https://bucket/incoming/" }));
+        s.dispatch(thunks.navigate({ directory: "s3://other/file.txt" }));
+        expect(s.view().directory).toBe("s3://other/incoming/");
+        expect(s.listObjects).toHaveBeenCalledTimes(2);
     });
 
     it("validates typed paths in the core and preserves literal S3 key segments", async () => {
@@ -368,17 +391,17 @@ describe("S3 move dialog", () => {
             pathInput: { value: "s3://bucket/archive/", isValid: true },
             canConfirm: false
         });
-        for (const value of ["bad path", "s3://other/archive/"]) {
+        for (const value of ["bad path", "s3://bad bucket/archive/"]) {
             s.dispatch(thunks.changePathInput({ value }));
             expect(s.view().pathInput?.isValid).toBe(false);
             s.dispatch(thunks.submitPathInput());
         }
         expect(s.listObjects).toHaveBeenCalledTimes(1);
-        s.dispatch(thunks.changePathInput({ value: "s3://bucket/a//b%2F#?" }));
+        s.dispatch(thunks.changePathInput({ value: "s3://other/a//b%2F#?" }));
         s.dispatch(thunks.submitPathInput());
         await vi.waitFor(() => expect(s.view().isLoading).toBe(false));
         expect(s.view()).toMatchObject({
-            directory: "s3://bucket/a//b%2F#?/",
+            directory: "s3://other/a//b%2F#?/",
             pathInput: undefined,
             canConfirm: true
         });

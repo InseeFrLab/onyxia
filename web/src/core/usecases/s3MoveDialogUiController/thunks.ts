@@ -5,7 +5,7 @@ import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
 import { assert } from "tsafe/assert";
 import { actions } from "./state";
 import { selectors, privateSelectors } from "./selectors";
-import { isDestinationInSourceBucket } from "./decoupledLogic/paths";
+import { normalizeDirectory } from "./decoupledLogic/paths";
 
 let nextRequestId = 0;
 
@@ -43,12 +43,8 @@ export const thunks = {
             let directory: S3Uri.TerminatedByDelimiter | undefined;
             if (params.directory !== undefined) {
                 if (
-                    !isDestinationInSourceBucket({
-                        directory: params.directory,
-                        sources: state.s3Uris.map(s3Uri => ({
-                            uri: stringifyS3Uri(s3Uri)
-                        }))
-                    })
+                    normalizeDirectory(params.directory, state.s3Uris[0].delimiter) ===
+                    undefined
                 )
                     return;
                 const s3Uri = parseS3Uri({
