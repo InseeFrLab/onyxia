@@ -187,6 +187,8 @@ export type S3UriBarProps = {
     /** Directory-menu actions supplied by the parent. */
     uploadFiles?: { callback: () => void; disabled: boolean };
     createDirectory?: { callback: () => void; disabled: boolean };
+    onDownload?: (s3Uri: S3Uri.TerminatedByDelimiter) => void;
+    onDelete?: (s3Uri: S3Uri.TerminatedByDelimiter) => void;
 
     /**
      * Optional imperative action bus.
@@ -224,12 +226,21 @@ export type S3UriBarProps = {
     - Ancestor segment short click => request navigation (`onS3UriChange`).
     - Current directory segment short click => open `S3DirectoryMenu`, anchored below that segment, without requesting navigation or reloading the directory. This includes the bucket segment at bucket root and prefixes using a custom delimiter.
     - The current directory trigger shows a dropdown chevron and exposes `aria-haspopup`, `aria-expanded`, and the menu's `aria-controls`. Enter, Space, and ArrowDown open it; Escape dismisses it and restores focus.
-    - The menu provides copy path, bookmark, policy, upload, create folder, request files, and share actions, honoring their supplied visibility and disabled states. Copy path and bookmark remain available in the trailing toolbar too.
+    - The menu groups actions in this order, with separators between nonempty groups:
+        - Copy S3 URI and Bookmark.
+        - Public access policy and Share.
+        - Create new folder, Move to, Rename, and Duplicate.
+        - Upload files and Request files.
+        - Download.
+        - Delete.
+    - Honor the supplied visibility and disabled states. Copy S3 URI and Bookmark remain available in the trailing toolbar too.
+    - Download invokes the supplied callback with the current prefix; the page reuses the explorer ZIP download flow.
+    - Delete invokes the supplied callback with the current prefix; the page opens the existing selection deletion confirmation before dispatching deletion. On confirmation, the page returns to the parent if the deleted prefix is still being viewed. Cancel leaves it untouched. A profile change invalidates the pending confirmation.
     - Upload/create actions are omitted when their optional props are absent; supplied disabled actions remain visible but disabled.
     - Copy from the menu shares the bar's existing clipboard write and copied feedback. The menu itself does not write to the clipboard.
     - The popup closes after an action, when the canonical URI changes, when editing starts, or when the copied-path feedback replaces the breadcrumbs.
     - Non-delimiter-terminated object paths retain navigation behavior and do not open the directory menu. Undefined-location states expose no directory menu.
-    - Only currently implemented directory actions appear; no download, delete, move, or prefix clipboard operations are introduced.
+    - Bucket roots support Download, but omit Move, Rename, Duplicate, and Delete. Optional callbacks that are absent do not produce menu entries.
     - Segment long press (`>= 270ms`) => enter edit mode (internal state).
 - Editing mode:
     - Input updates are handled by parent via requested prefix changes.

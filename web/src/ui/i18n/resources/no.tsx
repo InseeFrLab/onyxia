@@ -1515,6 +1515,8 @@ Utforsk gjerne og ta kontroll over tjenestene du kjører på Kubernetes!
         "datasets parsing error": "Kunne ikke tolke datasett fra katalogen."
     },
     S3UriBar: {
+        download: "Last ned",
+        delete: "Slett",
         duplicate: undefined,
         "move to": undefined,
         rename: undefined,

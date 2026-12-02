@@ -68,6 +68,8 @@ export type S3UriBarProps = {
     onDuplicate?: (s3Uri: S3Uri) => void;
     onMove?: (s3Uri: S3Uri) => void;
     onRename?: (s3Uri: S3Uri) => void;
+    onDownload?: (s3Uri: S3Uri.TerminatedByDelimiter) => void;
+    onDelete?: (s3Uri: S3Uri.TerminatedByDelimiter) => void;
     evtAction: NonPostableEvt<{
         action: "display copy feedback";
         s3Uri: S3Uri;
@@ -94,6 +96,8 @@ export function S3UriBar(props: S3UriBarProps) {
         onDuplicate,
         onMove,
         onRename,
+        onDownload,
+        onDelete,
         evtAction
     } = props;
 
@@ -992,42 +996,6 @@ export function S3UriBar(props: S3UriBarProps) {
     const directoryMenuActionGroups: S3DirectoryMenuProps["actionGroups"] =
         currentS3Uri?.isDelimiterTerminated
             ? [
-                  currentS3Uri.keySegments.length === 0
-                      ? []
-                      : [
-                            ...(onMove === undefined
-                                ? []
-                                : [
-                                      {
-                                          id: "move-object",
-                                          label: t("move to"),
-                                          icon: getIconUrlByName("DriveFileMove"),
-                                          onClick: () => onMove(currentS3Uri)
-                                      }
-                                  ]),
-                            ...(onRename === undefined
-                                ? []
-                                : [
-                                      {
-                                          id: "rename-object",
-                                          label: t("rename"),
-                                          icon: getIconUrlByName(
-                                              "DriveFileRenameOutline"
-                                          ),
-                                          onClick: () => onRename(currentS3Uri)
-                                      }
-                                  ]),
-                            ...(onDuplicate === undefined
-                                ? []
-                                : [
-                                      {
-                                          id: "duplicate-object",
-                                          label: t("duplicate"),
-                                          icon: getIconUrlByName("ControlPointDuplicate"),
-                                          onClick: () => onDuplicate(currentS3Uri)
-                                      }
-                                  ])
-                        ],
                   [
                       {
                           id: "copy",
@@ -1049,39 +1017,91 @@ export function S3UriBar(props: S3UriBarProps) {
                                   : () => onToggleBookmark({ s3Uri: currentS3Uri })
                       }
                   ],
-                  publicAccessAction === undefined
-                      ? []
-                      : [
-                            {
-                                id: "access-policy",
-                                label: t(publicAccessAction),
-                                icon: getIconUrlByName(
-                                    publicAccessAction === "make public"
-                                        ? "Public"
-                                        : "PublicOff"
-                                ),
-                                onClick: () =>
-                                    onChangePrefixPolicy({
-                                        action:
-                                            publicAccessAction === "make private"
-                                                ? "undo make public"
-                                                : "make public",
-                                        s3Uri: currentS3Uri
-                                    })
-                            }
-                        ],
-                  createDirectory === undefined
-                      ? []
-                      : [
-                            {
-                                id: "create-directory",
-                                label: t("create new folder"),
-                                icon: getIconUrlByName("CreateNewFolderOutlined"),
-                                onClick: createDirectory.disabled
-                                    ? undefined
-                                    : createDirectory.callback
-                            }
-                        ],
+                  [
+                      ...(publicAccessAction === undefined
+                          ? []
+                          : [
+                                {
+                                    id: "access-policy",
+                                    label: t(publicAccessAction),
+                                    icon: getIconUrlByName(
+                                        publicAccessAction === "make public"
+                                            ? "Public"
+                                            : "PublicOff"
+                                    ),
+                                    onClick: () =>
+                                        onChangePrefixPolicy({
+                                            action:
+                                                publicAccessAction === "make private"
+                                                    ? "undo make public"
+                                                    : "make public",
+                                            s3Uri: currentS3Uri
+                                        })
+                                }
+                            ]),
+                      ...(shouldShowShareAction
+                          ? [
+                                {
+                                    id: "share",
+                                    label: t("share"),
+                                    icon: getIconUrlByName("Share"),
+                                    onClick: () => onSharePrefix({ s3Uri: currentS3Uri })
+                                }
+                            ]
+                          : [])
+                  ],
+                  [
+                      ...(createDirectory === undefined
+                          ? []
+                          : [
+                                {
+                                    id: "create-directory",
+                                    label: t("create new folder"),
+                                    icon: getIconUrlByName("CreateNewFolderOutlined"),
+                                    onClick: createDirectory.disabled
+                                        ? undefined
+                                        : createDirectory.callback
+                                }
+                            ]),
+                      ...(currentS3Uri.keySegments.length === 0
+                          ? []
+                          : [
+                                ...(onMove === undefined
+                                    ? []
+                                    : [
+                                          {
+                                              id: "move-object",
+                                              label: t("move to"),
+                                              icon: getIconUrlByName("DriveFileMove"),
+                                              onClick: () => onMove(currentS3Uri)
+                                          }
+                                      ]),
+                                ...(onRename === undefined
+                                    ? []
+                                    : [
+                                          {
+                                              id: "rename-object",
+                                              label: t("rename"),
+                                              icon: getIconUrlByName(
+                                                  "DriveFileRenameOutline"
+                                              ),
+                                              onClick: () => onRename(currentS3Uri)
+                                          }
+                                      ]),
+                                ...(onDuplicate === undefined
+                                    ? []
+                                    : [
+                                          {
+                                              id: "duplicate-object",
+                                              label: t("duplicate"),
+                                              icon: getIconUrlByName(
+                                                  "ControlPointDuplicate"
+                                              ),
+                                              onClick: () => onDuplicate(currentS3Uri)
+                                          }
+                                      ])
+                            ])
+                  ],
                   [
                       ...(uploadFiles === undefined
                           ? []
@@ -1104,18 +1124,28 @@ export function S3UriBar(props: S3UriBarProps) {
                                     onClick: () => onRequestFiles({ s3Uri: currentS3Uri })
                                 }
                             ]
-                          : []),
-                      ...(shouldShowShareAction
-                          ? [
-                                {
-                                    id: "share",
-                                    label: t("share"),
-                                    icon: getIconUrlByName("Share"),
-                                    onClick: () => onSharePrefix({ s3Uri: currentS3Uri })
-                                }
-                            ]
                           : [])
-                  ]
+                  ],
+                  onDownload === undefined
+                      ? []
+                      : [
+                            {
+                                id: "download",
+                                label: t("download"),
+                                icon: getIconUrlByName("FileDownload"),
+                                onClick: () => onDownload(currentS3Uri)
+                            }
+                        ],
+                  onDelete === undefined || currentS3Uri.keySegments.length === 0
+                      ? []
+                      : [
+                            {
+                                id: "delete",
+                                label: t("delete"),
+                                icon: getIconUrlByName("Delete"),
+                                onClick: () => onDelete(currentS3Uri)
+                            }
+                        ]
               ]
             : [];
 
@@ -2229,6 +2259,8 @@ const { i18n } = declareComponentKeys<
     | "duplicate"
     | "move to"
     | "rename"
+    | "download"
+    | "delete"
     | "explore"
     | "copy s3 uri"
     | "copied"

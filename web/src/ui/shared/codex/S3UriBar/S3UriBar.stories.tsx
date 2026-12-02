@@ -232,6 +232,11 @@ export const CurrentDirectoryMenu: Story = {
         ...PrefixActions.args,
         onS3UriChange: fn(),
         onSharePrefix: fn(),
+        onMove: fn(),
+        onRename: fn(),
+        onDuplicate: fn(),
+        onDownload: fn(),
+        onDelete: fn(),
         uploadFiles: { callback: fn(), disabled: false },
         createDirectory: { callback: fn(), disabled: false }
     },
@@ -267,6 +272,34 @@ export const CurrentDirectoryMenu: Story = {
 
         const menu = within(await body.findByRole("menu"));
         await expect(menu.getByRole("menuitem", { name: "Copy S3 URI" })).toHaveFocus();
+        await expect(menu.getAllByRole("menuitem").map(item => item.textContent)).toEqual(
+            [
+                "Copy S3 URI",
+                "Add to bookmarks",
+                "Make private",
+                "Share",
+                "Create new folder",
+                "Move to…",
+                "Rename",
+                "Duplicate",
+                "Upload files",
+                "Request files",
+                "Download",
+                "Delete"
+            ]
+        );
+        await expect(menu.getAllByRole("separator")).toHaveLength(5);
+        for (const name of [
+            "Make private",
+            "Create new folder",
+            "Upload files",
+            "Download",
+            "Delete"
+        ]) {
+            await expect(
+                menu.getByRole("menuitem", { name }).previousElementSibling
+            ).toHaveAttribute("role", "separator");
+        }
         await expect(
             menu.queryByRole("menuitem", { name: "Refresh" })
         ).not.toBeInTheDocument();
@@ -287,6 +320,21 @@ export const CurrentDirectoryMenu: Story = {
         await expect(
             canvas.queryByRole("button", { name: "Share" })
         ).not.toBeInTheDocument();
+
+        await userEvent.click(trigger);
+        const downloadMenu = within(await body.findByRole("menu"));
+        await userEvent.click(downloadMenu.getByRole("menuitem", { name: "Download" }));
+        await expect(args.onDownload).toHaveBeenCalledTimes(1);
+        await expect(args.onDownload).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
+        await expect(args.onDelete).not.toHaveBeenCalled();
+        await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
+
+        await userEvent.click(trigger);
+        const deleteMenu = within(await body.findByRole("menu"));
+        await userEvent.click(deleteMenu.getByRole("menuitem", { name: "Delete" }));
+        await expect(args.onDelete).toHaveBeenCalledTimes(1);
+        await expect(args.onDelete).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
+        await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
 
         // Ancestor crumbs retain their existing navigation behavior.
         await userEvent.click(
@@ -1026,7 +1074,9 @@ export const FileOperations: Story = {
         s3Uri: parseS3UriBarS3Uri({ s3Uri: "s3://analytics-data/exports/" }),
         onDuplicate: fn(),
         onMove: fn(),
-        onRename: fn()
+        onRename: fn(),
+        onDownload: fn(),
+        onDelete: fn()
     },
     render: args => <StatefulS3UriBar {...args} />,
     play: async ({ canvasElement, args }) => {
@@ -1039,11 +1089,16 @@ export const FileOperations: Story = {
             await within(canvasElement.ownerDocument.body).findByRole("menu")
         );
         await expect(
-            menu
-                .getAllByRole("menuitem")
-                .slice(0, 3)
-                .map(item => item.textContent?.trim())
-        ).toEqual(["Move to…", "Rename", "Duplicate"]);
+            menu.getAllByRole("menuitem").map(item => item.textContent?.trim())
+        ).toEqual([
+            "Copy S3 URI",
+            "Add to bookmarks",
+            "Move to…",
+            "Rename",
+            "Duplicate",
+            "Download",
+            "Delete"
+        ]);
         await userEvent.click(menu.getByRole("menuitem", { name: "Duplicate" }));
         await expect(args.onDuplicate).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
     }
@@ -1054,7 +1109,7 @@ export const BucketRootWithoutFileOperations: Story = {
         ...FileOperations.args,
         s3Uri: parseS3UriBarS3Uri({ s3Uri: "s3://analytics-data/" })
     },
-    play: async ({ canvasElement }) => {
+    play: async ({ canvasElement, args }) => {
         await userEvent.click(
             within(canvasElement).getByRole("button", {
                 name: "Directory actions for s3://analytics-data/"
@@ -1072,5 +1127,11 @@ export const BucketRootWithoutFileOperations: Story = {
         await expect(
             menu.queryByRole("menuitem", { name: "Duplicate" })
         ).not.toBeInTheDocument();
+        await expect(
+            menu.queryByRole("menuitem", { name: "Delete" })
+        ).not.toBeInTheDocument();
+        await expect(menu.getAllByRole("separator")).toHaveLength(1);
+        await userEvent.click(menu.getByRole("menuitem", { name: "Download" }));
+        await expect(args.onDownload).toHaveBeenCalledWith(args.s3Uri?.s3Uri);
     }
 };

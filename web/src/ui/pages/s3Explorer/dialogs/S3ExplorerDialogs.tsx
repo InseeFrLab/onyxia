@@ -22,6 +22,10 @@ import {
 import { MoveDialog, type MoveDialogProps } from "./MoveDialog";
 import { RenameDialog, type RenameDialogProps } from "./RenameDialog";
 import {
+    DeleteDirectoryDialog,
+    type DeleteDirectoryDialogProps
+} from "./DeleteDirectoryDialog";
+import {
     MakePrefixPublicDialog,
     type MakePrefixPublicDialogProps
 } from "./MakePrefixPublicDialog";
@@ -52,6 +56,7 @@ export type S3ExplorerDialogsProps = {
     evtDirectoryCreationDialogOpen: DirectoryCreationDialogProps["evtOpen"];
     evtMoveDialogOpen: MoveDialogProps["evtOpen"];
     evtRenameDialogOpen: RenameDialogProps["evtOpen"];
+    evtDeleteDirectoryDialogOpen: DeleteDirectoryDialogProps["evtOpen"];
     evtMakePrefixPublicDialogOpen: MakePrefixPublicDialogProps["evtOpen"];
     evtDisplayErrorDialogOpen: DisplayErrorDialogProps["evtOpen"];
     evtS3ShareObjectDialogOpen: S3ShareObjectDialogProps["evtOpen"];
@@ -70,6 +75,7 @@ export function S3ExplorerDialogs(props: S3ExplorerDialogsProps) {
         evtDirectoryCreationDialogOpen,
         evtMoveDialogOpen,
         evtRenameDialogOpen,
+        evtDeleteDirectoryDialogOpen,
         evtMakePrefixPublicDialogOpen,
         evtDisplayErrorDialogOpen,
         evtS3ShareObjectDialogOpen,
@@ -92,6 +98,7 @@ export function S3ExplorerDialogs(props: S3ExplorerDialogsProps) {
             <DirectoryCreationDialog evtOpen={evtDirectoryCreationDialogOpen} />
             <MoveDialog evtOpen={evtMoveDialogOpen} />
             <RenameDialog evtOpen={evtRenameDialogOpen} />
+            <DeleteDirectoryDialog evtOpen={evtDeleteDirectoryDialogOpen} />
             <MakePrefixPublicDialog evtOpen={evtMakePrefixPublicDialogOpen} />
             <DisplayErrorDialog evtOpen={evtDisplayErrorDialogOpen} />
             <S3ShareObjectDialog evtOpen={evtS3ShareObjectDialogOpen} />
