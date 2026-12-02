@@ -14,12 +14,11 @@ export const translations: Translations<"fr"> = {
         "storage locations": "Emplacements de stockage",
         "choose storage location": "Choisissez un emplacement de stockage",
         "back to bookmarks": "Retour aux favoris",
-        "no available bookmarks": "Aucun répertoire en favori dans ce compartiment.",
+        "no available bookmarks": "Aucun répertoire en favori.",
         "destination path": "Chemin de destination",
         "edit path": "Modifier le chemin de destination",
         go: "Ouvrir",
-        "invalid path":
-            "Saisissez un répertoire S3 du même compartiment, par exemple s3://bucket/dossier/.",
+        "invalid path": "Saisissez un répertoire S3, par exemple s3://bucket/dossier/.",
         "invalid destination":
             "Choisissez une autre destination. Un élément ne peut pas être déplacé sur lui-même ou dans son propre répertoire.",
         loading: "Chargement des dossiers…",

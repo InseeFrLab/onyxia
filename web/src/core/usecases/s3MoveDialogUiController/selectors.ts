@@ -6,7 +6,6 @@ import * as s3ProfilesManagement from "core/usecases/s3ProfilesManagement";
 import { name, type State } from "./state";
 import {
     directoryBreadcrumbs,
-    isDestinationInSourceBucket,
     isForbiddenDestination,
     normalizeDirectory
 } from "./decoupledLogic/paths";
@@ -68,14 +67,7 @@ const pathCandidate = createSelector(
             return undefined;
         const delimiter = state.s3Uris[0].delimiter;
         const directory = normalizeDirectory(state.pathInput, delimiter);
-        if (
-            directory === undefined ||
-            !isDestinationInSourceBucket({
-                directory,
-                sources: state.s3Uris.map(s3Uri => ({ uri: stringifyS3Uri(s3Uri) }))
-            })
-        )
-            return undefined;
+        if (directory === undefined) return undefined;
         const s3Uri = parseS3Uri({ value: directory, delimiter });
         return s3Uri.isDelimiterTerminated ? s3Uri : undefined;
     }
@@ -126,11 +118,7 @@ const mainView = createSelector(
         const directory =
             state.directory === undefined ? undefined : stringifyS3Uri(state.directory);
         const bookmarks = (isCurrentProfile ? (profile?.bookmarks ?? []) : [])
-            .filter(
-                bookmark =>
-                    bookmark.s3Uri.isDelimiterTerminated &&
-                    state.s3Uris.every(source => source.bucket === bookmark.s3Uri.bucket)
-            )
+            .filter(bookmark => bookmark.s3Uri.isDelimiterTerminated)
             .map(bookmark => ({
                 displayName: bookmark.displayName,
                 uri: stringifyS3Uri(bookmark.s3Uri),
