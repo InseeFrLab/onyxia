@@ -8,6 +8,7 @@ import {
     S3FileOperations
 } from "ui/shared/codex/S3FileOperations";
 import { tss } from "tss";
+import { routes } from "ui/routes";
 
 export function FileOperations() {
     return (
@@ -121,6 +122,12 @@ function FileOperationsInner() {
                     s3ExplorerUiController.cancelFileOperation({ operationId })
                 }
                 onDismissCompleted={s3ExplorerUiController.flushFileOperations}
+                getDestinationLink={({ destination, profileName }) =>
+                    routes.s3Explorer({
+                        s3UriWithoutScheme: destination.slice("s3://".length),
+                        profile: profileName
+                    }).link
+                }
             />
             {question !== undefined && (
                 <S3FileOperationConflictDialog

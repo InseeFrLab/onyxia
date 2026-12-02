@@ -1,5 +1,7 @@
 import { useState } from "react";
 import LinearProgress from "@mui/material/LinearProgress";
+import MuiLink from "@mui/material/Link";
+import type { Link } from "type-route";
 import { IconButton } from "onyxia-ui/IconButton";
 import { Icon } from "onyxia-ui/Icon";
 import { Button } from "onyxia-ui/Button";
@@ -28,10 +30,15 @@ export type S3FileOperationsProps = {
     }[];
     onCancel: (id: string) => void;
     onDismissCompleted: () => void;
+    getDestinationLink: (params: {
+        profileName: string | undefined;
+        destination: string;
+    }) => Link;
 };
 
 export function S3FileOperations(props: S3FileOperationsProps) {
-    const { className, operations, onCancel, onDismissCompleted } = props;
+    const { className, operations, onCancel, onDismissCompleted, getDestinationLink } =
+        props;
     const { classes, cx } = useStyles();
     const { t } = useTranslation({ S3FileOperations });
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -92,7 +99,14 @@ export function S3FileOperations(props: S3FileOperationsProps) {
                                         >
                                             {operation.profileName !== undefined &&
                                                 `${operation.profileName} · `}
-                                            {operation.destination}
+                                            <MuiLink
+                                                {...getDestinationLink({
+                                                    profileName: operation.profileName,
+                                                    destination: operation.destination
+                                                })}
+                                            >
+                                                {operation.destination}
+                                            </MuiLink>
                                         </span>
                                         <span className={classes.status} role="status">
                                             {t(operation.phase)}
@@ -193,6 +207,7 @@ const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
         gap: theme.spacing(1),
         alignItems: "center",
         padding: theme.spacing(1.5),
+        paddingLeft: theme.spacing(3),
         borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface3}`,
         "& > span": { flex: 1, fontWeight: 500 }
     },
