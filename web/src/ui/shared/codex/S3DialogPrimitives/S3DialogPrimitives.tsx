@@ -21,6 +21,7 @@ export function S3DialogTextInput(props: {
     value: string;
     onChange: (value: string) => void;
     onEnterKeyDown?: () => void;
+    helperText?: ReactNode;
     error?: ReactNode;
     autoFocus?: boolean;
     isStrong?: boolean;
@@ -30,6 +31,7 @@ export function S3DialogTextInput(props: {
         value,
         onChange,
         onEnterKeyDown,
+        helperText,
         error,
         autoFocus = false,
         isStrong = false
@@ -63,9 +65,12 @@ export function S3DialogTextInput(props: {
                 }}
                 inputProps={{ "aria-label": label }}
             />
-            {error !== undefined && (
-                <Text typo="body 2" className={classes.error}>
-                    {error}
+            {(error !== undefined || helperText !== undefined) && (
+                <Text
+                    typo="body 2"
+                    className={error !== undefined ? classes.error : classes.helperText}
+                >
+                    {error ?? helperText}
                 </Text>
             )}
         </label>
@@ -536,6 +541,9 @@ const useStyles_S3DialogTextInput = tss
         },
         error: {
             color: theme.colors.useCases.alertSeverity.error.main
+        },
+        helperText: {
+            color: theme.colors.useCases.typography.textSecondary
         }
     }));
 

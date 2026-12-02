@@ -190,7 +190,7 @@ export const InvalidSelfDestination: Story = {
 export const CreatePrefixAndConfirm: Story = {
     args: {
         ...directoryArgs,
-        newFolderName: { value: "new-destination", isValid: true },
+        newFolderName: { value: "new-destination", isValid: true, hasError: false },
         canConfirm: false
     },
     play: async ({ canvasElement, args }) => {
