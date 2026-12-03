@@ -345,9 +345,10 @@ api:
   #   singleNamespace: false
   # Without authenticationMode, the chart then uses serviceAccountInTargetNamespace and passes it to the API.
   #
-  # The ClusterRole referenced by the bindings below is resolved in this order:
-  # binding.clusterRoleName > the ClusterRole created by clusterRole.create > built-in default
-  # (admin for roleBinding, cluster-admin for clusterRoleBinding).
+  # ClusterRole bound by roleBinding / clusterRoleBinding (first match wins):
+  #   1. its own clusterRoleName, if set
+  #   2. the ClusterRole created by this chart, if clusterRole.create is true
+  #   3. otherwise admin (roleBinding) or cluster-admin (clusterRoleBinding)
   clusterRole:
     # null: created with serviceAccountInTargetNamespace authentication
     create: null
