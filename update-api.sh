@@ -22,7 +22,7 @@ cd $API_SUBMODULE
 git fetch --tags &>/dev/null
 
 # Get the latest tag name
-latestTag=$(git describe --tags $(git rev-list --tags --max-count=1))
+latestTag=$(git tag --sort=-v:refname | head -n 1)
 
 currentTag=$(git describe --tags $(git rev-parse HEAD))
 
