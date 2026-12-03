@@ -2,7 +2,8 @@ ingress:
   enabled: false
   # The name of the Ingress Class associated with this ingress
   ingressClassName: ""
-  annotations: {}
+  annotations:
+    {}
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   hosts:
@@ -54,7 +55,8 @@ web:
 
   podLabels: {}
   podSecurityContext: {} # fsGroup: 2000
-  securityContext: {}
+  securityContext:
+    {}
     # capabilities:
     #   drop:
     #   - ALL
@@ -114,7 +116,7 @@ api:
   replicaCount: 1
   image:
     repository: inseefrlab/onyxia-api
-    tag: v4.14.0
+    tag: v4.15.0
     pullPolicy: IfNotPresent
   contextPath: /api
 
@@ -129,7 +131,8 @@ api:
 
   podLabels: {}
   podSecurityContext: {} # fsGroup: 2000
-  securityContext: {}
+  securityContext:
+    {}
     # capabilities:
     #   drop:
     #   - ALL
@@ -279,7 +282,8 @@ api:
       #    },
       #    "additionalProperties": false
       #  }
-    files: []
+    files:
+      []
       # - relativePath: nodeSelector.json
       #   content: |
       #  {
@@ -358,10 +362,10 @@ api:
     # account created in each namespace by the onboarding (see onboarding.env.onboarding.namespaceResources).
     # These rules only grant that impersonation; resourceNames must match that service account name.
     rules:
-      - apiGroups: [""]
-        resources: ["serviceaccounts"]
-        verbs: ["impersonate"]
-        resourceNames: ["onyxia-local"]
+      - apiGroups: [ "" ]
+        resources: [ "serviceaccounts" ]
+        verbs: [ "impersonate" ]
+        resourceNames: [ "onyxia-local" ]
 
   roleBinding:
     # null: created for a single namespace region with serviceAccount authentication
@@ -401,7 +405,8 @@ onboarding:
 
   podLabels: {}
   podSecurityContext: {} # fsGroup: 2000
-  securityContext: {}
+  securityContext:
+    {}
     # capabilities:
     #   drop:
     #   - ALL
@@ -461,23 +466,23 @@ onboarding:
     # If not set and create is true, a name is generated using the fullname template
     name: "onyxia-onboarding"
     rules:
-      - apiGroups: [""]
-        resources: ["namespaces"]
-        verbs: ["create", "patch"]
-      - apiGroups: [""]
-        resources: ["resourcequotas"]
-        verbs: ["get", "create", "update"]
+      - apiGroups: [ "" ]
+        resources: [ "namespaces" ]
+        verbs: [ "create", "patch" ]
+      - apiGroups: [ "" ]
+        resources: [ "resourcequotas" ]
+        verbs: [ "get", "create", "update" ]
       # namespaceResources
-      - apiGroups: [""]
-        resources: ["serviceaccounts"]
-        verbs: ["create", "patch"]
-      - apiGroups: ["rbac.authorization.k8s.io"]
-        resources: ["rolebindings"]
-        verbs: ["create", "patch"]
-      - apiGroups: ["rbac.authorization.k8s.io"]
-        resources: ["clusterroles"]
-        verbs: ["bind"]
-        resourceNames: ["admin"]
+      - apiGroups: [ "" ]
+        resources: [ "serviceaccounts" ]
+        verbs: [ "create", "patch" ]
+      - apiGroups: [ "rbac.authorization.k8s.io" ]
+        resources: [ "rolebindings" ]
+        verbs: [ "create", "patch" ]
+      - apiGroups: [ "rbac.authorization.k8s.io" ]
+        resources: [ "clusterroles" ]
+        verbs: [ "bind" ]
+        resourceNames: [ "admin" ]
 
   clusterRoleBinding:
     # If true, a ClusterRoleBinding will be created
