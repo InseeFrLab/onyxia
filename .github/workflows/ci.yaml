@@ -21,14 +21,19 @@ jobs:
         with:
           action_name: checkout
           sub_directory: web
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4.1.0
-      # Install dependencies with caching
-      - uses: bahmutov/npm-install@e5fe105da2400070b5345aeb71fcb1ef5d4b2d1f
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter onyxia-ui build
+      - run: pnpm --filter spa build
         env:
-          XDG_CACHE_HOME: "/home/runner/.cache/yarn"
-      - run: yarn test
-      - run: yarn build
-      - run: npx keycloakify build
+          CI: "true"
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec keycloakify build
 
   test_helm-chart:
     runs-on: ubuntu-latest
@@ -99,12 +104,13 @@ jobs:
           action_name: checkout
           sub_directory: web
           sha: ${{needs.prepare_release.outputs.target_commit}}
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4.1.0
-      # Install dependencies with caching
-      - uses: bahmutov/npm-install@e5fe105da2400070b5345aeb71fcb1ef5d4b2d1f
-        env:
-          XDG_CACHE_HOME: "/home/runner/.cache/yarn"
-      - run: yarn build-keycloak-theme
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build-keycloak-theme
         env:
           KEYCLOAKIFY_THEME_VERSION: ${{needs.prepare_release.outputs.new_chart_version}}
       - uses: yogeshlonkar/wait-for-jobs@722e963a0bba35f55913d5372cd442f038a7c95a
@@ -123,7 +129,7 @@ jobs:
           action_name: create_tag
           tag_name: ${{needs.prepare_release.outputs.web_tag_name}}
           sha: ${{needs.prepare_release.outputs.target_commit}}
-      - uses: softprops/action-gh-release@v1
+      - uses: softprops/action-gh-release@v2
         with:
           name: ${{needs.prepare_release.outputs.release_name}}
           body: ${{needs.prepare_release.outputs.release_body}}

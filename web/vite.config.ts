@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, defaultClientConditions } from "vite";
 // This enables absolute imports like `import { tss } from "tss";`
 // instead of `import { tss } from "../../tss";`
 import tsconfigPaths from "vite-tsconfig-paths";
@@ -83,6 +83,22 @@ export default defineConfig({
             indexAsEjs: true
         })
     ],
+    resolve: {
+        conditions: [
+            "onyxia-source",
+            ...(process.env.VITEST ? ["node"] : defaultClientConditions)
+        ],
+        dedupe: [
+            "react",
+            "react-dom",
+            "@emotion/react",
+            "@emotion/styled",
+            "@emotion/cache",
+            "@mui/material",
+            "@mui/system",
+            "tss-react"
+        ]
+    },
     build: {
         sourcemap: true,
         minify: false

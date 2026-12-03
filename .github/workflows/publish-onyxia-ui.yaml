@@ -1,0 +1,115 @@
+name: Publish onyxia-ui
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web/onyxia-ui/package.json
+      - .github/workflows/publish-onyxia-ui.yaml
+
+jobs:
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-onyxia-ui
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      id-token: write
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Check the package version
+        id: version
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { compareVersions, validate } from 'compare-versions';
+
+          const current = JSON.parse(readFileSync('onyxia-ui/package.json', 'utf8')).version;
+          let previous;
+          try {
+            previous = JSON.parse(execFileSync('git', [
+              'show', `${process.env.PREVIOUS_SHA}:web/onyxia-ui/package.json`
+            ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).version;
+          } catch {
+            console.log('The initial package import establishes the version baseline.');
+          }
+          if (previous === undefined || previous === current) process.exit(0);
+          if (!validate(current) || compareVersions(current, previous) <= 0) {
+            throw new Error(`The package version must increase: ${previous} -> ${current}`);
+          }
+          const response = await fetch(`https://registry.npmjs.org/onyxia-ui/${encodeURIComponent(current)}`);
+          if (response.status !== 200 && response.status !== 404) {
+            throw new Error(`npm registry lookup failed: ${response.status}`);
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, [
+            'changed=true',
+            `version=${current}`,
+            `tag=onyxia-ui-v${current}`,
+            `npm_tag=${current.includes('-') ? 'next' : 'latest'}`,
+            `already_published=${response.status === 200}`,
+            ''
+          ].join('\n'));
+          JS
+      - name: Validate the release
+        if: steps.version.outputs.changed == 'true'
+        run: |
+          pnpm --filter onyxia-ui build
+          pnpm --filter spa build
+          pnpm test
+          pnpm build
+        env:
+          CI: "true"
+      - name: Install npm with trusted publishing support
+        if: steps.version.outputs.changed == 'true'
+        run: npm install --global npm@11
+      - name: Publish to npm
+        if: steps.version.outputs.changed == 'true' && steps.version.outputs.already_published != 'true'
+        env:
+          NPM_TAG: ${{ steps.version.outputs.npm_tag }}
+        run: npm publish ./onyxia-ui --tag "$NPM_TAG" --provenance
+      - name: Create the package release
+        if: steps.version.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+          PACKAGE_TAG: ${{ steps.version.outputs.tag }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const tag = process.env.PACKAGE_TAG;
+            try {
+              await github.rest.repos.getReleaseByTag({ owner, repo, tag });
+              return;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            const version = process.env.PACKAGE_VERSION;
+            await github.rest.repos.createRelease({
+              owner, repo,
+              tag_name: tag,
+              target_commitish: context.sha,
+              name: `onyxia-ui ${version}`,
+              body: `Published [onyxia-ui ${version}](https://www.npmjs.com/package/onyxia-ui/v/${version}).\n\n[Package source](https://github.com/${owner}/${repo}/tree/${context.sha}/web/onyxia-ui)`,
+              prerelease: version.includes('-'),
+              make_latest: 'false'
+            });

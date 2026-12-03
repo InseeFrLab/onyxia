@@ -20,7 +20,8 @@
         "noUnusedLocals": true,
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true,
-        "verbatimModuleSyntax": true
+        "verbatimModuleSyntax": true,
+        "customConditions": ["onyxia-source"]
     },
     "include": ["src"],
     "references": [{ "path": "./tsconfig.node.json" }]
