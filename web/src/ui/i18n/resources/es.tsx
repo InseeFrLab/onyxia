@@ -7,6 +7,78 @@ import { capitalize } from "tsafe/capitalize";
 import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"es"> = {
+    S3FileOperationDestinationDialog: {
+        "copy title": undefined,
+        "copy items": undefined,
+        "move title": undefined,
+        bookmarks: undefined,
+        "storage locations": undefined,
+        "choose storage location": undefined,
+        "back to bookmarks": undefined,
+        "no available bookmarks": undefined,
+        "destination path": undefined,
+        "edit path": undefined,
+        go: undefined,
+        "invalid path": undefined,
+        "invalid destination": undefined,
+        loading: undefined,
+        retry: undefined,
+        "parent folder": undefined,
+        "empty directory": undefined,
+        "folder name": undefined,
+        "invalid folder name": undefined,
+        create: undefined,
+        "create folder": undefined,
+        cancel: undefined,
+        "move items": undefined
+    },
+    S3RenameDialog: {
+        "rename folder": undefined,
+        "rename file": undefined,
+        "new name": undefined,
+        "invalid name": undefined,
+        cancel: undefined,
+        rename: undefined
+    },
+    S3FileOperationConflictDialog: {
+        "directory exists": undefined,
+        "object exists": undefined,
+        "merge explanation": undefined,
+        "overwrite explanation": undefined,
+        source: undefined,
+        destination: undefined,
+        "skipped sources remain": undefined,
+        "remember directories": undefined,
+        "remember objects": undefined,
+        "cancel all": undefined,
+        skip: undefined,
+        merge: undefined,
+        overwrite: undefined
+    },
+    S3FileOperations: {
+        copy: undefined,
+        "file operations": undefined,
+        expand: undefined,
+        collapse: undefined,
+        close: undefined,
+        duplicate: undefined,
+        move: undefined,
+        rename: undefined,
+        listing: undefined,
+        copying: undefined,
+        deleting: undefined,
+        completed: undefined,
+        errored: undefined,
+        canceled: undefined,
+        progress: undefined,
+        "object count": undefined,
+        "cancel operation": undefined,
+        errors: undefined,
+        "cancel all title": undefined,
+        "cancel all body": undefined,
+        continue: undefined,
+        "cancel all": undefined
+    },
     /* spell-checker: disable */
     Account: {
         profile: "Perfil",
@@ -303,6 +375,7 @@ export const translations: Translations<"es"> = {
             "Crea un perfil S3 para conectarte a tu almacenamiento y explorar tus archivos.",
         "create profile": "Crear perfil",
         back: "Atrás",
+        refresh: "Actualizar",
         upload: "Subir",
         "create new folder": "Crear nueva carpeta",
         "download file": "Descargar archivo"
@@ -374,6 +447,10 @@ export const translations: Translations<"es"> = {
         "new s3 profile": "Nuevo perfil S3"
     },
     S3SelectionActionBar: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Más acciones",
         "request files": "Solicitar archivos",
         download: "Descargar",
         delete: "Eliminar",
@@ -437,7 +514,7 @@ export const translations: Translations<"es"> = {
         "bookmarkName textField label": "Nombre",
         "bookmarkName textField empty error":
             "El nombre del marcador no puede estar vacío",
-        "copy s3 path aria label": "Copiar ruta S3",
+        "copy s3 uri aria label": "Copiar URI S3",
         cancel: "Cancelar",
         ok: "Ok",
         "add to bookmarks": "Añadir a marcadores",
@@ -483,6 +560,10 @@ export const translations: Translations<"es"> = {
         "make private": "Hacer privado"
     },
     S3ExplorerMainView: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Más acciones",
         "request files": "Solicitar archivos",
         "create prefix dialog title": "Crear prefijo",
         "create prefix dialog subtitle":
@@ -1444,14 +1525,19 @@ export const translations: Translations<"es"> = {
             "No se pudieron analizar los conjuntos de datos del catálogo."
     },
     S3UriBar: {
+        organize: "Organizar",
+        download: "Descargar",
+        delete: "Eliminar",
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
         explore: "Explorar..",
-        "copy s3 path": "Copiar ruta S3",
+        "copy s3 uri": "Copiar URI S3",
         copied: "Copiado",
-        "copied path": ({ s3Uri }) => `Ruta copiada: ${s3Uri}`,
+        "copied uri": ({ s3Uri }) => `URI copiado: ${s3Uri}`,
         "add to bookmarks": "Añadir a marcadores",
         "delete from bookmarks": "Eliminar de marcadores",
         "pinned storage location": "Ubicación de almacenamiento fijada",
-        bookmarked: "Marcado",
         share: "Compartir",
         "request files": "Solicitar archivos",
         "make public": "Hacer público",
@@ -1468,6 +1554,10 @@ export const translations: Translations<"es"> = {
         "edit from s3 root": "Editar desde la raíz S3",
         "edit object key": "Editar clave del objeto",
         "object key": "Clave del objeto",
+        "upload files": "Subir archivos",
+        "create new folder": "Crear nueva carpeta",
+        "directory actions": ({ s3Uri, isPublic }) =>
+            `${isPublic ? "Público. " : ""}Acciones de la carpeta ${s3Uri}`,
         listing: "Listando..."
     }
 };

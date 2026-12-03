@@ -2,7 +2,7 @@
     "name": "onyxia-web",
     "homepage": "https://onyxia.sh",
     "type": "module",
-    "version": "5.8.6",
+    "version": "5.10.1",
     "license": "MIT",
     "scripts": {
         "postinstall": "yarn install-git-hooks && yarn postinstall:code-gen",
@@ -72,7 +72,7 @@
         "memoizee": "^0.4.17",
         "minimal-polyfills": "^2.2.3",
         "mui-icons-material-lazy": "^1.0.4",
-        "oidc-spa": "^10.0.4",
+        "oidc-spa": "11.0.0-rc.8",
         "onyxia-ui": "^6.11.5",
         "pathe": "^2.0.3",
         "powerhooks": "^2.0.1",

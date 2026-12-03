@@ -11,6 +11,7 @@ import type { S3Client } from "core/ports/S3Client";
 export type State = {
     commandLogsEntries: State.CommandLogsEntry[];
     uploads: State.Upload[];
+    fileOperations: State.FileOperation[];
     deletions: State.Deletion[];
     listedPrefixByProfile: Record<string, State.ListedPrefix | undefined>;
     bucketPoliciesByBucket: Record<
@@ -39,6 +40,52 @@ export namespace State {
         profileName: string;
         s3Uri: S3Uri;
     };
+
+    /** One rename, duplicate, move, or copy request, potentially covering many objects. */
+    export type FileOperation = {
+        operationId: string;
+        profileName: string;
+        operationStartTime: number;
+        status: "running" | "completed" | "errored" | "canceled";
+        /** Totals remain unknown until recursive enumeration finishes. */
+        isListingComplete: boolean;
+        objects: FileOperation.Object[];
+        erroredErrorMessage: string | undefined;
+        request: FileOperation.Request;
+    };
+
+    export namespace FileOperation {
+        export type Request = Request.Rename | Request.Duplicate | Request.MoveOrCopy;
+        export namespace Request {
+            export type Rename = {
+                type: "rename";
+                s3Uri: S3Uri;
+                newBasename: string;
+            };
+
+            export type Duplicate = {
+                type: "duplicate";
+                s3Uri: S3Uri;
+                duplicationTargetBasename: string;
+            };
+
+            export type MoveOrCopy = {
+                type: "move" | "copy";
+                s3Uris: S3Uri[];
+                destinationS3Uri: S3Uri.TerminatedByDelimiter;
+            };
+        }
+
+        export type Object = {
+            sourceS3Uri: S3Uri.NonTerminatedByDelimiter;
+            destinationS3Uri: S3Uri.NonTerminatedByDelimiter;
+            size: number;
+            copyCompletionPercent: number;
+            /** For rename/move, true only after the source has also been deleted. */
+            isCompleted: boolean;
+            erroredErrorMessage: string | undefined;
+        };
+    }
 
     export type ListedPrefix = {
         next:
@@ -84,11 +131,250 @@ export const { reducer, actions } = createUsecaseActions({
     initialState: id<State>({
         commandLogsEntries: [],
         uploads: [],
+        fileOperations: [],
         deletions: [],
         listedPrefixByProfile: {},
         bucketPoliciesByBucket: {}
     }),
     reducers: {
+        fileOperationStarted: (
+            state,
+            {
+                payload
+            }: {
+                payload: {
+                    operationId: string;
+                    profileName: string;
+                    request: State.FileOperation.Request;
+                };
+            }
+        ) => {
+            const { operationId, profileName, request } = payload;
+
+            assert(!state.fileOperations.some(op => op.operationId === operationId));
+            state.fileOperations.push({
+                operationId,
+                profileName,
+                operationStartTime: Date.now(),
+                status: "running",
+                isListingComplete: false,
+                objects: [],
+                erroredErrorMessage: undefined,
+                request
+            });
+        },
+        fileOperationObjectsListed: (
+            state,
+            {
+                payload
+            }: {
+                payload: {
+                    operationId: string;
+                    objects: Pick<
+                        State.FileOperation.Object,
+                        "sourceS3Uri" | "destinationS3Uri" | "size"
+                    >[];
+                };
+            }
+        ) => {
+            const { operationId, objects } = payload;
+
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            assert(!operation.isListingComplete);
+            const objectsBySource = new Map(
+                operation.objects.map(object => [
+                    stringifyS3Uri(object.sourceS3Uri),
+                    object
+                ])
+            );
+
+            for (const object of objects) {
+                assert(Number.isSafeInteger(object.size) && object.size >= 0);
+                const key = stringifyS3Uri(object.sourceS3Uri);
+                const existing = objectsBySource.get(key);
+
+                if (existing !== undefined) {
+                    assert(same(existing.destinationS3Uri, object.destinationS3Uri));
+                    assert(existing.size === object.size);
+                    continue;
+                }
+
+                const entry: State.FileOperation.Object = {
+                    ...object,
+                    copyCompletionPercent: 0,
+                    isCompleted: false,
+                    erroredErrorMessage: undefined
+                };
+                operation.objects.push(entry);
+                objectsBySource.set(key, entry);
+
+                if (
+                    operation.request.type === "move" ||
+                    operation.request.type === "rename"
+                ) {
+                    state.uploads
+                        .filter(
+                            upload =>
+                                upload.profileName === operation.profileName &&
+                                same(object.sourceS3Uri, upload.s3Uri) &&
+                                upload.completionPercent === 100
+                        )
+                        .forEach(upload => {
+                            const index = state.uploads.indexOf(upload);
+
+                            assert(index !== -1);
+
+                            state.uploads.splice(index, 1);
+                        });
+                }
+            }
+        },
+        fileOperationListingCompleted: (
+            state,
+            { payload }: { payload: { operationId: string } }
+        ) => {
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === payload.operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            assert(!operation.isListingComplete);
+            operation.isListingComplete = true;
+        },
+        fileOperationObjectProgressReported: (
+            state,
+            {
+                payload
+            }: {
+                payload: {
+                    operationId: string;
+                    sourceS3Uri: S3Uri.NonTerminatedByDelimiter;
+                    completionPercent: number;
+                };
+            }
+        ) => {
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === payload.operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            const object = operation.objects.find(object =>
+                same(object.sourceS3Uri, payload.sourceS3Uri)
+            );
+            assert(object !== undefined);
+            assert(!object.isCompleted && object.erroredErrorMessage === undefined);
+            assert(
+                Number.isFinite(payload.completionPercent) &&
+                    payload.completionPercent >= object.copyCompletionPercent &&
+                    payload.completionPercent <= 100
+            );
+            object.copyCompletionPercent = payload.completionPercent;
+        },
+        fileOperationObjectCompleted: (
+            state,
+            {
+                payload
+            }: {
+                payload: {
+                    operationId: string;
+                    sourceS3Uri: S3Uri.NonTerminatedByDelimiter;
+                };
+            }
+        ) => {
+            const { operationId, sourceS3Uri } = payload;
+
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            const object = operation.objects.find(object =>
+                same(object.sourceS3Uri, sourceS3Uri)
+            );
+            assert(object !== undefined);
+            assert(!object.isCompleted && object.erroredErrorMessage === undefined);
+            assert(object.copyCompletionPercent === 100);
+            object.isCompleted = true;
+        },
+        fileOperationObjectErrored: (
+            state,
+            {
+                payload
+            }: {
+                payload: {
+                    operationId: string;
+                    sourceS3Uri: S3Uri.NonTerminatedByDelimiter;
+                    erroredErrorMessage: string;
+                };
+            }
+        ) => {
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === payload.operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            const object = operation.objects.find(object =>
+                same(object.sourceS3Uri, payload.sourceS3Uri)
+            );
+            assert(object !== undefined);
+            assert(!object.isCompleted && object.erroredErrorMessage === undefined);
+            object.erroredErrorMessage = payload.erroredErrorMessage;
+        },
+        fileOperationCompleted: (
+            state,
+            { payload }: { payload: { operationId: string } }
+        ) => {
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === payload.operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            assert(operation.isListingComplete);
+            assert(
+                operation.objects.every(
+                    object =>
+                        object.isCompleted || object.erroredErrorMessage !== undefined
+                )
+            );
+            operation.status = operation.objects.some(
+                object => object.erroredErrorMessage !== undefined
+            )
+                ? "errored"
+                : "completed";
+        },
+        fileOperationErrored: (
+            state,
+            { payload }: { payload: { operationId: string; erroredErrorMessage: string } }
+        ) => {
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === payload.operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            operation.status = "errored";
+            operation.erroredErrorMessage = payload.erroredErrorMessage;
+        },
+        fileOperationCanceled: (
+            state,
+            { payload }: { payload: { operationId: string } }
+        ) => {
+            const operation = state.fileOperations.find(
+                operation => operation.operationId === payload.operationId
+            );
+            assert(operation !== undefined);
+            assert(operation.status === "running");
+            operation.status = "canceled";
+        },
+        /** Dismiss finished feedback without discarding ongoing work. */
+        fileOperationsFlushed: state => {
+            state.fileOperations = state.fileOperations.filter(
+                op => op.status === "running"
+            );
+        },
         bucketPoliciesUpdated: (
             state,
             {
@@ -459,8 +745,12 @@ export const { reducer, actions } = createUsecaseActions({
                         upload =>
                             upload.profileName === profileName &&
                             (same(s3Uri, upload.s3Uri) ||
-                                getIsInside({ s3UriPrefix: s3Uri, s3Uri: upload.s3Uri })
-                                    .isInside)
+                                (s3Uri.isDelimiterTerminated &&
+                                    getIsInside({
+                                        s3UriPrefix: s3Uri,
+                                        s3Uri: upload.s3Uri
+                                    }).isInside)) &&
+                            upload.completionPercent === 100
                     )
                     .forEach(upload => {
                         const index = state.uploads.indexOf(upload);

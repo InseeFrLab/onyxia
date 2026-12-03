@@ -238,7 +238,7 @@ for the current selection:
   `publicAccessAction === "make public"`
 - make private is available when the selected prefix has
   `publicAccessAction === "make private"`
-- copy S3 path is available only for one selected item
+- copy S3 URI is available only for one selected item
 - delete is available when at least one item is selected
 
 The visual and interaction behavior of this bar is defined in the dedicated `S3SelectionActionBar` spec and must not be redefined here.
@@ -270,7 +270,7 @@ Typical row actions include:
 - Make public
 - Make private
 - Download
-- Copy S3 path
+- Copy S3 URI
 - Delete
 - Overflow menu
 - Bookmark, rendered disabled when `onBookmark` is undefined
@@ -282,6 +282,41 @@ Typical row actions include:
 - Actions must not shift the row layout when appearing
 - Actions remain secondary compared to the bulk action bar
 - Actions are hidden when not relevant for the row type
+
+### Row action overflow
+
+- Inline actions are Copy S3 URI, Bookmark for directories, and Share when
+  available, in that order. Keep defined but disabled actions in their positions.
+- A `MoreVert` icon button labelled `More actions` opens three groups separated
+  by the same divider lines as the S3 URI bar menu:
+    - Access policy, Bookmark for objects, Download, and Request files.
+    - Move to, Rename, and Duplicate, in that order.
+    - Delete.
+- Omit undefined actions and empty groups, with dividers only between nonempty
+  groups. Do not promote any menu action into the inline buttons.
+- The popup preserves the actions' labels, icons, bookmark state, and callbacks.
+  No additional S3 operations are introduced.
+- Use the same rounded, themed popup appearance as the directory and selection
+  action menus. Render it in a portal so the table cell and virtualized scroller
+  cannot clip it.
+- Opening, closing, or using the row menu must not select/deselect the row,
+  navigate into it, or invoke another row's action. Enabled items close the menu
+  and invoke their own callback exactly once.
+- Keep the originating row's actions visible while its menu is open, including
+  when focus or the pointer moves into the popup.
+- The trigger exposes `aria-haspopup`, `aria-expanded`, and `aria-controls`.
+  Enter, Space, and ArrowDown open it. Arrow keys navigate enabled menu items;
+  Enter/Space activate them. Escape, Tab, and outside clicks dismiss it, with
+  focus restored through MUI's menu behavior.
+- Close the popup when the row URI or set of overflow actions changes, when row
+  actions become hidden for multiple selection, or when virtualization unmounts
+  the row. Updating upload/deletion state immediately updates disabled actions.
+- Keep the existing row visibility, selection, copy tooltip/feedback, and
+  confirmation-dialog behavior.
+
+Stories cover folder/object overflow, callback URI routing without navigation or
+selection changes, keyboard/focus behavior, read-only bookmarks, busy rows, and
+the existing multiple-selection rule.
 
 ### Public access action
 
@@ -547,3 +582,7 @@ Rules:
 - Visible on hover or focus
 - Hover background feedback: `theme.colors.useCases.surfaces.surface3`
 - Must not dominate over item label and metadata
+
+## File operations
+
+Optional callbacks expose Move to, Rename, and Duplicate in that order through the existing action menu. Duplicate uses the ControlPointDuplicate icon and immediately duplicates beside the source using an automatically generated name; it does not open a destination dialog. Copy S3 URI remains a separate clipboard action. Multi-selection supports duplicate/move; rename is offered only for one item. Row actions follow the inline and dropdown placement described above. Bucket roots cannot be renamed, moved, or duplicated as a selected directory.

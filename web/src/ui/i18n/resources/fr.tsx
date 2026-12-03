@@ -7,6 +7,91 @@ import { capitalize } from "tsafe/capitalize";
 import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"fr"> = {
+    S3FileOperationDestinationDialog: {
+        "copy title": ({ count }) =>
+            `Copier ${count} élément${count === 1 ? "" : "s"} vers…`,
+        "copy items": ({ count }) =>
+            count === 1 ? "Copier l'élément" : "Copier les éléments",
+        "move title": ({ count }) =>
+            `Déplacer ${count} élément${count === 1 ? "" : "s"} vers…`,
+        bookmarks: "Favoris",
+        "storage locations": "Emplacements de stockage",
+        "choose storage location": "Choisissez un emplacement de stockage",
+        "back to bookmarks": "Retour aux favoris",
+        "no available bookmarks": "Aucun répertoire en favori.",
+        "destination path": "Chemin de destination",
+        "edit path": "Modifier le chemin de destination",
+        go: "Ouvrir",
+        "invalid path": "Saisissez un répertoire S3, par exemple s3://bucket/dossier/.",
+        "invalid destination":
+            "Choisissez une autre destination. Un élément ne peut pas être déplacé sur lui-même ou dans son propre répertoire.",
+        loading: "Chargement des dossiers…",
+        retry: "Réessayer",
+        "parent folder": "Dossier parent",
+        "empty directory": "Aucun sous-dossier. Vous pouvez utiliser cette destination.",
+        "folder name": "Nom du nouveau dossier",
+        "invalid folder name":
+            "Saisissez un nom unique et non vide, sans séparateur de chemin.",
+        create: "Créer",
+        "create folder": "Créer un préfixe",
+        cancel: "Annuler",
+        "move items": ({ count }) =>
+            count === 1 ? "Déplacer l'élément" : "Déplacer les éléments"
+    },
+    S3RenameDialog: {
+        "rename folder": "Renommer le répertoire",
+        "rename file": "Renommer le fichier",
+        "new name": "Nouveau nom",
+        "invalid name": "Saisissez un nom non vide, sans séparateur de chemin.",
+        cancel: "Annuler",
+        rename: "Renommer"
+    },
+    S3FileOperationConflictDialog: {
+        "directory exists": "Un répertoire existe déjà à cette destination",
+        "object exists": "Un fichier existe déjà à cette destination",
+        "merge explanation":
+            "Fusionner ces répertoires ? Les fichiers de même chemin seront écrasés. Les autres fichiers à destination seront conservés.",
+        "overwrite explanation":
+            "Écraser le fichier existant avec le fichier source, ou ignorer pour conserver le fichier existant ?",
+        source: "Source",
+        destination: "Destination",
+        "skipped sources remain":
+            "Les éléments ignorés seront conservés à leur emplacement source.",
+        "remember directories":
+            "Mémoriser mon choix pour les prochains conflits de répertoires de cette opération",
+        "remember objects":
+            "Mémoriser mon choix pour les prochains conflits de fichiers de cette opération",
+        "cancel all": "Tout annuler",
+        skip: "Ignorer (conserver l’existant)",
+        merge: "Fusionner",
+        overwrite: "Écraser"
+    },
+    S3FileOperations: {
+        copy: "Copie",
+        "file operations": "Opérations sur les fichiers",
+        expand: "Développer les opérations",
+        collapse: "Réduire les opérations",
+        close: "Fermer les opérations",
+        duplicate: "Duplication",
+        move: "Déplacement",
+        rename: "Renommage",
+        listing: "Préparation et vérification des conflits…",
+        copying: "Copie en cours…",
+        deleting: "Suppression des fichiers sources…",
+        completed: "Terminé",
+        errored: "Échec",
+        canceled: "Annulé",
+        progress: "Progression de l’opération",
+        "object count": ({ completed, total }) => `${completed} / ${total} fichiers`,
+        "cancel operation": ({ name }) => `Annuler l’opération pour ${name}`,
+        errors: ({ count }) => `${count} erreur${count === 1 ? "" : "s"}`,
+        "cancel all title": "Annuler les opérations en cours ?",
+        "cancel all body":
+            "Les duplications, déplacements et renommages terminés seront conservés. L’annulation ne supprime pas les modifications déjà effectuées.",
+        continue: "Continuer les opérations",
+        "cancel all": "Tout annuler"
+    },
+
     /* spell-checker: disable */
     Account: {
         profile: "Profil",
@@ -306,6 +391,7 @@ export const translations: Translations<"fr"> = {
             "Créez un profil S3 pour vous connecter à votre stockage et parcourir vos fichiers.",
         "create profile": "Créer un profil",
         back: "Retour",
+        refresh: "Actualiser",
         upload: "Téléverser",
         "create new folder": "Créer un nouveau dossier",
         "download file": "télécharger le fichier"
@@ -377,6 +463,10 @@ export const translations: Translations<"fr"> = {
         "new s3 profile": "Nouveau profil S3"
     },
     S3SelectionActionBar: {
+        duplicate: "Dupliquer",
+        "move to": "Déplacer vers…",
+        rename: "Renommer",
+        "more actions": "Plus d’actions",
         download: "Télécharger",
         delete: "Supprimer",
         "copy s3 uri": "Copier l'URI S3",
@@ -439,7 +529,7 @@ export const translations: Translations<"fr"> = {
             "Enregistrez cet emplacement S3 pour y accéder plus rapidement plus tard.",
         "bookmarkName textField label": "Nom",
         "bookmarkName textField empty error": "Le nom du signet ne peut pas être vide",
-        "copy s3 path aria label": "Copier le chemin S3",
+        "copy s3 uri aria label": "Copier l'URI S3",
         cancel: "Annuler",
         ok: "Ok",
         "add to bookmarks": "Ajouter aux signets",
@@ -485,6 +575,10 @@ export const translations: Translations<"fr"> = {
         "make private": "Rendre privé"
     },
     S3ExplorerMainView: {
+        duplicate: "Dupliquer",
+        "move to": "Déplacer vers…",
+        rename: "Renommer",
+        "more actions": "Plus d’actions",
         "create prefix dialog title": "Créer un préfixe",
         "create prefix dialog subtitle":
             "Créer un nouveau préfixe dans l'emplacement S3 actuel.",
@@ -1454,14 +1548,19 @@ N'hésitez pas à explorer et à prendre en main vos déploiements Kubernetes !
             "Impossible d'analyser les jeux de données du catalogue."
     },
     S3UriBar: {
+        organize: "Organiser",
+        download: "Télécharger",
+        delete: "Supprimer",
+        duplicate: "Dupliquer",
+        "move to": "Déplacer vers…",
+        rename: "Renommer",
         explore: "Explorer..",
-        "copy s3 path": "Copier le chemin S3",
+        "copy s3 uri": "Copier l'URI S3",
         copied: "Copié",
-        "copied path": ({ s3Uri }) => `Chemin copié : ${s3Uri}`,
+        "copied uri": ({ s3Uri }) => `URI copié : ${s3Uri}`,
         "add to bookmarks": "Ajouter aux favoris",
         "delete from bookmarks": "Supprimer des favoris",
         "pinned storage location": "Emplacement de stockage épinglé",
-        bookmarked: "Dans les favoris",
         share: "Partager",
         "request files": "Demander des fichiers",
         "make public": "Rendre public",
@@ -1478,6 +1577,10 @@ N'hésitez pas à explorer et à prendre en main vos déploiements Kubernetes !
         "edit from s3 root": "Modifier depuis la racine S3",
         "edit object key": "Modifier la clé de l'objet",
         "object key": "Clé de l'objet",
+        "upload files": "Téléverser des fichiers",
+        "create new folder": "Créer un nouveau dossier",
+        "directory actions": ({ s3Uri, isPublic }) =>
+            `${isPublic ? "Public. " : ""}Actions du dossier ${s3Uri}`,
         listing: "Chargement de la liste..."
     }
 };

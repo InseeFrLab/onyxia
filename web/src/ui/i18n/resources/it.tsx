@@ -7,6 +7,78 @@ import { capitalize } from "tsafe/capitalize";
 import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"it"> = {
+    S3FileOperationDestinationDialog: {
+        "copy title": undefined,
+        "copy items": undefined,
+        "move title": undefined,
+        bookmarks: undefined,
+        "storage locations": undefined,
+        "choose storage location": undefined,
+        "back to bookmarks": undefined,
+        "no available bookmarks": undefined,
+        "destination path": undefined,
+        "edit path": undefined,
+        go: undefined,
+        "invalid path": undefined,
+        "invalid destination": undefined,
+        loading: undefined,
+        retry: undefined,
+        "parent folder": undefined,
+        "empty directory": undefined,
+        "folder name": undefined,
+        "invalid folder name": undefined,
+        create: undefined,
+        "create folder": undefined,
+        cancel: undefined,
+        "move items": undefined
+    },
+    S3RenameDialog: {
+        "rename folder": undefined,
+        "rename file": undefined,
+        "new name": undefined,
+        "invalid name": undefined,
+        cancel: undefined,
+        rename: undefined
+    },
+    S3FileOperationConflictDialog: {
+        "directory exists": undefined,
+        "object exists": undefined,
+        "merge explanation": undefined,
+        "overwrite explanation": undefined,
+        source: undefined,
+        destination: undefined,
+        "skipped sources remain": undefined,
+        "remember directories": undefined,
+        "remember objects": undefined,
+        "cancel all": undefined,
+        skip: undefined,
+        merge: undefined,
+        overwrite: undefined
+    },
+    S3FileOperations: {
+        copy: undefined,
+        "file operations": undefined,
+        expand: undefined,
+        collapse: undefined,
+        close: undefined,
+        duplicate: undefined,
+        move: undefined,
+        rename: undefined,
+        listing: undefined,
+        copying: undefined,
+        deleting: undefined,
+        completed: undefined,
+        errored: undefined,
+        canceled: undefined,
+        progress: undefined,
+        "object count": undefined,
+        "cancel operation": undefined,
+        errors: undefined,
+        "cancel all title": undefined,
+        "cancel all body": undefined,
+        continue: undefined,
+        "cancel all": undefined
+    },
     /* spell-checker: disable */
     Account: {
         profile: "Profilo",
@@ -303,6 +375,7 @@ export const translations: Translations<"it"> = {
             "Crea un profilo S3 per connetterti al tuo storage ed esplorare i tuoi file.",
         "create profile": "Crea profilo",
         back: "Indietro",
+        refresh: "Aggiorna",
         upload: "Carica",
         "create new folder": "Crea nuova cartella",
         "download file": "scarica file"
@@ -374,6 +447,10 @@ export const translations: Translations<"it"> = {
         "new s3 profile": "Nuovo profilo S3"
     },
     S3SelectionActionBar: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Altre azioni",
         "request files": "Richiedi file",
         download: "Scarica",
         delete: "Elimina",
@@ -437,7 +514,7 @@ export const translations: Translations<"it"> = {
         "bookmarkName textField label": "Nome",
         "bookmarkName textField empty error":
             "Il nome del segnalibro non può essere vuoto",
-        "copy s3 path aria label": "Copia percorso S3",
+        "copy s3 uri aria label": "Copia URI S3",
         cancel: "Annulla",
         ok: "Ok",
         "add to bookmarks": "Aggiungi ai segnalibri",
@@ -481,6 +558,10 @@ export const translations: Translations<"it"> = {
         "make private": "Rendi privato"
     },
     S3ExplorerMainView: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Altre azioni",
         "request files": "Richiedi file",
         "create prefix dialog title": "Crea prefisso",
         "create prefix dialog subtitle":
@@ -679,9 +760,8 @@ export const translations: Translations<"it"> = {
                     la nostra documentazione
                 </MuiLink>
                 . &nbsp;
-                <MuiLink {...accountTabLink}>
-                    Configurare il tuo Vault CLI locale
-                </MuiLink>.
+                <MuiLink {...accountTabLink}>Configurare il tuo Vault CLI locale</MuiLink>
+                {"."}
             </>
         )
     },
@@ -1442,14 +1522,19 @@ Sentiti libero di esplorare e prendere il controllo dei tuoi deployment Kubernet
         "datasets parsing error": "Impossibile analizzare i dataset del catalogo."
     },
     S3UriBar: {
+        organize: "Organizza",
+        download: "Scarica",
+        delete: "Elimina",
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
         explore: "Esplora..",
-        "copy s3 path": "Copia percorso S3",
+        "copy s3 uri": "Copia URI S3",
         copied: "Copiato",
-        "copied path": ({ s3Uri }) => `Percorso copiato: ${s3Uri}`,
+        "copied uri": ({ s3Uri }) => `URI copiato: ${s3Uri}`,
         "add to bookmarks": "Aggiungi ai segnalibri",
         "delete from bookmarks": "Elimina dai segnalibri",
         "pinned storage location": "Posizione di archiviazione fissata",
-        bookmarked: "Nei segnalibri",
         share: "Condividi",
         "request files": "Richiedi file",
         "make public": "Rendi pubblico",
@@ -1466,6 +1551,10 @@ Sentiti libero di esplorare e prendere il controllo dei tuoi deployment Kubernet
         "edit from s3 root": "Modifica dalla radice S3",
         "edit object key": "Modifica chiave dell'oggetto",
         "object key": "Chiave dell'oggetto",
+        "upload files": "Carica file",
+        "create new folder": "Crea nuova cartella",
+        "directory actions": ({ s3Uri, isPublic }) =>
+            `${isPublic ? "Pubblico. " : ""}Azioni della cartella ${s3Uri}`,
         listing: "Elenco..."
     }
 };

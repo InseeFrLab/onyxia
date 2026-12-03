@@ -45,6 +45,7 @@ export type MainView = {
     };
 
     uploads: State.Upload[];
+    fileOperations: MainView.FileOperation[];
 
     uriBar: {
         s3Uri:
@@ -72,6 +73,7 @@ export type MainView = {
     };
 
     isBackButtonDisabled: boolean;
+    isReloadButtonDisabled: boolean;
 
     directoryCreationButton:
         | {
@@ -108,6 +110,20 @@ export type MainView = {
 };
 
 export namespace MainView {
+    export type FileOperation = State.FileOperation & {
+        phase: "listing" | "copying" | "deleting" | "completed" | "errored" | "canceled";
+        isOngoing: boolean;
+        /** Undefined while enumeration is incomplete, including if it fails or is canceled. */
+        totalObjectCount: number | undefined;
+        discoveredObjectCount: number;
+        completedObjectCount: number;
+        erroredObjectCount: number;
+        totalSize: number | undefined;
+        copiedSize: number;
+        /** Byte-weighted copying progress; 100 is reserved for successful completion. */
+        completionPercent: number | undefined;
+    };
+
     export type Item = Item.PrefixSegment | Item.Object;
 
     export namespace Item {
@@ -293,8 +309,10 @@ const isListing = createSelector(
     }
 );
 
+const uploads = createSelector(state, state => state.uploads);
+
 const uploads_profile = createSelector(
-    createSelector(state, state => state.uploads),
+    uploads,
     profileName,
     (uploads, profileName): State.Upload[] => {
         if (profileName === undefined) {
@@ -472,9 +490,89 @@ const items = createSelector(
     }
 );
 
-const uploads = createSelector(
-    uploads_profile,
-    (uploads_profile): MainView["uploads"] => uploads_profile
+const fileOperations = createSelector(
+    createSelector(state, state => state.fileOperations),
+    (operations): MainView["fileOperations"] => {
+        return operations.map(operation => {
+            const { objects, status, isListingComplete } = operation;
+            const totalSize = objects.reduce((sum, object) => sum + object.size, 0);
+            const copiedSize = objects.reduce(
+                (sum, object) => sum + (object.size * object.copyCompletionPercent) / 100,
+                0
+            );
+            const completedObjectCount = objects.filter(
+                object => object.isCompleted
+            ).length;
+            const erroredObjectCount = objects.filter(
+                object => object.erroredErrorMessage !== undefined
+            ).length;
+            const phase: MainView.FileOperation["phase"] = (() => {
+                if (status !== "running") {
+                    return status;
+                }
+                if (!isListingComplete) {
+                    return "listing";
+                }
+                if (
+                    operation.request.type !== "duplicate" &&
+                    operation.request.type !== "copy" &&
+                    objects.some(
+                        object =>
+                            !object.isCompleted &&
+                            object.erroredErrorMessage === undefined &&
+                            object.copyCompletionPercent === 100
+                    ) &&
+                    objects.every(
+                        object =>
+                            object.copyCompletionPercent === 100 ||
+                            object.erroredErrorMessage !== undefined
+                    )
+                ) {
+                    return "deleting";
+                }
+                return "copying";
+            })();
+            const copyCompletionPercent =
+                totalSize > 0
+                    ? (copiedSize / totalSize) * 100
+                    : objects.length === 0
+                      ? 0
+                      : objects.reduce(
+                            (sum, object) => sum + object.copyCompletionPercent,
+                            0
+                        ) / objects.length;
+
+            return {
+                ...operation,
+                phase,
+                isOngoing: status === "running",
+                discoveredObjectCount: objects.length,
+                totalObjectCount: isListingComplete ? objects.length : undefined,
+                completedObjectCount,
+                erroredObjectCount,
+                totalSize: isListingComplete ? totalSize : undefined,
+                copiedSize: Math.floor(copiedSize),
+                completionPercent:
+                    status === "completed"
+                        ? 100
+                        : !isListingComplete
+                          ? undefined
+                          : Math.min(99, Math.floor(copyCompletionPercent))
+            };
+        });
+    }
+);
+
+const fileOperations_profile = createSelector(
+    fileOperations,
+    profileName,
+    (operations, profileName): MainView["fileOperations"] => {
+        if (profileName === undefined) {
+            return [];
+        }
+
+        return operations.filter(operation => operation.profileName === profileName);
+    }
 );
 
 const listedPrefix = createSelector(
@@ -824,12 +922,19 @@ const commandLogsEntries = createSelector(
     (state): MainView["commandLogsEntries"] => state.commandLogsEntries
 );
 
+const isReloadButtonDisabled = createSelector(
+    s3Uri,
+    (s3Uri): MainView["isReloadButtonDisabled"] => s3Uri === undefined
+);
+
 const mainView = createSelector(
     profileSelect,
     bookmarks,
-    uploads,
+    uploads_profile,
+    fileOperations_profile,
     uriBar,
     isBackButtonDisabled,
+    isReloadButtonDisabled,
     directoryCreationButton,
     isUploadButtonDisabled,
     objectRendering,
@@ -841,8 +946,10 @@ const mainView = createSelector(
         profileSelect,
         bookmarks,
         uploads,
+        fileOperations,
         uriBar,
         isBackButtonDisabled,
+        isReloadButtonDisabled,
         directoryCreationButton,
         isUploadButtonDisabled,
         objectRendering,
@@ -854,8 +961,10 @@ const mainView = createSelector(
         profileSelect,
         bookmarks,
         uploads,
+        fileOperations,
         uriBar,
         isBackButtonDisabled,
+        isReloadButtonDisabled,
         directoryCreationButton,
         isUploadButtonDisabled,
         objectRendering,
@@ -868,6 +977,11 @@ const mainView = createSelector(
 
 export const selectors = {
     mainView
+};
+
+export const exposedForTestingSelectors = {
+    fileOperations,
+    fileOperations_profile
 };
 
 const s3Uri_currentlyListing = createSelector(listedPrefix_state, listedPrefix_state => {
@@ -915,9 +1029,11 @@ export const privateSelectors = {
     doesListedPrefixHaveOngoingUpload,
     listedPrefix_state,
     objectRendering_computeMaterial,
-    uploads: createSelector(state, state => state.uploads)
+    fileOperations
 };
 
 export const protectedSelectors = {
+    profileName,
+    fileOperations,
     bucketPoliciesByBucket: createSelector(state, state => state.bucketPoliciesByBucket)
 };

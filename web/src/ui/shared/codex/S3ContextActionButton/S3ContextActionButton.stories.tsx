@@ -8,6 +8,7 @@ import { getIconUrlByName } from "lazy-icons";
 import { Evt } from "evt";
 
 const meta = {
+    tags: ["s3-navigation"],
     title: "Shared/S3ContextActionButton",
     component: S3ContextActionButton
 } satisfies Meta<typeof S3ContextActionButton>;
@@ -79,12 +80,14 @@ const baseArgs: S3UriBarProps = {
     areHintsLoading: false,
     isBookmarked: false,
     onToggleBookmark: action("toggleBookmark"),
-    publicAccessAction: undefined,
+    publicAccessAction: "make public",
     onChangePrefixPolicy: action("changePrefixPolicy"),
-    shouldShowShareAction: false,
+    shouldShowShareAction: true,
     onSharePrefix: action("sharePrefix"),
-    shouldShowRequestFilesAction: false,
+    shouldShowRequestFilesAction: true,
     onRequestFiles: action("requestFiles"),
+    uploadFiles: { callback: action("uploadFiles"), disabled: false },
+    createDirectory: { callback: action("createPrefix"), disabled: false },
     evtAction: Evt.create<{
         action: "display copy feedback";
         s3Uri: S3Uri;
@@ -119,6 +122,12 @@ function ComposedHeader() {
                         setS3Uri(getS3UriBarS3Uri(parentPrefix));
                     }}
                     disabled={isAtBucketRoot}
+                />
+                <S3ContextActionButton
+                    icon={getIconUrlByName("Refresh")}
+                    label="Refresh"
+                    onClick={action("reloadCurrentPrefix")}
+                    disabled={s3Uri === undefined}
                 />
 
                 <div style={{ flex: 1, minWidth: 0 }}>

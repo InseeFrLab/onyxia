@@ -19,6 +19,7 @@ import { createUsecaseContextApi } from "clean-architecture";
 import { computeHelmValues, type FormFieldValue } from "./decoupledLogic";
 import { computeRootForm } from "./decoupledLogic";
 import type { DeepPartial } from "core/tools/DeepPartial";
+import { stringifyS3Uri } from "core/tools/S3Uri";
 
 type RestorableServiceConfig = projectManagement.ProjectConfigs.RestorableServiceConfig;
 
@@ -604,7 +605,11 @@ export const protectedThunks = {
 
             assert(oidc.isUserLoggedIn);
 
-            const { decodedIdToken, accessToken, refreshToken } = await oidc.getTokens();
+            const {
+                idTokenClaims: decodedIdToken,
+                accessToken,
+                refreshToken
+            } = await oidc.getTokens();
 
             const name = (() => {
                 if (user.familyName === undefined && user.firstName === undefined) {
@@ -656,7 +661,11 @@ export const protectedThunks = {
                                                   pathStyleAccess:
                                                       s3Profile.paramsOfCreateS3Client
                                                           .pathStyleAccess,
-                                                  isAnonymous: true
+                                                  isAnonymous: true,
+                                                  bookmarks: s3Profile.bookmarks.map(
+                                                      bookmark =>
+                                                          stringifyS3Uri(bookmark.s3Uri)
+                                                  )
                                               };
 
                                               if (

@@ -31,7 +31,7 @@ The component is responsible for:
 
 The component has two modes:
 
-- Navigation mode: breadcrumb-like path with clickable segments.
+- Navigation mode: breadcrumb-like path with clickable segments and a current-directory actions popup.
 - Editing mode: text input with optional keyboard-navigable hints and loading feedback in the hints overlay.
 
 ## Props Contract
@@ -109,7 +109,7 @@ export type S3UriBarProps = {
      * Called when:
      * - user selects a hint
      * - user validates input externally (if you wire that)
-     * - user clicks a breadcrumb segment in navigation mode
+     * - user clicks an ancestor breadcrumb segment in navigation mode
      */
     onS3UriChange: (params: {
         s3Uri: S3Uri | undefined;
@@ -184,6 +184,12 @@ export type S3UriBarProps = {
 
     onRequestFiles: (params: { s3Uri: S3Uri.TerminatedByDelimiter }) => void;
 
+    /** Directory-menu actions supplied by the parent. */
+    uploadFiles?: { callback: () => void; disabled: boolean };
+    createDirectory?: { callback: () => void; disabled: boolean };
+    onDownload?: (s3Uri: S3Uri.TerminatedByDelimiter) => void;
+    onDelete?: (s3Uri: S3Uri.TerminatedByDelimiter) => void;
+
     /**
      * Optional imperative action bus.
      *
@@ -202,19 +208,40 @@ export type S3UriBarProps = {
 ## Interaction Summary
 
 - Navigation mode:
+    - Hovering any path segment shows a rounded, visible highlight over its existing background. It remains visible when surface theme tokens share a color and preserves the public-path tint.
     - When a public prefix is present, show a small `Public` icon next to the first public breadcrumb crumb and visually group the public tail of the path.
     - For `s3://bucket/a/b/c/` with public prefix `s3://bucket/a/`, the public marker starts on `a`, because `a/` is the public prefix itself.
     - For `s3://bucket/a/b/c/` with public prefix `s3://bucket/a/b/`, the public marker starts on `b`, because `b/` is the last crumb of the public prefix.
     - For `s3://bucket/a/` with public prefix `s3://bucket/a/`, the public marker starts on `a`, because the current crumb is the public prefix itself.
     - Copy button click => stringify the current S3 URI and copy it with `copyToClipboard`.
-    - Show Share only when `shouldShowShareAction` is `true`.
-    - Show Request files only when `shouldShowRequestFilesAction` is `true` and the current URI is a delimiter-terminated prefix.
-    - Clicking Request files calls `onRequestFiles` with the current prefix.
+    - The trailing toolbar contains only Copy S3 URI, Add/Delete bookmark (or the disabled pinned storage location), and Edit S3 URI.
+    - Share, Request files, access policy, upload, and create folder actions are available only in the current-directory menu.
+    - Show Share in the menu only when `shouldShowShareAction` is `true`.
+    - Show Request files in the menu only when `shouldShowRequestFilesAction` is `true` and the current URI is a delimiter-terminated prefix.
+    - Selecting Request files calls `onRequestFiles` with the current prefix.
     - Copied feedback is internal to the component and should reset after a short delay or when the current S3 URI changes.
     - `evtAction` `{ action: "display copy feedback", s3Uri }` => stringify the provided S3 URI and display copied feedback without calling `copyToClipboard`.
     - Home/root button short click => enter editing mode with `s3://` as the draft.
     - Key icon short click => enter editing mode and select the object-key portion of the URI, from after `s3://bucket/` to the end.
-    - Segment short click => request navigation (`onS3UriChange`).
+    - Ancestor segment short click => request navigation (`onS3UriChange`).
+    - Current directory segment short click => open `S3DirectoryMenu`, anchored below that segment, without requesting navigation or reloading the directory. This includes the bucket segment at bucket root and prefixes using a custom delimiter.
+    - The current directory trigger shows a dropdown chevron and exposes `aria-haspopup`, `aria-expanded`, and the menu's `aria-controls`. Enter, Space, and ArrowDown open it; Escape dismisses it and restores focus.
+    - The menu groups actions in this order, with separators between nonempty groups:
+        - Copy S3 URI and Bookmark.
+        - Public access policy and Share.
+        - Organize submenu: Create new folder, Move to, Rename, and Duplicate.
+        - Upload files and Request files.
+        - Download.
+        - Delete.
+    - Organize opens beside its menu item on hover, click, Enter, Space, or ArrowRight. ArrowLeft or Escape closes the submenu and returns focus to Organize; Tab dismisses both menus. Empty submenus are omitted, disabled child actions stay visible, and selection closes both menus. The submenu flips to the other side when needed to fit the viewport.
+    - Honor the supplied visibility and disabled states. Copy S3 URI and Bookmark remain available in the trailing toolbar too.
+    - Download invokes the supplied callback with the current prefix; the page reuses the explorer ZIP download flow.
+    - Delete invokes the supplied callback with the current prefix; the page opens the existing selection deletion confirmation before dispatching deletion. On confirmation, the page returns to the parent if the deleted prefix is still being viewed. Cancel leaves it untouched. A profile change invalidates the pending confirmation.
+    - Upload/create actions are omitted when their optional props are absent; supplied disabled actions remain visible but disabled.
+    - Copy from the menu shares the bar's existing clipboard write and copied feedback. The menu itself does not write to the clipboard.
+    - The popup closes after an action, when the canonical URI changes, when editing starts, or when the copied-path feedback replaces the breadcrumbs.
+    - Non-delimiter-terminated object paths retain navigation behavior and do not open the directory menu. Undefined-location states expose no directory menu.
+    - Bucket roots support Download, but omit Move, Rename, Duplicate, and Delete. Optional callbacks that are absent do not produce menu entries.
     - Segment long press (`>= 270ms`) => enter edit mode (internal state).
 - Editing mode:
     - Input updates are handled by parent via requested prefix changes.
@@ -237,3 +264,7 @@ export type S3UriBarProps = {
     - Blur returns to navigation mode when the component is not in undefined-prefix mode.
     - In undefined-prefix mode, blur keeps the component in editing mode but hides the hints overlay.
     - In undefined-prefix mode, the hints overlay reappears when focus comes back.
+
+## File operations
+
+Optional callbacks expose Move to, Rename, and Duplicate in that order through the existing action menu. Duplicate uses the ControlPointDuplicate icon and immediately duplicates beside the source using an automatically generated name; it does not open a destination dialog. Copy S3 URI remains a separate clipboard action. Multi-selection supports duplicate/move; rename is offered only for one item. Existing action overflow limits remain unchanged. Bucket roots cannot be renamed, moved, or duplicated as a selected directory.

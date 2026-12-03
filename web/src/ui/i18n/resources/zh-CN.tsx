@@ -7,6 +7,78 @@ import { capitalize } from "tsafe/capitalize";
 import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"zh-CN"> = {
+    S3FileOperationDestinationDialog: {
+        "copy title": undefined,
+        "copy items": undefined,
+        "move title": undefined,
+        bookmarks: undefined,
+        "storage locations": undefined,
+        "choose storage location": undefined,
+        "back to bookmarks": undefined,
+        "no available bookmarks": undefined,
+        "destination path": undefined,
+        "edit path": undefined,
+        go: undefined,
+        "invalid path": undefined,
+        "invalid destination": undefined,
+        loading: undefined,
+        retry: undefined,
+        "parent folder": undefined,
+        "empty directory": undefined,
+        "folder name": undefined,
+        "invalid folder name": undefined,
+        create: undefined,
+        "create folder": undefined,
+        cancel: undefined,
+        "move items": undefined
+    },
+    S3RenameDialog: {
+        "rename folder": undefined,
+        "rename file": undefined,
+        "new name": undefined,
+        "invalid name": undefined,
+        cancel: undefined,
+        rename: undefined
+    },
+    S3FileOperationConflictDialog: {
+        "directory exists": undefined,
+        "object exists": undefined,
+        "merge explanation": undefined,
+        "overwrite explanation": undefined,
+        source: undefined,
+        destination: undefined,
+        "skipped sources remain": undefined,
+        "remember directories": undefined,
+        "remember objects": undefined,
+        "cancel all": undefined,
+        skip: undefined,
+        merge: undefined,
+        overwrite: undefined
+    },
+    S3FileOperations: {
+        copy: undefined,
+        "file operations": undefined,
+        expand: undefined,
+        collapse: undefined,
+        close: undefined,
+        duplicate: undefined,
+        move: undefined,
+        rename: undefined,
+        listing: undefined,
+        copying: undefined,
+        deleting: undefined,
+        completed: undefined,
+        errored: undefined,
+        canceled: undefined,
+        progress: undefined,
+        "object count": undefined,
+        "cancel operation": undefined,
+        errors: undefined,
+        "cancel all title": undefined,
+        "cancel all body": undefined,
+        continue: undefined,
+        "cancel all": undefined
+    },
     /* spell-checker: disable */
     Account: {
         profile: "个人资料",
@@ -273,6 +345,7 @@ export const translations: Translations<"zh-CN"> = {
         "no profile description": "创建 S3 配置文件以连接存储并开始浏览文件。",
         "create profile": "创建配置文件",
         back: "返回",
+        refresh: "刷新",
         upload: "上传",
         "create new folder": "创建新文件夹",
         "download file": "下载文件"
@@ -343,6 +416,10 @@ export const translations: Translations<"zh-CN"> = {
         "new s3 profile": "新建 S3 配置文件"
     },
     S3SelectionActionBar: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "更多操作",
         "request files": "请求文件",
         download: "下载",
         delete: "删除",
@@ -403,7 +480,7 @@ export const translations: Translations<"zh-CN"> = {
         "dialog subtitle": "保存此 S3 位置，以便之后更快访问。",
         "bookmarkName textField label": "名称",
         "bookmarkName textField empty error": "书签名称不能为空",
-        "copy s3 path aria label": "复制 S3 路径",
+        "copy s3 uri aria label": "复制 S3 URI",
         cancel: "取消",
         ok: "确定",
         "add to bookmarks": "添加到书签",
@@ -446,6 +523,10 @@ export const translations: Translations<"zh-CN"> = {
         "make private": "设为私有"
     },
     S3ExplorerMainView: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "更多操作",
         "request files": "请求文件",
         "create prefix dialog title": "创建前缀",
         "create prefix dialog subtitle": "在当前 S3 位置内创建一个新前缀。",
@@ -1358,14 +1439,19 @@ ${
         "datasets parsing error": "无法解析目录中的数据集。"
     },
     S3UriBar: {
+        organize: "整理",
+        download: "下载",
+        delete: "删除",
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
         explore: "浏览..",
-        "copy s3 path": "复制 S3 路径",
+        "copy s3 uri": "复制 S3 URI",
         copied: "已复制",
-        "copied path": ({ s3Uri }) => `已复制路径：${s3Uri}`,
+        "copied uri": ({ s3Uri }) => `已复制 URI：${s3Uri}`,
         "add to bookmarks": "添加到书签",
         "delete from bookmarks": "从书签中删除",
         "pinned storage location": "已固定的存储位置",
-        bookmarked: "已添加书签",
         share: "共享",
         "request files": "请求文件",
         "make public": "公开",
@@ -1382,6 +1468,10 @@ ${
         "edit from s3 root": "从 S3 根目录编辑",
         "edit object key": "编辑对象键",
         "object key": "对象键",
+        "upload files": "上传文件",
+        "create new folder": "创建新文件夹",
+        "directory actions": ({ s3Uri, isPublic }) =>
+            `${isPublic ? "公开。 " : ""}目录操作： ${s3Uri}`,
         listing: "正在列出..."
     }
 };

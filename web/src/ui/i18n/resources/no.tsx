@@ -7,6 +7,78 @@ import { capitalize } from "tsafe/capitalize";
 import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"no"> = {
+    S3FileOperationDestinationDialog: {
+        "copy title": undefined,
+        "copy items": undefined,
+        "move title": undefined,
+        bookmarks: undefined,
+        "storage locations": undefined,
+        "choose storage location": undefined,
+        "back to bookmarks": undefined,
+        "no available bookmarks": undefined,
+        "destination path": undefined,
+        "edit path": undefined,
+        go: undefined,
+        "invalid path": undefined,
+        "invalid destination": undefined,
+        loading: undefined,
+        retry: undefined,
+        "parent folder": undefined,
+        "empty directory": undefined,
+        "folder name": undefined,
+        "invalid folder name": undefined,
+        create: undefined,
+        "create folder": undefined,
+        cancel: undefined,
+        "move items": undefined
+    },
+    S3RenameDialog: {
+        "rename folder": undefined,
+        "rename file": undefined,
+        "new name": undefined,
+        "invalid name": undefined,
+        cancel: undefined,
+        rename: undefined
+    },
+    S3FileOperationConflictDialog: {
+        "directory exists": undefined,
+        "object exists": undefined,
+        "merge explanation": undefined,
+        "overwrite explanation": undefined,
+        source: undefined,
+        destination: undefined,
+        "skipped sources remain": undefined,
+        "remember directories": undefined,
+        "remember objects": undefined,
+        "cancel all": undefined,
+        skip: undefined,
+        merge: undefined,
+        overwrite: undefined
+    },
+    S3FileOperations: {
+        copy: undefined,
+        "file operations": undefined,
+        expand: undefined,
+        collapse: undefined,
+        close: undefined,
+        duplicate: undefined,
+        move: undefined,
+        rename: undefined,
+        listing: undefined,
+        copying: undefined,
+        deleting: undefined,
+        completed: undefined,
+        errored: undefined,
+        canceled: undefined,
+        progress: undefined,
+        "object count": undefined,
+        "cancel operation": undefined,
+        errors: undefined,
+        "cancel all title": undefined,
+        "cancel all body": undefined,
+        continue: undefined,
+        "cancel all": undefined
+    },
     /* spell-checker: disable */
     Account: {
         profile: "Profil",
@@ -302,6 +374,7 @@ export const translations: Translations<"no"> = {
             "Opprett en S3-profil for å koble til lagringen og utforske filene dine.",
         "create profile": "Opprett profil",
         back: "Tilbake",
+        refresh: "Oppdater",
         upload: "Last opp",
         "create new folder": "Opprett ny mappe",
         "download file": "last ned fil"
@@ -373,6 +446,10 @@ export const translations: Translations<"no"> = {
         "new s3 profile": "Ny S3-profil"
     },
     S3SelectionActionBar: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Flere handlinger",
         "request files": "Be om filer",
         download: "Last ned",
         delete: "Slett",
@@ -435,7 +512,7 @@ export const translations: Translations<"no"> = {
             "Lagre denne S3-plasseringen slik at du finner den raskere senere.",
         "bookmarkName textField label": "Navn",
         "bookmarkName textField empty error": "Bokmerkenavnet kan ikke være tomt",
-        "copy s3 path aria label": "Kopier S3-sti",
+        "copy s3 uri aria label": "Kopier S3-URI",
         cancel: "Avbryt",
         ok: "Ok",
         "add to bookmarks": "Legg til i bokmerker",
@@ -479,6 +556,10 @@ export const translations: Translations<"no"> = {
         "make private": "Gjør privat"
     },
     S3ExplorerMainView: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Flere handlinger",
         "request files": "Be om filer",
         "create prefix dialog title": "Opprett prefiks",
         "create prefix dialog subtitle":
@@ -1437,14 +1518,19 @@ Utforsk gjerne og ta kontroll over tjenestene du kjører på Kubernetes!
         "datasets parsing error": "Kunne ikke tolke datasett fra katalogen."
     },
     S3UriBar: {
+        organize: "Organiser",
+        download: "Last ned",
+        delete: "Slett",
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
         explore: "Utforsk..",
-        "copy s3 path": "Kopier S3-sti",
+        "copy s3 uri": "Kopier S3-URI",
         copied: "Kopiert",
-        "copied path": ({ s3Uri }) => `Kopiert sti: ${s3Uri}`,
+        "copied uri": ({ s3Uri }) => `Kopiert URI: ${s3Uri}`,
         "add to bookmarks": "Legg til i bokmerker",
         "delete from bookmarks": "Slett fra bokmerker",
         "pinned storage location": "Festet lagringssted",
-        bookmarked: "Bokmerket",
         share: "Del",
         "request files": "Be om filer",
         "make public": "Gjør offentlig",
@@ -1461,6 +1547,10 @@ Utforsk gjerne og ta kontroll over tjenestene du kjører på Kubernetes!
         "edit from s3 root": "Rediger fra S3-rot",
         "edit object key": "Rediger objektnøkkel",
         "object key": "Objektnøkkel",
+        "upload files": "Last opp filer",
+        "create new folder": "Opprett ny mappe",
+        "directory actions": ({ s3Uri, isPublic }) =>
+            `${isPublic ? "Offentlig. " : ""}Mappehandlinger for ${s3Uri}`,
         listing: "Lister..."
     }
 };

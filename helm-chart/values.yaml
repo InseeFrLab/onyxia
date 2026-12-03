@@ -42,7 +42,7 @@ web:
   replicaCount: 1
   image:
     repository: inseefrlab/onyxia-web
-    tag: 5.8.6
+    tag: 5.10.1
     pullPolicy: IfNotPresent
 
   imagePullSecrets: []
@@ -114,7 +114,7 @@ api:
   replicaCount: 1
   image:
     repository: inseefrlab/onyxia-api
-    tag: v4.12.0
+    tag: v4.14.0
     pullPolicy: IfNotPresent
   contextPath: /api
 

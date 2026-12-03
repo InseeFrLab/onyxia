@@ -7,6 +7,78 @@ import { capitalize } from "tsafe/capitalize";
 import { MaybeLink } from "ui/shared/MaybeLink";
 
 export const translations: Translations<"fi"> = {
+    S3FileOperationDestinationDialog: {
+        "copy title": undefined,
+        "copy items": undefined,
+        "move title": undefined,
+        bookmarks: undefined,
+        "storage locations": undefined,
+        "choose storage location": undefined,
+        "back to bookmarks": undefined,
+        "no available bookmarks": undefined,
+        "destination path": undefined,
+        "edit path": undefined,
+        go: undefined,
+        "invalid path": undefined,
+        "invalid destination": undefined,
+        loading: undefined,
+        retry: undefined,
+        "parent folder": undefined,
+        "empty directory": undefined,
+        "folder name": undefined,
+        "invalid folder name": undefined,
+        create: undefined,
+        "create folder": undefined,
+        cancel: undefined,
+        "move items": undefined
+    },
+    S3RenameDialog: {
+        "rename folder": undefined,
+        "rename file": undefined,
+        "new name": undefined,
+        "invalid name": undefined,
+        cancel: undefined,
+        rename: undefined
+    },
+    S3FileOperationConflictDialog: {
+        "directory exists": undefined,
+        "object exists": undefined,
+        "merge explanation": undefined,
+        "overwrite explanation": undefined,
+        source: undefined,
+        destination: undefined,
+        "skipped sources remain": undefined,
+        "remember directories": undefined,
+        "remember objects": undefined,
+        "cancel all": undefined,
+        skip: undefined,
+        merge: undefined,
+        overwrite: undefined
+    },
+    S3FileOperations: {
+        copy: undefined,
+        "file operations": undefined,
+        expand: undefined,
+        collapse: undefined,
+        close: undefined,
+        duplicate: undefined,
+        move: undefined,
+        rename: undefined,
+        listing: undefined,
+        copying: undefined,
+        deleting: undefined,
+        completed: undefined,
+        errored: undefined,
+        canceled: undefined,
+        progress: undefined,
+        "object count": undefined,
+        "cancel operation": undefined,
+        errors: undefined,
+        "cancel all title": undefined,
+        "cancel all body": undefined,
+        continue: undefined,
+        "cancel all": undefined
+    },
     /* spell-checker: disable */
     Account: {
         profile: "Profiili",
@@ -301,6 +373,7 @@ export const translations: Translations<"fi"> = {
             "Luo S3-profiili, jotta voit yhdistää tallennustilasi ja selata tiedostojasi.",
         "create profile": "Luo profiili",
         back: "Takaisin",
+        refresh: "Päivitä",
         upload: "Lataa palvelimelle",
         "create new folder": "Luo uusi kansio",
         "download file": "lataa tiedosto"
@@ -372,6 +445,10 @@ export const translations: Translations<"fi"> = {
         "new s3 profile": "Uusi S3-profiili"
     },
     S3SelectionActionBar: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Lisää toimintoja",
         "request files": "Pyydä tiedostoja",
         download: "Lataa",
         delete: "Poista",
@@ -433,7 +510,7 @@ export const translations: Translations<"fi"> = {
             "Tallenna tämä S3-sijainti, jotta löydät sen myöhemmin nopeammin.",
         "bookmarkName textField label": "Nimi",
         "bookmarkName textField empty error": "Kirjanmerkin nimi ei voi olla tyhjä",
-        "copy s3 path aria label": "Kopioi S3-polku",
+        "copy s3 uri aria label": "Kopioi S3-URI",
         cancel: "Peruuta",
         ok: "Ok",
         "add to bookmarks": "Lisää kirjanmerkkeihin",
@@ -477,6 +554,10 @@ export const translations: Translations<"fi"> = {
         "make private": "Tee yksityiseksi"
     },
     S3ExplorerMainView: {
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
+        "more actions": "Lisää toimintoja",
         "request files": "Pyydä tiedostoja",
         "create prefix dialog title": "Luo etuliite",
         "create prefix dialog subtitle": "Luo uusi etuliite nykyiseen S3-sijaintiin.",
@@ -1429,14 +1510,19 @@ Tutustu vapaasti ja ota hallintaan Kubernetes-julkaisusi!
         "datasets parsing error": "Katalogin datasettejä ei voitu jäsentää."
     },
     S3UriBar: {
+        organize: "Järjestä",
+        download: "Lataa",
+        delete: "Poista",
+        duplicate: undefined,
+        "move to": undefined,
+        rename: undefined,
         explore: "Selaa..",
-        "copy s3 path": "Kopioi S3-polku",
+        "copy s3 uri": "Kopioi S3-URI",
         copied: "Kopioitu",
-        "copied path": ({ s3Uri }) => `Kopioitu polku: ${s3Uri}`,
+        "copied uri": ({ s3Uri }) => `Kopioitu URI: ${s3Uri}`,
         "add to bookmarks": "Lisää kirjanmerkkeihin",
         "delete from bookmarks": "Poista kirjanmerkeistä",
         "pinned storage location": "Kiinnitetty tallennussijainti",
-        bookmarked: "Kirjanmerkitty",
         share: "Jaa",
         "request files": "Pyydä tiedostoja",
         "make public": "Tee julkiseksi",
@@ -1453,6 +1539,10 @@ Tutustu vapaasti ja ota hallintaan Kubernetes-julkaisusi!
         "edit from s3 root": "Muokkaa S3-juuresta",
         "edit object key": "Muokkaa objektin avainta",
         "object key": "Objektin avain",
+        "upload files": "Lataa tiedostoja",
+        "create new folder": "Luo uusi kansio",
+        "directory actions": ({ s3Uri, isPublic }) =>
+            `${isPublic ? "Julkinen. " : ""}Kansion toiminnot: ${s3Uri}`,
         listing: "Listataan..."
     }
 };
