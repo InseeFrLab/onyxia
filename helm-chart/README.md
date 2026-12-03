@@ -96,7 +96,7 @@ api:
   enabled: false
 ```
 
--   [The REST API (`api`)](https://github.com/InseeFrLab/onyxia-api/blob/v4.15.0/README.md#configuration)
+-   [The REST API (`api`)](https://github.com/InseeFrLab/onyxia-api/blob/v5.0.0/README.md#configuration)
 -   [The Web Application (`web`)](https://github.com/InseeFrLab/onyxia/blob/web-v5.10.1/web/.env)
 
 When `api.enabled` is `true`, the chart forwards `api.regions[0].data.S3` and
