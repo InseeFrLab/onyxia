@@ -22,7 +22,7 @@ ingress:
     - host: datalab.my-domain.net
 EOF
 
-helm install onyxia onyxia/onyxia --version "11.12.1" -f onyxia-values.yaml
+helm install onyxia onyxia/onyxia --version "11.13.0" -f onyxia-values.yaml
 ```
 
 To expose Onyxia with the Kubernetes Gateway API instead of an Ingress, use an `HTTPRoute`.
@@ -40,7 +40,7 @@ httpRoute:
     - datalab.my-domain.net
 EOF
 
-helm install onyxia onyxia/onyxia --version "11.12.1" -f onyxia-values.yaml
+helm install onyxia onyxia/onyxia --version "11.13.0" -f onyxia-values.yaml
 ```
 
 ### Using the Keycloak Theme (Optional)
@@ -62,7 +62,7 @@ extraInitContainers: |
     args:
       - -c
       - |
-        curl -L -f -S -o /extensions/onyxia.jar https://github.com/InseeFrLab/onyxia/releases/download/v11.12.1/keycloak-theme.jar
+        curl -L -f -S -o /extensions/onyxia.jar https://github.com/InseeFrLab/onyxia/releases/download/v11.13.0/keycloak-theme.jar
     volumeMounts:
       - name: extensions
         mountPath: /extensions
@@ -96,13 +96,52 @@ api:
   enabled: false
 ```
 
--   [The REST API (`api`)](https://github.com/InseeFrLab/onyxia-api/blob/v4.14.0/README.md#configuration)
+-   [The REST API (`api`)](https://github.com/InseeFrLab/onyxia-api/blob/v4.15.0/README.md#configuration)
 -   [The Web Application (`web`)](https://github.com/InseeFrLab/onyxia/blob/web-v5.10.1/web/.env)
 
 When `api.enabled` is `true`, the chart forwards `api.regions[0].data.S3` and
 `api.regions[0].AI` to the web application's `S3` and `AI` environment variables
 as JSON. Only the first region is used. Explicit `web.env.S3` and `web.env.AI`
 values take precedence independently, including empty strings.
+
+### Single namespace and multi namespace
+
+The API RBAC and the onboarding are derived from `api.regions[0].services`. Without
+`api.regions`, the API uses its embedded default region, which is single namespace
+with `serviceAccount` authentication: the API gets a `RoleBinding` to `admin` in the
+release namespace, and nothing is created at the cluster level.
+
+To switch to multi namespace, set `singleNamespace: false` in your region. The chart
+then defaults the authentication mode to `serviceAccountInTargetNamespace`, passes it
+to the API, deploys the onboarding and creates the required `ClusterRole` and
+`ClusterRoleBinding`:
+
+```yaml
+api:
+  regions:
+    - id: kub
+      services:
+        singleNamespace: false
+```
+
+With `serviceAccountInTargetNamespace`, the onboarding creates an `onyxia-local`
+service account bound to `admin` in each user and group namespace, and the API only
+has the right to impersonate it. The API never gets cluster wide permissions on the
+workloads.
+
+| `singleNamespace` | `authenticationMode`                         | API service account                                 | Onboarding |
+| ----------------- | -------------------------------------------- | --------------------------------------------------- | ---------- |
+| `true` (default)  | not set or `serviceAccount`                  | `RoleBinding` to `admin`, in the release namespace  | disabled   |
+| `false`           | not set or `serviceAccountInTargetNamespace` | `ClusterRole` + `ClusterRoleBinding`, impersonation | enabled    |
+| `false`           | `serviceAccount`                             | `ClusterRoleBinding` to `cluster-admin`             | enabled    |
+| any               | `impersonate`, `tokenPassthrough`            | nothing, configure it with the values below         | if `false` |
+
+If you change `targetNamespaceServiceAccount` in the region, change the service account
+name in `onboarding.env.onboarding.namespaceResources` and in the `resourceNames` of
+`api.clusterRole.rules` accordingly.
+
+To override what is derived, set `api.roleBinding.create`, `api.clusterRole.create`,
+`api.clusterRoleBinding.create` or `onboarding.enabled` to `true` or `false`.
 
 For example, AI can be configured alongside the other regional services:
 

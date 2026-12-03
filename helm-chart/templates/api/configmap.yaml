@@ -16,7 +16,7 @@ data:
 {{- end -}}
 {{- end -}}
 {{- if .Values.api.regions }}
-  regions: {{ .Values.api.regions | toJson | quote }}
+  regions: {{ include "onyxia.api.regions" . | quote }}
 {{- end}}
 {{- if kindIs "slice" (.Values.api).catalogs }}
   catalogs: {{ .Values.api.catalogs | toJson | quote }}
