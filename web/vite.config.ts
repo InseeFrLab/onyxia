@@ -101,7 +101,25 @@ export default defineConfig({
     },
     build: {
         sourcemap: true,
-        minify: false
+        minify: false,
+        rollupOptions: {
+            onwarn(warning, defaultHandler) {
+                // The plugin API intentionally exposes modules that the app also imports statically.
+                if (
+                    warning.plugin === "vite:reporter" &&
+                    warning.message.includes(
+                        "dynamic import will not move module into another chunk"
+                    ) &&
+                    warning.message
+                        .replace(/\\/g, "/")
+                        .includes("/src/pluginSystem/onyxia_import.ts")
+                ) {
+                    return;
+                }
+
+                defaultHandler(warning);
+            }
+        }
     },
     server: {
         host: "localhost",
