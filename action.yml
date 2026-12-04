@@ -65,5 +65,5 @@ outputs:
   web_tag_name:
     description: 'Output of prepare_release, string, If the web tag has been bumped, the new tag name, else the empty string. This tag must be created additionally to the release tag'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: './index.js'
