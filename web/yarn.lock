@@ -6081,10 +6081,10 @@ jsonld@^8.3.3:
     lru-cache "^6.0.0"
     rdf-canonize "^3.4.0"
 
-keycloakify@^11.9.12:
-  version "11.9.12"
-  resolved "https://registry.yarnpkg.com/keycloakify/-/keycloakify-11.9.12.tgz#fa6e19681128443567cdf966c99c2df728ad2c33"
-  integrity sha512-dGFHORi2SiOTUd8HWqN+zl7a++GIqm55V7mS69H/yb35M+9SM2rLo6IxwPY2BdnvfzvpJzQPdk/ReWCmKWMuLQ==
+keycloakify@^11.16.4:
+  version "11.16.4"
+  resolved "https://registry.yarnpkg.com/keycloakify/-/keycloakify-11.16.4.tgz#10f021af3d90b706e8c91d3ab96620c12ea16f84"
+  integrity sha512-WZbV+U0Ai4hrftPCuSy2y4YpQ9G755fSQS8ibakCdQFedY7BLFCyvzXxaKfzti5Gj754WJrG8rbS1gK15yhnCg==
   dependencies:
     tsafe "^1.8.5"
 
