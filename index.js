@@ -201,7 +201,12 @@ function determineTargetChartVersion(params) {
         }
         (0, assert_1.assert)(false);
     };
-    const minimumBumpType = getBumpTypeFromWeight(Math.max(getWeightFromBumpType(SemVer_1.SemVer.bumpType({
+    const minimumBumpType = getBumpTypeFromWeight(Math.max(previousReleaseVersions.onboardingVersion === undefined || currentVersions.onboardingVersion === undefined ?
+        0 :
+        getWeightFromBumpType(SemVer_1.SemVer.bumpType({
+            "versionBehind": previousReleaseVersions.onboardingVersion,
+            "versionAhead": currentVersions.onboardingVersion
+        })), getWeightFromBumpType(SemVer_1.SemVer.bumpType({
         "versionBehind": previousReleaseVersions.apiVersion,
         "versionAhead": currentVersions.apiVersion
     })), getWeightFromBumpType(SemVer_1.SemVer.bumpType({
@@ -242,10 +247,12 @@ function determineTargetChartVersion(params) {
 }
 exports.determineTargetChartVersion = determineTargetChartVersion;
 function determineReleaseCandidateChartVersion(params) {
+    var _a;
     const { currentVersions } = params;
     const rcNumbers = [
         currentVersions.webVersion.rc,
         currentVersions.apiVersion.rc,
+        (_a = currentVersions.onboardingVersion) === null || _a === void 0 ? void 0 : _a.rc,
         currentVersions.chartVersion.rc
     ].filter((rc) => rc !== undefined);
     (0, assert_1.assert)(rcNumbers.length !== 0);
@@ -261,15 +268,19 @@ function determineStableTargetChartVersion(params) {
 }
 exports.determineStableTargetChartVersion = determineStableTargetChartVersion;
 function isReleaseCandidateRequested(params) {
+    var _a;
     const { previousReleaseVersions, currentVersions } = params;
     if (currentVersions.webVersion.rc !== undefined ||
-        currentVersions.apiVersion.rc !== undefined) {
+        currentVersions.apiVersion.rc !== undefined ||
+        ((_a = currentVersions.onboardingVersion) === null || _a === void 0 ? void 0 : _a.rc) !== undefined) {
         return true;
     }
     const isApplicationVersionChanged = SemVer_1.SemVer.compare(previousReleaseVersions.webVersion, currentVersions.webVersion) !== 0 ||
-        SemVer_1.SemVer.compare(previousReleaseVersions.apiVersion, currentVersions.apiVersion) !== 0;
+        SemVer_1.SemVer.compare(previousReleaseVersions.apiVersion, currentVersions.apiVersion) !== 0 ||
+        (currentVersions.onboardingVersion !== undefined && (previousReleaseVersions.onboardingVersion === undefined ||
+            SemVer_1.SemVer.compare(previousReleaseVersions.onboardingVersion, currentVersions.onboardingVersion) !== 0));
     // A chart RC also opts in when the application versions are unchanged. If
-    // the web or API version has been stabilized while Chart.yaml still contains
+    // a web, API, or onboarding version has been stabilized while Chart.yaml still contains
     // an RC left by the candidate build, this PR is preparing the stable release.
     return !isApplicationVersionChanged && currentVersions.chartVersion.rc !== undefined;
 }
@@ -289,10 +300,11 @@ const SemVer_1 = __nccwpck_require__(5078);
 const assert_1 = __nccwpck_require__(8078);
 const capitalize_1 = __nccwpck_require__(1502);
 function generateReleaseMessageBody(params) {
-    const { chartVersions, webVersions, apiVersions } = params;
+    const { chartVersions, webVersions, apiVersions, onboardingVersions } = params;
     const getChartUrl = (version) => `https://github.com/InseeFrLab/onyxia/tree/v${SemVer_1.SemVer.stringify(version)}/helm-chart`;
     const getWebUrl = (version) => `https://github.com/InseeFrLab/onyxia/tree/${getWebTagName(version)}/web`;
     const getApiUrl = (version) => `https://github.com/InseeFrLab/onyxia-api/tree/${version.parsedFrom}`;
+    const getOnboardingUrl = (version) => `https://github.com/onyxia-datalab/onyxia-backend/tree/${version.parsedFrom}/onboarding`;
     const getPrettyBump = (versionBehind, versionAhead) => {
         const bump = SemVer_1.SemVer.bumpType({ versionBehind, versionAhead });
         (0, assert_1.assert)(bump !== "rc");
@@ -325,6 +337,15 @@ function generateReleaseMessageBody(params) {
                 "(No bump since the previous release)" :
                 `*(${getPrettyBump(apiVersions.previous, apiVersions.new)} bump from [\`${apiVersions.previous.parsedFrom}\`](${getApiUrl(apiVersions.previous)}))*`
         ].join(" "),
+        ...(onboardingVersions === undefined ? [] : [[
+                `- 🚀 Version of [\`inseefrlab/onyxia-onboarding\`](https://hub.docker.com/r/inseefrlab/onyxia-onboarding) pinned in the chart:`,
+                `**[\`${SemVer_1.SemVer.stringify(onboardingVersions.new)}\`](${getOnboardingUrl(onboardingVersions.new)})**`,
+                onboardingVersions.previous === undefined ?
+                    "(New component)" :
+                    SemVer_1.SemVer.compare(onboardingVersions.previous, onboardingVersions.new) === 0 ?
+                        "(No bump since the previous release)" :
+                        `*(${getPrettyBump(onboardingVersions.previous, onboardingVersions.new)} bump from [\`${SemVer_1.SemVer.stringify(onboardingVersions.previous)}\`](${getOnboardingUrl(onboardingVersions.previous)}))*`
+            ].join(" ")]),
     ].join("\n");
 }
 exports.generateReleaseMessageBody = generateReleaseMessageBody;
@@ -504,6 +525,7 @@ const { getActionParams } = (0, inputHelper_1.getActionParamsFactory)({
 });
 const { setOutput } = (0, outputHelper_1.setOutputFactory)();
 function _run(params) {
+    var _a;
     return __awaiter(this, void 0, void 0, function* () {
         const { github_token, owner, repo, sha, automatic_commit_author_email, is_pr, is_external_pr, recursiveCallParams, is_bot, branch_name, log = () => { } } = params;
         log(JSON.stringify(params, null, 2));
@@ -604,7 +626,8 @@ function _run(params) {
             log("Release candidate version found on an internal pull request.");
         }
         else if (currentVersions.webVersion.rc !== undefined ||
-            currentVersions.apiVersion.rc !== undefined) {
+            currentVersions.apiVersion.rc !== undefined ||
+            ((_a = currentVersions.onboardingVersion) === null || _a === void 0 ? void 0 : _a.rc) !== undefined) {
             log("Application release candidates are only published from internal pull requests, not releasing.");
             return {
                 "new_web_docker_image_tags": "",
@@ -644,6 +667,7 @@ function _run(params) {
             repository,
             "token": github_token,
             "action": ({ repoPath }) => __awaiter(this, void 0, void 0, function* () {
+                var _b;
                 {
                     const chartFilePath = (0, path_1.join)(repoPath, release_helm_chart_1.helmChartDirBasename, "Chart.yaml");
                     const chartParsed = yaml_1.default.parseDocument(fs.readFileSync(chartFilePath)
@@ -657,6 +681,10 @@ function _run(params) {
                         .toString("utf8"));
                     valuesParsed.setIn(["web", "image", "tag"], SemVer_1.SemVer.stringify(currentVersions.webVersion));
                     valuesParsed.setIn(["api", "image", "tag"], currentVersions.apiVersion.parsedFrom);
+                    if (currentVersions.onboardingVersion !== undefined) {
+                        // onyxia-backend strips the Git tag's v prefix when publishing images.
+                        valuesParsed.setIn(["onboarding", "image", "tag"], SemVer_1.SemVer.stringify(currentVersions.onboardingVersion));
+                    }
                     fs.writeFileSync(valuesFilePath, Buffer.from(yaml_1.default.stringify(valuesParsed), "utf8"));
                 }
                 {
@@ -664,6 +692,7 @@ function _run(params) {
                     let readmeText = fs.readFileSync(readmeFilePath).toString("utf8");
                     readmeText = (0, updateChartReadme_1.updateChartReadme)({
                         "apiVersionTag": currentVersions.apiVersion.parsedFrom,
+                        "onboardingVersionTag": (_b = currentVersions.onboardingVersion) === null || _b === void 0 ? void 0 : _b.parsedFrom,
                         "webVersionTag": (0, generateReleaseMessageBody_1.getWebTagName)(currentVersions.webVersion),
                         "releaseVersion": targetChartVersion,
                         readmeText
@@ -706,6 +735,10 @@ function _run(params) {
                 "apiVersions": {
                     "previous": previousReleaseVersions.apiVersion,
                     "new": currentVersions.apiVersion
+                },
+                "onboardingVersions": currentVersions.onboardingVersion === undefined ? undefined : {
+                    "previous": previousReleaseVersions.onboardingVersion,
+                    "new": currentVersions.onboardingVersion
                 },
                 "webVersions": {
                     "previous": previousReleaseVersions.webVersion,
@@ -774,7 +807,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.readVersions = void 0;
+exports.readVersionsFromRepo = exports.readVersions = void 0;
 const SemVer_1 = __nccwpck_require__(5078);
 const fs = __importStar(__nccwpck_require__(7147));
 const path_1 = __nccwpck_require__(1017);
@@ -793,36 +826,64 @@ function readVersions(params) {
         repository,
         "token": githubToken,
         "action": ({ repoPath }) => __awaiter(this, void 0, void 0, function* () {
-            dVersions.resolve({
-                "webVersion": (() => {
-                    const value = JSON.parse(fs.readFileSync((0, path_1.join)(repoPath, "web", "package.json"))
-                        .toString("utf8"))["version"];
-                    (0, assert_1.assert)(typeof value === "string");
-                    return SemVer_1.SemVer.parse(value);
-                })(),
-                "chartVersion": (() => {
-                    const value = yaml_1.default.parse(fs.readFileSync((0, path_1.join)(repoPath, release_helm_chart_1.helmChartDirBasename, "Chart.yaml"))
-                        .toString("utf8"))["version"];
-                    (0, assert_1.assert)(typeof value === "string");
-                    return SemVer_1.SemVer.parse(value);
-                })(),
-                "apiVersion": yield (() => __awaiter(this, void 0, void 0, function* () {
-                    const { exec } = (0, exec_1.createLoggedExec)({ log });
-                    const apiSubmoduleDirPath = (0, path_1.join)(repoPath, "api");
-                    yield exec("git submodule update --init --recursive", { "cwd": repoPath });
-                    const output = (yield exec(`git tag --contains HEAD`, { "cwd": apiSubmoduleDirPath }))
-                        .split("\n")
-                        .map(x => x.trim())
-                        .filter(x => x !== "")[0];
-                    return SemVer_1.SemVer.parse(output);
-                }))()
-            });
+            dVersions.resolve(yield readVersionsFromRepo({ repoPath, log }));
             return { "doCommit": false };
         })
     }).catch(error => dVersions.reject(error));
     return dVersions.pr;
 }
 exports.readVersions = readVersions;
+function readVersionsFromRepo(params) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const { repoPath, log = () => { } } = params;
+        const { exec } = (0, exec_1.createLoggedExec)({ log });
+        yield exec("git submodule update --init --recursive", { "cwd": repoPath });
+        return {
+            "webVersion": (() => {
+                const value = JSON.parse(fs.readFileSync((0, path_1.join)(repoPath, "web", "package.json"))
+                    .toString("utf8"))["version"];
+                (0, assert_1.assert)(typeof value === "string");
+                return SemVer_1.SemVer.parse(value);
+            })(),
+            "chartVersion": (() => {
+                const value = yaml_1.default.parse(fs.readFileSync((0, path_1.join)(repoPath, release_helm_chart_1.helmChartDirBasename, "Chart.yaml"))
+                    .toString("utf8"))["version"];
+                (0, assert_1.assert)(typeof value === "string");
+                return SemVer_1.SemVer.parse(value);
+            })(),
+            "apiVersion": yield (() => __awaiter(this, void 0, void 0, function* () {
+                const apiSubmoduleDirPath = (0, path_1.join)(repoPath, "api");
+                const output = (yield exec(`git tag --contains HEAD`, { "cwd": apiSubmoduleDirPath }))
+                    .split("\n")
+                    .map(x => x.trim())
+                    .filter(x => x !== "")[0];
+                return SemVer_1.SemVer.parse(output);
+            }))(),
+            "onboardingVersion": yield (() => __awaiter(this, void 0, void 0, function* () {
+                var _a, _b;
+                const onboardingSubmoduleDirPath = (0, path_1.join)(repoPath, "onboarding");
+                if (!fs.existsSync((0, path_1.join)(onboardingSubmoduleDirPath, ".git"))) {
+                    // Releases before the submodule was added may already pin an image.
+                    const values = yaml_1.default.parse(fs.readFileSync((0, path_1.join)(repoPath, release_helm_chart_1.helmChartDirBasename, "values.yaml"), "utf8"));
+                    const tag = (_b = (_a = values.onboarding) === null || _a === void 0 ? void 0 : _a.image) === null || _b === void 0 ? void 0 : _b.tag;
+                    if (tag === undefined) {
+                        return undefined;
+                    }
+                    (0, assert_1.assert)(typeof tag === "string");
+                    // Historical image pins omit the v prefix used by backend Git tags.
+                    return SemVer_1.SemVer.parse(tag.startsWith("v") ? tag : `v${tag}`);
+                }
+                const tags = (yield exec("git tag --points-at HEAD", { "cwd": onboardingSubmoduleDirPath }))
+                    .split("\n")
+                    .map(tag => tag.trim())
+                    .filter(tag => /^v?\d+\.\d+\.\d+(?:-rc\.\d+)?$/.test(tag));
+                (0, assert_1.assert)(tags.length === 1, "Onboarding must be pinned to exactly one semantic version release tag");
+                return SemVer_1.SemVer.parse(tags[0]);
+            }))()
+        };
+    });
+}
+exports.readVersionsFromRepo = readVersionsFromRepo;
 
 
 /***/ }),
@@ -837,7 +898,14 @@ exports.updateChartReadme = void 0;
 const SemVer_1 = __nccwpck_require__(5078);
 const updateUrl_1 = __nccwpck_require__(9745);
 function updateChartReadme(params) {
-    let { readmeText, apiVersionTag, webVersionTag, releaseVersion } = params;
+    let { readmeText, apiVersionTag, onboardingVersionTag, webVersionTag, releaseVersion } = params;
+    if (onboardingVersionTag !== undefined) {
+        readmeText = (0, updateUrl_1.updateUrl)({
+            "text": readmeText,
+            "getUrl": tagName => `https://github.com/onyxia-datalab/onyxia-backend/blob/${tagName}/onboarding/README.md#environment-variables`,
+            "tagName": onboardingVersionTag
+        });
+    }
     readmeText = (0, updateUrl_1.updateUrl)({
         "text": readmeText,
         "getUrl": tagName => `https://github.com/InseeFrLab/onyxia-api/blob/${tagName}/README.md#configuration`,

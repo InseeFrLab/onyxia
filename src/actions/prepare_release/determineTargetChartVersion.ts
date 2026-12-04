@@ -37,6 +37,14 @@ export function determineTargetChartVersion(
 
     const minimumBumpType = getBumpTypeFromWeight(
         Math.max(
+            previousReleaseVersions.onboardingVersion === undefined || currentVersions.onboardingVersion === undefined ?
+                0 :
+                getWeightFromBumpType(
+                    SemVer.bumpType({
+                        "versionBehind": previousReleaseVersions.onboardingVersion,
+                        "versionAhead": currentVersions.onboardingVersion
+                    })
+                ),
             getWeightFromBumpType(
                 SemVer.bumpType({
                     "versionBehind": previousReleaseVersions.apiVersion,
@@ -112,6 +120,7 @@ export function determineReleaseCandidateChartVersion(
     const rcNumbers = [
         currentVersions.webVersion.rc,
         currentVersions.apiVersion.rc,
+        currentVersions.onboardingVersion?.rc,
         currentVersions.chartVersion.rc
     ].filter((rc): rc is number => rc !== undefined);
 
@@ -152,17 +161,22 @@ export function isReleaseCandidateRequested(
 
     if (
         currentVersions.webVersion.rc !== undefined ||
-        currentVersions.apiVersion.rc !== undefined
+        currentVersions.apiVersion.rc !== undefined ||
+        currentVersions.onboardingVersion?.rc !== undefined
     ) {
         return true;
     }
 
     const isApplicationVersionChanged =
         SemVer.compare(previousReleaseVersions.webVersion, currentVersions.webVersion) !== 0 ||
-        SemVer.compare(previousReleaseVersions.apiVersion, currentVersions.apiVersion) !== 0;
+        SemVer.compare(previousReleaseVersions.apiVersion, currentVersions.apiVersion) !== 0 ||
+        (currentVersions.onboardingVersion !== undefined && (
+            previousReleaseVersions.onboardingVersion === undefined ||
+            SemVer.compare(previousReleaseVersions.onboardingVersion, currentVersions.onboardingVersion) !== 0
+        ));
 
     // A chart RC also opts in when the application versions are unchanged. If
-    // the web or API version has been stabilized while Chart.yaml still contains
+    // a web, API, or onboarding version has been stabilized while Chart.yaml still contains
     // an RC left by the candidate build, this PR is preparing the stable release.
     return !isApplicationVersionChanged && currentVersions.chartVersion.rc !== undefined;
 

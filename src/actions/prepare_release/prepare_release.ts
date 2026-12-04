@@ -212,7 +212,8 @@ export async function _run(
 
     } else if (
         currentVersions.webVersion.rc !== undefined ||
-        currentVersions.apiVersion.rc !== undefined
+        currentVersions.apiVersion.rc !== undefined ||
+        currentVersions.onboardingVersion?.rc !== undefined
     ) {
 
         log("Application release candidates are only published from internal pull requests, not releasing.");
@@ -298,6 +299,10 @@ export async function _run(
 
                 valuesParsed.setIn(["web", "image", "tag"], SemVer.stringify(currentVersions.webVersion));
                 valuesParsed.setIn(["api", "image", "tag"], currentVersions.apiVersion.parsedFrom);
+                if (currentVersions.onboardingVersion !== undefined) {
+                    // onyxia-backend strips the Git tag's v prefix when publishing images.
+                    valuesParsed.setIn(["onboarding", "image", "tag"], SemVer.stringify(currentVersions.onboardingVersion));
+                }
 
                 fs.writeFileSync(
                     valuesFilePath,
@@ -315,6 +320,7 @@ export async function _run(
 
                 readmeText = updateChartReadme({ 
                     "apiVersionTag": currentVersions.apiVersion.parsedFrom,
+                    "onboardingVersionTag": currentVersions.onboardingVersion?.parsedFrom,
                     "webVersionTag": getWebTagName(currentVersions.webVersion),
                     "releaseVersion": targetChartVersion,
                     readmeText 
@@ -369,6 +375,10 @@ export async function _run(
             "apiVersions": {
                 "previous": previousReleaseVersions.apiVersion,
                 "new": currentVersions.apiVersion
+            },
+            "onboardingVersions": currentVersions.onboardingVersion === undefined ? undefined : {
+                "previous": previousReleaseVersions.onboardingVersion,
+                "new": currentVersions.onboardingVersion
             },
             "webVersions": {
                 "previous": previousReleaseVersions.webVersion,

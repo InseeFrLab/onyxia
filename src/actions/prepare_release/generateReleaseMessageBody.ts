@@ -15,18 +15,24 @@ export function generateReleaseMessageBody(params: {
         previous: SemVer;
         new: SemVer;
     };
+    onboardingVersions?: {
+        previous?: SemVer;
+        new: SemVer;
+    };
 }): string {
 
     const {
         chartVersions,
         webVersions,
-        apiVersions
+        apiVersions,
+        onboardingVersions
     } = params;
 
 
     const getChartUrl = (version: SemVer) => `https://github.com/InseeFrLab/onyxia/tree/v${SemVer.stringify(version)}/helm-chart`;
     const getWebUrl = (version: SemVer) => `https://github.com/InseeFrLab/onyxia/tree/${getWebTagName(version)}/web`;
     const getApiUrl = (version: SemVer) => `https://github.com/InseeFrLab/onyxia-api/tree/${version.parsedFrom}`;
+    const getOnboardingUrl = (version: SemVer) => `https://github.com/onyxia-datalab/onyxia-backend/tree/${version.parsedFrom}/onboarding`;
 
     const getPrettyBump = (versionBehind: SemVer, versionAhead: SemVer) => {
         const bump = SemVer.bumpType({ versionBehind, versionAhead });
@@ -66,6 +72,15 @@ export function generateReleaseMessageBody(params: {
                 "(No bump since the previous release)" :
                 `*(${getPrettyBump(apiVersions.previous, apiVersions.new)} bump from [\`${apiVersions.previous.parsedFrom}\`](${getApiUrl(apiVersions.previous)}))*`
         ].join(" "),
+        ...(onboardingVersions === undefined ? [] : [[
+            `- 🚀 Version of [\`inseefrlab/onyxia-onboarding\`](https://hub.docker.com/r/inseefrlab/onyxia-onboarding) pinned in the chart:`,
+            `**[\`${SemVer.stringify(onboardingVersions.new)}\`](${getOnboardingUrl(onboardingVersions.new)})**`,
+            onboardingVersions.previous === undefined ?
+                "(New component)" :
+                SemVer.compare(onboardingVersions.previous, onboardingVersions.new) === 0 ?
+                    "(No bump since the previous release)" :
+                    `*(${getPrettyBump(onboardingVersions.previous, onboardingVersions.new)} bump from [\`${SemVer.stringify(onboardingVersions.previous)}\`](${getOnboardingUrl(onboardingVersions.previous)}))*`
+        ].join(" ")]),
     ].join("\n");
 
 }

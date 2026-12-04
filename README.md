@@ -27,8 +27,10 @@ read-only.
   example, `11.6.0-rc.1`) and updates the chart files on the PR branch.
 - For a chart-only release candidate, set `helm-chart/Chart.yaml` directly to
   the next prerelease version, such as `11.5.2-rc.1`.
+- API and onboarding release candidates are selected by pinning their submodule
+  to the corresponding `-rc.N` release tag.
 - Increment the RC number before publishing a new candidate. The highest RC
-  number in the web, API, and chart versions is used for the generated chart.
+  number in the web, API, onboarding, and chart versions is used for the generated chart.
 
 Release candidates are added to the Helm repository and can be installed with
 an explicit version, for example:
@@ -40,6 +42,19 @@ helm upgrade --install onyxia onyxia/onyxia --version 11.6.0-rc.1
 The Docker `latest` tag is not updated, the GitHub release is marked as a
 prerelease, and Helm does not select prerelease chart versions unless a user
 passes `--devel` or `--version`.
+
+## Onboarding releases
+
+`onboarding` is a submodule of `onyxia-datalab/onyxia-backend`; the component
+itself lives under `onboarding/onboarding`. Run `./update-onboarding.sh` in the
+main checkout to commit a pin to its latest release, just like `./update-api.sh`.
+
+The pinned release participates in chart patch/minor/major bumps, regression
+checks, release candidates, and release notes. The action updates
+`onboarding.image.tag` automatically. Backend Git tags include `v` (for example,
+`v1.0.0`), while its Docker image tags omit it (`1.0.0`). Releases from before
+the submodule was added use the chart's onboarding image tag as their baseline;
+releases predating onboarding have no onboarding version to compare.
 
 ## Usage  
 

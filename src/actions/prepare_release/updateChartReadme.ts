@@ -5,12 +5,21 @@ export function updateChartReadme(
     params: {
         readmeText: string;
         apiVersionTag: string;
+        onboardingVersionTag?: string;
         webVersionTag: string;
         releaseVersion: SemVer;
     }
 ): string {
 
-    let { readmeText, apiVersionTag, webVersionTag, releaseVersion } = params;
+    let { readmeText, apiVersionTag, onboardingVersionTag, webVersionTag, releaseVersion } = params;
+
+    if (onboardingVersionTag !== undefined) {
+        readmeText = updateUrl({
+            "text": readmeText,
+            "getUrl": tagName => `https://github.com/onyxia-datalab/onyxia-backend/blob/${tagName}/onboarding/README.md#environment-variables`,
+            "tagName": onboardingVersionTag
+        });
+    }
 
     readmeText = updateUrl({
         "text": readmeText,
