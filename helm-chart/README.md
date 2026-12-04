@@ -97,6 +97,7 @@ api:
 ```
 
 -   [The REST API (`api`)](https://github.com/InseeFrLab/onyxia-api/blob/v5.0.0/README.md#configuration)
+-   [The Onboarding API (`onboarding`)](https://github.com/onyxia-datalab/onyxia-backend/blob/v1.0.0/onboarding/README.md#environment-variables)
 -   [The Web Application (`web`)](https://github.com/InseeFrLab/onyxia/blob/web-v5.10.1/web/.env)
 
 When `api.enabled` is `true`, the chart forwards `api.regions[0].data.S3` and
