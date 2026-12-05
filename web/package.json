@@ -5,15 +5,15 @@
     "version": "5.11.0",
     "license": "MIT",
     "scripts": {
-        "postinstall": "yarn install-git-hooks && yarn postinstall:code-gen",
-        "postinstall:code-gen": "vite-envs update-types && mui-icons-material-lazy postinstall && patch-package",
+        "postinstall": "pnpm run install-git-hooks && pnpm run postinstall:code-gen",
+        "postinstall:code-gen": "vite-envs update-types && mui-icons-material-lazy postinstall",
         "install-git-hooks": "cd .. && husky web/.husky",
         "dev": "tsx scripts/unyamlify-env-local.ts && vite",
         "build": "tsc && vite build",
-        "build-keycloak-theme": "yarn build && keycloakify build",
+        "build-keycloak-theme": "pnpm run build && keycloakify build",
         "_format": "prettier '**/*.{ts,tsx,json,md}'",
-        "format": "yarn _format --write",
-        "format:check": "yarn _format --list-different",
+        "format": "pnpm run _format --write",
+        "format:check": "pnpm run _format --list-different",
         "emails-domain-accept-list-helper": "tsx scripts/emails-domain-accept-list-helper.ts",
         "test": "vitest --run",
         "storybook": "storybook dev -p 6006",
@@ -73,7 +73,7 @@
         "minimal-polyfills": "^2.2.3",
         "mui-icons-material-lazy": "^1.0.4",
         "oidc-spa": "11.0.0-rc.8",
-        "onyxia-ui": "^6.11.5",
+        "onyxia-ui": "workspace:*",
         "pathe": "^2.0.3",
         "powerhooks": "^2.0.1",
         "react": "^18.3.1",
@@ -90,7 +90,8 @@
         "xterm-addon-web-links": "^0.9.0",
         "xterm-addon-webgl": "^0.16.0",
         "yaml": "^2.8.0",
-        "zod": "^3.25.63"
+        "zod": "^3.25.63",
+        "apache-arrow": "17.0.0"
     },
     "devDependencies": {
         "@eslint/js": "^9.15.0",
@@ -125,7 +126,6 @@
         "globals": "^15.12.0",
         "husky": "^9.1.7",
         "lint-staged": "^15.2.10",
-        "patch-package": "^8.0.0",
         "prettier": "^3.4.1",
         "storybook": "^8.6.3",
         "storybook-dark-mode": "^4.0.2",
@@ -136,7 +136,9 @@
         "vite-envs": "^4.4.11",
         "vite-plugin-commonjs": "^0.10.4",
         "vite-tsconfig-paths": "^5.1.3",
-        "vitest": "^2.1.6"
+        "vitest": "^2.1.6",
+        "@storybook/addon-actions": "^8.6.3",
+        "@types/react-syntax-highlighter": "^15.5.13"
     },
     "lint-staged": {
         "*.{ts,tsx}": [
@@ -145,5 +147,7 @@
         "*.{ts,tsx,json,md}": [
             "prettier --write"
         ]
-    }
+    },
+    "packageManager": "pnpm@10.34.9",
+    "private": true
 }

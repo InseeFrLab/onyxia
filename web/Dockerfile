@@ -2,18 +2,22 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 # Optimize caching by installing dependencies first
-COPY package.json yarn.lock ./
+RUN npm install --global pnpm@10.34.9
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
+COPY onyxia-ui/package.json ./onyxia-ui/package.json
+COPY onyxia-ui/test-app/package.json ./onyxia-ui/test-app/package.json
 
 # Mount cache and install all dependencies
-RUN --mount=type=cache,target=/root/.cache/yarn \
-    yarn install --frozen-lockfile --ignore-scripts --network-timeout 100000
+RUN --mount=type=cache,target=/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store
 
 # Copy source files and build
 COPY . .  
 
 RUN --mount=type=cache,target=/app/node_modules/.vite \
-    yarn postinstall:code-gen && \
-    yarn build
+    pnpm run postinstall:code-gen && \
+    pnpm run build
 
 # Stage 2: Final Nginx runtime
 FROM nginx/nginx-unprivileged:1.31.9-alpine

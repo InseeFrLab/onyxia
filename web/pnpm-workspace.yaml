@@ -1,0 +1,19 @@
+packages:
+    - onyxia-ui
+    - onyxia-ui/test-app
+
+# Install dependencies explicitly with pnpm install; running scripts must not reinstall them.
+verifyDepsBeforeRun: false
+
+patchedDependencies:
+    type-route@1.1.0: patches/type-route+1.1.0.patch
+
+onlyBuiltDependencies:
+    - esbuild
+
+ignoredBuiltDependencies:
+    - core-js
+    - core-js-pure
+    - es5-ext
+    - fsevents
+    - husky

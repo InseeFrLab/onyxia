@@ -1,2 +1,2 @@
 cd web
-npx lint-staged -v
+pnpm exec lint-staged -v

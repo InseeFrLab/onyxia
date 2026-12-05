@@ -1,0 +1,28 @@
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { cp, mkdir, readdir, rm } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
+
+async function copyAssets(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+        if (entry.name === "stories") continue;
+        const source = join(dir, entry.name);
+        if (entry.isDirectory()) {
+            await copyAssets(source);
+        } else if (/\.(svg|css|woff2)$/.test(entry.name)) {
+            const destination = join("dist", relative("src", source));
+            await mkdir(dirname(destination), { recursive: true });
+            await cp(source, destination);
+        }
+    }
+}
+
+await rm("dist", { recursive: true, force: true });
+execFileSync(
+    process.execPath,
+    [createRequire(import.meta.url).resolve("typescript/bin/tsc")],
+    {
+        stdio: "inherit",
+    },
+);
+await copyAssets("src");
