@@ -803,12 +803,23 @@ export const translations: Translations<"no"> = {
             "Alle med denne lenken kan åpne mappen, også uten en konto. Lenken er tilgjengelig fordi mappen eller et av elementene under den er gjort offentlig."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Opprett en underprofil",
         "detail title": "S3-profildetaljer",
         "create title": "Ny egendefinert S3-profil",
         "edit title": "Rediger egendefinert S3-profil",
         "close aria label": "Lukk S3-profildialog"
     },
     S3ProfileDetails: {
+        "sub profile": "Underprofil",
+        "sub profile title": "Begrenset underprofil",
+        "sub profile subtitle":
+            "Opprett en profil med samme rolle, men med tilgang kun til enkelte plasseringer, f.eks. for å gi begrensede legitimasjoner til en tjeneste eller en KI-agent.",
+        "create sub profile": "Opprett en underprofil",
+        "permissions title": "Tillatelser",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Begrenset til disse plasseringene, avledet fra profilen "${parentProfileName}".`,
+        read: "Les",
+        "read-write": "Les og skriv",
         "read only": "Skrivebeskyttet",
         custom: "Egendefinert",
         edit: "Rediger",
@@ -842,6 +853,26 @@ export const translations: Translations<"no"> = {
         "copy aria label": ({ what }) => `Kopier ${what}`,
         copied: "Kopiert",
         copy: "Kopier"
+    },
+    S3SubProfileForm: {
+        "is required": "Dette feltet er påkrevd.",
+        "profile name already used": "Dette profilnavnet er allerede i bruk.",
+        "no location selected": "Velg minst én plassering.",
+        "too many locations":
+            "For mange plasseringer valgt, den genererte policyen overskrider STS-grensen.",
+        none: "Ingen",
+        read: "Les",
+        "read-write": "Les og skriv",
+        "profile title": "Profil",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Samme rolle som profilen "${parentProfileName}" med tilgang begrenset til plasseringene valgt nedenfor.`,
+        "profile name label": "Profilnavn",
+        "permissions title": "Plasseringer",
+        "permissions subtitle": "Velg hvilke bokmerker denne profilen har tilgang til.",
+        "no bookmark": "Denne profilen har ingen bokmerker å begrense tilgangen til.",
+        "access aria label": ({ location }) => `Tilgang til ${location}`,
+        cancel: "Avbryt",
+        "create sub profile": "Opprett en underprofil"
     },
     S3ProfileForm: {
         "must be an url": "Skriv inn en gyldig URL.",

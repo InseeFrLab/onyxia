@@ -820,12 +820,23 @@ export const translations: Translations<"fr"> = {
             "Toute personne disposant de ce lien peut ouvrir ce dossier, même sans compte. Ce lien est disponible car ce dossier ou l'un de ses descendants a été rendu public."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Créer un sous-profil",
         "detail title": "Détail du profil S3",
         "create title": "Nouveau profil S3 personnalisé",
         "edit title": "Modifier le profil S3 personnalisé",
         "close aria label": "Fermer la fenêtre de profil S3"
     },
     S3ProfileDetails: {
+        "sub profile": "Sous-profil",
+        "sub profile title": "Sous-profil restreint",
+        "sub profile subtitle":
+            "Créez un profil avec le même rôle mais un accès limité à certains emplacements, par exemple pour fournir des identifiants restreints à un service ou à un agent IA.",
+        "create sub profile": "Créer un sous-profil",
+        "permissions title": "Permissions",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Restreint à ces emplacements, dérivé du profil "${parentProfileName}".`,
+        read: "Lecture",
+        "read-write": "Lecture et écriture",
         "read only": "Lecture seule",
         custom: "Personnalisé",
         edit: "Modifier",
@@ -859,6 +870,27 @@ export const translations: Translations<"fr"> = {
         "copy aria label": ({ what }) => `Copier ${what}`,
         copied: "Copié",
         copy: "Copier"
+    },
+    S3SubProfileForm: {
+        "is required": "Ce champ est obligatoire.",
+        "profile name already used": "Ce nom de profil est déjà utilisé.",
+        "no location selected": "Sélectionnez au moins un emplacement.",
+        "too many locations":
+            "Trop d'emplacements sélectionnés, la policy générée dépasse la taille maximale acceptée par STS.",
+        none: "Aucun",
+        read: "Lecture",
+        "read-write": "Lecture et écriture",
+        "profile title": "Profil",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Même rôle que le profil "${parentProfileName}" avec un accès restreint aux emplacements sélectionnés ci-dessous.`,
+        "profile name label": "Nom du profil",
+        "permissions title": "Emplacements",
+        "permissions subtitle":
+            "Choisissez les emplacements (parmi les favoris) accessibles avec ce profil.",
+        "no bookmark": "Ce profil n'a aucun favori auquel restreindre l'accès.",
+        "access aria label": ({ location }) => `Accès à ${location}`,
+        cancel: "Annuler",
+        "create sub profile": "Créer un sous-profil"
     },
     S3ProfileForm: {
         "must be an url": "Saisissez une URL valide.",

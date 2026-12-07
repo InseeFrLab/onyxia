@@ -43,6 +43,12 @@ export namespace ParamsOfCreateS3Client {
             roleARN: string;
             roleSessionName: string;
         };
+        /**
+         * Inline session policy (JSON) passed to AssumeRoleWithWebIdentity.
+         * The effective permissions are the intersection of the role's policy and
+         * this one, it can only restrict, never extend.
+         */
+        sessionPolicy: string | undefined;
     };
 }
 
@@ -91,13 +97,20 @@ export function createS3Client(
                     }>({
                         sessionStorageKey: `s3ClientToken:${fnv1aHashToHex(
                             (() => {
-                                const { durationSeconds, url, stsUrl, role } = params;
+                                const {
+                                    durationSeconds,
+                                    url,
+                                    stsUrl,
+                                    role,
+                                    sessionPolicy
+                                } = params;
 
                                 return JSON.stringify({
                                     durationSeconds,
                                     url,
                                     stsUrl,
-                                    role
+                                    role,
+                                    sessionPolicy
                                 });
                             })()
                         )}`
@@ -127,7 +140,8 @@ export function createS3Client(
                             WebIdentityToken: webIdentityToken,
                             DurationSeconds: params.durationSeconds ?? 7 * 24 * 3600,
                             RoleArn: params.role.roleARN || undefined,
-                            RoleSessionName: params.role.roleSessionName || undefined
+                            RoleSessionName: params.role.roleSessionName || undefined,
+                            Policy: params.sessionPolicy
                         });
 
                         const { Credentials: credentials } = await sts.send(cmd);

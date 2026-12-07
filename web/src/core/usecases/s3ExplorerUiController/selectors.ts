@@ -247,7 +247,8 @@ const profileSelect = createSelector(
                 name: ambientS3Profile.profileName,
                 url: ambientS3Profile.paramsOfCreateS3Client.url,
                 isReadonly:
-                    ambientS3Profile.origin === "onyxia instance config (setup by admin)"
+                    ambientS3Profile.origin !==
+                    "created by user (or group project member)"
             },
             availableProfileNames: s3Profiles.map(s3Profile => s3Profile.profileName)
         };

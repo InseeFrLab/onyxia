@@ -739,12 +739,23 @@ export const translations: Translations<"en"> = {
         "retry upload": "Retry upload"
     },
     S3ProfileDialog: {
+        "create sub profile title": "Create a sub-profile",
         "detail title": "S3 Profile Detail",
         "create title": "New Custom S3 Profile",
         "edit title": "Edit Custom S3 Profile",
         "close aria label": "Close S3 profile dialog"
     },
     S3ProfileDetails: {
+        "sub profile": "Sub-profile",
+        "sub profile title": "Restricted sub-profile",
+        "sub profile subtitle":
+            "Create a profile with the same role but access limited to some locations, e.g. to hand restricted credentials to a service or an AI agent.",
+        "create sub profile": "Create a sub-profile",
+        "permissions title": "Permissions",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Restricted to these locations, derived from the profile "${parentProfileName}".`,
+        read: "Read",
+        "read-write": "Read & write",
         "read only": "Read-only",
         custom: "Custom",
         edit: "Edit",
@@ -778,6 +789,27 @@ export const translations: Translations<"en"> = {
         "copy aria label": ({ what }) => `Copy ${what}`,
         copied: "Copied",
         copy: "Copy"
+    },
+    S3SubProfileForm: {
+        "is required": "This field is required.",
+        "profile name already used": "This profile name is already used.",
+        "no location selected": "Select at least one location.",
+        "too many locations":
+            "Too many locations selected, the resulting policy exceeds the STS size limit.",
+        none: "None",
+        read: "Read",
+        "read-write": "Read & write",
+        "profile title": "Profile",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Same role as the profile "${parentProfileName}" with access restricted to the locations selected below.`,
+        "profile name label": "Profile name",
+        "permissions title": "Locations",
+        "permissions subtitle":
+            "Choose which bookmarked locations this profile can access.",
+        "no bookmark": "This profile has no bookmark to restrict access to.",
+        "access aria label": ({ location }) => `Access to ${location}`,
+        cancel: "Cancel",
+        "create sub profile": "Create a sub-profile"
     },
     S3ProfileForm: {
         "must be an url": "Enter a valid URL.",

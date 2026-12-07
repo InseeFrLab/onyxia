@@ -21,6 +21,7 @@ const keys_v2 = [
     "servicePassword",
     "restorableServiceConfigs",
     "s3Profiles",
+    "s3SubProfiles",
     "clusterNotificationCheckoutTime"
 ] as const satisfies readonly (keyof ProjectConfigs)[];
 
@@ -159,6 +160,7 @@ export function migrateProjectConfigsV1ToV2(params: {
             })
         ),
         s3Profiles,
+        s3SubProfiles: [],
         clusterNotificationCheckoutTime: projectConfigs_v1.clusterNotificationCheckoutTime
     };
 }

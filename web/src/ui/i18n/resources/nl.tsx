@@ -806,12 +806,23 @@ export const translations: Translations<"nl"> = {
             "Iedereen met deze link kan deze map openen, ook zonder account. Deze link is beschikbaar omdat deze map of een onderliggend item openbaar is gemaakt."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Subprofiel aanmaken",
         "detail title": "S3-profielgegevens",
         "create title": "Nieuw aangepast S3-profiel",
         "edit title": "Aangepast S3-profiel bewerken",
         "close aria label": "S3-profielvenster sluiten"
     },
     S3ProfileDetails: {
+        "sub profile": "Subprofiel",
+        "sub profile title": "Beperkt subprofiel",
+        "sub profile subtitle":
+            "Maak een profiel met dezelfde rol maar met toegang tot slechts enkele locaties, bijvoorbeeld om beperkte inloggegevens aan een dienst of AI-agent te geven.",
+        "create sub profile": "Subprofiel aanmaken",
+        "permissions title": "Rechten",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Beperkt tot deze locaties, afgeleid van het profiel "${parentProfileName}".`,
+        read: "Lezen",
+        "read-write": "Lezen & schrijven",
         "read only": "Alleen-lezen",
         custom: "Aangepast",
         edit: "Bewerken",
@@ -845,6 +856,27 @@ export const translations: Translations<"nl"> = {
         "copy aria label": ({ what }) => `${what} kopiëren`,
         copied: "Gekopieerd",
         copy: "Kopiëren"
+    },
+    S3SubProfileForm: {
+        "is required": "Dit veld is verplicht.",
+        "profile name already used": "Deze profielnaam is al in gebruik.",
+        "no location selected": "Selecteer ten minste één locatie.",
+        "too many locations":
+            "Te veel locaties geselecteerd, het gegenereerde beleid overschrijdt de STS-limiet.",
+        none: "Geen",
+        read: "Lezen",
+        "read-write": "Lezen & schrijven",
+        "profile title": "Profiel",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Dezelfde rol als het profiel "${parentProfileName}" met toegang beperkt tot de hieronder geselecteerde locaties.`,
+        "profile name label": "Profielnaam",
+        "permissions title": "Locaties",
+        "permissions subtitle": "Kies tot welke bladwijzers dit profiel toegang heeft.",
+        "no bookmark":
+            "Dit profiel heeft geen bladwijzers om de toegang tot te beperken.",
+        "access aria label": ({ location }) => `Toegang tot ${location}`,
+        cancel: "Annuleren",
+        "create sub profile": "Subprofiel aanmaken"
     },
     S3ProfileForm: {
         "must be an url": "Voer een geldige URL in.",

@@ -75,6 +75,24 @@ export const thunks = {
                         return { files: id<string[]>([]) };
                     });
 
+                // NOTE: Keys added to the model after its release are created with their
+                // default value so that the projects configs remain valid and so that
+                // updateConfigValue can read the remote value before overwriting it.
+                if (files.includes("__modelVersion")) {
+                    for (const key of keys_addedAfterRelease) {
+                        if (files.includes(key)) {
+                            continue;
+                        }
+
+                        await secretsManager.put({
+                            path: pathJoin(projectVaultTopDirPath_reserved, key),
+                            secret: valueToSecret(getDefaultConfig(key))
+                        });
+
+                        files.push(key);
+                    }
+                }
+
                 const projectConfigs = Object.fromEntries(
                     await Promise.all(
                         keys.map(async key => {
@@ -167,10 +185,15 @@ const keys = [
     "servicePassword",
     "restorableServiceConfigs",
     "s3Profiles",
+    "s3SubProfiles",
     "clusterNotificationCheckoutTime"
 ] as const;
 
 assert<Equals<(typeof keys)[number], keyof ProjectConfigs>>();
+
+const keys_addedAfterRelease = [
+    "s3SubProfiles"
+] as const satisfies readonly (keyof ProjectConfigs)[];
 
 function getDefaultConfig<K extends keyof ProjectConfigs>(key_: K): ProjectConfigs[K] {
     const key = key_ as keyof ProjectConfigs;
@@ -191,6 +214,11 @@ function getDefaultConfig<K extends keyof ProjectConfigs>(key_: K): ProjectConfi
             return out;
         }
         case "s3Profiles": {
+            const out: ProjectConfigs[typeof key] = [];
+            // @ts-expect-error
+            return out;
+        }
+        case "s3SubProfiles": {
             const out: ProjectConfigs[typeof key] = [];
             // @ts-expect-error
             return out;

@@ -1,5 +1,6 @@
 import { S3ProfileDetails as S3ProfileDetails_headless } from "ui/shared/codex/s3ProfileDialog/S3ProfileDetails";
 import { S3ProfileForm as S3ProfileForm_headless } from "ui/shared/codex/s3ProfileDialog/S3ProfileForm";
+import { S3SubProfileForm as S3SubProfileForm_headless } from "ui/shared/codex/s3ProfileDialog/S3SubProfileForm";
 import { type Evt } from "evt";
 import { useEvt } from "evt/hooks/useEvt";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
@@ -21,7 +22,7 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
     const { evtOpen } = props;
 
     const [activeView, setActiveView] = useState<
-        "detail" | "create" | "edit" | undefined
+        "detail" | "create" | "edit" | "create sub profile" | undefined
     >(undefined);
 
     const { t } = useTranslation({ S3ProfileDialog });
@@ -49,6 +50,8 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
                         return t("create title");
                     case "edit":
                         return t("edit title");
+                    case "create sub profile":
+                        return t("create sub profile title");
                 }
             })()}
             onClose={() => setActiveView(undefined)}
@@ -60,9 +63,14 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
                             <S3ProfileDetails
                                 onCreateNewProfile={() => setActiveView("create")}
                                 onEdit={() => setActiveView("edit")}
+                                onCreateSubProfile={() =>
+                                    setActiveView("create sub profile")
+                                }
                                 onClose={onClose}
                             />
                         );
+                    case "create sub profile":
+                        return <S3SubProfileForm onClose={onClose} />;
                     case "create":
                     case "edit":
                         return (
@@ -199,7 +207,11 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
 }));
 
 const { i18n } = declareComponentKeys<
-    "detail title" | "create title" | "edit title" | "close aria label"
+    | "detail title"
+    | "create title"
+    | "edit title"
+    | "create sub profile title"
+    | "close aria label"
 >()({
     S3ProfileDialog
 });
@@ -208,6 +220,7 @@ export type I18n = typeof i18n;
 const S3ProfileDetails = withLoader<{
     onCreateNewProfile: () => void;
     onEdit: () => void;
+    onCreateSubProfile: () => void;
     onClose: () => void;
 }>({
     loader: async () => {
@@ -215,7 +228,7 @@ const S3ProfileDetails = withLoader<{
         await core.functions.s3ProfilesDetailsUiController.load();
     },
     FallbackComponent: () => null,
-    Component: ({ onCreateNewProfile, onEdit, onClose }) => {
+    Component: ({ onCreateNewProfile, onEdit, onCreateSubProfile, onClose }) => {
         const mainView = useCoreState("s3ProfilesDetailsUiController", "mainView");
         const { isUserLoggedIn } = useCoreState("userAuthentication", "main");
 
@@ -231,9 +244,15 @@ const S3ProfileDetails = withLoader<{
                     s3ProfilesDetailsUiController.updateSelectedS3Profile
                 }
                 onCreateNewProfile={isUserLoggedIn ? onCreateNewProfile : undefined}
-                onEdit={mainView.isReadonly || !isUserLoggedIn ? undefined : onEdit}
+                onEdit={mainView.isEditable && isUserLoggedIn ? onEdit : undefined}
+                onCreateSubProfile={
+                    mainView.canCreateSubProfile && isUserLoggedIn
+                        ? onCreateSubProfile
+                        : undefined
+                }
+                subProfile={mainView.subProfileGrants}
                 onDelete={
-                    mainView.isReadonly || !isUserLoggedIn
+                    !mainView.isDeletable || !isUserLoggedIn
                         ? undefined
                         : () => {
                               s3ProfilesDetailsUiController.deleteProfile();
@@ -362,6 +381,48 @@ const S3ProfileForm = withLoader<{
                         ? undefined
                         : async () => {
                               await s3ProfilesCreationUiController.submit();
+                              onClose();
+                          }
+                }
+                onCancel={onClose}
+            />
+        );
+    }
+});
+
+const S3SubProfileForm = withLoader<{
+    onClose: () => void;
+}>({
+    loader: async () => {
+        const core = await getCore();
+        core.functions.s3SubProfileCreationUiController.load();
+    },
+    FallbackComponent: () => null,
+    Component: ({ onClose }) => {
+        const mainView = useCoreState("s3SubProfileCreationUiController", "main");
+        const {
+            functions: { s3SubProfileCreationUiController }
+        } = getCoreSync();
+
+        return (
+            <S3SubProfileForm_headless
+                parentProfileName={mainView.parentProfileName}
+                profileName={{
+                    value: mainView.profileName,
+                    onChange: profileName =>
+                        s3SubProfileCreationUiController.changeProfileName({
+                            profileName
+                        }),
+                    errorMessage: mainView.profileNameError
+                }}
+                locations={mainView.locations}
+                onAccessChange={s3SubProfileCreationUiController.changeAccess}
+                locationsErrorMessage={mainView.locationsError}
+                onSubmit={
+                    !mainView.isFormSubmittable
+                        ? undefined
+                        : async () => {
+                              await s3SubProfileCreationUiController.submit();
                               onClose();
                           }
                 }

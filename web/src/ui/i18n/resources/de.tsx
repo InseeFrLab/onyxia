@@ -823,12 +823,23 @@ export const translations: Translations<"de"> = {
             "Jede Person mit diesem Link kann diesen Ordner auch ohne Konto öffnen. Dieser Link ist verfügbar, weil dieser Ordner oder eines seiner untergeordneten Elemente öffentlich gemacht wurde."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Unterprofil erstellen",
         "detail title": "S3-Profildetails",
         "create title": "Neues benutzerdefiniertes S3-Profil",
         "edit title": "Benutzerdefiniertes S3-Profil bearbeiten",
         "close aria label": "S3-Profildialog schließen"
     },
     S3ProfileDetails: {
+        "sub profile": "Unterprofil",
+        "sub profile title": "Eingeschränktes Unterprofil",
+        "sub profile subtitle":
+            "Erstellen Sie ein Profil mit derselben Rolle, aber mit Zugriff nur auf bestimmte Speicherorte, z. B. um einem Dienst oder KI-Agenten eingeschränkte Zugangsdaten zu geben.",
+        "create sub profile": "Unterprofil erstellen",
+        "permissions title": "Berechtigungen",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Auf diese Speicherorte beschränkt, abgeleitet vom Profil "${parentProfileName}".`,
+        read: "Lesen",
+        "read-write": "Lesen & Schreiben",
         "read only": "Schreibgeschützt",
         custom: "Benutzerdefiniert",
         edit: "Bearbeiten",
@@ -863,6 +874,28 @@ export const translations: Translations<"de"> = {
         "copy aria label": ({ what }) => `${what} kopieren`,
         copied: "Kopiert",
         copy: "Kopieren"
+    },
+    S3SubProfileForm: {
+        "is required": "Dieses Feld ist erforderlich.",
+        "profile name already used": "Dieser Profilname wird bereits verwendet.",
+        "no location selected": "Wählen Sie mindestens einen Speicherort aus.",
+        "too many locations":
+            "Zu viele Speicherorte ausgewählt, die erzeugte Richtlinie überschreitet die STS-Größenbeschränkung.",
+        none: "Keine",
+        read: "Lesen",
+        "read-write": "Lesen & Schreiben",
+        "profile title": "Profil",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Gleiche Rolle wie das Profil "${parentProfileName}" mit Zugriff nur auf die unten ausgewählten Speicherorte.`,
+        "profile name label": "Profilname",
+        "permissions title": "Speicherorte",
+        "permissions subtitle":
+            "Wählen Sie, auf welche Lesezeichen dieses Profil zugreifen kann.",
+        "no bookmark":
+            "Dieses Profil hat keine Lesezeichen, auf die der Zugriff beschränkt werden kann.",
+        "access aria label": ({ location }) => `Zugriff auf ${location}`,
+        cancel: "Abbrechen",
+        "create sub profile": "Unterprofil erstellen"
     },
     S3ProfileForm: {
         "must be an url": "Gib eine gültige URL ein.",

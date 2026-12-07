@@ -13,6 +13,8 @@ type ProfileFixture = {
     endpointUrl: string;
     defaultRegion: string | undefined;
     isReadonly: boolean;
+    canCreateSubProfile?: boolean;
+    subProfile?: Props["subProfile"];
     accessCredentials: Props["accessCredentials"];
 };
 
@@ -22,6 +24,7 @@ const profileFixtures: ProfileFixture[] = [
         endpointUrl: "https://s3.eu-west-1.amazonaws.com",
         defaultRegion: "eu-west-1",
         isReadonly: true,
+        canCreateSubProfile: true,
         accessCredentials: {
             expirationTime: Date.now() + 1000 * 60 * 60 * 4,
             accessKeyId: "ASIAIOSFODNN7EXAMPLE",
@@ -43,6 +46,35 @@ const profileFixtures: ProfileFixture[] = [
             sessionToken: undefined,
             areTokensBeingRenewed: false,
             onRenewToken: undefined
+        }
+    },
+    {
+        profileName: "Restricted for AI agent",
+        endpointUrl: "https://s3.eu-west-1.amazonaws.com",
+        defaultRegion: "eu-west-1",
+        isReadonly: false,
+        subProfile: {
+            parentProfileName: "S3 Default Profile",
+            grants: [
+                {
+                    s3UriStr: "s3://user-jdoe/datasets/",
+                    displayName: "My datasets",
+                    access: "read"
+                },
+                {
+                    s3UriStr: "s3://user-jdoe/agent-output/",
+                    displayName: undefined,
+                    access: "read-write"
+                }
+            ]
+        },
+        accessCredentials: {
+            expirationTime: Date.now() + 1000 * 60 * 60 * 4,
+            accessKeyId: "ASIAIOSFODNN7EXAMPLE",
+            secretAccessKey: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+            sessionToken: "IQoJb3JpZ2luX2VjEOr//////////wEaCXVzLWVhc3QtMSJHMEUCIDbN",
+            areTokensBeingRenewed: false,
+            onRenewToken: action("renewToken")
         }
     },
     {
@@ -106,8 +138,22 @@ function StatefulS3ProfileDetails(props: Props & { profiles: ProfileFixture[] })
             endpointUrl={selectedProfile.endpointUrl}
             defaultRegion={selectedProfile.defaultRegion}
             accessCredentials={selectedProfile.accessCredentials}
-            onEdit={selectedProfile.isReadonly ? undefined : initialProps.onEdit}
-            onDelete={selectedProfile.isReadonly ? undefined : initialProps.onDelete}
+            onEdit={
+                selectedProfile.isReadonly || selectedProfile.subProfile !== undefined
+                    ? undefined
+                    : initialProps.onEdit
+            }
+            onDelete={
+                selectedProfile.isReadonly && selectedProfile.subProfile === undefined
+                    ? undefined
+                    : initialProps.onDelete
+            }
+            onCreateSubProfile={
+                selectedProfile.canCreateSubProfile
+                    ? initialProps.onCreateSubProfile
+                    : undefined
+            }
+            subProfile={selectedProfile.subProfile}
             technology={technology}
             onTechnologyChange={params => {
                 initialProps.onTechnologyChange(params);
@@ -169,6 +215,8 @@ const baseArgs: Props = {
     onCreateNewProfile: action("createNewProfile"),
     onEdit: action("edit"),
     onDelete: action("delete"),
+    onCreateSubProfile: action("createSubProfile"),
+    subProfile: undefined,
     endpointUrl: defaultProfile.endpointUrl,
     defaultRegion: defaultProfile.defaultRegion,
     accessCredentials: defaultProfile.accessCredentials,
@@ -198,6 +246,14 @@ export const AnonymousProfile: Story = {
     args: {
         ...baseArgs,
         profileName: "Public Open Data"
+    },
+    render: args => <StatefulS3ProfileDetails {...args} profiles={profileFixtures} />
+};
+
+export const SubProfile: Story = {
+    args: {
+        ...baseArgs,
+        profileName: "Restricted for AI agent"
     },
     render: args => <StatefulS3ProfileDetails {...args} profiles={profileFixtures} />
 };

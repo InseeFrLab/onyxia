@@ -29,6 +29,7 @@ export async function clearProjectConfigs(params: {
                 "servicePassword",
                 "restorableServiceConfigs",
                 "s3Profiles",
+                "s3SubProfiles",
                 "clusterNotificationCheckoutTime",
 
                 // Legacy keys
