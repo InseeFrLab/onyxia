@@ -428,7 +428,8 @@ function PersonalAccessTokenForm(props: {
                     placeholder={t("access token")}
                     value={personalAccessToken}
                     onChange={setPersonalAccessToken}
-                    autoComplete="off"
+                    // NOTE: Chrome ignores "off" and fills in a saved login; "new-password" stops it.
+                    autoComplete="new-password"
                     isSensitive={true}
                     errorMessage={errorMessage}
                     // NOTE: Shown next to the buttons: under the field, it would not fit.

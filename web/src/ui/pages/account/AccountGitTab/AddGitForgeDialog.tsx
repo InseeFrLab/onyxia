@@ -407,7 +407,8 @@ function GitForgeForm(props: {
                                     placeholder={t("token placeholder")}
                                     value={personalAccessToken}
                                     onChange={setPersonalAccessToken}
-                                    autoComplete="off"
+                                    // NOTE: Chrome ignores "off" and fills in a saved login; "new-password" stops it.
+                                    autoComplete="new-password"
                                     isSensitive={true}
                                     errorMessage={
                                         error === "personal access token rejected" ||
