@@ -24,10 +24,23 @@ const s3Profiles = createSelector(
         if (!oidc.isUserLoggedIn) {
             return undefined;
         }
+        return projectManagement.protectedSelectors.projectConfigs(state).s3SubProfiles;
+    },
+    (state: RootState) => {
+        const { oidc } = getRootContext();
+
+        if (!oidc.isUserLoggedIn) {
+            return undefined;
+        }
         return userConfigs.selectors.userConfigs(state).s3BookmarksStr;
     },
     createSelector(state, state => state.decodedIdTokens),
-    (projectConfigs_s3Profiles, userConfigs_s3BookmarksStr, decodedIdTokens) =>
+    (
+        projectConfigs_s3Profiles,
+        projectConfigs_s3SubProfiles,
+        userConfigs_s3BookmarksStr,
+        decodedIdTokens
+    ) =>
         createS3Profiles({
             onyxiaInstanceS3ConfigEntries: getRootContext().s3Config.entries,
             userData: (() => {
@@ -36,12 +49,14 @@ const s3Profiles = createSelector(
                 }
 
                 assert(projectConfigs_s3Profiles !== undefined);
+                assert(projectConfigs_s3SubProfiles !== undefined);
                 assert(userConfigs_s3BookmarksStr !== undefined);
 
                 return {
                     decodedIdTokens,
                     userConfigs_s3BookmarksStr,
-                    projectConfigs_s3Profiles
+                    projectConfigs_s3Profiles,
+                    projectConfigs_s3SubProfiles
                 };
             })()
         })

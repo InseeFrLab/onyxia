@@ -190,7 +190,7 @@ const s3ProfileSelect = createSelector(
         const availableConfigs = s3Configs.filter(
             config =>
                 canInjectPersonalInfos ||
-                config.origin !== "onyxia instance config (setup by admin)"
+                config.origin === "created by user (or group project member)"
         );
 
         // We don't display the s3 config selector if there is no config or only one

@@ -22,7 +22,12 @@ import {
     type CodeTextEditorLanguage
 } from "ui/shared/textEditor/CodeTextEditor";
 import { assert } from "tsafe/assert";
-import { declareComponentKeys, useTranslation } from "ui/i18n";
+import {
+    declareComponentKeys,
+    useTranslation,
+    useResolveLocalizedString,
+    type LocalizedString
+} from "ui/i18n";
 import { getScrollableParent } from "powerhooks/getScrollableParent";
 
 export type Props = {
@@ -39,6 +44,21 @@ export type Props = {
     onEdit: (() => void) | undefined;
 
     onDelete: (() => void) | undefined;
+
+    /** Defined when the profile is an STS profile a sub profile can be derived from */
+    onCreateSubProfile: (() => void) | undefined;
+
+    /** Defined when the selected profile is a sub profile */
+    subProfile:
+        | {
+              parentProfileName: string;
+              grants: {
+                  s3UriStr: string;
+                  displayName: LocalizedString | undefined;
+                  access: "read" | "read-write";
+              }[];
+          }
+        | undefined;
 
     endpointUrl: string;
     defaultRegion: string | undefined;
@@ -69,6 +89,8 @@ export function S3ProfileDetails(props: Props) {
         onCreateNewProfile,
         onEdit,
         onDelete,
+        onCreateSubProfile,
+        subProfile,
         endpointUrl,
         defaultRegion,
         accessCredentials,
@@ -80,6 +102,7 @@ export function S3ProfileDetails(props: Props) {
 
     const { classes, cx } = useStyles();
     const { t } = useTranslation({ S3ProfileDetails });
+    const { resolveLocalizedString } = useResolveLocalizedString();
     const [isCodeSnippetCopied, setIsCodeSnippetCopied] = useState(false);
 
     useEffect(() => {
@@ -117,7 +140,11 @@ export function S3ProfileDetails(props: Props) {
 
                 <div className={classes.profileActions}>
                     <span className={classes.profileStatus}>
-                        {onEdit === undefined ? t("read only") : t("custom")}
+                        {subProfile !== undefined
+                            ? t("sub profile")
+                            : onEdit === undefined
+                              ? t("read only")
+                              : t("custom")}
                     </span>
                     <Button
                         className={classes.editButton}
@@ -140,6 +167,62 @@ export function S3ProfileDetails(props: Props) {
                     )}
                 </div>
             </div>
+
+            {onCreateSubProfile !== undefined && (
+                <section className={classes.sectionCard}>
+                    <SectionHeading
+                        title={t("sub profile title")}
+                        subtitle={t("sub profile subtitle")}
+                    />
+                    <div>
+                        <Button
+                            variant="secondary"
+                            startIcon={getIconUrlByName("Lock")}
+                            onClick={onCreateSubProfile}
+                        >
+                            {t("create sub profile")}
+                        </Button>
+                    </div>
+                </section>
+            )}
+
+            {subProfile !== undefined && (
+                <section className={classes.sectionCard}>
+                    <SectionHeading
+                        title={t("permissions title")}
+                        subtitle={t("permissions subtitle", {
+                            parentProfileName: subProfile.parentProfileName
+                        })}
+                    />
+                    <ul className={classes.grants}>
+                        {subProfile.grants.map(grant => (
+                            <li key={grant.s3UriStr} className={classes.grant}>
+                                <div className={classes.grantText}>
+                                    <Text typo="label 1" className={classes.ellipsis}>
+                                        {grant.displayName === undefined
+                                            ? grant.s3UriStr
+                                            : resolveLocalizedString(grant.displayName)}
+                                    </Text>
+                                    {grant.displayName !== undefined && (
+                                        <Text
+                                            typo="body 2"
+                                            className={cx(
+                                                classes.credentialsExpiration,
+                                                classes.ellipsis
+                                            )}
+                                        >
+                                            {grant.s3UriStr}
+                                        </Text>
+                                    )}
+                                </div>
+                                <span className={classes.profileStatus}>
+                                    {t(grant.access)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             <section className={classes.sectionCard}>
                 <SectionHeading
@@ -735,6 +818,34 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
     editButton: {
         flex: "none"
     },
+    grants: {
+        listStyle: "none",
+        margin: 0,
+        padding: 0,
+        display: "flex",
+        flexDirection: "column",
+        gap: theme.spacing(1)
+    },
+    grant: {
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: theme.spacing(2),
+        padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
+        borderRadius: 8,
+        backgroundColor: theme.colors.useCases.surfaces.background
+    },
+    grantText: {
+        display: "flex",
+        flexDirection: "column",
+        gap: theme.spacing(0.5),
+        minWidth: 0
+    },
+    ellipsis: {
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+    },
     deleteButton: {
         flex: "none"
     },
@@ -1068,6 +1179,14 @@ const useStyles_CompactCopyButton = tss
 const { i18n } = declareComponentKeys<
     | "read only"
     | "custom"
+    | "sub profile"
+    | "sub profile title"
+    | "sub profile subtitle"
+    | "create sub profile"
+    | "permissions title"
+    | { K: "permissions subtitle"; P: { parentProfileName: string }; R: string }
+    | "read"
+    | "read-write"
     | "edit"
     | "delete"
     | "connection details title"

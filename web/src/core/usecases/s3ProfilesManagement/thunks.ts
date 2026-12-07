@@ -18,7 +18,7 @@ import * as userConfigs from "core/usecases/userConfigs";
 import { removeDuplicates } from "evt/tools/reducers/removeDuplicates";
 
 const globalContext = {
-    prS3ClientByProfileName: new Map<string, Promise<S3Client>>()
+    prS3ClientByCacheKey: new Map<string, Promise<S3Client>>()
 };
 
 export const protectedThunks = {
@@ -39,10 +39,14 @@ export const protectedThunks = {
                 return s3Config;
             })();
 
+            // NOTE: The params are part of the key so that editing a profile
+            // (or recreating a sub profile with other grants) yields a new client.
+            const cacheKey = fnv1aHashToHex(
+                JSON.stringify([s3Profile.profileName, s3Profile.paramsOfCreateS3Client])
+            );
+
             use_cached_s3Client: {
-                const prS3Client = globalContext.prS3ClientByProfileName.get(
-                    s3Profile.profileName
-                );
+                const prS3Client = globalContext.prS3ClientByCacheKey.get(cacheKey);
 
                 if (prS3Client === undefined) {
                     break use_cached_s3Client;
@@ -129,7 +133,7 @@ export const protectedThunks = {
                 );
             })();
 
-            globalContext.prS3ClientByProfileName.set(s3Profile.profileName, prS3Client);
+            globalContext.prS3ClientByCacheKey.set(cacheKey, prS3Client);
 
             return prS3Client;
         },
@@ -190,12 +194,101 @@ export const protectedThunks = {
                 })
             );
         },
+    createS3SubProfile:
+        (params: { s3SubProfile_vault: projectManagement.ProjectConfigs.S3SubProfile }) =>
+        async (...args) => {
+            const { s3SubProfile_vault } = params;
+
+            const [dispatch, getState] = args;
+
+            assert(
+                selectors
+                    .s3Profiles(getState())
+                    .find(
+                        s3Profile =>
+                            s3Profile.profileName === s3SubProfile_vault.profileName
+                    ) === undefined
+            );
+
+            const s3SubProfiles_vault = structuredClone(
+                projectManagement.protectedSelectors.projectConfigs(getState())
+                    .s3SubProfiles
+            );
+
+            s3SubProfiles_vault.push(s3SubProfile_vault);
+
+            await dispatch(
+                projectManagement.protectedThunks.updateConfigValue({
+                    key: "s3SubProfiles",
+                    value: s3SubProfiles_vault
+                })
+            );
+        },
     deleteS3Profile:
         (params: { profileName: string }) =>
         async (...args) => {
             const { profileName } = params;
 
             const [dispatch, getState] = args;
+
+            delete_sub_profile: {
+                const s3SubProfiles_vault = structuredClone(
+                    projectManagement.protectedSelectors.projectConfigs(getState())
+                        .s3SubProfiles
+                );
+
+                const i = s3SubProfiles_vault.findIndex(
+                    s3SubProfile => s3SubProfile.profileName === profileName
+                );
+
+                if (i === -1) {
+                    break delete_sub_profile;
+                }
+
+                s3SubProfiles_vault.splice(i, 1);
+
+                await dispatch(
+                    projectManagement.protectedThunks.updateConfigValue({
+                        key: "s3SubProfiles",
+                        value: s3SubProfiles_vault
+                    })
+                );
+
+                // NOTE: Remove the bookmarks the user added to this sub profile so they
+                // don't reappear on a future sub profile with the same name.
+                {
+                    const { s3BookmarksStr } =
+                        userConfigs.selectors.userConfigs(getState());
+
+                    if (s3BookmarksStr !== null) {
+                        const userConfigs_s3Bookmarks = parseUserConfigsS3BookmarksStr({
+                            userConfigs_s3BookmarksStr: s3BookmarksStr
+                        });
+
+                        const userConfigs_s3Bookmarks_new =
+                            userConfigs_s3Bookmarks.filter(
+                                bookmark => bookmark.profileName !== profileName
+                            );
+
+                        if (
+                            userConfigs_s3Bookmarks_new.length !==
+                            userConfigs_s3Bookmarks.length
+                        ) {
+                            await dispatch(
+                                userConfigs.thunks.changeValue({
+                                    key: "s3BookmarksStr",
+                                    value: serializeUserConfigsS3Bookmarks({
+                                        userConfigs_s3Bookmarks:
+                                            userConfigs_s3Bookmarks_new
+                                    })
+                                })
+                            );
+                        }
+                    }
+                }
+
+                return;
+            }
 
             const s3Profiles_vault = structuredClone(
                 projectManagement.protectedSelectors.projectConfigs(getState()).s3Profiles
@@ -297,6 +390,7 @@ export const protectedThunks = {
                     }
                     break;
                 case "onyxia instance config (setup by admin)":
+                case "sub profile created by user (or group project member)":
                     {
                         const { s3BookmarksStr } =
                             userConfigs.selectors.userConfigs(getState());

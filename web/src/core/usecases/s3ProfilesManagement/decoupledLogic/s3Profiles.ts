@@ -10,8 +10,12 @@ import { parseUserConfigsS3BookmarksStr } from "./userConfigsS3Bookmarks";
 import type { OidcParams_Partial } from "core/ports/OnyxiaApi/OidcParams";
 import { parseS3Uri } from "core/tools/S3Uri";
 import { same } from "evt/tools/inDepth/same";
+import { buildSessionPolicy } from "./buildSessionPolicy";
 
-export type S3Profile = S3Profile.SetupByAdmin | S3Profile.UserCreated;
+export type S3Profile =
+    | S3Profile.SetupByAdmin
+    | S3Profile.UserCreated
+    | S3Profile.SubProfile;
 
 export namespace S3Profile {
     type Common = {
@@ -30,6 +34,18 @@ export namespace S3Profile {
         paramsOfCreateS3Client: ParamsOfCreateS3Client.NoSts;
     };
 
+    /**
+     * Assumes the same STS role as its parent (setup by admin) but with
+     * a session policy restricting access to the granted locations.
+     */
+    export type SubProfile = Common & {
+        origin: "sub profile created by user (or group project member)";
+        creationTime: number;
+        parentProfileName: string;
+        grants: projectManagement.ProjectConfigs.S3SubProfile.Grant[];
+        paramsOfCreateS3Client: ParamsOfCreateS3Client.Sts;
+    };
+
     export type Bookmark = {
         isReadonly: boolean;
         displayName: LocalizedString | undefined;
@@ -42,6 +58,7 @@ export function createS3Profiles(params: {
     userData:
         | {
               projectConfigs_s3Profiles: projectManagement.ProjectConfigs.S3Profile[];
+              projectConfigs_s3SubProfiles: projectManagement.ProjectConfigs.S3SubProfile[];
               userConfigs_s3BookmarksStr: string | null;
               decodedIdTokens: {
                   oidcParams: OidcParams_Partial;
@@ -228,7 +245,8 @@ export function createS3Profiles(params: {
                     region: c.region,
                     oidcParams: c.sts.oidcParams,
                     durationSeconds: c.sts.durationSeconds,
-                    role: stsRole
+                    role: stsRole,
+                    sessionPolicy: undefined
                 };
 
                 const { profileName } = stsRole;
@@ -293,7 +311,67 @@ export function createS3Profiles(params: {
         })
         .flat();
 
-    const s3Profiles: S3Profile[] = [...s3Profiles_admin, ...s3Profiles_user];
+    const s3Profiles_sub: S3Profile.SubProfile[] = (() => {
+        if (userData === undefined) {
+            return [];
+        }
+
+        const { projectConfigs_s3SubProfiles } = userData;
+
+        return projectConfigs_s3SubProfiles
+            .map((c): S3Profile.SubProfile[] => {
+                const s3Profile_parent = s3Profiles_admin.find(
+                    s3Profile => s3Profile.profileName === c.parentProfileName
+                );
+
+                if (
+                    s3Profile_parent === undefined ||
+                    !s3Profile_parent.paramsOfCreateS3Client.isStsEnabled
+                ) {
+                    // NOTE: The parent profile is no longer available (removed from
+                    // the instance config or no longer matching the user's claims).
+                    return [];
+                }
+
+                return [
+                    {
+                        origin: "sub profile created by user (or group project member)",
+                        profileName: c.profileName,
+                        creationTime: c.creationTime,
+                        parentProfileName: c.parentProfileName,
+                        grants: c.grants,
+                        paramsOfCreateS3Client: {
+                            ...s3Profile_parent.paramsOfCreateS3Client,
+                            sessionPolicy: buildSessionPolicy({ grants: c.grants })
+                        },
+                        bookmarks: [
+                            ...c.grants.map(({ displayName, s3Uri }) => ({
+                                displayName,
+                                s3Uri,
+                                isReadonly: true
+                            })),
+                            ...bookmarks_user
+                                .filter(
+                                    bookmark => bookmark.profileName === c.profileName
+                                )
+                                .map(bookmark => ({
+                                    isReadonly: false,
+                                    displayName: bookmark.displayName || undefined,
+                                    s3Uri: bookmark.s3Uri
+                                }))
+                        ]
+                    }
+                ];
+            })
+            .flat()
+            .sort((a, b) => b.creationTime - a.creationTime);
+    })();
+
+    const s3Profiles: S3Profile[] = [
+        ...s3Profiles_admin,
+        ...s3Profiles_sub,
+        ...s3Profiles_user
+    ];
 
     for (const s3Profile of s3Profiles) {
         const s3Profiles_conflicting = s3Profiles.filter(

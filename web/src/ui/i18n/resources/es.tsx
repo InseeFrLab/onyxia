@@ -805,12 +805,23 @@ export const translations: Translations<"es"> = {
             "Cualquier persona que tenga este enlace puede abrir esta carpeta, incluso sin una cuenta. El enlace está disponible porque esta carpeta o uno de sus descendientes se ha hecho público."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Crear un subperfil",
         "detail title": "Detalle del perfil S3",
         "create title": "Nuevo perfil S3 personalizado",
         "edit title": "Editar perfil S3 personalizado",
         "close aria label": "Cerrar diálogo de perfil S3"
     },
     S3ProfileDetails: {
+        "sub profile": "Subperfil",
+        "sub profile title": "Subperfil restringido",
+        "sub profile subtitle":
+            "Cree un perfil con el mismo rol pero con acceso limitado a algunas ubicaciones, por ejemplo para dar credenciales restringidas a un servicio o a un agente de IA.",
+        "create sub profile": "Crear un subperfil",
+        "permissions title": "Permisos",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Restringido a estas ubicaciones, derivado del perfil "${parentProfileName}".`,
+        read: "Lectura",
+        "read-write": "Lectura y escritura",
         "read only": "Solo lectura",
         custom: "Personalizado",
         edit: "Editar",
@@ -845,6 +856,26 @@ export const translations: Translations<"es"> = {
         "copy aria label": ({ what }) => `Copiar ${what}`,
         copied: "Copiado",
         copy: "Copiar"
+    },
+    S3SubProfileForm: {
+        "is required": "Este campo es obligatorio.",
+        "profile name already used": "Este nombre de perfil ya está en uso.",
+        "no location selected": "Seleccione al menos una ubicación.",
+        "too many locations":
+            "Demasiadas ubicaciones seleccionadas, la política generada supera el límite de tamaño de STS.",
+        none: "Ninguno",
+        read: "Lectura",
+        "read-write": "Lectura y escritura",
+        "profile title": "Perfil",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Mismo rol que el perfil "${parentProfileName}" con acceso restringido a las ubicaciones seleccionadas abajo.`,
+        "profile name label": "Nombre del perfil",
+        "permissions title": "Ubicaciones",
+        "permissions subtitle": "Elija a qué marcadores puede acceder este perfil.",
+        "no bookmark": "Este perfil no tiene marcadores a los que restringir el acceso.",
+        "access aria label": ({ location }) => `Acceso a ${location}`,
+        cancel: "Cancelar",
+        "create sub profile": "Crear un subperfil"
     },
     S3ProfileForm: {
         "must be an url": "Introduce una URL válida.",

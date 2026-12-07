@@ -804,12 +804,23 @@ export const translations: Translations<"it"> = {
             "Chiunque disponga di questo link può aprire questa cartella, anche senza un account. Il link è disponibile perché questa cartella o uno dei suoi discendenti è stato reso pubblico."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Crea un sottoprofilo",
         "detail title": "Dettaglio profilo S3",
         "create title": "Nuovo profilo S3 personalizzato",
         "edit title": "Modifica profilo S3 personalizzato",
         "close aria label": "Chiudi finestra profilo S3"
     },
     S3ProfileDetails: {
+        "sub profile": "Sottoprofilo",
+        "sub profile title": "Sottoprofilo limitato",
+        "sub profile subtitle":
+            "Crea un profilo con lo stesso ruolo ma con accesso limitato ad alcune posizioni, ad esempio per fornire credenziali limitate a un servizio o a un agente IA.",
+        "create sub profile": "Crea un sottoprofilo",
+        "permissions title": "Permessi",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Limitato a queste posizioni, derivato dal profilo "${parentProfileName}".`,
+        read: "Lettura",
+        "read-write": "Lettura e scrittura",
         "read only": "Sola lettura",
         custom: "Personalizzato",
         edit: "Modifica",
@@ -843,6 +854,26 @@ export const translations: Translations<"it"> = {
         "copy aria label": ({ what }) => `Copia ${what}`,
         copied: "Copiato",
         copy: "Copia"
+    },
+    S3SubProfileForm: {
+        "is required": "Questo campo è obbligatorio.",
+        "profile name already used": "Questo nome di profilo è già in uso.",
+        "no location selected": "Seleziona almeno una posizione.",
+        "too many locations":
+            "Troppe posizioni selezionate, la policy generata supera il limite di dimensione di STS.",
+        none: "Nessuno",
+        read: "Lettura",
+        "read-write": "Lettura e scrittura",
+        "profile title": "Profilo",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Stesso ruolo del profilo "${parentProfileName}" con accesso limitato alle posizioni selezionate qui sotto.`,
+        "profile name label": "Nome del profilo",
+        "permissions title": "Posizioni",
+        "permissions subtitle": "Scegli a quali segnalibri può accedere questo profilo.",
+        "no bookmark": "Questo profilo non ha segnalibri a cui limitare l'accesso.",
+        "access aria label": ({ location }) => `Accesso a ${location}`,
+        cancel: "Annulla",
+        "create sub profile": "Crea un sottoprofilo"
     },
     S3ProfileForm: {
         "must be an url": "Inserisci un URL valido.",

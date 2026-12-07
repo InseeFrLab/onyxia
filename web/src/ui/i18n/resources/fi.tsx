@@ -801,12 +801,23 @@ export const translations: Translations<"fi"> = {
             "Kuka tahansa linkin saanut voi avata tämän kansion myös ilman käyttäjätiliä. Linkki on käytettävissä, koska tämä kansio tai jokin sen alikohteista on asetettu julkiseksi."
     },
     S3ProfileDialog: {
+        "create sub profile title": "Luo aliprofiili",
         "detail title": "S3-profiilin tiedot",
         "create title": "Uusi mukautettu S3-profiili",
         "edit title": "Muokkaa mukautettua S3-profiilia",
         "close aria label": "Sulje S3-profiili-ikkuna"
     },
     S3ProfileDetails: {
+        "sub profile": "Aliprofiili",
+        "sub profile title": "Rajoitettu aliprofiili",
+        "sub profile subtitle":
+            "Luo profiili samalla roolilla mutta pääsyllä vain tiettyihin sijainteihin, esimerkiksi antaaksesi rajoitetut tunnukset palvelulle tai tekoälyagentille.",
+        "create sub profile": "Luo aliprofiili",
+        "permissions title": "Oikeudet",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `Rajoitettu näihin sijainteihin, johdettu profiilista "${parentProfileName}".`,
+        read: "Luku",
+        "read-write": "Luku ja kirjoitus",
         "read only": "Vain luku",
         custom: "Mukautettu",
         edit: "Muokkaa",
@@ -840,6 +851,28 @@ export const translations: Translations<"fi"> = {
         "copy aria label": ({ what }) => `Kopioi ${what}`,
         copied: "Kopioitu",
         copy: "Kopioi"
+    },
+    S3SubProfileForm: {
+        "is required": "Tämä kenttä on pakollinen.",
+        "profile name already used": "Tämä profiilin nimi on jo käytössä.",
+        "no location selected": "Valitse vähintään yksi sijainti.",
+        "too many locations":
+            "Liian monta sijaintia valittu, luotu käytäntö ylittää STS:n kokorajan.",
+        none: "Ei mitään",
+        read: "Luku",
+        "read-write": "Luku ja kirjoitus",
+        "profile title": "Profiili",
+        "profile subtitle": ({ parentProfileName }) =>
+            `Sama rooli kuin profiililla "${parentProfileName}" pääsy rajoitettu alla valittuihin sijainteihin.`,
+        "profile name label": "Profiilin nimi",
+        "permissions title": "Sijainnit",
+        "permissions subtitle":
+            "Valitse, mihin kirjanmerkkeihin tällä profiililla on pääsy.",
+        "no bookmark":
+            "Tällä profiililla ei ole kirjanmerkkejä, joihin pääsyä voisi rajoittaa.",
+        "access aria label": ({ location }) => `Pääsy kohteeseen ${location}`,
+        cancel: "Peruuta",
+        "create sub profile": "Luo aliprofiili"
     },
     S3ProfileForm: {
         "must be an url": "Anna kelvollinen URL.",

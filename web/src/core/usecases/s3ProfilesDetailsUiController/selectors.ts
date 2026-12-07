@@ -9,6 +9,8 @@ import {
 } from "./decoupledLogic/codeSnippets";
 import * as s3ProfilesManagement from "core/usecases/s3ProfilesManagement";
 import { assert } from "tsafe";
+import { stringifyS3Uri } from "core/tools/S3Uri";
+import type { LocalizedString } from "core/ports/OnyxiaApi";
 
 const state = (rootState: RootState) => rootState[name];
 
@@ -17,7 +19,19 @@ export type MainView = {
     profileName: string;
     endpointUrl: string;
     defaultRegion: string | undefined;
-    isReadonly: boolean;
+    isEditable: boolean;
+    isDeletable: boolean;
+    canCreateSubProfile: boolean;
+    subProfileGrants:
+        | {
+              parentProfileName: string;
+              grants: {
+                  s3UriStr: string;
+                  displayName: LocalizedString | undefined;
+                  access: "read" | "read-write";
+              }[];
+          }
+        | undefined;
     availableTechnologies: readonly Technology[];
     technology: Technology;
     codeSnippet: CodeSnippet;
@@ -47,14 +61,33 @@ const mainView = createSelector(
             profileName: s3Profile.profileName,
             endpointUrl: s3Profile.paramsOfCreateS3Client.url,
             defaultRegion: s3Profile.paramsOfCreateS3Client.region,
-            isReadonly: (() => {
+            isEditable: s3Profile.origin === "created by user (or group project member)",
+            isDeletable: (() => {
                 switch (s3Profile.origin) {
                     case "created by user (or group project member)":
-                        return false;
-                    case "onyxia instance config (setup by admin)":
+                    case "sub profile created by user (or group project member)":
                         return true;
+                    case "onyxia instance config (setup by admin)":
+                        return false;
                 }
             })(),
+            canCreateSubProfile:
+                s3Profile.origin === "onyxia instance config (setup by admin)" &&
+                s3Profile.paramsOfCreateS3Client.isStsEnabled,
+            subProfileGrants:
+                s3Profile.origin ===
+                "sub profile created by user (or group project member)"
+                    ? {
+                          parentProfileName: s3Profile.parentProfileName,
+                          grants: s3Profile.grants.map(
+                              ({ s3Uri, displayName, access }) => ({
+                                  s3UriStr: stringifyS3Uri(s3Uri),
+                                  displayName,
+                                  access
+                              })
+                          )
+                      }
+                    : undefined,
             availableTechnologies: technologies,
             accessCredentials:
                 state.accessCredentials === undefined

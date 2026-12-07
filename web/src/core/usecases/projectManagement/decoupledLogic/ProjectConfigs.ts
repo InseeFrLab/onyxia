@@ -6,12 +6,14 @@ import { id } from "tsafe/id";
 import type { OptionalIfCanBeUndefined } from "core/tools/OptionalIfCanBeUndefined";
 import { zStringifyableAtomic } from "core/tools/Stringifyable";
 import { type S3Uri, zS3Uri } from "core/tools/S3Uri";
+import { type LocalizedString, zLocalizedString } from "core/ports/OnyxiaApi/Language";
 
 export type ProjectConfigs = {
     __modelVersion: 2;
     servicePassword: string;
     restorableServiceConfigs: ProjectConfigs.RestorableServiceConfig[];
     s3Profiles: ProjectConfigs.S3Profile[];
+    s3SubProfiles: ProjectConfigs.S3SubProfile[];
     clusterNotificationCheckoutTime: number;
 };
 
@@ -36,6 +38,26 @@ export namespace ProjectConfigs {
         export type Bookmark = {
             displayName: string | undefined;
             s3Uri: S3Uri;
+        };
+    }
+
+    /**
+     * A profile derived from an STS profile setup by the admin.
+     * It assumes the same role but with a session policy restricting
+     * access to the selected locations.
+     */
+    export type S3SubProfile = {
+        profileName: string;
+        creationTime: number;
+        parentProfileName: string;
+        grants: S3SubProfile.Grant[];
+    };
+
+    export namespace S3SubProfile {
+        export type Grant = {
+            displayName: LocalizedString | undefined;
+            s3Uri: S3Uri;
+            access: "read" | "read-write";
         };
     }
 
@@ -137,6 +159,36 @@ const zS3Profile = (() => {
     return id<z.ZodType<TargetType>>(zTargetType);
 })();
 
+const zS3SubProfileGrant = (() => {
+    type TargetType = ProjectConfigs.S3SubProfile.Grant;
+
+    const zTargetType = z.object({
+        displayName: z.union([zLocalizedString, z.undefined()]),
+        s3Uri: zS3Uri,
+        access: z.enum(["read", "read-write"])
+    });
+
+    assert<Equals<z.infer<typeof zTargetType>, OptionalIfCanBeUndefined<TargetType>>>();
+
+    // @ts-expect-error
+    return id<z.ZodType<TargetType>>(zTargetType);
+})();
+
+const zS3SubProfile = (() => {
+    type TargetType = ProjectConfigs.S3SubProfile;
+
+    const zTargetType = z.object({
+        profileName: z.string(),
+        creationTime: z.number(),
+        parentProfileName: z.string(),
+        grants: z.array(zS3SubProfileGrant)
+    });
+
+    assert<Equals<z.infer<typeof zTargetType>, TargetType>>();
+
+    return id<z.ZodType<TargetType>>(zTargetType);
+})();
+
 export const zProjectConfigs = (() => {
     type TargetType = ProjectConfigs;
 
@@ -145,6 +197,7 @@ export const zProjectConfigs = (() => {
         servicePassword: z.string(),
         restorableServiceConfigs: z.array(zRestorableServiceConfig),
         s3Profiles: z.array(zS3Profile),
+        s3SubProfiles: z.array(zS3SubProfile),
         clusterNotificationCheckoutTime: z.number()
     });
 

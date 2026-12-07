@@ -753,12 +753,23 @@ export const translations: Translations<"zh-CN"> = {
             "任何拥有此链接的人都可以打开此文件夹，即使没有帐户。此链接可用，是因为此文件夹或其后代之一已设为公开。"
     },
     S3ProfileDialog: {
+        "create sub profile title": "创建子配置",
         "detail title": "S3 配置文件详情",
         "create title": "新建自定义 S3 配置文件",
         "edit title": "编辑自定义 S3 配置文件",
         "close aria label": "关闭 S3 配置文件对话框"
     },
     S3ProfileDetails: {
+        "sub profile": "子配置",
+        "sub profile title": "受限子配置",
+        "sub profile subtitle":
+            "创建一个使用相同角色但仅能访问部分位置的配置，例如为服务或 AI 代理提供受限凭证。",
+        "create sub profile": "创建子配置",
+        "permissions title": "权限",
+        "permissions subtitle": ({ parentProfileName }) =>
+            `仅限这些位置，派生自配置 "${parentProfileName}".`,
+        read: "只读",
+        "read-write": "读写",
         "read only": "只读",
         custom: "自定义",
         edit: "编辑",
@@ -789,6 +800,25 @@ export const translations: Translations<"zh-CN"> = {
         "copy aria label": ({ what }) => `复制${what}`,
         copied: "已复制",
         copy: "复制"
+    },
+    S3SubProfileForm: {
+        "is required": "此字段为必填项。",
+        "profile name already used": "该配置名称已被使用。",
+        "no location selected": "请至少选择一个位置。",
+        "too many locations": "选择的位置过多，生成的策略超出 STS 大小限制。",
+        none: "无",
+        read: "只读",
+        "read-write": "读写",
+        "profile title": "配置",
+        "profile subtitle": ({ parentProfileName }) =>
+            `与配置相同的角色 "${parentProfileName}"，访问权限仅限于下方选择的位置。`,
+        "profile name label": "配置名称",
+        "permissions title": "位置",
+        "permissions subtitle": "选择此配置可以访问的书签位置。",
+        "no bookmark": "此配置没有可用于限制访问的书签。",
+        "access aria label": ({ location }) => `访问 ${location}`,
+        cancel: "取消",
+        "create sub profile": "创建子配置"
     },
     S3ProfileForm: {
         "must be an url": "请输入有效的 URL。",
