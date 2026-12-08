@@ -55,7 +55,9 @@ describe("createS3Profiles - sub profiles", () => {
                         profileName: "ai-agent",
                         creationTime: 1,
                         parentProfileName: "default",
-                        grants
+                        grants,
+                        canReadEverything: undefined,
+                        customPolicyJson: undefined
                     }
                 ],
                 userConfigs_s3BookmarksStr: null,
@@ -73,7 +75,7 @@ describe("createS3Profiles - sub profiles", () => {
         expect(parent.paramsOfCreateS3Client.sessionPolicy).toBeUndefined();
         expect(sub.paramsOfCreateS3Client).toStrictEqual({
             ...parent.paramsOfCreateS3Client,
-            sessionPolicy: buildSessionPolicy({ grants })
+            sessionPolicy: buildSessionPolicy({ grants, canReadEverything: false })
         });
         expect(sub.bookmarks).toStrictEqual([
             { displayName: "My bucket", s3Uri: grants[0].s3Uri, isReadonly: true }
@@ -90,7 +92,9 @@ describe("createS3Profiles - sub profiles", () => {
                         profileName: "orphan",
                         creationTime: 1,
                         parentProfileName: "removed-by-admin",
-                        grants
+                        grants,
+                        canReadEverything: undefined,
+                        customPolicyJson: undefined
                     }
                 ],
                 userConfigs_s3BookmarksStr: null,
@@ -101,5 +105,35 @@ describe("createS3Profiles - sub profiles", () => {
         expect(s3Profiles.map(({ profileName }) => profileName)).toStrictEqual([
             "default"
         ]);
+    });
+
+    it("uses the custom policy and exposes no grant bookmark", () => {
+        const s3Profiles = createS3Profiles({
+            onyxiaInstanceS3ConfigEntries: [entry],
+            userData: {
+                projectConfigs_s3Profiles: [],
+                projectConfigs_s3SubProfiles: [
+                    {
+                        profileName: "custom",
+                        creationTime: 1,
+                        parentProfileName: "default",
+                        grants,
+                        canReadEverything: undefined,
+                        customPolicyJson: '{ "Statement": [{ "Effect": "Allow" }] }'
+                    }
+                ],
+                userConfigs_s3BookmarksStr: null,
+                decodedIdTokens: [{ oidcParams, decodedIdToken: {} }]
+            }
+        });
+
+        const sub = s3Profiles.find(({ profileName }) => profileName === "custom");
+
+        assert(sub !== undefined && sub.paramsOfCreateS3Client.isStsEnabled);
+
+        expect(sub.paramsOfCreateS3Client.sessionPolicy).toBe(
+            '{"Statement":[{"Effect":"Allow"}]}'
+        );
+        expect(sub.bookmarks).toStrictEqual([]);
     });
 });

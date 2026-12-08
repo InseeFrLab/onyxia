@@ -25,8 +25,11 @@ const ACTIONS_WRITE = [
  * that only grants access to the given S3 locations.
  * Returns a compact JSON string.
  */
-export function buildSessionPolicy(params: { grants: S3Grant[] }): string {
-    const { grants } = params;
+export function buildSessionPolicy(params: {
+    grants: S3Grant[];
+    canReadEverything: boolean;
+}): string {
+    const { grants, canReadEverything } = params;
 
     const getObjectArn = (s3Uri: S3Uri) =>
         `arn:aws:s3:::${s3Uri.bucket}/${getS3UriKey(s3Uri)}*`;
@@ -45,6 +48,15 @@ export function buildSessionPolicy(params: { grants: S3Grant[] }): string {
     const removeDuplicates = (arr: string[]) => Array.from(new Set(arr));
 
     const statements: Record<string, unknown>[] = [
+        ...(canReadEverything
+            ? [
+                  {
+                      Effect: "Allow",
+                      Action: [...ACTIONS_READ, "s3:ListBucket", "s3:GetBucketLocation"],
+                      Resource: ["*"]
+                  }
+              ]
+            : []),
         ...Array.from(prefixesByBucket.entries()).map(([bucket, prefixes]) => ({
             Effect: "Allow",
             Action: ["s3:ListBucket"],
@@ -83,4 +95,61 @@ export function buildSessionPolicy(params: { grants: S3Grant[] }): string {
         Version: "2012-10-17",
         Statement: statements
     });
+}
+
+/**
+ * Session policy of a sub profile: either the one written by the user
+ * (compacted, so it counts as little as possible against the size limit)
+ * or the one generated from the grants.
+ */
+export function getSubProfileSessionPolicy(params: {
+    grants: S3Grant[];
+    canReadEverything: boolean | undefined;
+    customPolicyJson: string | undefined;
+}): string {
+    const { grants, canReadEverything, customPolicyJson } = params;
+
+    if (customPolicyJson !== undefined) {
+        return compactPolicyJson(customPolicyJson);
+    }
+
+    return buildSessionPolicy({
+        grants,
+        canReadEverything: canReadEverything ?? false
+    });
+}
+
+function compactPolicyJson(policyJson: string): string {
+    try {
+        return JSON.stringify(JSON.parse(policyJson));
+    } catch {
+        // NOTE: Let STS report the error, the policy was validated when saved.
+        return policyJson;
+    }
+}
+
+export type CustomPolicyJsonError = "invalid json" | "missing statement";
+
+export function getCustomPolicyJsonError(
+    policyJson: string
+): CustomPolicyJsonError | undefined {
+    let policy: unknown;
+
+    try {
+        policy = JSON.parse(policyJson);
+    } catch {
+        return "invalid json";
+    }
+
+    if (
+        typeof policy !== "object" ||
+        policy === null ||
+        !("Statement" in policy) ||
+        !Array.isArray(policy.Statement) ||
+        policy.Statement.length === 0
+    ) {
+        return "missing statement";
+    }
+
+    return undefined;
 }

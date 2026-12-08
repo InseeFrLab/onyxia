@@ -224,6 +224,44 @@ export const protectedThunks = {
                 })
             );
         },
+    updateS3SubProfile:
+        (params: {
+            s3SubProfile_vault: Omit<
+                projectManagement.ProjectConfigs.S3SubProfile,
+                "creationTime" | "parentProfileName"
+            >;
+        }) =>
+        async (...args) => {
+            const { s3SubProfile_vault } = params;
+
+            const [dispatch, getState] = args;
+
+            const s3SubProfiles_vault = structuredClone(
+                projectManagement.protectedSelectors.projectConfigs(getState())
+                    .s3SubProfiles
+            );
+
+            const index = s3SubProfiles_vault.findIndex(
+                ({ profileName }) => profileName === s3SubProfile_vault.profileName
+            );
+
+            assert(index !== -1);
+
+            const s3SubProfile_vault_current = s3SubProfiles_vault[index];
+
+            s3SubProfiles_vault[index] = {
+                ...s3SubProfile_vault,
+                creationTime: s3SubProfile_vault_current.creationTime,
+                parentProfileName: s3SubProfile_vault_current.parentProfileName
+            };
+
+            await dispatch(
+                projectManagement.protectedThunks.updateConfigValue({
+                    key: "s3SubProfiles",
+                    value: s3SubProfiles_vault
+                })
+            );
+        },
     deleteS3Profile:
         (params: { profileName: string }) =>
         async (...args) => {

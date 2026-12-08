@@ -66,7 +66,9 @@ const profileFixtures: ProfileFixture[] = [
                     displayName: undefined,
                     access: "read-write"
                 }
-            ]
+            ],
+            canReadEverything: true,
+            customPolicyJson: undefined
         },
         accessCredentials: {
             expirationTime: Date.now() + 1000 * 60 * 60 * 4,
@@ -139,7 +141,7 @@ function StatefulS3ProfileDetails(props: Props & { profiles: ProfileFixture[] })
             defaultRegion={selectedProfile.defaultRegion}
             accessCredentials={selectedProfile.accessCredentials}
             onEdit={
-                selectedProfile.isReadonly || selectedProfile.subProfile !== undefined
+                selectedProfile.isReadonly && selectedProfile.subProfile === undefined
                     ? undefined
                     : initialProps.onEdit
             }

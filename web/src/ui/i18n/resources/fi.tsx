@@ -801,6 +801,7 @@ export const translations: Translations<"fi"> = {
             "Kuka tahansa linkin saanut voi avata tämän kansion myös ilman käyttäjätiliä. Linkki on käytettävissä, koska tämä kansio tai jokin sen alikohteista on asetettu julkiseksi."
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Muokkaa aliprofiilia",
         "create sub profile title": "Luo aliprofiili",
         "detail title": "S3-profiilin tiedot",
         "create title": "Uusi mukautettu S3-profiili",
@@ -808,6 +809,8 @@ export const translations: Translations<"fi"> = {
         "close aria label": "Sulje S3-profiili-ikkuna"
     },
     S3ProfileDetails: {
+        "read everything": "Lue kaikki, mitä yläprofiili voi lukea",
+        "custom policy": "Mukautettu JSON-käytäntö",
         "sub profile": "Aliprofiili",
         "sub profile title": "Rajoitettu aliprofiili",
         "sub profile subtitle":
@@ -855,24 +858,56 @@ export const translations: Translations<"fi"> = {
     S3SubProfileForm: {
         "is required": "Tämä kenttä on pakollinen.",
         "profile name already used": "Tämä profiilin nimi on jo käytössä.",
-        "no location selected": "Valitse vähintään yksi sijainti.",
-        "too many locations":
-            "Liian monta sijaintia valittu, luotu käytäntö ylittää STS:n kokorajan.",
-        none: "Ei mitään",
+        "no permission": "Anna pääsy vähintään yhteen sijaintiin.",
+        "invalid json": "Virheellinen JSON.",
+        "missing statement": 'Käytännön on sisällettävä ei-tyhjä "Statement"-taulukko.',
+        "policy too long": "Käytäntö ylittää STS:n hyväksymän enimmäiskoon.",
+        "invalid location": "Odotettu muoto: s3://bucket/polku/",
+        "location already added": "Tämä sijainti on jo luettelossa.",
         read: "Luku",
         "read-write": "Luku ja kirjoitus",
         "profile title": "Profiili",
         "profile subtitle": ({ parentProfileName }) =>
-            `Sama rooli kuin profiililla "${parentProfileName}" pääsy rajoitettu alla valittuihin sijainteihin.`,
+            `Rajoitettu versio profiilista "${parentProfileName}". Sillä ei voi koskaan olla enemmän oikeuksia kuin yläprofiililla.`,
         "profile name label": "Profiilin nimi",
-        "permissions title": "Sijainnit",
-        "permissions subtitle":
-            "Valitse, mihin kirjanmerkkeihin tällä profiililla on pääsy.",
-        "no bookmark":
-            "Tällä profiililla ei ole kirjanmerkkejä, joihin pääsyä voisi rajoittaa.",
+        "profile name locked":
+            "Nimeä ei voi muuttaa, se yksilöi tämän profiilin kirjanmerkit.",
+        "permissions title": "Oikeudet",
+        "permissions subtitle": "Kaikki, mitä tässä ei ole lueteltu, estetään.",
+        "reset to simple mode": "Palaa yksinkertaiseen tilaan (hylkää muutokset)",
+        "read everything title": "Lue kaikki, mitä yläprofiili voi lukea",
+        "parent access denied": ({ parentProfileName }) =>
+            `Profiililla "${parentProfileName}" ei ole pääsyä tähän sijaintiin, tällä oikeudella ei ole vaikutusta.`,
         "access aria label": ({ location }) => `Pääsy kohteeseen ${location}`,
+        "remove location aria label": ({ location }) => `Poista ${location}`,
+        "new location placeholder": "s3://bucket/polku/ tai valitse kirjanmerkki",
+        browse: "Selaa…",
+        "policy editor description":
+            "AWS IAM -istuntokäytäntö. Se yhdistetään yläprofiilin oikeuksiin: se voi vain rajoittaa niitä.",
+        "policy editor generated notice":
+            "Luotu yksinkertaisesta tilasta, muokkaa sitä siirtyäksesi mukautettuun käytäntöön.",
+        "valid policy": "Kelvollinen käytäntö",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} merkkiä`,
+        "edit warning": ({ profileName }) =>
+            `Profiililla "${profileName}" jo käynnistetyt palvelut säilyttävät aiemmat oikeutensa, kunnes niiden tunnukset vanhenevat.`,
+        back: "Takaisin",
+        "save anyway": "Tallenna silti",
         cancel: "Peruuta",
-        "create sub profile": "Luo aliprofiili"
+        "create sub profile": "Luo aliprofiili",
+        "save changes": "Tallenna muutokset",
+        "picker title": "Valitse kansio",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Selataan profiilin "${parentProfileName}" oikeuksilla.`,
+        "picker root": "Kirjanmerkit",
+        "picker no sub folder": "Ei alikansioita.",
+        "picker error": "Tätä kansiota ei voi listata.",
+        "picker select": "Valitse tämä kansio",
+        "policy json label": "Istuntokäytäntö (JSON)",
+        "add location": ({ location }) => `Lisää ${location}`,
+        "simple mode": "Yksinkertainen",
+        "advanced mode": "JSON (edistynyt)",
+        "custom policy notice":
+            "Tämä aliprofiili käyttää mukautettua JSON-käytäntöä, jota ei voi näyttää sijaintiluettelona."
     },
     S3ProfileForm: {
         "must be an url": "Anna kelvollinen URL.",

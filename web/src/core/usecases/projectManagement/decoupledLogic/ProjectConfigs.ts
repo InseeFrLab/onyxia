@@ -51,6 +51,13 @@ export namespace ProjectConfigs {
         creationTime: number;
         parentProfileName: string;
         grants: S3SubProfile.Grant[];
+        /** Grants read access to everything the parent profile can read */
+        canReadEverything: boolean | undefined;
+        /**
+         * Session policy written by the user (advanced mode).
+         * When defined, grants and canReadEverything are ignored.
+         */
+        customPolicyJson: string | undefined;
     };
 
     export namespace S3SubProfile {
@@ -181,11 +188,14 @@ const zS3SubProfile = (() => {
         profileName: z.string(),
         creationTime: z.number(),
         parentProfileName: z.string(),
-        grants: z.array(zS3SubProfileGrant)
+        grants: z.array(zS3SubProfileGrant),
+        canReadEverything: z.union([z.boolean(), z.undefined()]),
+        customPolicyJson: z.union([z.string(), z.undefined()])
     });
 
-    assert<Equals<z.infer<typeof zTargetType>, TargetType>>();
+    assert<Equals<z.infer<typeof zTargetType>, OptionalIfCanBeUndefined<TargetType>>>();
 
+    // @ts-expect-error
     return id<z.ZodType<TargetType>>(zTargetType);
 })();
 

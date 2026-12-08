@@ -10,7 +10,7 @@ import { parseUserConfigsS3BookmarksStr } from "./userConfigsS3Bookmarks";
 import type { OidcParams_Partial } from "core/ports/OnyxiaApi/OidcParams";
 import { parseS3Uri } from "core/tools/S3Uri";
 import { same } from "evt/tools/inDepth/same";
-import { buildSessionPolicy } from "./buildSessionPolicy";
+import { getSubProfileSessionPolicy } from "./buildSessionPolicy";
 
 export type S3Profile =
     | S3Profile.SetupByAdmin
@@ -43,6 +43,8 @@ export namespace S3Profile {
         creationTime: number;
         parentProfileName: string;
         grants: projectManagement.ProjectConfigs.S3SubProfile.Grant[];
+        canReadEverything: boolean;
+        customPolicyJson: string | undefined;
         paramsOfCreateS3Client: ParamsOfCreateS3Client.Sts;
     };
 
@@ -340,16 +342,20 @@ export function createS3Profiles(params: {
                         creationTime: c.creationTime,
                         parentProfileName: c.parentProfileName,
                         grants: c.grants,
+                        canReadEverything: c.canReadEverything ?? false,
+                        customPolicyJson: c.customPolicyJson,
                         paramsOfCreateS3Client: {
                             ...s3Profile_parent.paramsOfCreateS3Client,
-                            sessionPolicy: buildSessionPolicy({ grants: c.grants })
+                            sessionPolicy: getSubProfileSessionPolicy(c)
                         },
                         bookmarks: [
-                            ...c.grants.map(({ displayName, s3Uri }) => ({
-                                displayName,
-                                s3Uri,
-                                isReadonly: true
-                            })),
+                            ...(c.customPolicyJson !== undefined ? [] : c.grants).map(
+                                ({ displayName, s3Uri }) => ({
+                                    displayName,
+                                    s3Uri,
+                                    isReadonly: true
+                                })
+                            ),
                             ...bookmarks_user
                                 .filter(
                                     bookmark => bookmark.profileName === c.profileName

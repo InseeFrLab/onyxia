@@ -20,6 +20,7 @@ export type MainView = {
     endpointUrl: string;
     defaultRegion: string | undefined;
     isEditable: boolean;
+    isSubProfile: boolean;
     isDeletable: boolean;
     canCreateSubProfile: boolean;
     subProfileGrants:
@@ -30,6 +31,9 @@ export type MainView = {
                   displayName: LocalizedString | undefined;
                   access: "read" | "read-write";
               }[];
+              canReadEverything: boolean;
+              /** Pretty printed */
+              customPolicyJson: string | undefined;
           }
         | undefined;
     availableTechnologies: readonly Technology[];
@@ -61,7 +65,18 @@ const mainView = createSelector(
             profileName: s3Profile.profileName,
             endpointUrl: s3Profile.paramsOfCreateS3Client.url,
             defaultRegion: s3Profile.paramsOfCreateS3Client.region,
-            isEditable: s3Profile.origin === "created by user (or group project member)",
+            isEditable: (() => {
+                switch (s3Profile.origin) {
+                    case "created by user (or group project member)":
+                    case "sub profile created by user (or group project member)":
+                        return true;
+                    case "onyxia instance config (setup by admin)":
+                        return false;
+                }
+            })(),
+            isSubProfile:
+                s3Profile.origin ===
+                "sub profile created by user (or group project member)",
             isDeletable: (() => {
                 switch (s3Profile.origin) {
                     case "created by user (or group project member)":
@@ -85,7 +100,12 @@ const mainView = createSelector(
                                   displayName,
                                   access
                               })
-                          )
+                          ),
+                          canReadEverything: s3Profile.canReadEverything,
+                          customPolicyJson:
+                              s3Profile.customPolicyJson === undefined
+                                  ? undefined
+                                  : prettyPrintJson(s3Profile.customPolicyJson)
                       }
                     : undefined,
             availableTechnologies: technologies,
@@ -119,3 +139,11 @@ export const privateSelectors = {
             state.accessCredentials.areTokensBeingRenewed
     )
 };
+
+function prettyPrintJson(json: string): string {
+    try {
+        return JSON.stringify(JSON.parse(json), null, 2);
+    } catch {
+        return json;
+    }
+}

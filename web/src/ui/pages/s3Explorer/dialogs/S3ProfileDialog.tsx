@@ -22,7 +22,12 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
     const { evtOpen } = props;
 
     const [activeView, setActiveView] = useState<
-        "detail" | "create" | "edit" | "create sub profile" | undefined
+        | "detail"
+        | "create"
+        | "edit"
+        | "create sub profile"
+        | "edit sub profile"
+        | undefined
     >(undefined);
 
     const { t } = useTranslation({ S3ProfileDialog });
@@ -52,6 +57,8 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
                         return t("edit title");
                     case "create sub profile":
                         return t("create sub profile title");
+                    case "edit sub profile":
+                        return t("edit sub profile title");
                 }
             })()}
             onClose={() => setActiveView(undefined)}
@@ -62,7 +69,11 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
                         return (
                             <S3ProfileDetails
                                 onCreateNewProfile={() => setActiveView("create")}
-                                onEdit={() => setActiveView("edit")}
+                                onEdit={({ isSubProfile }) =>
+                                    setActiveView(
+                                        isSubProfile ? "edit sub profile" : "edit"
+                                    )
+                                }
                                 onCreateSubProfile={() =>
                                     setActiveView("create sub profile")
                                 }
@@ -70,7 +81,17 @@ export function S3ProfileDialog(props: S3ProfileDialogProps) {
                             />
                         );
                     case "create sub profile":
-                        return <S3SubProfileForm onClose={onClose} />;
+                    case "edit sub profile":
+                        return (
+                            <S3SubProfileForm
+                                mode={
+                                    activeView === "create sub profile"
+                                        ? "create"
+                                        : "edit"
+                                }
+                                onClose={onClose}
+                            />
+                        );
                     case "create":
                     case "edit":
                         return (
@@ -211,6 +232,7 @@ const { i18n } = declareComponentKeys<
     | "create title"
     | "edit title"
     | "create sub profile title"
+    | "edit sub profile title"
     | "close aria label"
 >()({
     S3ProfileDialog
@@ -219,7 +241,7 @@ export type I18n = typeof i18n;
 
 const S3ProfileDetails = withLoader<{
     onCreateNewProfile: () => void;
-    onEdit: () => void;
+    onEdit: (params: { isSubProfile: boolean }) => void;
     onCreateSubProfile: () => void;
     onClose: () => void;
 }>({
@@ -244,7 +266,11 @@ const S3ProfileDetails = withLoader<{
                     s3ProfilesDetailsUiController.updateSelectedS3Profile
                 }
                 onCreateNewProfile={isUserLoggedIn ? onCreateNewProfile : undefined}
-                onEdit={mainView.isEditable && isUserLoggedIn ? onEdit : undefined}
+                onEdit={
+                    mainView.isEditable && isUserLoggedIn
+                        ? () => onEdit({ isSubProfile: mainView.isSubProfile })
+                        : undefined
+                }
                 onCreateSubProfile={
                     mainView.canCreateSubProfile && isUserLoggedIn
                         ? onCreateSubProfile
@@ -391,38 +417,68 @@ const S3ProfileForm = withLoader<{
 });
 
 const S3SubProfileForm = withLoader<{
+    mode: "create" | "edit";
     onClose: () => void;
 }>({
-    loader: async () => {
+    loader: async ({ mode }) => {
         const core = await getCore();
-        core.functions.s3SubProfileCreationUiController.load();
+        await core.functions.s3SubProfileEditorUiController.load({ mode });
     },
     FallbackComponent: () => null,
     Component: ({ onClose }) => {
-        const mainView = useCoreState("s3SubProfileCreationUiController", "main");
+        const mainView = useCoreState("s3SubProfileEditorUiController", "main");
         const {
-            functions: { s3SubProfileCreationUiController }
+            functions: { s3SubProfileEditorUiController }
         } = getCoreSync();
 
         return (
             <S3SubProfileForm_headless
+                mode={mainView.mode}
                 parentProfileName={mainView.parentProfileName}
                 profileName={{
                     value: mainView.profileName,
                     onChange: profileName =>
-                        s3SubProfileCreationUiController.changeProfileName({
+                        s3SubProfileEditorUiController.changeProfileName({
                             profileName
                         }),
                     errorMessage: mainView.profileNameError
                 }}
-                locations={mainView.locations}
-                onAccessChange={s3SubProfileCreationUiController.changeAccess}
-                locationsErrorMessage={mainView.locationsError}
+                grants={mainView.grants}
+                onGrantAccessChange={s3SubProfileEditorUiController.changeGrantAccess}
+                onRemoveGrant={s3SubProfileEditorUiController.removeGrant}
+                canReadEverything={{
+                    value: mainView.canReadEverything,
+                    onChange: canReadEverything =>
+                        s3SubProfileEditorUiController.changeCanReadEverything({
+                            canReadEverything
+                        })
+                }}
+                newGrant={{
+                    value: mainView.newGrant.value,
+                    onChange: value =>
+                        s3SubProfileEditorUiController.changeNewGrantInput({ value }),
+                    errorMessage: mainView.newGrant.error,
+                    isAddable: mainView.newGrant.isAddable,
+                    onAdd: s3SubProfileEditorUiController.addGrant
+                }}
+                suggestions={mainView.suggestions}
+                onListSubFolders={s3SubProfileEditorUiController.listSubFolders}
+                policy={{
+                    isCustom: mainView.isCustomPolicy,
+                    json: mainView.policyJson,
+                    length: mainView.policyLength,
+                    maxLength: mainView.policyMaxLength,
+                    errorMessage: mainView.policyError,
+                    onCustomJsonChange: customPolicyJson =>
+                        s3SubProfileEditorUiController.changeCustomPolicyJson({
+                            customPolicyJson
+                        })
+                }}
                 onSubmit={
                     !mainView.isFormSubmittable
                         ? undefined
                         : async () => {
-                              await s3SubProfileCreationUiController.submit();
+                              await s3SubProfileEditorUiController.submit();
                               onClose();
                           }
                 }
