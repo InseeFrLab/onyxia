@@ -608,7 +608,7 @@ function _run(params) {
                 currentVersions
             });
             if (!isReleaseCandidate) {
-                const new_web_docker_image_tags = `${webDockerhubRepository}:${pullRequestBranchName.replace(/\/g/, "_")}`.toLowerCase();
+                const new_web_docker_image_tags = `${webDockerhubRepository}:${pullRequestBranchName.replace(/\//g, "_")}`.toLowerCase();
                 log([
                     "No release candidate version found, not releasing.",
                     `Pushing docker image: ${new_web_docker_image_tags}`
