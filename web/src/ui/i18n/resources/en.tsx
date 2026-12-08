@@ -739,6 +739,7 @@ export const translations: Translations<"en"> = {
         "retry upload": "Retry upload"
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Edit sub-profile",
         "create sub profile title": "Create a sub-profile",
         "detail title": "S3 Profile Detail",
         "create title": "New Custom S3 Profile",
@@ -746,6 +747,8 @@ export const translations: Translations<"en"> = {
         "close aria label": "Close S3 profile dialog"
     },
     S3ProfileDetails: {
+        "read everything": "Read everything the parent can read",
+        "custom policy": "Custom JSON policy",
         "sub profile": "Sub-profile",
         "sub profile title": "Restricted sub-profile",
         "sub profile subtitle":
@@ -793,23 +796,56 @@ export const translations: Translations<"en"> = {
     S3SubProfileForm: {
         "is required": "This field is required.",
         "profile name already used": "This profile name is already used.",
-        "no location selected": "Select at least one location.",
-        "too many locations":
-            "Too many locations selected, the resulting policy exceeds the STS size limit.",
-        none: "None",
+        "no permission": "Grant access to at least one location.",
+        "invalid json": "Invalid JSON.",
+        "missing statement": 'The policy must contain a non-empty "Statement" array.',
+        "policy too long": "The policy exceeds the maximum size accepted by STS.",
+        "invalid location": "Expected format: s3://bucket/path/",
+        "location already added": "This location is already in the list.",
         read: "Read",
         "read-write": "Read & write",
         "profile title": "Profile",
         "profile subtitle": ({ parentProfileName }) =>
-            `Same role as the profile "${parentProfileName}" with access restricted to the locations selected below.`,
+            `Restricted version of the profile "${parentProfileName}". It can never have more rights than its parent.`,
         "profile name label": "Profile name",
-        "permissions title": "Locations",
-        "permissions subtitle":
-            "Choose which bookmarked locations this profile can access.",
-        "no bookmark": "This profile has no bookmark to restrict access to.",
+        "profile name locked":
+            "The name can't be changed, it identifies the bookmarks of this profile.",
+        "permissions title": "Permissions",
+        "permissions subtitle": "Everything not listed here is denied.",
+        "reset to simple mode": "Reset to simple mode (discards your changes)",
+        "read everything title": "Read everything the parent can read",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" can't access this location, this permission will have no effect.`,
         "access aria label": ({ location }) => `Access to ${location}`,
+        "remove location aria label": ({ location }) => `Remove ${location}`,
+        "new location placeholder": "s3://bucket/path/ or pick a bookmark",
+        browse: "Browse…",
+        "policy editor description":
+            "AWS IAM session policy. It is intersected with the permissions of the parent profile: it can only restrict them.",
+        "policy editor generated notice":
+            "Generated from the simple mode, edit it to switch to a custom policy.",
+        "valid policy": "Valid policy",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} characters`,
+        "edit warning": ({ profileName }) =>
+            `Services already launched with "${profileName}" keep their previous permissions until their credentials expire.`,
+        back: "Back",
+        "save anyway": "Save anyway",
         cancel: "Cancel",
-        "create sub profile": "Create a sub-profile"
+        "create sub profile": "Create sub-profile",
+        "save changes": "Save changes",
+        "picker title": "Pick a folder",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Browsing with the permissions of "${parentProfileName}".`,
+        "picker root": "Bookmarks",
+        "picker no sub folder": "No sub-folder.",
+        "picker error": "This folder can't be listed.",
+        "picker select": "Select this folder",
+        "policy json label": "Session policy (JSON)",
+        "add location": ({ location }) => `Add ${location}`,
+        "simple mode": "Simple",
+        "advanced mode": "JSON (advanced)",
+        "custom policy notice":
+            "This sub-profile uses a custom JSON policy that can't be shown as a list of locations."
     },
     S3ProfileForm: {
         "must be an url": "Enter a valid URL.",

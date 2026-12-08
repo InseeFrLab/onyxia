@@ -803,6 +803,7 @@ export const translations: Translations<"no"> = {
             "Alle med denne lenken kan åpne mappen, også uten en konto. Lenken er tilgjengelig fordi mappen eller et av elementene under den er gjort offentlig."
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Rediger underprofil",
         "create sub profile title": "Opprett en underprofil",
         "detail title": "S3-profildetaljer",
         "create title": "Ny egendefinert S3-profil",
@@ -810,6 +811,8 @@ export const translations: Translations<"no"> = {
         "close aria label": "Lukk S3-profildialog"
     },
     S3ProfileDetails: {
+        "read everything": "Les alt som overordnet profil kan lese",
+        "custom policy": "Egendefinert JSON-policy",
         "sub profile": "Underprofil",
         "sub profile title": "Begrenset underprofil",
         "sub profile subtitle":
@@ -855,24 +858,58 @@ export const translations: Translations<"no"> = {
         copy: "Kopier"
     },
     S3SubProfileForm: {
-        "is required": "Dette feltet er påkrevd.",
+        "is required": "Dette feltet er obligatorisk.",
         "profile name already used": "Dette profilnavnet er allerede i bruk.",
-        "no location selected": "Velg minst én plassering.",
-        "too many locations":
-            "For mange plasseringer valgt, den genererte policyen overskrider STS-grensen.",
-        none: "Ingen",
+        "no permission": "Gi tilgang til minst én plassering.",
+        "invalid json": "Ugyldig JSON.",
+        "missing statement": 'Policyen må inneholde en ikke-tom "Statement"-liste.',
+        "policy too long": "Policyen overskrider maksimal størrelse som STS godtar.",
+        "invalid location": "Forventet format: s3://bucket/sti/",
+        "location already added": "Denne plasseringen er allerede i listen.",
         read: "Les",
         "read-write": "Les og skriv",
         "profile title": "Profil",
         "profile subtitle": ({ parentProfileName }) =>
-            `Samme rolle som profilen "${parentProfileName}" med tilgang begrenset til plasseringene valgt nedenfor.`,
+            `Begrenset versjon av profilen "${parentProfileName}". Den kan aldri ha flere rettigheter enn overordnet profil.`,
         "profile name label": "Profilnavn",
-        "permissions title": "Plasseringer",
-        "permissions subtitle": "Velg hvilke bokmerker denne profilen har tilgang til.",
-        "no bookmark": "Denne profilen har ingen bokmerker å begrense tilgangen til.",
+        "profile name locked":
+            "Navnet kan ikke endres, det identifiserer bokmerkene til denne profilen.",
+        "permissions title": "Tillatelser",
+        "permissions subtitle": "Alt som ikke er oppført her, nektes.",
+        "reset to simple mode": "Tilbake til enkel modus (forkaster endringene)",
+        "read everything title": "Les alt som overordnet profil kan lese",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" har ikke tilgang til denne plasseringen, denne tillatelsen har ingen effekt.`,
         "access aria label": ({ location }) => `Tilgang til ${location}`,
+        "remove location aria label": ({ location }) => `Fjern ${location}`,
+        "new location placeholder": "s3://bucket/sti/ eller velg et bokmerke",
+        browse: "Bla gjennom…",
+        "policy editor description":
+            "AWS IAM-sesjonspolicy. Den kombineres med tillatelsene til overordnet profil: den kan bare begrense dem.",
+        "policy editor generated notice":
+            "Generert fra enkel modus, rediger den for å bytte til en egendefinert policy.",
+        "valid policy": "Gyldig policy",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} tegn`,
+        "edit warning": ({ profileName }) =>
+            `Tjenester som allerede er startet med "${profileName}" beholder sine tidligere tillatelser til legitimasjonen utløper.`,
+        back: "Tilbake",
+        "save anyway": "Lagre likevel",
         cancel: "Avbryt",
-        "create sub profile": "Opprett en underprofil"
+        "create sub profile": "Opprett underprofil",
+        "save changes": "Lagre endringer",
+        "picker title": "Velg en mappe",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Blar med tillatelsene til "${parentProfileName}".`,
+        "picker root": "Bokmerker",
+        "picker no sub folder": "Ingen undermappe.",
+        "picker error": "Denne mappen kan ikke listes.",
+        "picker select": "Velg denne mappen",
+        "policy json label": "Sesjonspolicy (JSON)",
+        "add location": ({ location }) => `Legg til ${location}`,
+        "simple mode": "Enkel",
+        "advanced mode": "JSON (avansert)",
+        "custom policy notice":
+            "Denne underprofilen bruker en egendefinert JSON-policy som ikke kan vises som en liste over plasseringer."
     },
     S3ProfileForm: {
         "must be an url": "Skriv inn en gyldig URL.",

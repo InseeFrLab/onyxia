@@ -804,6 +804,7 @@ export const translations: Translations<"it"> = {
             "Chiunque disponga di questo link può aprire questa cartella, anche senza un account. Il link è disponibile perché questa cartella o uno dei suoi discendenti è stato reso pubblico."
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Modifica sottoprofilo",
         "create sub profile title": "Crea un sottoprofilo",
         "detail title": "Dettaglio profilo S3",
         "create title": "Nuovo profilo S3 personalizzato",
@@ -811,6 +812,8 @@ export const translations: Translations<"it"> = {
         "close aria label": "Chiudi finestra profilo S3"
     },
     S3ProfileDetails: {
+        "read everything": "Leggere tutto ciò che il profilo padre può leggere",
+        "custom policy": "Policy JSON personalizzata",
         "sub profile": "Sottoprofilo",
         "sub profile title": "Sottoprofilo limitato",
         "sub profile subtitle":
@@ -858,22 +861,56 @@ export const translations: Translations<"it"> = {
     S3SubProfileForm: {
         "is required": "Questo campo è obbligatorio.",
         "profile name already used": "Questo nome di profilo è già in uso.",
-        "no location selected": "Seleziona almeno una posizione.",
-        "too many locations":
-            "Troppe posizioni selezionate, la policy generata supera il limite di dimensione di STS.",
-        none: "Nessuno",
+        "no permission": "Concedi l'accesso ad almeno una posizione.",
+        "invalid json": "JSON non valido.",
+        "missing statement": 'La policy deve contenere un array "Statement" non vuoto.',
+        "policy too long": "La policy supera la dimensione massima accettata da STS.",
+        "invalid location": "Formato atteso: s3://bucket/percorso/",
+        "location already added": "Questa posizione è già nell'elenco.",
         read: "Lettura",
         "read-write": "Lettura e scrittura",
         "profile title": "Profilo",
         "profile subtitle": ({ parentProfileName }) =>
-            `Stesso ruolo del profilo "${parentProfileName}" con accesso limitato alle posizioni selezionate qui sotto.`,
+            `Versione ristretta del profilo "${parentProfileName}". Non può mai avere più diritti del profilo padre.`,
         "profile name label": "Nome del profilo",
-        "permissions title": "Posizioni",
-        "permissions subtitle": "Scegli a quali segnalibri può accedere questo profilo.",
-        "no bookmark": "Questo profilo non ha segnalibri a cui limitare l'accesso.",
+        "profile name locked":
+            "Il nome non può essere modificato, identifica i segnalibri di questo profilo.",
+        "permissions title": "Permessi",
+        "permissions subtitle": "Tutto ciò che non è elencato qui è negato.",
+        "reset to simple mode": "Torna alla modalità semplice (annulla le modifiche)",
+        "read everything title": "Leggere tutto ciò che il profilo padre può leggere",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" non ha accesso a questa posizione, questo permesso non avrà effetto.`,
         "access aria label": ({ location }) => `Accesso a ${location}`,
+        "remove location aria label": ({ location }) => `Rimuovi ${location}`,
+        "new location placeholder": "s3://bucket/percorso/ o scegli un segnalibro",
+        browse: "Sfoglia…",
+        "policy editor description":
+            "Session policy AWS IAM. Viene intersecata con i permessi del profilo padre: può solo restringerli.",
+        "policy editor generated notice":
+            "Generata dalla modalità semplice, modificala per passare a una policy personalizzata.",
+        "valid policy": "Policy valida",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} caratteri`,
+        "edit warning": ({ profileName }) =>
+            `I servizi già avviati con "${profileName}" mantengono i permessi precedenti fino alla scadenza delle credenziali.`,
+        back: "Indietro",
+        "save anyway": "Salva comunque",
         cancel: "Annulla",
-        "create sub profile": "Crea un sottoprofilo"
+        "create sub profile": "Crea sottoprofilo",
+        "save changes": "Salva modifiche",
+        "picker title": "Scegli una cartella",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Navigazione con i permessi di "${parentProfileName}".`,
+        "picker root": "Segnalibri",
+        "picker no sub folder": "Nessuna sottocartella.",
+        "picker error": "Impossibile elencare questa cartella.",
+        "picker select": "Scegli questa cartella",
+        "policy json label": "Session policy (JSON)",
+        "add location": ({ location }) => `Aggiungi ${location}`,
+        "simple mode": "Semplice",
+        "advanced mode": "JSON (avanzato)",
+        "custom policy notice":
+            "Questo sottoprofilo usa una policy JSON personalizzata che non può essere mostrata come elenco di posizioni."
     },
     S3ProfileForm: {
         "must be an url": "Inserisci un URL valido.",

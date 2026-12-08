@@ -753,6 +753,7 @@ export const translations: Translations<"zh-CN"> = {
             "任何拥有此链接的人都可以打开此文件夹，即使没有帐户。此链接可用，是因为此文件夹或其后代之一已设为公开。"
     },
     S3ProfileDialog: {
+        "edit sub profile title": "编辑子配置文件",
         "create sub profile title": "创建子配置",
         "detail title": "S3 配置文件详情",
         "create title": "新建自定义 S3 配置文件",
@@ -760,6 +761,8 @@ export const translations: Translations<"zh-CN"> = {
         "close aria label": "关闭 S3 配置文件对话框"
     },
     S3ProfileDetails: {
+        "read everything": "读取父配置文件可读取的所有内容",
+        "custom policy": "自定义 JSON 策略",
         "sub profile": "子配置",
         "sub profile title": "受限子配置",
         "sub profile subtitle":
@@ -803,22 +806,55 @@ export const translations: Translations<"zh-CN"> = {
     },
     S3SubProfileForm: {
         "is required": "此字段为必填项。",
-        "profile name already used": "该配置名称已被使用。",
-        "no location selected": "请至少选择一个位置。",
-        "too many locations": "选择的位置过多，生成的策略超出 STS 大小限制。",
-        none: "无",
-        read: "只读",
+        "profile name already used": "该配置文件名称已被使用。",
+        "no permission": "请至少授予一个位置的访问权限。",
+        "invalid json": "JSON 无效。",
+        "missing statement": '策略必须包含非空的 "Statement" 数组。',
+        "policy too long": "策略超过了 STS 接受的最大长度。",
+        "invalid location": "格式应为：s3://bucket/path/",
+        "location already added": "该位置已在列表中。",
+        read: "读取",
         "read-write": "读写",
-        "profile title": "配置",
+        "profile title": "配置文件",
         "profile subtitle": ({ parentProfileName }) =>
-            `与配置相同的角色 "${parentProfileName}"，访问权限仅限于下方选择的位置。`,
-        "profile name label": "配置名称",
-        "permissions title": "位置",
-        "permissions subtitle": "选择此配置可以访问的书签位置。",
-        "no bookmark": "此配置没有可用于限制访问的书签。",
-        "access aria label": ({ location }) => `访问 ${location}`,
+            `配置文件 "${parentProfileName}" 的受限版本。其权限永远不会超过父配置文件。`,
+        "profile name label": "配置文件名称",
+        "profile name locked": "名称无法修改，它用于标识此配置文件的书签。",
+        "permissions title": "权限",
+        "permissions subtitle": "未在此列出的内容均被拒绝。",
+        "reset to simple mode": "恢复简单模式（放弃您的更改）",
+        "read everything title": "读取父配置文件可读取的所有内容",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" 无法访问此位置，此权限将不起作用。`,
+        "access aria label": ({ location }) => `${location} 的访问权限`,
+        "remove location aria label": ({ location }) => `移除 ${location}`,
+        "new location placeholder": "s3://bucket/path/ 或选择书签",
+        browse: "浏览…",
+        "policy editor description":
+            "AWS IAM 会话策略。它与父配置文件的权限取交集：只能限制权限。",
+        "policy editor generated notice": "由简单模式生成，编辑后将切换为自定义策略。",
+        "valid policy": "策略有效",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} 个字符`,
+        "edit warning": ({ profileName }) =>
+            `已使用 "${profileName}" 启动的服务在其凭证过期前仍保留之前的权限。`,
+        back: "返回",
+        "save anyway": "仍然保存",
         cancel: "取消",
-        "create sub profile": "创建子配置"
+        "create sub profile": "创建子配置文件",
+        "save changes": "保存更改",
+        "picker title": "选择文件夹",
+        "picker subtitle": ({ parentProfileName }) =>
+            `使用 "${parentProfileName}" 的权限浏览。`,
+        "picker root": "书签",
+        "picker no sub folder": "没有子文件夹。",
+        "picker error": "无法列出此文件夹。",
+        "picker select": "选择此文件夹",
+        "policy json label": "会话策略（JSON）",
+        "add location": ({ location }) => `添加 ${location}`,
+        "simple mode": "简单",
+        "advanced mode": "JSON（高级）",
+        "custom policy notice":
+            "此子配置文件使用自定义 JSON 策略，无法以位置列表的形式显示。"
     },
     S3ProfileForm: {
         "must be an url": "请输入有效的 URL。",

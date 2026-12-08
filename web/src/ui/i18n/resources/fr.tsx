@@ -820,6 +820,7 @@ export const translations: Translations<"fr"> = {
             "Toute personne disposant de ce lien peut ouvrir ce dossier, même sans compte. Ce lien est disponible car ce dossier ou l'un de ses descendants a été rendu public."
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Modifier le sous-profil",
         "create sub profile title": "Créer un sous-profil",
         "detail title": "Détail du profil S3",
         "create title": "Nouveau profil S3 personnalisé",
@@ -827,6 +828,8 @@ export const translations: Translations<"fr"> = {
         "close aria label": "Fermer la fenêtre de profil S3"
     },
     S3ProfileDetails: {
+        "read everything": "Lecture de tout ce que le parent peut lire",
+        "custom policy": "Policy JSON personnalisée",
         "sub profile": "Sous-profil",
         "sub profile title": "Sous-profil restreint",
         "sub profile subtitle":
@@ -874,23 +877,56 @@ export const translations: Translations<"fr"> = {
     S3SubProfileForm: {
         "is required": "Ce champ est obligatoire.",
         "profile name already used": "Ce nom de profil est déjà utilisé.",
-        "no location selected": "Sélectionnez au moins un emplacement.",
-        "too many locations":
-            "Trop d'emplacements sélectionnés, la policy générée dépasse la taille maximale acceptée par STS.",
-        none: "Aucun",
+        "no permission": "Donnez accès à au moins un emplacement.",
+        "invalid json": "JSON invalide.",
+        "missing statement": 'La policy doit contenir un tableau "Statement" non vide.',
+        "policy too long": "La policy dépasse la taille maximale acceptée par STS.",
+        "invalid location": "Format attendu : s3://bucket/chemin/",
+        "location already added": "Cet emplacement est déjà dans la liste.",
         read: "Lecture",
         "read-write": "Lecture et écriture",
         "profile title": "Profil",
         "profile subtitle": ({ parentProfileName }) =>
-            `Même rôle que le profil "${parentProfileName}" avec un accès restreint aux emplacements sélectionnés ci-dessous.`,
+            `Version restreinte du profil "${parentProfileName}". Il ne peut jamais avoir plus de droits que son parent.`,
         "profile name label": "Nom du profil",
-        "permissions title": "Emplacements",
-        "permissions subtitle":
-            "Choisissez les emplacements (parmi les favoris) accessibles avec ce profil.",
-        "no bookmark": "Ce profil n'a aucun favori auquel restreindre l'accès.",
+        "profile name locked":
+            "Le nom ne peut pas être modifié, il identifie les favoris de ce profil.",
+        "permissions title": "Permissions",
+        "permissions subtitle": "Tout ce qui n'est pas listé ici est refusé.",
+        "reset to simple mode": "Revenir au mode simple (perd vos modifications)",
+        "read everything title": "Lire tout ce que le parent peut lire",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" n'a pas accès à cet emplacement, cette permission n'aura aucun effet.`,
         "access aria label": ({ location }) => `Accès à ${location}`,
+        "remove location aria label": ({ location }) => `Retirer ${location}`,
+        "new location placeholder": "s3://bucket/chemin/ ou choisissez un favori",
+        browse: "Parcourir…",
+        "policy editor description":
+            "Session policy AWS IAM. Elle est croisée avec les permissions du profil parent : elle ne peut que les restreindre.",
+        "policy editor generated notice":
+            "Générée depuis le mode simple, modifiez-la pour passer à une policy personnalisée.",
+        "valid policy": "Policy valide",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} caractères`,
+        "edit warning": ({ profileName }) =>
+            `Les services déjà lancés avec "${profileName}" gardent leurs anciennes permissions jusqu'à l'expiration de leurs identifiants.`,
+        back: "Retour",
+        "save anyway": "Enregistrer quand même",
         cancel: "Annuler",
-        "create sub profile": "Créer un sous-profil"
+        "create sub profile": "Créer le sous-profil",
+        "save changes": "Enregistrer",
+        "picker title": "Choisir un dossier",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Navigation avec les permissions de "${parentProfileName}".`,
+        "picker root": "Favoris",
+        "picker no sub folder": "Aucun sous-dossier.",
+        "picker error": "Impossible de lister ce dossier.",
+        "picker select": "Choisir ce dossier",
+        "policy json label": "Session policy (JSON)",
+        "add location": ({ location }) => `Ajouter ${location}`,
+        "simple mode": "Simple",
+        "advanced mode": "JSON (avancé)",
+        "custom policy notice":
+            "Ce sous-profil utilise une policy JSON personnalisée qui ne peut pas être affichée sous forme de liste d'emplacements."
     },
     S3ProfileForm: {
         "must be an url": "Saisissez une URL valide.",

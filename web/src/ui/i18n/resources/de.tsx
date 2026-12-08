@@ -823,6 +823,7 @@ export const translations: Translations<"de"> = {
             "Jede Person mit diesem Link kann diesen Ordner auch ohne Konto öffnen. Dieser Link ist verfügbar, weil dieser Ordner oder eines seiner untergeordneten Elemente öffentlich gemacht wurde."
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Unterprofil bearbeiten",
         "create sub profile title": "Unterprofil erstellen",
         "detail title": "S3-Profildetails",
         "create title": "Neues benutzerdefiniertes S3-Profil",
@@ -830,6 +831,8 @@ export const translations: Translations<"de"> = {
         "close aria label": "S3-Profildialog schließen"
     },
     S3ProfileDetails: {
+        "read everything": "Alles lesen, was das übergeordnete Profil lesen kann",
+        "custom policy": "Benutzerdefinierte JSON-Policy",
         "sub profile": "Unterprofil",
         "sub profile title": "Eingeschränktes Unterprofil",
         "sub profile subtitle":
@@ -878,24 +881,59 @@ export const translations: Translations<"de"> = {
     S3SubProfileForm: {
         "is required": "Dieses Feld ist erforderlich.",
         "profile name already used": "Dieser Profilname wird bereits verwendet.",
-        "no location selected": "Wählen Sie mindestens einen Speicherort aus.",
-        "too many locations":
-            "Zu viele Speicherorte ausgewählt, die erzeugte Richtlinie überschreitet die STS-Größenbeschränkung.",
-        none: "Keine",
+        "no permission": "Gewähren Sie Zugriff auf mindestens einen Speicherort.",
+        "invalid json": "Ungültiges JSON.",
+        "missing statement":
+            'Die Policy muss ein nicht leeres "Statement"-Array enthalten.',
+        "policy too long":
+            "Die Policy überschreitet die von STS akzeptierte Maximalgröße.",
+        "invalid location": "Erwartetes Format: s3://bucket/pfad/",
+        "location already added": "Dieser Speicherort ist bereits in der Liste.",
         read: "Lesen",
         "read-write": "Lesen & Schreiben",
         "profile title": "Profil",
         "profile subtitle": ({ parentProfileName }) =>
-            `Gleiche Rolle wie das Profil "${parentProfileName}" mit Zugriff nur auf die unten ausgewählten Speicherorte.`,
+            `Eingeschränkte Version des Profils "${parentProfileName}". Es kann nie mehr Rechte haben als sein übergeordnetes Profil.`,
         "profile name label": "Profilname",
-        "permissions title": "Speicherorte",
-        "permissions subtitle":
-            "Wählen Sie, auf welche Lesezeichen dieses Profil zugreifen kann.",
-        "no bookmark":
-            "Dieses Profil hat keine Lesezeichen, auf die der Zugriff beschränkt werden kann.",
+        "profile name locked":
+            "Der Name kann nicht geändert werden, er identifiziert die Lesezeichen dieses Profils.",
+        "permissions title": "Berechtigungen",
+        "permissions subtitle": "Alles, was hier nicht aufgeführt ist, wird verweigert.",
+        "reset to simple mode":
+            "Zum einfachen Modus zurückkehren (verwirft Ihre Änderungen)",
+        "read everything title": "Alles lesen, was das übergeordnete Profil lesen kann",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" hat keinen Zugriff auf diesen Speicherort, diese Berechtigung hat keine Wirkung.`,
         "access aria label": ({ location }) => `Zugriff auf ${location}`,
+        "remove location aria label": ({ location }) => `${location} entfernen`,
+        "new location placeholder": "s3://bucket/pfad/ oder Lesezeichen wählen",
+        browse: "Durchsuchen…",
+        "policy editor description":
+            "AWS-IAM-Session-Policy. Sie wird mit den Berechtigungen des übergeordneten Profils geschnitten: Sie kann diese nur einschränken.",
+        "policy editor generated notice":
+            "Aus dem einfachen Modus generiert, bearbeiten Sie sie, um zu einer benutzerdefinierten Policy zu wechseln.",
+        "valid policy": "Gültige Policy",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} Zeichen`,
+        "edit warning": ({ profileName }) =>
+            `Bereits mit "${profileName}" gestartete Dienste behalten ihre bisherigen Berechtigungen, bis ihre Zugangsdaten ablaufen.`,
+        back: "Zurück",
+        "save anyway": "Trotzdem speichern",
         cancel: "Abbrechen",
-        "create sub profile": "Unterprofil erstellen"
+        "create sub profile": "Unterprofil erstellen",
+        "save changes": "Änderungen speichern",
+        "picker title": "Ordner auswählen",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Durchsuchen mit den Berechtigungen von "${parentProfileName}".`,
+        "picker root": "Lesezeichen",
+        "picker no sub folder": "Kein Unterordner.",
+        "picker error": "Dieser Ordner kann nicht aufgelistet werden.",
+        "picker select": "Diesen Ordner auswählen",
+        "policy json label": "Session-Policy (JSON)",
+        "add location": ({ location }) => `${location} hinzufügen`,
+        "simple mode": "Einfach",
+        "advanced mode": "JSON (erweitert)",
+        "custom policy notice":
+            "Dieses Unterprofil verwendet eine benutzerdefinierte JSON-Policy, die nicht als Liste von Speicherorten angezeigt werden kann."
     },
     S3ProfileForm: {
         "must be an url": "Gib eine gültige URL ein.",

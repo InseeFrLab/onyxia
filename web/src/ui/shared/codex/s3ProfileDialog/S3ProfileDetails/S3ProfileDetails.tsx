@@ -57,6 +57,9 @@ export type Props = {
                   displayName: LocalizedString | undefined;
                   access: "read" | "read-write";
               }[];
+              canReadEverything: boolean;
+              /** Pretty printed, defined when the user wrote the policy */
+              customPolicyJson: string | undefined;
           }
         | undefined;
 
@@ -194,8 +197,32 @@ export function S3ProfileDetails(props: Props) {
                             parentProfileName: subProfile.parentProfileName
                         })}
                     />
+                    {subProfile.customPolicyJson !== undefined && (
+                        <>
+                            <Text typo="label 1">{t("custom policy")}</Text>
+                            <pre className={classes.policyJson}>
+                                {subProfile.customPolicyJson}
+                            </pre>
+                        </>
+                    )}
                     <ul className={classes.grants}>
-                        {subProfile.grants.map(grant => (
+                        {subProfile.customPolicyJson === undefined &&
+                            subProfile.canReadEverything && (
+                                <li className={classes.grant}>
+                                    <div className={classes.grantText}>
+                                        <Text typo="label 1" className={classes.ellipsis}>
+                                            {t("read everything")}
+                                        </Text>
+                                    </div>
+                                    <span className={classes.profileStatus}>
+                                        {t("read")}
+                                    </span>
+                                </li>
+                            )}
+                        {(subProfile.customPolicyJson !== undefined
+                            ? []
+                            : subProfile.grants
+                        ).map(grant => (
                             <li key={grant.s3UriStr} className={classes.grant}>
                                 <div className={classes.grantText}>
                                     <Text typo="label 1" className={classes.ellipsis}>
@@ -818,6 +845,17 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
     editButton: {
         flex: "none"
     },
+    policyJson: {
+        margin: 0,
+        padding: theme.spacing(2),
+        borderRadius: 8,
+        overflowX: "auto",
+        fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+        fontSize: 13,
+        lineHeight: 1.5,
+        color: theme.colors.useCases.typography.textPrimary,
+        backgroundColor: theme.colors.useCases.surfaces.background
+    },
     grants: {
         listStyle: "none",
         margin: 0,
@@ -1187,6 +1225,8 @@ const { i18n } = declareComponentKeys<
     | { K: "permissions subtitle"; P: { parentProfileName: string }; R: string }
     | "read"
     | "read-write"
+    | "read everything"
+    | "custom policy"
     | "edit"
     | "delete"
     | "connection details title"

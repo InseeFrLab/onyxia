@@ -806,6 +806,7 @@ export const translations: Translations<"nl"> = {
             "Iedereen met deze link kan deze map openen, ook zonder account. Deze link is beschikbaar omdat deze map of een onderliggend item openbaar is gemaakt."
     },
     S3ProfileDialog: {
+        "edit sub profile title": "Subprofiel bewerken",
         "create sub profile title": "Subprofiel aanmaken",
         "detail title": "S3-profielgegevens",
         "create title": "Nieuw aangepast S3-profiel",
@@ -813,6 +814,8 @@ export const translations: Translations<"nl"> = {
         "close aria label": "S3-profielvenster sluiten"
     },
     S3ProfileDetails: {
+        "read everything": "Alles lezen wat het bovenliggende profiel kan lezen",
+        "custom policy": "Aangepaste JSON-policy",
         "sub profile": "Subprofiel",
         "sub profile title": "Beperkt subprofiel",
         "sub profile subtitle":
@@ -860,23 +863,57 @@ export const translations: Translations<"nl"> = {
     S3SubProfileForm: {
         "is required": "Dit veld is verplicht.",
         "profile name already used": "Deze profielnaam is al in gebruik.",
-        "no location selected": "Selecteer ten minste één locatie.",
-        "too many locations":
-            "Te veel locaties geselecteerd, het gegenereerde beleid overschrijdt de STS-limiet.",
-        none: "Geen",
+        "no permission": "Geef toegang tot ten minste één locatie.",
+        "invalid json": "Ongeldige JSON.",
+        "missing statement": 'De policy moet een niet-lege "Statement"-array bevatten.',
+        "policy too long":
+            "De policy overschrijdt de maximale grootte die STS accepteert.",
+        "invalid location": "Verwacht formaat: s3://bucket/pad/",
+        "location already added": "Deze locatie staat al in de lijst.",
         read: "Lezen",
         "read-write": "Lezen & schrijven",
         "profile title": "Profiel",
         "profile subtitle": ({ parentProfileName }) =>
-            `Dezelfde rol als het profiel "${parentProfileName}" met toegang beperkt tot de hieronder geselecteerde locaties.`,
+            `Beperkte versie van het profiel "${parentProfileName}". Het kan nooit meer rechten hebben dan het bovenliggende profiel.`,
         "profile name label": "Profielnaam",
-        "permissions title": "Locaties",
-        "permissions subtitle": "Kies tot welke bladwijzers dit profiel toegang heeft.",
-        "no bookmark":
-            "Dit profiel heeft geen bladwijzers om de toegang tot te beperken.",
+        "profile name locked":
+            "De naam kan niet worden gewijzigd, hij identificeert de bladwijzers van dit profiel.",
+        "permissions title": "Rechten",
+        "permissions subtitle": "Alles wat hier niet staat, wordt geweigerd.",
+        "reset to simple mode": "Terug naar eenvoudige modus (verwerpt uw wijzigingen)",
+        "read everything title": "Alles lezen wat het bovenliggende profiel kan lezen",
+        "parent access denied": ({ parentProfileName }) =>
+            `"${parentProfileName}" heeft geen toegang tot deze locatie, dit recht heeft geen effect.`,
         "access aria label": ({ location }) => `Toegang tot ${location}`,
+        "remove location aria label": ({ location }) => `${location} verwijderen`,
+        "new location placeholder": "s3://bucket/pad/ of kies een bladwijzer",
+        browse: "Bladeren…",
+        "policy editor description":
+            "AWS IAM-sessiepolicy. Deze wordt gecombineerd met de rechten van het bovenliggende profiel: ze kan die alleen beperken.",
+        "policy editor generated notice":
+            "Gegenereerd vanuit de eenvoudige modus, bewerk haar om over te schakelen naar een aangepaste policy.",
+        "valid policy": "Geldige policy",
+        "policy length": ({ length, maxLength }) => `${length} / ${maxLength} tekens`,
+        "edit warning": ({ profileName }) =>
+            `Services die al met "${profileName}" zijn gestart, behouden hun vorige rechten tot hun inloggegevens verlopen.`,
+        back: "Terug",
+        "save anyway": "Toch opslaan",
         cancel: "Annuleren",
-        "create sub profile": "Subprofiel aanmaken"
+        "create sub profile": "Subprofiel aanmaken",
+        "save changes": "Wijzigingen opslaan",
+        "picker title": "Kies een map",
+        "picker subtitle": ({ parentProfileName }) =>
+            `Bladeren met de rechten van "${parentProfileName}".`,
+        "picker root": "Bladwijzers",
+        "picker no sub folder": "Geen submap.",
+        "picker error": "Deze map kan niet worden weergegeven.",
+        "picker select": "Deze map kiezen",
+        "policy json label": "Sessiepolicy (JSON)",
+        "add location": ({ location }) => `${location} toevoegen`,
+        "simple mode": "Eenvoudig",
+        "advanced mode": "JSON (geavanceerd)",
+        "custom policy notice":
+            "Dit subprofiel gebruikt een aangepaste JSON-policy die niet als lijst van locaties kan worden weergegeven."
     },
     S3ProfileForm: {
         "must be an url": "Voer een geldige URL in.",
