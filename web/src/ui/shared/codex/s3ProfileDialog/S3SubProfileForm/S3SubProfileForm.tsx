@@ -64,7 +64,6 @@ export type Props = {
     };
 
     newGrant: {
-        value: string;
         onChange: (newValue: string) => void;
         errorMessage: NewGrantError | undefined;
         isAddable: boolean;
@@ -124,6 +123,11 @@ export function S3SubProfileForm(props: Props) {
     const { classes, cx } = useStyles();
     const { resolveLocalizedString } = useResolveLocalizedString();
 
+    // NOTE: The text fields are not controlled by the core state: useCoreState
+    // publishes updates on the next animation frame, which would make React
+    // move the caret to the end while typing.
+    const [newGrantInput, setNewGrantInput] = useState("");
+
     const [tab, setTab] = useState<"simple" | "json">(
         policy.isCustom ? "json" : "simple"
     );
@@ -168,7 +172,7 @@ export function S3SubProfileForm(props: Props) {
             : resolveLocalizedString(location.displayName);
 
     const locationOptions = (() => {
-        const query = newGrant.value.trim().toLowerCase();
+        const query = newGrantInput.trim().toLowerCase();
 
         const options: LocationOption[] = suggestions
             .filter(
@@ -184,7 +188,7 @@ export function S3SubProfileForm(props: Props) {
             !options.some(option => option.s3UriStr.toLowerCase() === query)
         ) {
             options.unshift({
-                s3UriStr: newGrant.value.trim(),
+                s3UriStr: newGrantInput.trim(),
                 displayName: undefined,
                 isTyped: true
             });
@@ -225,7 +229,7 @@ export function S3SubProfileForm(props: Props) {
                     <div className={classes.field}>
                         <Input
                             className={classes.input}
-                            value={profileName.value}
+                            defaultValue={profileName.value}
                             placeholder={t("profile name label")}
                             onChange={event => profileName.onChange(event.target.value)}
                             onBlur={() => setHasProfileNameLostFocus(true)}
@@ -452,23 +456,29 @@ export function S3SubProfileForm(props: Props) {
                                     </li>
                                 )}
                                 value={null}
-                                inputValue={newGrant.value}
+                                inputValue={newGrantInput}
                                 onInputChange={(_event, value, reason) => {
                                     if (reason === "reset") {
                                         return;
                                     }
+                                    setNewGrantInput(value);
                                     newGrant.onChange(value);
                                 }}
                                 onChange={(_event, value) => {
                                     if (value === null) {
                                         return;
                                     }
+                                    const isTyped =
+                                        typeof value === "string" || value.isTyped;
+
+                                    if (isTyped && !newGrant.isAddable) {
+                                        return;
+                                    }
+
                                     newGrant.onAdd({
-                                        s3UriStr:
-                                            typeof value === "string" || value.isTyped
-                                                ? undefined
-                                                : value.s3UriStr
+                                        s3UriStr: isTyped ? undefined : value.s3UriStr
                                     });
+                                    setNewGrantInput("");
                                 }}
                                 renderInput={params => (
                                     <div ref={params.InputProps.ref}>
@@ -534,7 +544,9 @@ export function S3SubProfileForm(props: Props) {
                                 )}
                                 aria-label={t("policy json label")}
                                 spellCheck={false}
-                                value={policy.json}
+                                // NOTE: Remounted on each tab switch, so it always
+                                // starts from the current policy.
+                                defaultValue={policy.json}
                                 onChange={event =>
                                     policy.onCustomJsonChange(event.target.value)
                                 }
