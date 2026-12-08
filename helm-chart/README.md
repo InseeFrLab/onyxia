@@ -22,7 +22,7 @@ ingress:
     - host: datalab.my-domain.net
 EOF
 
-helm install onyxia onyxia/onyxia --version "12.1.0" -f onyxia-values.yaml
+helm install onyxia onyxia/onyxia --version "12.1.1" -f onyxia-values.yaml
 ```
 
 To expose Onyxia with the Kubernetes Gateway API instead of an Ingress, use an `HTTPRoute`.
@@ -40,7 +40,7 @@ httpRoute:
     - datalab.my-domain.net
 EOF
 
-helm install onyxia onyxia/onyxia --version "12.1.0" -f onyxia-values.yaml
+helm install onyxia onyxia/onyxia --version "12.1.1" -f onyxia-values.yaml
 ```
 
 ### Using the Keycloak Theme (Optional)
@@ -62,7 +62,7 @@ extraInitContainers: |
     args:
       - -c
       - |
-        curl -L -f -S -o /extensions/onyxia.jar https://github.com/InseeFrLab/onyxia/releases/download/v12.1.0/keycloak-theme.jar
+        curl -L -f -S -o /extensions/onyxia.jar https://github.com/InseeFrLab/onyxia/releases/download/v12.1.1/keycloak-theme.jar
     volumeMounts:
       - name: extensions
         mountPath: /extensions
@@ -98,7 +98,7 @@ api:
 
 -   [The REST API (`api`)](https://github.com/InseeFrLab/onyxia-api/blob/v5.0.0/README.md#configuration)
 -   [The Onboarding API (`onboarding`)](https://github.com/onyxia-datalab/onyxia-backend/blob/v1.0.0/onboarding/README.md#environment-variables)
--   [The Web Application (`web`)](https://github.com/InseeFrLab/onyxia/blob/web-v5.11.0/web/.env)
+-   [The Web Application (`web`)](https://github.com/InseeFrLab/onyxia/blob/web-v5.11.1/web/.env)
 
 When `api.enabled` is `true`, the chart forwards `api.regions[0].data.S3`,
 `api.regions[0].AI` and `api.regions[0].gitForges` to the web application's `S3`,
@@ -220,4 +220,4 @@ httpRoute:
 If you are building your own service catalog for Onyxia ([learn how](https://docs.onyxia.sh/catalog-of-services)).  
 Here are defined the onyxia reserved parameter and the structure of the dynamic context:
 
-[`values.schema.json` `"x-onyxia"` specifications](https://github.com/InseeFrLab/onyxia/blob/web-v5.11.0/web/src/core/ports/OnyxiaApi/XOnyxia.ts)
+[`values.schema.json` `"x-onyxia"` specifications](https://github.com/InseeFrLab/onyxia/blob/web-v5.11.1/web/src/core/ports/OnyxiaApi/XOnyxia.ts)
