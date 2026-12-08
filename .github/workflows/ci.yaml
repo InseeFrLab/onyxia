@@ -123,6 +123,13 @@ jobs:
           action_name: create_tag
           tag_name: ${{needs.prepare_release.outputs.web_tag_name}}
           sha: ${{needs.prepare_release.outputs.target_commit}}
+      # NOTE: We can't use github.token because events it creates don't trigger
+      # other workflows (dispatch_on_new_release.yaml). A GitHub App token does.
+      - uses: actions/create-github-app-token@v2
+        id: app_token
+        with:
+          app-id: ${{secrets.RELEASE_APP_ID}}
+          private-key: ${{secrets.RELEASE_APP_PRIVATE_KEY}}
       - uses: softprops/action-gh-release@v1
         with:
           name: ${{needs.prepare_release.outputs.release_name}}
@@ -135,5 +142,4 @@ jobs:
             dist_keycloak/*.jar
             onyxia-${{needs.prepare_release.outputs.new_chart_version}}.tgz
         env:
-          # NOTE: We can't use github.token because it would not trigger the dispatch workflow.
-          GITHUB_TOKEN: ${{secrets.MY_GITHUB_TOKEN}}
+          GITHUB_TOKEN: ${{steps.app_token.outputs.token}}

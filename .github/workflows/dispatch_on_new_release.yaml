@@ -3,20 +3,29 @@ on:
     types: [published]
 
 jobs:
-  
+
   notify_paris_sspcloud:
     if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     steps:
+    - uses: actions/create-github-app-token@v2
+      id: app_token
+      with:
+        app-id: ${{secrets.RELEASE_APP_ID}}
+        private-key: ${{secrets.RELEASE_APP_PRIVATE_KEY}}
+        owner: ${{github.repository_owner}}
+        repositories: |
+          paris-sspcloud
+          onyxia-ops
     - uses: peter-evans/repository-dispatch@ff45666b9427631e3450c54a1bcbee4d9ff4d7c0
       with:
         repository: InseeFrLab/paris-sspcloud
         event-type: onyxia_release
         client-payload: '{"release_tag_name": "${{github.event.release.tag_name}}"}'
-        token: ${{secrets.MY_GITHUB_TOKEN}}
+        token: ${{steps.app_token.outputs.token}}
     - uses: peter-evans/repository-dispatch@ff45666b9427631e3450c54a1bcbee4d9ff4d7c0
       with:
         repository: InseeFrLab/onyxia-ops
         event-type: onyxia_release
         client-payload: '{"release_tag_name": "${{github.event.release.tag_name}}"}'
-        token: ${{secrets.MY_GITHUB_TOKEN}}
+        token: ${{steps.app_token.outputs.token}}
