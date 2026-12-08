@@ -35,3 +35,8 @@ kubernetes
 
 /.env.local
 /.env.local.yaml
+
+**/node_modules
+**/.git
+**/dist
+**/build

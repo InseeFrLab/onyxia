@@ -8,3 +8,5 @@ node_modules/
 /src/vite-env.d.ts
 *.gen.ts
 
+/pnpm-lock.yaml
+/onyxia-ui/
