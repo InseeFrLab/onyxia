@@ -166,7 +166,10 @@ export type FieldView = {
               searchInputText: string;
               isRepositoryPicked: boolean;
               isSearching: boolean;
-              /** The selected forge must be connected to list its repositories */
+              /**
+               * The selected forge must be connected to list its repositories, or the
+               * forge of the picked repository to give its credentials to the service
+               */
               forgeToConnect: DisconnectedForgeView | undefined;
               /** undefined: not shown */
               repositoryList:
@@ -463,7 +466,15 @@ export function computeField(params: {
             searchInputText: isRepositoryPicked ? getRepositoryPath(value.url) : search,
             isRepositoryPicked,
             isSearching,
-            forgeToConnect: isRepositoryPickerVisible ? forge_disconnected : undefined,
+            // NOTE: Or the forge of the picked repository, e.g. a launch saved while
+            // connected to it: its credentials aren't given to the service until then.
+            forgeToConnect: isRepositoryPickerVisible
+                ? forge_disconnected
+                : isRepositoryPicked
+                  ? disconnectedForges?.find(
+                        ({ forgeId }) => forgeId === forgeId_repository
+                    )
+                  : undefined,
             repositoryList: !isRepositoryListVisible
                 ? undefined
                 : {

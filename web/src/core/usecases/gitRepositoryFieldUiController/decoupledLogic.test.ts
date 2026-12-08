@@ -287,6 +287,27 @@ describe("computeField", () => {
         expect(view.error).toBe(undefined);
     });
 
+    it("asks to sign in again to the forge of a picked repository", () => {
+        const value: Value = {
+            forgeId: "forgejo",
+            url: "https://forgejo/group/project.git",
+            branch: "main"
+        };
+
+        const { view } = compute({
+            value,
+            disconnectedForges: [{ ...forgejo, issue: "session expired" }]
+        });
+
+        assert(view.forgePicker.status === "ready");
+        expect(view.forgePicker.isRepositoryPicked).toBe(true);
+        expect(view.forgePicker.forgeToConnect?.forgeId).toBe("forgejo");
+        expect(view.forgePicker.forgeToConnect?.action).toEqual({
+            type: "sign in",
+            label: "reconnect"
+        });
+    });
+
     it("offers the forges to connect when none is connected", () => {
         const { view } = compute({
             connectedForges: [],

@@ -207,15 +207,19 @@ export function ForgePicker(
                         onSignIn={props.onSignIn}
                         onManage={props.onManage}
                     />
-                    <div className={classes.repositoriesUnavailable}>
-                        <Text
-                            typo="label 1"
-                            className={classes.repositoriesUnavailableTitle}
-                        >
-                            {t("repositories unavailable")}
-                        </Text>
-                        <Text typo="body 1">{t("repositories unavailable hint")}</Text>
-                    </div>
+                    {!picker.isRepositoryPicked && (
+                        <div className={classes.repositoriesUnavailable}>
+                            <Text
+                                typo="label 1"
+                                className={classes.repositoriesUnavailableTitle}
+                            >
+                                {t("repositories unavailable")}
+                            </Text>
+                            <Text typo="body 1">
+                                {t("repositories unavailable hint")}
+                            </Text>
+                        </div>
+                    )}
                 </>
             )}
             {repositoryList !== undefined && (
