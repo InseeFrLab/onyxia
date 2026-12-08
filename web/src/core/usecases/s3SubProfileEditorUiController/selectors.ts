@@ -158,7 +158,6 @@ export type MainView = {
     policyMaxLength: number;
     policyError: PolicyError | undefined;
     newGrant: {
-        value: string;
         error: NewGrantError | undefined;
         isAddable: boolean;
     };
@@ -216,7 +215,6 @@ const main = createSelector(
         policyMaxLength: SESSION_POLICY_MAX_LENGTH,
         policyError,
         newGrant: {
-            value: state.newGrantInput,
             error: newGrantError,
             isAddable: newGrant_s3Uri !== undefined && newGrantError === undefined
         },

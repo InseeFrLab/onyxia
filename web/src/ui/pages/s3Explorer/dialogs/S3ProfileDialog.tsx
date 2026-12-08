@@ -454,7 +454,6 @@ const S3SubProfileForm = withLoader<{
                         })
                 }}
                 newGrant={{
-                    value: mainView.newGrant.value,
                     onChange: value =>
                         s3SubProfileEditorUiController.changeNewGrantInput({ value }),
                     errorMessage: mainView.newGrant.error,

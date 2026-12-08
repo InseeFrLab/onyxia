@@ -55,7 +55,6 @@ const baseArgs: Props = {
     onRemoveGrant: action("removeGrant"),
     canReadEverything: { value: false, onChange: action("canReadEverythingChange") },
     newGrant: {
-        value: "",
         onChange: action("newGrantChange"),
         errorMessage: undefined,
         isAddable: false,
@@ -91,6 +90,15 @@ const baseArgs: Props = {
     onSubmit: undefined,
     onCancel: action("cancel")
 };
+
+/**
+ * Like useCoreState, publish the new value on the next animation frame,
+ * so the stories catch caret issues in controlled fields.
+ */
+const onNextFrame =
+    <T,>(setter: (value: T) => void) =>
+    (value: T) =>
+        requestAnimationFrame(() => setter(value));
 
 /** Mimics s3SubProfileEditorUiController, good enough to play with the form */
 function StatefulS3SubProfileForm(props: Props) {
@@ -206,7 +214,7 @@ function StatefulS3SubProfileForm(props: Props) {
             {...props}
             profileName={{
                 value: profileName,
-                onChange: setProfileName,
+                onChange: onNextFrame(setProfileName),
                 errorMessage: profileNameError
             }}
             grants={grants}
@@ -225,8 +233,7 @@ function StatefulS3SubProfileForm(props: Props) {
                 onChange: setCanReadEverything
             }}
             newGrant={{
-                value: newGrantValue,
-                onChange: setNewGrantValue,
+                onChange: onNextFrame(setNewGrantValue),
                 errorMessage: newGrantError,
                 isAddable: newGrantS3UriStr !== undefined && newGrantError === undefined,
                 onAdd: ({ s3UriStr }) => addGrant(s3UriStr)
@@ -241,7 +248,7 @@ function StatefulS3SubProfileForm(props: Props) {
                 length: json.replace(/\s/g, "").length,
                 maxLength: MAX_LENGTH,
                 errorMessage: policyError,
-                onCustomJsonChange: setCustomJson
+                onCustomJsonChange: onNextFrame(setCustomJson)
             }}
             onSubmit={
                 profileNameError === undefined && policyError === undefined
