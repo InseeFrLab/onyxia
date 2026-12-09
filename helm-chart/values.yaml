@@ -405,6 +405,24 @@ onboarding:
   nodeSelector: {}
   tolerations: []
   affinity: {}
+  # Extra environment variables for the onboarding container, as a list of Kubernetes EnvVar
+  # (supports valueFrom). Unlike onboarding.env, which is written to the config file, these are
+  # real process environment variables (proxy, CA bundle, ...). They can also override a scalar
+  # config key: uppercase it and replace "." with "_" (e.g. oidc.clientID -> OIDC_CLIENTID). Example:
+  # extraEnv:
+  #   - name: HTTPS_PROXY
+  #     value: http://proxy.example.com:3128
+  #   - name: OIDC_CLIENTID
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: onyxia-oidc
+  #         key: clientID
+  extraEnv: []
+  # Extra envFrom sources for the onboarding container (ConfigMaps or Secrets). Example:
+  # extraEnvFrom:
+  #   - secretRef:
+  #       name: onyxia-onboarding-secrets
+  extraEnvFrom: []
 
   env:
     onboarding:

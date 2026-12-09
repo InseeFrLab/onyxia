@@ -38,9 +38,14 @@ spec:
             {{- toYaml .Values.onboarding.securityContext | nindent 12 }}
           image: "{{ .Values.onboarding.image.repository }}:{{ .Values.onboarding.image.tag }}"
           imagePullPolicy: {{ .Values.onboarding.image.pullPolicy }}
+          {{- with .Values.onboarding.extraEnvFrom }}
           envFrom:
-            - configMapRef:
-                name: {{ template "onyxia.onboarding.name" . }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.onboarding.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.onboarding.containerPort }}
