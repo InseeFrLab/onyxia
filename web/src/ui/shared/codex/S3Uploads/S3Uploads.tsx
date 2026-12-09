@@ -370,10 +370,10 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         display: "flex",
         flexDirection: "column",
         width: "100%",
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         borderRadius: 20,
         boxShadow: theme.shadows[4],
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         overflow: "hidden"
     },
     header: {
@@ -388,7 +388,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     },
     headerTitle: {
         ...theme.typography.variants["label 1"].style,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     headerActions: {
         display: "flex",
@@ -407,11 +407,11 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         padding: 0,
         borderRadius: 9999,
         cursor: "pointer",
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         transition: "background-color 120ms ease, color 120ms ease",
         "&:hover": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textPrimary
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         "&:disabled": {
             cursor: "default",
@@ -420,7 +420,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     },
     divider: {
         height: 1,
-        backgroundColor: theme.colors.useCases.surfaces.surface2
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
     },
     list: {
         display: "flex",
@@ -435,7 +435,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         gap: theme.spacing(2),
         padding: theme.spacing(2.5),
         "&:not(:last-of-type)": {
-            boxShadow: `inset 0 -1px 0 ${theme.colors.useCases.surfaces.surface2}`
+            boxShadow: `inset 0 -1px 0 ${theme.legacy.colors.useCases.surfaces.surface2}`
         }
     },
     itemContent: {
@@ -452,8 +452,8 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: theme.colors.useCases.surfaces.surface2,
-        color: theme.colors.useCases.typography.textPrimary,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         flexShrink: 0,
         alignSelf: "center"
     },
@@ -470,14 +470,14 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     },
     fileName: {
         ...theme.typography.variants["label 1"].style,
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         whiteSpace: "nowrap",
         overflow: "hidden",
         textOverflow: "ellipsis"
     },
     meta: {
         ...theme.typography.variants["caption"].style,
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         whiteSpace: "nowrap",
         overflow: "hidden",
         textOverflow: "ellipsis",
@@ -539,10 +539,10 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         flexShrink: 0
     },
     metaStatusSuccess: {
-        color: theme.colors.useCases.alertSeverity.success.main
+        color: theme.legacy.colors.useCases.alertSeverity.success.main
     },
     metaStatusError: {
-        color: theme.colors.useCases.alertSeverity.error.main
+        color: theme.legacy.colors.useCases.alertSeverity.error.main
     },
     itemProgress: {
         position: "absolute",
@@ -551,12 +551,12 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         bottom: 0,
         height: 3,
         overflow: "hidden",
-        backgroundColor: theme.colors.useCases.surfaces.surface3,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface3,
         pointerEvents: "none"
     },
     itemProgressFill: {
         height: "100%",
-        backgroundColor: theme.colors.useCases.typography.textFocus,
+        backgroundColor: theme.legacy.colors.useCases.typography.textFocus,
         transition: "width 180ms ease, background-color 120ms ease"
     },
     itemAction: {
@@ -566,7 +566,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         textDecoration: "none",
         border: "none",
         background: "transparent",
@@ -576,8 +576,8 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         flexShrink: 0,
         transition: "background-color 120ms ease, color 120ms ease",
         "&:hover": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textPrimary
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textPrimary
         }
     }
 }));

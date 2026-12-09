@@ -49,7 +49,7 @@ export function AiAlert(props: Props) {
 }
 
 const useStyles = tss.withName({ AiAlert }).create(({ theme }) => {
-    const color = theme.colors.useCases.alertSeverity.error.main;
+    const color = theme.legacy.colors.useCases.alertSeverity.error.main;
 
     return {
         root: {
@@ -61,7 +61,7 @@ const useStyles = tss.withName({ AiAlert }).create(({ theme }) => {
             border: `1px solid ${color}`,
             borderRadius: theme.spacing(2.5),
             backgroundColor: alpha(color, 0.2),
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         icon: {
             flex: "none",

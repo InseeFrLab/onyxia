@@ -308,7 +308,7 @@ const { CustomButton } = (() => {
             }) => ({
                 root: {
                     backgroundColor:
-                        theme.colors.useCases.surfaces[
+                        theme.legacy.colors.useCases.surfaces[
                             isSelected ? "surface1" : "surface2"
                         ],
                     boxShadow:
@@ -425,8 +425,8 @@ const { CustomButton } = (() => {
                                             })(),
                                             css({
                                                 color: isDisabled
-                                                    ? theme.colors.useCases
-                                                          .typography
+                                                    ? theme.legacy.colors
+                                                          .useCases.typography
                                                           .textDisabled
                                                     : undefined,
                                             }),
@@ -488,7 +488,8 @@ const useStyles = tss
 
             return {
                 root: {
-                    backgroundColor: theme.colors.useCases.surfaces.surface1,
+                    backgroundColor:
+                        theme.legacy.colors.useCases.surfaces.surface1,
                     visibility: tabWidth === 0 ? "hidden" : "visible",
                 },
                 top: {

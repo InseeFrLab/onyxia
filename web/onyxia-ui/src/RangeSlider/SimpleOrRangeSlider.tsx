@@ -163,7 +163,7 @@ const useStyles = tss
         },
         helpIcon: {
             marginLeft: theme.spacing(2),
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             verticalAlign: "text-bottom",
         },
         wrapper: {
@@ -219,7 +219,7 @@ const { ValueDisplay } = (() => {
                 alignItems: "center",
             },
             caption: {
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
             },
             label: {
                 display: "inline-flex",

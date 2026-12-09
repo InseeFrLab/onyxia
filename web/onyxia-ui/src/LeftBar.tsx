@@ -225,7 +225,7 @@ const useStyles = tss
                 borderRadius: 16,
                 boxShadow: theme.shadows[3],
                 overflow: "auto",
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             },
             nav: {
                 width: rootWidth,
@@ -243,7 +243,8 @@ const useStyles = tss
             },
             divider: {
                 ...theme.spacing.topBottom("margin", 2),
-                borderColor: theme.colors.useCases.typography.textTertiary,
+                borderColor:
+                    theme.legacy.colors.useCases.typography.textTertiary,
                 marginLeft: theme.spacing(2),
                 transition: "width 250ms",
             },
@@ -332,23 +333,24 @@ const { CustomButton } = (() => {
             }) => ({
                 root: {
                     ...(isDisabled ? { pointerEvents: "none" } : {}),
-                    color: theme.colors.useCases.typography.textPrimary,
+                    color: theme.legacy.colors.useCases.typography.textPrimary,
                     textDecoration: "none",
                     display: "flex",
                     cursor: "pointer",
                     [`&:hover .${classes.iconHoverBox}`]: {
                         backgroundColor:
-                            theme.colors.useCases.surfaces.background,
+                            theme.legacy.colors.useCases.surfaces.background,
                     },
                     [`&:hover .${classes.typoWrapper}`]: {
                         backgroundColor: !isCollapsed
-                            ? theme.colors.useCases.surfaces.background
+                            ? theme.legacy.colors.useCases.surfaces.background
                             : undefined,
                     },
                     [[`.${classes.icon}`, `.${classes.typo}`]
                         .map(name => `&${isCurrent ? "" : ":active"} ${name}`)
                         .join(", ")]: {
-                        color: theme.colors.useCases.typography.textFocus,
+                        color: theme.legacy.colors.useCases.typography
+                            .textFocus,
                     },
                 },
                 iconWrapper: {
@@ -356,7 +358,7 @@ const { CustomButton } = (() => {
                     textAlign: "center",
                     position: "relative",
                     color: isDisabled
-                        ? theme.colors.useCases.typography.textDisabled
+                        ? theme.legacy.colors.useCases.typography.textDisabled
                         : undefined,
                 },
 
@@ -402,7 +404,7 @@ const { CustomButton } = (() => {
 
                 typo: {
                     color: isDisabled
-                        ? theme.colors.useCases.typography.textDisabled
+                        ? theme.legacy.colors.useCases.typography.textDisabled
                         : undefined,
                     whiteSpace: "nowrap",
                     marginRight: theme.spacing(2),

@@ -196,7 +196,7 @@ The component is rendered as a full-width horizontal container.
 
 ### Surface
 
-- Background: `theme.colors.useCases.surfaces.surface1`
+- Background: `theme.legacy.colors.useCases.surfaces.surface1`
 
 ## Selection summary (left pill)
 
@@ -209,19 +209,19 @@ The selection summary is displayed inside a pill container.
 
 ### Surface
 
-- Background: `theme.colors.useCases.surfaces.surfaceFocus1`
+- Background: `theme.legacy.colors.useCases.surfaces.surfaceFocus1`
 
 ### Typography
 
 - Font: theme.typography.variants["label 2"]
-- Color: `theme.colors.useCases.typography.textPrimary`
+- Color: `theme.legacy.colors.useCases.typography.textPrimary`
 
 ### Icon (clear action)
 
 - Icon size: `16px`
 - Color: `text.primary`
 - Hover:
-    - Background: `theme.colors.useCases.surfaces.surfaceFocus1`
+    - Background: `theme.legacy.colors.useCases.surfaces.surfaceFocus1`
     - Cursor: pointer
 
 ---
@@ -242,12 +242,12 @@ Each action is composed of:
 ### Typography
 
 - Font: theme.typography.variants["label 2"]
-- Color: `theme.colors.useCases.typography.textPrimary`
+- Color: `theme.legacy.colors.useCases.typography.textPrimary`
 
 ### Icons
 
 - Size: `24px`
-- Color: `theme.colors.useCases.typography.textPrimary`
+- Color: `theme.legacy.colors.useCases.typography.textPrimary`
 
 ## Action states
 
@@ -258,13 +258,13 @@ Each action is composed of:
 
 ### Hover
 
-- Background: `theme.colors.useCases.surfaces.surface3`
+- Background: `theme.legacy.colors.useCases.surfaces.surface3`
 - Border radius: `radius.full`
 
 ### Active (pressed)
 
-- Background: `theme.colors.useCases.surfaces.surface3`
-- Text & Color: `theme.colors.useCases.typography. textFocus`
+- Background: `theme.legacy.colors.useCases.surfaces.surface3`
+- Text & Color: `theme.legacy.colors.useCases.typography. textFocus`
 
 ## File operations
 

@@ -342,7 +342,7 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
     },
     providerSelect: {
         minWidth: 0,
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         ...theme.typography.variants["object heading"].style,
         // NOTE: As specific as MUI's rule, which reserves room for the icon
         "& .MuiSelect-select.MuiInputBase-input": {
@@ -353,14 +353,14 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
     deleteButton: {
         flex: "none",
         borderWidth: 0,
-        backgroundColor: theme.colors.useCases.surfaces.surface2,
-        color: theme.colors.useCases.typography.textPrimary
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     providerSubtitle: {
         flex: 1,
         minWidth: 0,
         overflow: "hidden",
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         textAlign: "right",
         textOverflow: "ellipsis",
         whiteSpace: "nowrap",
@@ -394,11 +394,11 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         gap: theme.spacing(2)
     },
     sectionHelper: {
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     documentationSection: {
         paddingTop: theme.spacing(4),
-        borderTop: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     documentationLinks: {
         display: "flex",
@@ -413,8 +413,8 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         gap: theme.spacing(2),
         padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
         borderRadius: theme.spacing(1),
-        backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1,
-        color: theme.colors.useCases.typography.textFocus,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
+        color: theme.legacy.colors.useCases.typography.textFocus,
         ...theme.typography.variants["caption"].style,
         fontWeight: 500,
         "& svg, & img": {
@@ -440,21 +440,21 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
     },
     refreshCredentialsButton: {
         borderWidth: 0,
-        backgroundColor: theme.colors.useCases.surfaces.surface2,
-        color: theme.colors.useCases.typography.textPrimary
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     // Figma's `surface-action-secondary`: the inverse of the current surface
     testConnectionButton: {
         borderWidth: 0,
-        backgroundColor: theme.colors.useCases.typography.textPrimary,
-        color: theme.colors.useCases.surfaces.background,
+        backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.surfaces.background,
         "&:hover": {
-            backgroundColor: theme.colors.useCases.typography.textPrimary,
-            color: theme.colors.useCases.surfaces.background
+            backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.surfaces.background
         },
         "&.Mui-disabled": {
-            backgroundColor: theme.colors.useCases.typography.textPrimary,
-            color: theme.colors.useCases.surfaces.background,
+            backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.surfaces.background,
             opacity: 0.3
         }
     },
@@ -476,7 +476,7 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         justifyContent: "flex-end",
         gap: theme.spacing(1),
         paddingTop: theme.spacing(3),
-        borderTop: `1px solid ${theme.colors.useCases.surfaces.surface3}`
+        borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`
     }
 }));
 

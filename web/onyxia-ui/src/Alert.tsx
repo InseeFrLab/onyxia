@@ -103,13 +103,14 @@ const useStyles = tss
     .create(({ theme, severity }) => ({
         root: {
             alignItems: "center",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             backgroundColor:
-                theme.colors.useCases.alertSeverity[severity].background,
+                theme.legacy.colors.useCases.alertSeverity[severity].background,
         },
         icon: {
             "& svg": {
-                color: theme.colors.useCases.alertSeverity[severity].main,
+                color: theme.legacy.colors.useCases.alertSeverity[severity]
+                    .main,
             },
         },
         action: {

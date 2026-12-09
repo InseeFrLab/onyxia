@@ -194,8 +194,8 @@ export function S3FileOperations(props: S3FileOperationsProps) {
 }
 const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
     root: {
-        background: theme.colors.useCases.surfaces.surface1,
-        color: theme.colors.useCases.typography.textPrimary,
+        background: theme.legacy.colors.useCases.surfaces.surface1,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         borderRadius: 12,
         boxShadow: "0 4px 16px rgba(0,0,0,.12)",
         overflow: "hidden",
@@ -208,13 +208,13 @@ const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
         alignItems: "center",
         padding: theme.spacing(1.5),
         paddingLeft: theme.spacing(3),
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface3}`,
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`,
         "& > span": { flex: 1, fontWeight: 500 }
     },
     list: { maxHeight: "min(60vh, 500px)", overflowY: "auto" },
     operation: {
         padding: theme.spacing(1.5),
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     row: {
         display: "flex",
@@ -230,7 +230,7 @@ const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
         height: 40,
         flexShrink: 0,
         borderRadius: 8,
-        background: theme.colors.useCases.surfaces.surface2
+        background: theme.legacy.colors.useCases.surfaces.surface2
     },
     details: {
         display: "flex",
@@ -242,14 +242,14 @@ const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
     name: { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
     destination: {
         fontSize: 12,
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         whiteSpace: "nowrap",
         overflow: "hidden",
         textOverflow: "ellipsis"
     },
     status: { fontSize: 12 },
     error: {
-        color: theme.colors.useCases.alertSeverity.error.main,
+        color: theme.legacy.colors.useCases.alertSeverity.error.main,
         fontSize: 12,
         overflowWrap: "anywhere",
         "& summary": { cursor: "pointer" }

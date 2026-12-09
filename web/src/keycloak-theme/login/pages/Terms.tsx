@@ -115,7 +115,7 @@ const useStyles = tss.withName({ Terms }).create(({ theme }) => ({
     },
     markdownWrapper: {
         "& a": {
-            color: theme.colors.useCases.buttons.actionActive
+            color: theme.legacy.colors.useCases.buttons.actionActive
         },
         "& a:hover": {
             textDecoration: "underline"

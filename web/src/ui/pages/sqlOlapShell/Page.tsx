@@ -19,7 +19,7 @@ export default Page;
 
 function SqlOlapShell() {
     const { theme } = useTheme();
-    const backgroundColor = theme.colors.palette.dark.light;
+    const backgroundColor = theme.legacy.colors.palette.dark.light;
     const { classes } = useStyles({ backgroundColor });
 
     const {

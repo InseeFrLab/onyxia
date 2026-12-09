@@ -86,7 +86,7 @@ const useStyles = tss
             height: "100vh",
             display: "flex",
             flexDirection: "column",
-            backgroundColor: theme.colors.useCases.surfaces.background
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background
         },
 
         header: {
@@ -145,7 +145,7 @@ const { Header } = (() => {
 
     const useStyles = tss.withName({ Header }).create(({ theme }) => ({
         root: {
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             overflow: "auto",
             display: "flex",
             alignItems: "center",

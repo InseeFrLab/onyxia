@@ -125,7 +125,7 @@ const useStyles = tss.withName("Markdown").create(({ theme }) => ({
     },
     code_inline: {
         borderRadius: theme.spacing(2),
-        backgroundColor: theme.colors.useCases.surfaces.surface2,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
         padding: 3,
     },
 }));

@@ -4,12 +4,18 @@ import {
 } from "@mui/material/styles";
 // cf https://mui.com/x/react-data-grid/getting-started/#typescript
 import type {} from "@mui/x-data-grid/themeAugmentation";
-import type {
-    PaletteBase,
-    ColorUseCasesBase,
-    CreateColorUseCase,
+import {
+    type PaletteBase,
+    ColorUseCases,
+    paletteBase,
+    createColorUseCases,
 } from "./color.js";
-import { defaultPalette, createDefaultColorUseCases } from "./color.js";
+import {
+    type LegacyPalette,
+    type LegacyColorUseCases,
+    createLegacyPalette,
+    createLegacyColorUseCases,
+} from "./color.legacy.js";
 import type { GetTypographyDesc } from "./typography.js";
 import {
     defaultGetTypographyDesc,
@@ -34,7 +40,6 @@ import { type GridRowClassNameParams } from "@mui/x-data-grid";
 
 export type Theme<
     Palette extends PaletteBase = PaletteBase,
-    ColorUseCases extends ColorUseCasesBase = ColorUseCasesBase,
     CustomTypographyVariantName extends string = never,
 > = {
     isDarkModeEnabled: boolean;
@@ -49,38 +54,35 @@ export type Theme<
     muiTheme: MuiTheme;
     iconSizesInPxByName: Record<IconSizeName, number>;
     windowInnerWidth: number;
+    legacy: {
+        colors: {
+            palette: LegacyPalette;
+            useCases: LegacyColorUseCases;
+            getUseCases: (params: {
+                isDarkModeEnabled: boolean;
+            }) => LegacyColorUseCases;
+        };
+    };
 };
 
 export type ParamsOfCreateThemeFactory<
     Palette extends PaletteBase,
-    ColorUseCases extends ColorUseCasesBase,
     CustomTypographyVariantName extends string,
 > = {
     palette?: Palette | ((params: { isDarkModeEnabled: boolean }) => Palette);
     isReactStrictModeEnabled?: boolean;
     getTypographyDesc?: GetTypographyDesc<CustomTypographyVariantName>;
-    createColorUseCases?: CreateColorUseCase<Palette, ColorUseCases>;
     spacingConfig?: SpacingConfig;
     getIconSizeInPx?: GetIconSizeInPx;
 };
 
 export function createThemeFactory<
     Palette extends PaletteBase = PaletteBase,
-    ColorUseCases extends ColorUseCasesBase = ColorUseCasesBase,
     CustomTypographyVariantName extends string = never,
->(
-    params: ParamsOfCreateThemeFactory<
-        Palette,
-        ColorUseCases,
-        CustomTypographyVariantName
-    >,
-) {
+>(params: ParamsOfCreateThemeFactory<Palette, CustomTypographyVariantName>) {
     const {
         //palette_params = defaultPalette as NonNullable<(typeof params)["palette"]>,
         palette: palette_params,
-        createColorUseCases = createDefaultColorUseCases as unknown as NonNullable<
-            (typeof params)["createColorUseCases"]
-        >,
         getTypographyDesc = defaultGetTypographyDesc as NonNullable<
             (typeof params)["getTypographyDesc"]
         >,
@@ -91,7 +93,8 @@ export function createThemeFactory<
 
     const getPalette = (params: { isDarkModeEnabled: boolean }): Palette => {
         if (palette_params === undefined) {
-            return defaultPalette as Palette;
+            // @ts-expect-error
+            return paletteBase;
         }
 
         const { isDarkModeEnabled } = params;
@@ -107,7 +110,7 @@ export function createThemeFactory<
         isDarkModeEnabled: boolean;
         windowInnerWidth: number;
         rootFontSizePx: number;
-    }): Theme<Palette, ColorUseCases, CustomTypographyVariantName> {
+    }): Theme<Palette, CustomTypographyVariantName> {
         const { isDarkModeEnabled, windowInnerWidth, rootFontSizePx } = params;
 
         const typographyDesc = getTypographyDesc({
@@ -119,227 +122,236 @@ export function createThemeFactory<
             getPalette({ isDarkModeEnabled }),
         );
 
-        const getUseCases_memoized = memoize((isDarkModeEnabled: boolean) =>
-            createColorUseCases({
-                palette: getPalette_memoized(isDarkModeEnabled),
-                isDarkModeEnabled,
-            }),
+        const createColorUseCases_memoized = memoize(
+            (isDarkModeEnabled: boolean) =>
+                createColorUseCases({
+                    palette: getPalette_memoized(isDarkModeEnabled),
+                    isDarkModeEnabled,
+                }),
+        );
+
+        const createLegacyPalette_memoized = memoize(
+            (isDarkModeEnabled: boolean) =>
+                createLegacyPalette(getPalette_memoized(isDarkModeEnabled)),
+        );
+
+        const createLegacyColorUseCases_memoized = memoize(
+            (isDarkModeEnabled: boolean) =>
+                createLegacyColorUseCases({
+                    isDarkModeEnabled,
+                    legacyPalette:
+                        createLegacyPalette_memoized(isDarkModeEnabled),
+                }),
         );
 
         const palette = getPalette_memoized(isDarkModeEnabled);
-        const useCases = getUseCases_memoized(isDarkModeEnabled);
+        const colorUseCases = createColorUseCases_memoized(isDarkModeEnabled);
+        const legacyPalette = createLegacyPalette_memoized(isDarkModeEnabled);
+        const legacyColorUseCase =
+            createLegacyColorUseCases_memoized(isDarkModeEnabled);
 
-        const spacing = (factorOrExplicitNumberOfPx: number | `${number}px`) =>
+        const spacingConfig_local = (
+            factorOrExplicitNumberOfPx: number | `${number}px`,
+        ) =>
             spacingConfig({
                 factorOrExplicitNumberOfPx,
                 windowInnerWidth,
                 rootFontSizePx: typographyDesc.rootFontSizePx,
             });
 
+        const muiTheme = (
+            isReactStrictModeEnabled
+                ? unstable_createMuiStrictModeTheme
+                : createMuiTheme
+        )({
+            // https://material-ui.com/customization/palette/#using-a-color-object
+            typography: createMuiTypographyOptions({
+                typographyDesc,
+            }),
+            palette: createMuiPaletteOptions({
+                isDarkModeEnabled,
+                palette,
+            }),
+            spacing: spacingConfig_local,
+            breakpoints: {
+                values: { xs: 0, ...breakpointsValues },
+            },
+            components: {
+                MuiLink: {
+                    defaultProps: {
+                        underline: "hover",
+                    },
+                },
+                MuiDataGrid: {
+                    styleOverrides: {
+                        root: (() => {
+                            const set = new WeakSet<
+                                (params: GridRowClassNameParams) => string
+                            >();
+
+                            const borderNone = {
+                                border: "none",
+                                "--DataGrid-rowBorderColor": "transparent",
+                            };
+
+                            return (params: {
+                                ownerState?: {
+                                    getRowClassName?: (
+                                        params: GridRowClassNameParams,
+                                    ) => string;
+                                };
+                            }) => {
+                                const { ownerState } = params;
+
+                                if (ownerState === undefined) {
+                                    return borderNone;
+                                }
+
+                                if (
+                                    ownerState.getRowClassName === undefined ||
+                                    !set.has(ownerState.getRowClassName)
+                                ) {
+                                    const originalGetRowClassName =
+                                        ownerState.getRowClassName;
+
+                                    ownerState.getRowClassName = params => {
+                                        const { indexRelativeToCurrentPage } =
+                                            params;
+
+                                        const parityClassName =
+                                            indexRelativeToCurrentPage % 2 === 0
+                                                ? "even"
+                                                : "odd";
+
+                                        const className =
+                                            originalGetRowClassName?.(params);
+
+                                        return className === undefined
+                                            ? parityClassName
+                                            : `${parityClassName} ${className}`;
+                                    };
+
+                                    set.add(ownerState.getRowClassName);
+                                }
+                                return borderNone;
+                            };
+                        })(),
+                        row: () => {
+                            const hoveredAndSelected = {
+                                "&.Mui-hovered": {
+                                    backgroundColor: alpha(
+                                        legacyColorUseCase.typography.textFocus,
+                                        0.6,
+                                    ),
+                                },
+                                "&.Mui-selected": {
+                                    backgroundColor: alpha(
+                                        legacyColorUseCase.typography.textFocus,
+                                        0.2,
+                                    ),
+                                },
+                            };
+
+                            return {
+                                "&.even": {
+                                    backgroundColor:
+                                        legacyColorUseCase.surfaces.surface2,
+                                    ...hoveredAndSelected,
+                                },
+                                "&.odd": {
+                                    backgroundColor:
+                                        legacyColorUseCase.surfaces.background,
+                                    ...hoveredAndSelected,
+                                },
+                            };
+                        },
+
+                        cell: {
+                            border: "none",
+                        },
+                        withBorderColor: {
+                            borderColor: "transparent",
+                        },
+                    },
+                },
+            },
+        });
+
         return {
             colors: {
                 palette,
-                useCases,
+                useCases: colorUseCases,
                 getUseCases: ({ isDarkModeEnabled }) =>
-                    getUseCases_memoized(isDarkModeEnabled),
+                    createColorUseCases_memoized(isDarkModeEnabled),
+            },
+            legacy: {
+                colors: {
+                    palette: legacyPalette,
+                    useCases: legacyColorUseCase,
+                    getUseCases: ({ isDarkModeEnabled }) =>
+                        createLegacyColorUseCases_memoized(isDarkModeEnabled),
+                },
             },
             typography: getComputedTypography({ typographyDesc }),
             isDarkModeEnabled,
             shadows,
-            ...(() => {
-                const muiTheme = (
-                    isReactStrictModeEnabled
-                        ? unstable_createMuiStrictModeTheme
-                        : createMuiTheme
-                )({
-                    // https://material-ui.com/customization/palette/#using-a-color-object
-                    typography: createMuiTypographyOptions({
-                        typographyDesc,
-                    }),
-                    palette: createMuiPaletteOptions({
-                        isDarkModeEnabled,
-                        palette,
-                        useCases,
-                    }),
-                    spacing,
-                    breakpoints: {
-                        values: { xs: 0, ...breakpointsValues },
-                    },
-                    components: {
-                        MuiLink: {
-                            defaultProps: {
-                                underline: "hover",
-                            },
-                        },
-                        MuiDataGrid: {
-                            styleOverrides: {
-                                root: (() => {
-                                    const set = new WeakSet<
-                                        (
-                                            params: GridRowClassNameParams,
-                                        ) => string
-                                    >();
+            spacing: (() => {
+                const toFinalValue = (value: number | string) =>
+                    typeof value === "number"
+                        ? `${spacingConfig_local(value)}px`
+                        : value;
 
-                                    const borderNone = {
-                                        border: "none",
-                                        "--DataGrid-rowBorderColor":
-                                            "transparent",
-                                    };
+                const out = ((
+                    valueOrObject:
+                        | number
+                        | Record<"topBottom" | "rightLeft", number | string>,
+                ): string | number => {
+                    if (typeof valueOrObject === "number") {
+                        return spacingConfig_local(valueOrObject);
+                    }
 
-                                    return (params: {
-                                        ownerState?: {
-                                            getRowClassName?: (
-                                                params: GridRowClassNameParams,
-                                            ) => string;
-                                        };
-                                    }) => {
-                                        const { ownerState } = params;
+                    const { rightLeft, topBottom } = valueOrObject;
 
-                                        if (ownerState === undefined) {
-                                            return borderNone;
-                                        }
+                    return [topBottom, rightLeft, topBottom, rightLeft]
+                        .map(toFinalValue)
+                        .join(" ");
+                }) as any as Spacing;
 
-                                        if (
-                                            ownerState.getRowClassName ===
-                                                undefined ||
-                                            !set.has(ownerState.getRowClassName)
-                                        ) {
-                                            const originalGetRowClassName =
-                                                ownerState.getRowClassName;
+                const f = (params: {
+                    axis: "vertical" | "horizontal";
+                    kind: "padding" | "margin";
+                    value: number | string;
+                }): Record<string, string> => {
+                    const { axis, kind, value } = params;
 
-                                            ownerState.getRowClassName =
-                                                params => {
-                                                    const {
-                                                        indexRelativeToCurrentPage,
-                                                    } = params;
+                    const finalValue =
+                        typeof value === "number"
+                            ? `${spacingConfig_local(value)}px`
+                            : value;
 
-                                                    const parityClassName =
-                                                        indexRelativeToCurrentPage %
-                                                            2 ===
-                                                        0
-                                                            ? "even"
-                                                            : "odd";
-
-                                                    const className =
-                                                        originalGetRowClassName?.(
-                                                            params,
-                                                        );
-
-                                                    return className ===
-                                                        undefined
-                                                        ? parityClassName
-                                                        : `${parityClassName} ${className}`;
-                                                };
-
-                                            set.add(ownerState.getRowClassName);
-                                        }
-                                        return borderNone;
-                                    };
-                                })(),
-                                row: () => {
-                                    const hoveredAndSelected = {
-                                        "&.Mui-hovered": {
-                                            backgroundColor: alpha(
-                                                useCases.typography.textFocus,
-                                                0.6,
-                                            ),
-                                        },
-                                        "&.Mui-selected": {
-                                            backgroundColor: alpha(
-                                                useCases.typography.textFocus,
-                                                0.2,
-                                            ),
-                                        },
-                                    };
-
-                                    return {
-                                        "&.even": {
-                                            backgroundColor:
-                                                useCases.surfaces.surface2,
-                                            ...hoveredAndSelected,
-                                        },
-                                        "&.odd": {
-                                            backgroundColor:
-                                                useCases.surfaces.background,
-                                            ...hoveredAndSelected,
-                                        },
-                                    };
-                                },
-
-                                cell: {
-                                    border: "none",
-                                },
-                                withBorderColor: {
-                                    borderColor: "transparent",
-                                },
-                            },
-                        },
-                    },
-                });
-
-                return {
-                    spacing: (() => {
-                        const toFinalValue = (value: number | string) =>
-                            typeof value === "number"
-                                ? `${spacing(value)}px`
-                                : value;
-
-                        const out = ((
-                            valueOrObject:
-                                | number
-                                | Record<
-                                      "topBottom" | "rightLeft",
-                                      number | string
-                                  >,
-                        ): string | number => {
-                            if (typeof valueOrObject === "number") {
-                                return spacing(valueOrObject);
+                    return Object.fromEntries(
+                        (() => {
+                            switch (axis) {
+                                case "horizontal":
+                                    return ["left", "right"];
+                                case "vertical":
+                                    return ["top", "bottom"];
                             }
-
-                            const { rightLeft, topBottom } = valueOrObject;
-
-                            return [topBottom, rightLeft, topBottom, rightLeft]
-                                .map(toFinalValue)
-                                .join(" ");
-                        }) as any as Spacing;
-
-                        const f = (params: {
-                            axis: "vertical" | "horizontal";
-                            kind: "padding" | "margin";
-                            value: number | string;
-                        }): Record<string, string> => {
-                            const { axis, kind, value } = params;
-
-                            const finalValue =
-                                typeof value === "number"
-                                    ? `${spacing(value)}px`
-                                    : value;
-
-                            return Object.fromEntries(
-                                (() => {
-                                    switch (axis) {
-                                        case "horizontal":
-                                            return ["left", "right"];
-                                        case "vertical":
-                                            return ["top", "bottom"];
-                                    }
-                                })().map(direction => [
-                                    `${kind}${capitalize(direction)}`,
-                                    finalValue,
-                                ]),
-                            );
-                        };
-
-                        out.rightLeft = (kind, value) =>
-                            f({ axis: "horizontal", kind, value });
-                        out.topBottom = (kind, value) =>
-                            f({ axis: "vertical", kind, value });
-
-                        return out;
-                    })(),
-                    muiTheme,
+                        })().map(direction => [
+                            `${kind}${capitalize(direction)}`,
+                            finalValue,
+                        ]),
+                    );
                 };
+
+                out.rightLeft = (kind, value) =>
+                    f({ axis: "horizontal", kind, value });
+                out.topBottom = (kind, value) =>
+                    f({ axis: "vertical", kind, value });
+
+                return out;
             })(),
+            muiTheme,
             iconSizesInPxByName: getIconSizesInPxByName({
                 getIconSizeInPx,
                 windowInnerWidth,
@@ -378,9 +390,9 @@ export function useTheme<T = Theme>(): T {
 const getAllRedTheme = memoize(() => {
     const { createTheme } = createThemeFactory({
         palette: JSON.parse(
-            JSON.stringify(defaultPalette).replace(
+            JSON.stringify(paletteBase).replace(
                 /"#[^"]"/g,
-                `"${defaultPalette.redError.main}"`,
+                `"${createLegacyPalette(paletteBase).redError.main}"`,
             ),
         ),
     });

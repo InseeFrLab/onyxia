@@ -22,7 +22,7 @@ const ImageSvg = memo(() => {
     return (
         <ServicesSvg
             className={css({
-                fill: theme.colors.useCases.typography.textPrimary,
+                fill: theme.legacy.colors.useCases.typography.textPrimary,
                 height: "100%",
                 width: "unset",
             })}

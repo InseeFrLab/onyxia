@@ -8,7 +8,7 @@ import { kcEnvNames } from "keycloak-theme/kc.gen";
 import { typeGuard } from "tsafe/typeGuard";
 import { id } from "tsafe/id";
 import { objectKeys } from "tsafe/objectKeys";
-import type { PaletteBase } from "onyxia-ui";
+import type { PaletteBase, LegacyPalette } from "onyxia-ui";
 import type { DeepPartial } from "keycloakify/tools/DeepPartial";
 import { parseThemedAssetUrl, zAssetVariantUrl } from "ui/shared/parseThemedAssetUrl";
 import type { ThemedAssetUrl } from "onyxia-ui";
@@ -72,7 +72,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<PaletteBase> => {
+        }): DeepPartial<LegacyPalette> => {
             if (envValue === "") {
                 return {};
             }
@@ -86,7 +86,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<PaletteBase>>(
+                typeGuard<DeepPartial<LegacyPalette>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&
@@ -100,6 +100,70 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
     },
     {
         envName: "PALETTE_OVERRIDE_LIGHT",
+        isUsedInKeycloakTheme: true,
+        validateAndParseOrGetDefault: ({
+            envValue,
+            envName
+        }): DeepPartial<LegacyPalette> => {
+            if (envValue === "") {
+                return {};
+            }
+
+            let paletteOverride: any;
+
+            try {
+                paletteOverride = JSON5.parse(envValue);
+            } catch (err) {
+                throw new Error(`${envName} is not parsable JSON5: ${envValue}`);
+            }
+
+            assert(
+                typeGuard<DeepPartial<LegacyPalette>>(
+                    paletteOverride,
+                    typeof paletteOverride === "object" &&
+                        paletteOverride !== null &&
+                        !(paletteOverride instanceof Array)
+                ),
+                `${envName} should be a JSON object`
+            );
+
+            return paletteOverride;
+        }
+    },
+    {
+        envName: "PALETTE_OVERRIDE_DARK",
+        isUsedInKeycloakTheme: true,
+        validateAndParseOrGetDefault: ({
+            envValue,
+            envName
+        }): DeepPartial<LegacyPalette> => {
+            if (envValue === "") {
+                return {};
+            }
+
+            let paletteOverride: any;
+
+            try {
+                paletteOverride = JSON5.parse(envValue);
+            } catch (err) {
+                throw new Error(`${envName} is not parsable JSON5: ${envValue}`);
+            }
+
+            assert(
+                typeGuard<DeepPartial<LegacyPalette>>(
+                    paletteOverride,
+                    typeof paletteOverride === "object" &&
+                        paletteOverride !== null &&
+                        !(paletteOverride instanceof Array)
+                ),
+                `${envName} should be a JSON object`
+            );
+
+            return paletteOverride;
+        }
+    },
+    {
+        envName: "COLOR_PALETTE_OVERRIDE",
         isUsedInKeycloakTheme: true,
         validateAndParseOrGetDefault: ({
             envValue,
@@ -131,7 +195,39 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         }
     },
     {
-        envName: "PALETTE_OVERRIDE_DARK",
+        envName: "COLOR_PALETTE_OVERRIDE_LIGHT",
+        isUsedInKeycloakTheme: true,
+        validateAndParseOrGetDefault: ({
+            envValue,
+            envName
+        }): DeepPartial<PaletteBase> => {
+            if (envValue === "") {
+                return {};
+            }
+
+            let paletteOverride: any;
+
+            try {
+                paletteOverride = JSON5.parse(envValue);
+            } catch (err) {
+                throw new Error(`${envName} is not parsable JSON5: ${envValue}`);
+            }
+
+            assert(
+                typeGuard<DeepPartial<PaletteBase>>(
+                    paletteOverride,
+                    typeof paletteOverride === "object" &&
+                        paletteOverride !== null &&
+                        !(paletteOverride instanceof Array)
+                ),
+                `${envName} should be a JSON object`
+            );
+
+            return paletteOverride;
+        }
+    },
+    {
+        envName: "COLOR_PALETTE_OVERRIDE_DARK",
         isUsedInKeycloakTheme: true,
         validateAndParseOrGetDefault: ({
             envValue,

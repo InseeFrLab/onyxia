@@ -231,9 +231,9 @@ const useStyles = tss.withName({ S3DirectoryMenu }).create(({ theme }) => ({
         width: 300,
         maxWidth: "calc(100vw - 32px)",
         borderRadius: 12,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         backgroundImage: "none",
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         boxShadow: theme.shadows[4]
     },
     submenuPaper: { marginTop: 0 },
@@ -252,7 +252,7 @@ const useStyles = tss.withName({ S3DirectoryMenu }).create(({ theme }) => ({
         borderRadius: 8,
         whiteSpace: "normal",
         "&:hover, &.Mui-focusVisible": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         }
     },
     icon: {
@@ -263,7 +263,7 @@ const useStyles = tss.withName({ S3DirectoryMenu }).create(({ theme }) => ({
     divider: {
         "&.MuiDivider-root": {
             margin: 0,
-            borderColor: theme.colors.useCases.surfaces.surface2
+            borderColor: theme.legacy.colors.useCases.surfaces.surface2
         }
     }
 }));

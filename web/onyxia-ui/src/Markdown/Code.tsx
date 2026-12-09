@@ -45,7 +45,7 @@ const useStyles = tss
     .create(({ theme, isInline }) => ({
         root: {
             borderRadius: theme.spacing(2),
-            backgroundColor: `${theme.colors.useCases.surfaces.surface2} !important`,
+            backgroundColor: `${theme.legacy.colors.useCases.surfaces.surface2} !important`,
             padding: isInline ? "3px !important" : undefined,
         },
     }));

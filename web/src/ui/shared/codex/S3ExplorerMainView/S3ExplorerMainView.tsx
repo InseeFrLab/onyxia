@@ -1407,7 +1407,7 @@ const useStyles = tss
             position: "absolute",
             inset: 0,
             zIndex: 2,
-            backgroundColor: alpha(theme.colors.useCases.surfaces.background, 0.6),
+            backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.background, 0.6),
             backdropFilter: "blur(1px)",
             display: "flex",
             justifyContent: "center",
@@ -1418,7 +1418,7 @@ const useStyles = tss
             width: "100%",
             height: "100%",
             borderRadius: 24,
-            border: `2px dashed ${theme.colors.useCases.typography.textFocus}`,
+            border: `2px dashed ${theme.legacy.colors.useCases.typography.textFocus}`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -1428,7 +1428,7 @@ const useStyles = tss
         dropOverlayCard: {
             width: "min(440px, 100%)",
             borderRadius: 20,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             padding: theme.spacing(5),
             display: "flex",
             flexDirection: "column",
@@ -1440,14 +1440,14 @@ const useStyles = tss
             width: 56,
             height: 56,
             borderRadius: 18,
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             display: "flex",
             alignItems: "center",
             justifyContent: "center"
         },
         dropOverlayTitle: {
             ...theme.typography.variants["label 1"].style,
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         emptyState: {
             flex: 1,
@@ -1466,12 +1466,12 @@ const useStyles = tss
             borderRadius: 8,
             border: `2px dashed ${
                 isDragActive
-                    ? theme.colors.useCases.typography.textFocus
-                    : theme.colors.useCases.surfaces.surface3
+                    ? theme.legacy.colors.useCases.typography.textFocus
+                    : theme.legacy.colors.useCases.surfaces.surface3
             }`,
             backgroundColor: isDragActive
-                ? theme.colors.useCases.surfaces.surfaceFocus1
-                : alpha(theme.colors.useCases.surfaces.surface1, 0.72),
+                ? theme.legacy.colors.useCases.surfaces.surfaceFocus1
+                : alpha(theme.legacy.colors.useCases.surfaces.surface1, 0.72),
             padding: theme.spacing(5),
             display: "flex",
             flexDirection: "column",
@@ -1486,20 +1486,20 @@ const useStyles = tss
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         emptyStateTitle: {
             ...theme.typography.variants["label 1"].style,
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         emptyStateDescription: {
             maxWidth: 520,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             lineHeight: 1.6,
             overflowWrap: "anywhere"
         },
         emptyStateDropHint: {
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             marginTop: theme.spacing(2),
             fontStyle: "italic"
         },
@@ -1530,7 +1530,7 @@ const useStyles = tss
         },
         emptyStateChoiceDescription: {
             ...theme.typography.variants["body 2"].style,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             lineHeight: 1.45
         },
         emptyStateActions: {
@@ -1566,7 +1566,7 @@ const useStyles = tss
                 overflowY: "auto",
                 overflowX: "hidden",
                 scrollbarGutter: "stable",
-                backgroundColor: theme.colors.useCases.surfaces.background
+                backgroundColor: theme.legacy.colors.useCases.surfaces.background
             },
             "& tbody": {
                 display: "block",
@@ -1603,7 +1603,7 @@ const useStyles = tss
             display: "grid",
             gridTemplateColumns: "68px minmax(0, 1fr) 200px 140px",
             width: "100%",
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             "& th:last-of-type": {
                 paddingRight: theme.spacing(3)
             }
@@ -1615,10 +1615,10 @@ const useStyles = tss
             display: "flex",
             alignItems: "center",
             boxSizing: "border-box",
-            borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             ...theme.typography.variants["label 1"].style,
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         headerCell: {
             padding: `${theme.spacing(1.25)} ${theme.spacing(1.5)}`,
@@ -1627,10 +1627,10 @@ const useStyles = tss
             alignItems: "center",
             minWidth: 0,
             boxSizing: "border-box",
-            borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             ...theme.typography.variants["label 1"].style,
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         sizeHeaderCell: {},
         sortButton: {
@@ -1649,12 +1649,12 @@ const useStyles = tss
             alignItems: "center",
             justifyContent: "center",
             minWidth: 18,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             lineHeight: 0,
             flexShrink: 0
         },
         sortDirectionActive: {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         tableRow: {
             display: "grid",
@@ -1668,13 +1668,13 @@ const useStyles = tss
             userSelect: "none",
             willChange: "transform",
             "& td": {
-                borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+                borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
             },
             "& td:last-of-type": {
                 paddingRight: theme.spacing(3)
             },
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface3
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
             },
             [`&:hover .${classes.rowActions}`]: {
                 opacity: 1,
@@ -1688,15 +1688,15 @@ const useStyles = tss
             }
         },
         tableRowStriped: {
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         tableRowSelected: {
-            backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
             [`&:hover`]: {
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1
             },
             [`& .${classes.itemIconWrapper}`]: {
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus2
             },
             [`& .${classes.rowActions}`]: {
                 opacity: 1,
@@ -1731,7 +1731,7 @@ const useStyles = tss
         },
         metaCell: {
             padding: `${theme.spacing(1.25)} ${theme.spacing(1.5)}`,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             whiteSpace: "nowrap",
             display: "flex",
             alignItems: "center",
@@ -1754,8 +1754,8 @@ const useStyles = tss
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             flexShrink: 0,
             "& > svg": {
                 width: `${S3_EXPLORER_ITEM_ICON_SIZE_FACTOR}em`,
@@ -1763,7 +1763,7 @@ const useStyles = tss
             }
         },
         itemIconFolder: {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         itemNameBlock: {
             minWidth: 0,
@@ -1782,7 +1782,7 @@ const useStyles = tss
             background: "transparent",
             padding: 0,
             cursor: "pointer",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             textAlign: "left",
             textDecoration: "none",
             textUnderlineOffset: 2,
@@ -1808,8 +1808,8 @@ const useStyles = tss
             borderRadius: 999,
             ...theme.spacing.topBottom("padding", 1),
             ...theme.spacing.rightLeft("padding", 2),
-            backgroundColor: theme.colors.useCases.surfaces.surfaceFocus2,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus2,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             whiteSpace: "nowrap",
             flexShrink: 0,
             ...theme.typography.variants["body 2"].style,
@@ -1832,11 +1832,11 @@ const useStyles = tss
             fontWeight: 600,
             lineHeight: 1,
             whiteSpace: "nowrap",
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textPrimary
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         statusPillWarning: {
-            backgroundColor: theme.colors.useCases.surfaces.surface3
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
         },
         statusPillUploading: {
             gap: theme.spacing(0.5)
@@ -1855,14 +1855,14 @@ const useStyles = tss
             width: 96,
             height: 6,
             borderRadius: 999,
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             overflow: "hidden",
             flexShrink: 0
         },
         inlineProgressFill: {
             height: "100%",
             borderRadius: 999,
-            backgroundColor: theme.colors.useCases.typography.textFocus
+            backgroundColor: theme.legacy.colors.useCases.typography.textFocus
         },
         rowActions: {
             display: "inline-flex",
@@ -1874,7 +1874,7 @@ const useStyles = tss
             transition: "opacity 120ms ease",
             minWidth: 160,
             justifyContent: "flex-end",
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             flexShrink: 0,
             paddingRight: theme.spacing(4)
         },
@@ -1888,9 +1888,9 @@ const useStyles = tss
             width: 300,
             maxWidth: "calc(100vw - 32px)",
             borderRadius: 12,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             backgroundImage: "none",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             boxShadow: theme.shadows[4]
         },
         rowMenuList: {
@@ -1907,13 +1907,13 @@ const useStyles = tss
             borderRadius: 8,
             whiteSpace: "normal",
             "&:hover, &.Mui-focusVisible": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         rowMenuDivider: {
             "&.MuiDivider-root": {
                 margin: 0,
-                borderColor: theme.colors.useCases.surfaces.surface2
+                borderColor: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         rowMenuIcon: {
@@ -1922,7 +1922,7 @@ const useStyles = tss
             flexShrink: 0
         },
         rowMenuIconActive: {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         rowActionButton: {
             border: "none",
@@ -1937,10 +1937,10 @@ const useStyles = tss
             width: 32,
             height: 32,
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface3
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
             },
             "&:active": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             },
             "&:disabled": {
                 cursor: "default",
@@ -1948,15 +1948,15 @@ const useStyles = tss
             }
         },
         rowActionButtonActive: {
-            color: theme.colors.useCases.typography.textFocus,
-            backgroundColor: theme.colors.useCases.surfaces.surfaceFocus2,
+            color: theme.legacy.colors.useCases.typography.textFocus,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus2,
             "&:hover": {
-                color: theme.colors.useCases.typography.textFocus,
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus2
+                color: theme.legacy.colors.useCases.typography.textFocus,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus2
             },
             "& .MuiSvgIcon-root, & svg, & img, & path": {
-                color: theme.colors.useCases.typography.textFocus,
-                fill: theme.colors.useCases.typography.textFocus
+                color: theme.legacy.colors.useCases.typography.textFocus,
+                fill: theme.legacy.colors.useCases.typography.textFocus
             }
         },
         inlineActionWrapper: {
@@ -1966,7 +1966,7 @@ const useStyles = tss
             display: "inline-flex",
             alignItems: "center",
             gap: theme.spacing(0.75),
-            color: theme.colors.useCases.alertSeverity.success.main,
+            color: theme.legacy.colors.useCases.alertSeverity.success.main,
             lineHeight: 1
         },
         copiedTooltipIcon: {
@@ -1975,7 +1975,7 @@ const useStyles = tss
         },
         tooltipText: {
             ...theme.typography.variants.caption.style,
-            color: theme.colors.palette.light.light,
+            color: theme.legacy.colors.palette.light.light,
             display: "inline-flex",
             alignItems: "center",
             lineHeight: 1
@@ -2014,7 +2014,7 @@ const useStyles = tss
             textAlign: "center",
             padding: theme.spacing(4),
             gap: theme.spacing(1.5),
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             borderRadius: 20
         },
         errorIcon: {
@@ -2024,15 +2024,15 @@ const useStyles = tss
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         errorTitle: {
             ...theme.typography.variants["label 1"].style,
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         errorDescription: {
             maxWidth: 460,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             lineHeight: 1.6
         }
     }));
@@ -2495,7 +2495,7 @@ const useStyles_DeleteSelectionDialog = tss
             display: "flex",
             flexDirection: "column",
             gap: theme.spacing(3),
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         description: {
             lineHeight: 1.5

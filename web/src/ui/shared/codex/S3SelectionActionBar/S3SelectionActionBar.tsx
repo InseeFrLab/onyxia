@@ -417,7 +417,7 @@ export function S3SelectionActionBar(props: S3SelectionActionBarProps) {
 
 const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
     const label1Style = theme.typography.variants["label 1"].style;
-    const accentColor = theme.colors.useCases.buttons.actionActive;
+    const accentColor = theme.legacy.colors.useCases.buttons.actionActive;
 
     return {
         root: {
@@ -430,7 +430,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             paddingLeft: theme.spacing(1),
             paddingRight: theme.spacing(1),
             borderRadius: 9999,
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             boxShadow: theme.shadows[3],
             boxSizing: "border-box",
             gap: theme.spacing(7),
@@ -443,8 +443,8 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             padding: theme.spacing(1),
             borderRadius: 9999,
             backgroundColor: "transparent",
-            color: theme.colors.useCases.typography.textPrimary,
-            border: `1px solid ${theme.colors.useCases.typography.textFocus}`,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
+            border: `1px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
             minWidth: 0,
             paddingRight: theme.spacing(4),
             "&:hover": {
@@ -467,8 +467,8 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             cursor: "pointer",
             color: "inherit",
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1,
-                color: theme.colors.useCases.typography.textFocus
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
+                color: theme.legacy.colors.useCases.typography.textFocus
             }
         },
         summaryLabel: {
@@ -485,7 +485,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
         moreButton: {
             border: "none",
             background: "transparent",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
@@ -496,10 +496,10 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             flexShrink: 0,
             cursor: "pointer",
             "&:hover, &[aria-expanded='true']": {
-                backgroundColor: theme.colors.useCases.surfaces.surface3
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
             },
             "&:focus-visible": {
-                outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                 outlineOffset: 2
             }
         },
@@ -508,9 +508,9 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             width: 300,
             maxWidth: "calc(100vw - 32px)",
             borderRadius: 12,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             backgroundImage: "none",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             boxShadow: theme.shadows[4]
         },
         overflowList: {
@@ -527,7 +527,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             borderRadius: 8,
             whiteSpace: "normal",
             "&:hover, &.Mui-focusVisible": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         overflowIcon: {
@@ -556,15 +556,15 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             padding: theme.spacing(1.5),
             borderRadius: 9999,
             cursor: "pointer",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "background-color 120ms ease, color 120ms ease",
             paddingRight: theme.spacing(3.5),
             paddingLeft: theme.spacing(3),
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface3
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
             },
             "&:active": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         actionButtonDisabled: {
@@ -584,10 +584,10 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             flexShrink: 0
         },
         actionIconFrameActive: {
-            backgroundColor: theme.colors.palette.focus.mainAlpha10,
+            backgroundColor: theme.legacy.colors.palette.focus.mainAlpha10,
             color: accentColor,
             "&:hover": {
-                backgroundColor: theme.colors.palette.focus.mainAlpha20
+                backgroundColor: theme.legacy.colors.palette.focus.mainAlpha20
             },
             "& .MuiSvgIcon-root, & img, & svg, & path": {
                 color: accentColor,
@@ -606,7 +606,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             display: "inline-flex",
             alignItems: "center",
             gap: theme.spacing(0.75),
-            color: theme.colors.useCases.alertSeverity.success.main,
+            color: theme.legacy.colors.useCases.alertSeverity.success.main,
             lineHeight: 1
         },
         copiedTooltipIcon: {
@@ -615,7 +615,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
         },
         tooltipText: {
             ...theme.typography.variants.caption.style,
-            color: theme.colors.palette.light.light,
+            color: theme.legacy.colors.palette.light.light,
             display: "inline-flex",
             alignItems: "center",
             lineHeight: 1

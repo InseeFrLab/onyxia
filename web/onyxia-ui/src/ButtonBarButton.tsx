@@ -62,13 +62,14 @@ const useStyles = tss.withName({ ButtonBarButton }).create(({ theme }) => ({
             transition: "none",
         },
         "&:hover": {
-            color: theme.colors.useCases.typography.textPrimary,
-            borderBottomColor: theme.colors.useCases.buttons.actionActive,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
+            borderBottomColor:
+                theme.legacy.colors.useCases.buttons.actionActive,
             boxSizing: "border-box",
             backgroundColor: "unset",
         },
         "&:active": {
-            color: theme.colors.useCases.typography.textFocus,
+            color: theme.legacy.colors.useCases.typography.textFocus,
         },
     },
 }));

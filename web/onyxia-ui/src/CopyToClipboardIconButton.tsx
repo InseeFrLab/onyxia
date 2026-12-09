@@ -70,7 +70,7 @@ const useStyles = tss
         root: {
             "&& svg": {
                 color: isCopyFeedbackOn
-                    ? theme.colors.useCases.alertSeverity.success.main
+                    ? theme.legacy.colors.useCases.alertSeverity.success.main
                     : undefined,
             },
         },

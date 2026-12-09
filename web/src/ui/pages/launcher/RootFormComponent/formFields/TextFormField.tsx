@@ -276,7 +276,7 @@ const useStyles = tss
         input: {
             border: !isTextArea
                 ? undefined
-                : `1px dotted ${theme.colors.useCases.surfaces.surface1}`,
+                : `1px dotted ${theme.legacy.colors.useCases.surfaces.surface1}`,
             width: "99%"
         }
     }));

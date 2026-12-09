@@ -136,12 +136,13 @@ const useStyles = tss
             "&:hover": {
                 backgroundColor: "unset",
                 "& svg": {
-                    color: theme.colors.useCases.buttons.actionHoverPrimary,
+                    color: theme.legacy.colors.useCases.buttons
+                        .actionHoverPrimary,
                 },
             },
         },
         icon: {
-            color: theme.colors.useCases.typography[
+            color: theme.legacy.colors.useCases.typography[
                 disabled ? "textDisabled" : "textPrimary"
             ],
         },

@@ -103,9 +103,9 @@ const useStyles = tss.withName({ ProviderCard }).create(({ theme }) => ({
         containerType: "inline-size",
         boxSizing: "border-box",
         padding: theme.spacing(4),
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         borderRadius: theme.spacing(3),
-        backgroundColor: theme.colors.useCases.surfaces.surface1
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
     },
     summary: {
         display: "flex",
@@ -204,16 +204,16 @@ const useStyles_ProviderStateChip = tss
             flexShrink: 0,
             padding: `${theme.spacing(1)}px ${theme.spacing(2.5)}px`,
             ...getFieldStyle({ theme }).pill,
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         statusConnected: {
-            backgroundColor: theme.colors.useCases.alertSeverity.success.background
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.background
         },
         statusSetupRequired: {
-            backgroundColor: theme.colors.useCases.alertSeverity.warning.background
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.warning.background
         },
         statusConnectionError: {
-            backgroundColor: theme.colors.useCases.alertSeverity.error.background
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.error.background
         },
         statusDot: {
             width: 8,
@@ -221,13 +221,13 @@ const useStyles_ProviderStateChip = tss
             borderRadius: "50%"
         },
         statusDotConnected: {
-            backgroundColor: theme.colors.useCases.alertSeverity.success.main
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.main
         },
         statusDotSetupRequired: {
-            backgroundColor: theme.colors.useCases.alertSeverity.warning.main
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.warning.main
         },
         statusDotConnectionError: {
-            backgroundColor: theme.colors.useCases.alertSeverity.error.main
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         statusLabel: {
             whiteSpace: "nowrap",

@@ -465,7 +465,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         height: "100%",
         overflow: "auto",
         boxSizing: "border-box",
-        backgroundColor: theme.colors.useCases.surfaces.background,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background,
         padding: `${theme.spacing(4)}px ${theme.spacing(3)}px ${theme.spacing(8)}px`
     },
     content: {
@@ -479,8 +479,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         gap: theme.spacing(3),
         padding: theme.spacing(4),
         borderRadius: 24,
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         boxShadow: theme.shadows[3],
         "@media (max-width: 640px)": {
             padding: theme.spacing(2.5),
@@ -503,8 +503,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        color: theme.colors.useCases.typography.textFocus,
-        backgroundColor: alpha(theme.colors.useCases.typography.textFocus, 0.1)
+        color: theme.legacy.colors.useCases.typography.textFocus,
+        backgroundColor: alpha(theme.legacy.colors.useCases.typography.textFocus, 0.1)
     },
     headerText: {
         minWidth: 0,
@@ -514,10 +514,10 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     },
     title: {
         margin: 0,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     description: {
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         lineHeight: 1.6,
         maxWidth: 650
     },
@@ -527,8 +527,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         gap: theme.spacing(1.25),
         padding: `${theme.spacing(2)}px ${theme.spacing(2.5)}px`,
         borderRadius: 12,
-        border: `1px solid ${alpha(theme.colors.useCases.typography.textFocus, 0.25)}`,
-        backgroundColor: alpha(theme.colors.useCases.typography.textFocus, 0.05)
+        border: `1px solid ${alpha(theme.legacy.colors.useCases.typography.textFocus, 0.25)}`,
+        backgroundColor: alpha(theme.legacy.colors.useCases.typography.textFocus, 0.05)
     },
     destinationRow: {
         minWidth: 0,
@@ -544,13 +544,13 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     destinationLabel: {
         ...theme.typography.variants["label 1"].style,
         flexShrink: 0,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     destinationValue: {
         ...theme.typography.variants["body 2"].style,
         minWidth: 0,
         overflowWrap: "anywhere",
-        color: theme.colors.useCases.typography.textFocus,
+        color: theme.legacy.colors.useCases.typography.textFocus,
         fontFamily: "monospace"
     },
     expiration: {
@@ -559,14 +559,14 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         gap: theme.spacing(1.5),
         padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
         borderRadius: 12,
-        color: theme.colors.useCases.typography.textSecondary,
-        backgroundColor: theme.colors.useCases.surfaces.background,
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        color: theme.legacy.colors.useCases.typography.textSecondary,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     expirationExpired: {
-        color: theme.colors.useCases.alertSeverity.error.main,
-        borderColor: alpha(theme.colors.useCases.alertSeverity.error.main, 0.35),
-        backgroundColor: theme.colors.useCases.alertSeverity.error.background
+        color: theme.legacy.colors.useCases.alertSeverity.error.main,
+        borderColor: alpha(theme.legacy.colors.useCases.alertSeverity.error.main, 0.35),
+        backgroundColor: theme.legacy.colors.useCases.alertSeverity.error.background
     },
     expirationTitle: {
         ...theme.typography.variants["label 1"].style
@@ -579,8 +579,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         minHeight: 260,
         boxSizing: "border-box",
         borderRadius: 18,
-        border: `2px dashed ${alpha(theme.colors.useCases.typography.textFocus, 0.38)}`,
-        backgroundColor: alpha(theme.colors.useCases.typography.textFocus, 0.035),
+        border: `2px dashed ${alpha(theme.legacy.colors.useCases.typography.textFocus, 0.38)}`,
+        backgroundColor: alpha(theme.legacy.colors.useCases.typography.textFocus, 0.035),
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -592,8 +592,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
             "border-color 160ms ease, background-color 160ms ease, transform 160ms ease"
     },
     dropZoneActive: {
-        borderColor: theme.colors.useCases.typography.textFocus,
-        backgroundColor: alpha(theme.colors.useCases.typography.textFocus, 0.1),
+        borderColor: theme.legacy.colors.useCases.typography.textFocus,
+        backgroundColor: alpha(theme.legacy.colors.useCases.typography.textFocus, 0.1),
         transform: "scale(1.006)"
     },
     dropZoneIcon: {
@@ -604,17 +604,17 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         alignItems: "center",
         justifyContent: "center",
         marginBottom: theme.spacing(0.5),
-        color: theme.colors.useCases.typography.textFocus,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        color: theme.legacy.colors.useCases.typography.textFocus,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         boxShadow: theme.shadows[2]
     },
     dropZoneTitle: {
         ...theme.typography.variants["section heading"].style,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     dropZoneHint: {
         ...theme.typography.variants["body 2"].style,
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         marginBottom: theme.spacing(1)
     },
     successNotice: {
@@ -623,12 +623,12 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         gap: theme.spacing(1.5),
         padding: theme.spacing(2),
         borderRadius: 12,
-        color: theme.colors.useCases.alertSeverity.success.main,
+        color: theme.legacy.colors.useCases.alertSeverity.success.main,
         border: `1px solid ${alpha(
-            theme.colors.useCases.alertSeverity.success.main,
+            theme.legacy.colors.useCases.alertSeverity.success.main,
             0.35
         )}`,
-        backgroundColor: theme.colors.useCases.alertSeverity.success.background
+        backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.background
     },
     successNoticeTitle: {
         ...theme.typography.variants["label 1"].style
@@ -642,18 +642,18 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         flexDirection: "column",
         borderRadius: 16,
         overflow: "hidden",
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     uploadsHeader: {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         padding: `${theme.spacing(1.75)}px ${theme.spacing(2)}px`,
-        backgroundColor: theme.colors.useCases.surfaces.background
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background
     },
     uploadsTitle: {
         ...theme.typography.variants["label 1"].style,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     uploadsCount: {
         ...theme.typography.variants["caption"].style,
@@ -663,8 +663,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        color: theme.colors.useCases.typography.textSecondary,
-        backgroundColor: theme.colors.useCases.surfaces.surface2
+        color: theme.legacy.colors.useCases.typography.textSecondary,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
     },
     uploadsList: {
         display: "flex",
@@ -676,9 +676,9 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         gap: theme.spacing(1.5),
         minWidth: 0,
         padding: theme.spacing(2),
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         "&:not(:last-child)": {
-            borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
         }
     },
     fileIcon: {
@@ -689,8 +689,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        color: theme.colors.useCases.typography.textPrimary,
-        backgroundColor: theme.colors.useCases.surfaces.surface2
+        color: theme.legacy.colors.useCases.typography.textPrimary,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
     },
     uploadItemBody: {
         minWidth: 0,
@@ -712,12 +712,12 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         overflow: "hidden",
         whiteSpace: "nowrap",
         textOverflow: "ellipsis",
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     fileSize: {
         ...theme.typography.variants["caption"].style,
         flexShrink: 0,
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     statusRow: {
         minWidth: 0,
@@ -728,13 +728,13 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     status: {
         ...theme.typography.variants["caption"].style,
         flexShrink: 0,
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     statusSuccess: {
-        color: theme.colors.useCases.alertSeverity.success.main
+        color: theme.legacy.colors.useCases.alertSeverity.success.main
     },
     statusError: {
-        color: theme.colors.useCases.alertSeverity.error.main
+        color: theme.legacy.colors.useCases.alertSeverity.error.main
     },
     errorMessage: {
         ...theme.typography.variants["caption"].style,
@@ -742,19 +742,19 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         overflow: "hidden",
         whiteSpace: "nowrap",
         textOverflow: "ellipsis",
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     progressTrack: {
         width: "100%",
         height: 4,
         overflow: "hidden",
         borderRadius: 9999,
-        backgroundColor: theme.colors.useCases.surfaces.surface3
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
     },
     progressFill: {
         height: "100%",
         borderRadius: 9999,
-        backgroundColor: theme.colors.useCases.typography.textFocus,
+        backgroundColor: theme.legacy.colors.useCases.typography.textFocus,
         transition: "width 160ms ease"
     },
     uploadAction: {
@@ -768,7 +768,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        color: theme.colors.useCases.alertSeverity.success.main
+        color: theme.legacy.colors.useCases.alertSeverity.success.main
     }
 }));
 

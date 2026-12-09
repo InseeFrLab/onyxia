@@ -293,8 +293,8 @@ const useStyles = tss
         const borderRadius = `0 0 0 30px`;
 
         const textColor = theme.isDarkModeEnabled
-            ? theme.colors.palette.dark.main
-            : theme.colors.palette.limeGreen.main;
+            ? theme.legacy.colors.palette.dark.main
+            : theme.legacy.colors.palette.limeGreen.main;
 
         return {
             root: {
@@ -312,8 +312,8 @@ const useStyles = tss
                 "&:hover": {
                     "& svg": {
                         color: theme.isDarkModeEnabled
-                            ? theme.colors.palette.light.light
-                            : theme.colors.palette.dark.greyVariant2
+                            ? theme.legacy.colors.palette.light.light
+                            : theme.legacy.colors.palette.dark.greyVariant2
                     }
                 },
                 "& .MuiTouchRipple-root": {
@@ -326,7 +326,7 @@ const useStyles = tss
                 }
             },
             circularLoading: {
-                color: theme.colors.palette.light.main
+                color: theme.legacy.colors.palette.light.main
             },
             collapsedPanel: {
                 maxHeight: 0,
@@ -335,7 +335,7 @@ const useStyles = tss
             },
             expandedPanel: {
                 maxHeight: maxHeight - headerHeight,
-                backgroundColor: theme.colors.palette.dark.light,
+                backgroundColor: theme.legacy.colors.palette.dark.light,
                 overflow: "auto",
                 transition: window.navigator.userAgent.includes("Firefox")
                     ? undefined
@@ -350,14 +350,14 @@ const useStyles = tss
                 paddingTop: theme.spacing(2),
                 // Only work on Firefox when writing this
                 // Note this spec isn't great, we can't specify the hover color...
-                scrollbarColor: `${theme.colors.palette.dark.greyVariant3} ${theme.colors.palette.dark.light}`,
+                scrollbarColor: `${theme.legacy.colors.palette.dark.greyVariant3} ${theme.legacy.colors.palette.dark.light}`,
                 // shadow
                 boxShadow: theme.shadows[2]
             },
             header: {
                 backgroundColor: theme.isDarkModeEnabled
-                    ? theme.colors.palette.limeGreen.main
-                    : theme.colors.palette.dark.main,
+                    ? theme.legacy.colors.palette.limeGreen.main
+                    : theme.legacy.colors.palette.dark.main,
                 ...(!isExpended ? {} : { borderRadius }),
                 borderRadius: `0 0 0 ${isExpended ? 0 : 30}px`,
                 transition: "border-radius 70ms ease",
@@ -387,16 +387,16 @@ const useStyles = tss
             preWrapper: {
                 flex: 1,
                 "& pre:nth-of-type(1)": {
-                    color: theme.colors.palette.limeGreen.main,
+                    color: theme.legacy.colors.palette.limeGreen.main,
                     marginTop: 2
                 },
                 "& pre:nth-of-type(2)": {
-                    color: theme.colors.palette.light.light
+                    color: theme.legacy.colors.palette.light.light
                 }
             },
             dollarIcon: {
                 marginTop: 3,
-                color: theme.colors.palette.limeGreen.main
+                color: theme.legacy.colors.palette.limeGreen.main
             },
             helpDialog: {}
         };

@@ -484,25 +484,26 @@ const useStyles = tss
         const inlineRevealHeight = 22;
         const isBar = variant === "bar";
         const isEntryPoint = variant === "entryPoint";
-        const entryPointHoverBorderColor = theme.colors.useCases.surfaces.surface3;
-        const entryPointFolderColor = theme.colors.useCases.typography.textTertiary;
-        const accentColor = theme.colors.useCases.typography.textFocus;
+        const entryPointHoverBorderColor = theme.legacy.colors.useCases.surfaces.surface3;
+        const entryPointFolderColor =
+            theme.legacy.colors.useCases.typography.textTertiary;
+        const accentColor = theme.legacy.colors.useCases.typography.textFocus;
         const baseBackground = isBar
             ? "transparent"
-            : theme.colors.useCases.surfaces.surface2;
-        const hoverBackground = theme.colors.useCases.surfaces.surface2;
-        const pressedBackground = theme.colors.useCases.surfaces.surface2;
+            : theme.legacy.colors.useCases.surfaces.surface2;
+        const hoverBackground = theme.legacy.colors.useCases.surfaces.surface2;
+        const pressedBackground = theme.legacy.colors.useCases.surfaces.surface2;
         const activeBackground = isBar
             ? "transparent"
-            : theme.colors.useCases.surfaces.surface2;
-        const activeHoverBackground = theme.colors.useCases.surfaces.surface2;
+            : theme.legacy.colors.useCases.surfaces.surface2;
+        const activeHoverBackground = theme.legacy.colors.useCases.surfaces.surface2;
         const labelColor = isBar
             ? isActive
-                ? theme.colors.useCases.typography.textPrimary
+                ? theme.legacy.colors.useCases.typography.textPrimary
                 : isReadonly
-                  ? theme.colors.useCases.typography.textTertiary
-                  : theme.colors.useCases.typography.textSecondary
-            : theme.colors.useCases.typography.textPrimary;
+                  ? theme.legacy.colors.useCases.typography.textTertiary
+                  : theme.legacy.colors.useCases.typography.textSecondary
+            : theme.legacy.colors.useCases.typography.textPrimary;
         const labelFontWeight = isBar
             ? isActive
                 ? 600
@@ -513,8 +514,8 @@ const useStyles = tss
         const iconColor = isBar
             ? labelColor
             : isActive
-              ? theme.colors.useCases.typography.textPrimary
-              : theme.colors.useCases.typography.textSecondary;
+              ? theme.legacy.colors.useCases.typography.textPrimary
+              : theme.legacy.colors.useCases.typography.textSecondary;
 
         return {
             root: {
@@ -532,7 +533,7 @@ const useStyles = tss
                     backgroundColor: isActive ? activeHoverBackground : hoverBackground,
                     borderColor: isEntryPoint
                         ? entryPointHoverBorderColor
-                        : theme.colors.useCases.surfaces.surface2,
+                        : theme.legacy.colors.useCases.surfaces.surface2,
                     boxShadow: isEntryPoint ? theme.shadows[4] : theme.shadows[2],
                     textDecoration: "none"
                 },
@@ -540,7 +541,7 @@ const useStyles = tss
                     backgroundColor: isActive ? activeHoverBackground : hoverBackground,
                     borderColor: isEntryPoint
                         ? entryPointHoverBorderColor
-                        : theme.colors.useCases.surfaces.surface2,
+                        : theme.legacy.colors.useCases.surfaces.surface2,
                     boxShadow: isEntryPoint ? theme.shadows[4] : theme.shadows[2]
                 },
                 "&:active": {
@@ -623,7 +624,7 @@ const useStyles = tss
                 width: 32,
                 height: 32,
                 borderRadius: 12,
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus2,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus2,
                 color: accentColor,
                 "& svg, & img": {
                     width: 20,
@@ -654,11 +655,11 @@ const useStyles = tss
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 cursor: "pointer",
                 transition: "opacity 120ms ease, background-color 120ms ease",
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
                 }
             },
             entryPointMoreIcon: {
@@ -680,8 +681,8 @@ const useStyles = tss
                 gap: theme.spacing(1),
                 padding: theme.spacing(2),
                 borderRadius: 14,
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
-                color: theme.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 boxShadow: theme.shadows[4]
             },
             entryPointMenuItem: {
@@ -694,7 +695,7 @@ const useStyles = tss
                 borderRadius: 10,
                 cursor: "pointer",
                 "&:hover, &:focus-visible": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2,
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
                     outline: "none"
                 }
             },
@@ -740,7 +741,7 @@ const useStyles = tss
                 flexShrink: 0,
                 transition: "opacity 120ms ease",
                 "&:hover": {
-                    backgroundColor: theme.colors.palette.focus.mainAlpha20
+                    backgroundColor: theme.legacy.colors.palette.focus.mainAlpha20
                 }
             },
             tooltipActionIcon: {
@@ -789,7 +790,7 @@ const useStyles = tss
             },
             uriText: {
                 ...captionStyle,
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 display: "block",
                 maxWidth: "100%",
                 whiteSpace: "nowrap",
@@ -816,7 +817,7 @@ const useStyles = tss
                 padding: 0,
                 transition: "opacity 120ms ease",
                 "&:hover": {
-                    backgroundColor: theme.colors.palette.focus.mainAlpha20
+                    backgroundColor: theme.legacy.colors.palette.focus.mainAlpha20
                 }
             },
             inlineActionIcon: {
@@ -829,15 +830,15 @@ const useStyles = tss
             },
             inlinePath: {
                 ...captionStyle,
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 display: "block"
             },
             tooltip: {
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
-                color: theme.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 boxShadow: theme.shadows[1],
                 borderRadius: 10,
                 padding: theme.spacing(2),
@@ -886,7 +887,7 @@ const useStyles = tss
             },
             tooltipUrl: {
                 ...captionStyle,
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis"

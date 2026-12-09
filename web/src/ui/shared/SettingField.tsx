@@ -519,12 +519,14 @@ const useStyles = tss
             overflow: "hidden",
             whiteSpace: "nowrap",
             textOverflow: "ellipsis",
-            color: !isFlashing ? undefined : theme.colors.useCases.buttons.actionActive
+            color: !isFlashing
+                ? undefined
+                : theme.legacy.colors.useCases.buttons.actionActive
         },
         cellActions: {
             marginRight: theme.spacing(2)
         },
         noText: {
-            color: theme.colors.useCases.typography.textDisabled
+            color: theme.legacy.colors.useCases.typography.textDisabled
         }
     }));

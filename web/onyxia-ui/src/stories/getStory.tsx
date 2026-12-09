@@ -105,7 +105,7 @@ export function getStoryFactory<Props extends Record<string, any>>(params: {
                     styles={{
                         body: {
                             padding: `0 !important`,
-                            backgroundColor: `${theme.colors.useCases.surfaces.surface1} !important`,
+                            backgroundColor: `${theme.legacy.colors.useCases.surfaces.surface1} !important`,
                         },
                         ".MuiScopedCssBaseline-root": {
                             padding: theme.spacing(4),
@@ -116,7 +116,7 @@ export function getStoryFactory<Props extends Record<string, any>>(params: {
                 <div
                     style={{
                         width: width || undefined,
-                        border: `1px dashed ${theme.colors.useCases.typography.textTertiary}`,
+                        border: `1px dashed ${theme.legacy.colors.useCases.typography.textTertiary}`,
                         display: "inline-block",
                     }}
                 >

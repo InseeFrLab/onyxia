@@ -202,11 +202,11 @@ const useStyles = tss.withName({ MyServicesRestorableConfigs }).create(({ theme 
         animationFillMode: "forwards", // pour ne pas revenir au style initial brutalement
         "@keyframes flash": {
             "0%": {
-                backgroundColor: theme.colors.useCases.surfaces.background,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.background,
                 opacity: 0.7
             },
             "50%": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
                 opacity: 1
             },
             "100%": {

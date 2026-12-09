@@ -248,7 +248,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
     },
     folderSection: {
         paddingBottom: theme.spacing(3),
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     folderSummary: {
         minHeight: 56,
@@ -258,8 +258,8 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
             width: 54,
             height: 54,
             borderRadius: 10,
-            border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-            backgroundColor: alpha(theme.colors.useCases.surfaces.surface2, 0.38)
+            border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+            backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.surface2, 0.38)
         },
         "& > :nth-child(2)": {
             whiteSpace: "normal",
@@ -269,7 +269,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         }
     },
     description: {
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         lineHeight: 1.55,
         maxWidth: 760
     },
@@ -281,12 +281,15 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         marginTop: theme.spacing(2.5),
         padding: theme.spacing(2),
         borderRadius: 10,
-        color: theme.colors.useCases.alertSeverity.warning.main,
+        color: theme.legacy.colors.useCases.alertSeverity.warning.main,
         border: `1px solid ${alpha(
-            theme.colors.useCases.alertSeverity.warning.main,
+            theme.legacy.colors.useCases.alertSeverity.warning.main,
             0.35
         )}`,
-        backgroundColor: alpha(theme.colors.useCases.alertSeverity.warning.main, 0.08)
+        backgroundColor: alpha(
+            theme.legacy.colors.useCases.alertSeverity.warning.main,
+            0.08
+        )
     },
     overwriteWarningContent: {
         minWidth: 0,
@@ -296,12 +299,12 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         gap: theme.spacing(1)
     },
     overwriteWarningText: {
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         lineHeight: 1.5
     },
     createEmptyFolderLink: {
         ...theme.typography.variants["label 1"].style,
-        color: theme.colors.useCases.typography.textFocus,
+        color: theme.legacy.colors.useCases.typography.textFocus,
         textAlign: "left"
     },
     settingsSection: {
@@ -310,7 +313,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         gap: theme.spacing(2),
         paddingTop: theme.spacing(3),
         paddingBottom: theme.spacing(3),
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     settingsGrid: {
         display: "grid",
@@ -327,24 +330,24 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         minWidth: 0
     },
     settingLabel: {
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     select: {
         minWidth: 0,
         "& .MuiInputBase-root": {
             minHeight: 54,
             borderRadius: 10,
-            color: theme.colors.useCases.typography.textPrimary,
-            backgroundColor: alpha(theme.colors.useCases.surfaces.surface2, 0.18)
+            color: theme.legacy.colors.useCases.typography.textPrimary,
+            backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.surface2, 0.18)
         },
         "& .MuiOutlinedInput-notchedOutline": {
-            borderColor: theme.colors.useCases.surfaces.surface2
+            borderColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         "& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: alpha(theme.colors.useCases.typography.textFocus, 0.72)
+            borderColor: alpha(theme.legacy.colors.useCases.typography.textFocus, 0.72)
         },
         "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
-            borderColor: theme.colors.useCases.typography.textFocus
+            borderColor: theme.legacy.colors.useCases.typography.textFocus
         },
         "& .MuiSelect-select": {
             display: "flex",
@@ -356,7 +359,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
             ...theme.typography.variants["body 1"].style
         },
         "& .MuiSelect-icon": {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         }
     },
     linkSection: {
@@ -377,13 +380,13 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         gap: theme.spacing(2),
         padding: theme.spacing(2),
         borderRadius: 10,
-        backgroundColor: alpha(theme.colors.useCases.alertSeverity.error.main, 0.1)
+        backgroundColor: alpha(theme.legacy.colors.useCases.alertSeverity.error.main, 0.1)
     },
     errorText: {
         display: "flex",
         alignItems: "center",
         gap: theme.spacing(1.5),
-        color: theme.colors.useCases.alertSeverity.error.main
+        color: theme.legacy.colors.useCases.alertSeverity.error.main
     },
     infoSection: {
         display: "grid",
@@ -391,11 +394,11 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         gap: theme.spacing(2),
         alignItems: "start",
         paddingTop: theme.spacing(3),
-        borderTop: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-        color: theme.colors.useCases.typography.textFocus
+        borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+        color: theme.legacy.colors.useCases.typography.textFocus
     },
     infoText: {
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         lineHeight: 1.55,
         maxWidth: 760
     }

@@ -511,13 +511,13 @@ const useStyles = tss.withName({ LauncherMainCard }).create(({ theme }) => ({
     root: {
         borderRadius: 8,
         boxShadow: theme.shadows[7],
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         display: "flex",
         flexDirection: "column"
     },
     aboveDivider: {
         padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
-        borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`,
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
         boxSizing: "border-box"
     },
     aboveDividerFirstLine: {
@@ -562,7 +562,7 @@ const useStyles = tss.withName({ LauncherMainCard }).create(({ theme }) => ({
         marginLeft: theme.spacing(2)
     },
     copyCheckmark: {
-        color: theme.colors.useCases.alertSeverity.success.main
+        color: theme.legacy.colors.useCases.alertSeverity.success.main
     },
     copyAutoLaunchButton: {
         marginLeft: theme.spacing(2)

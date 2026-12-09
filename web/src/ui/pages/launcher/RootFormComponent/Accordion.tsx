@@ -182,15 +182,15 @@ const useStyles = tss
     .withNestedSelectors<"summary" | "summaryExpanded">()
     .create(({ theme, classes }) => ({
         root: {
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             marginBottom: 2,
             boxShadow: "unset"
         },
         summaryExpanded: {},
         summary: {
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             [`&.${classes.summaryExpanded}`]: {
-                borderBottom: `1px solid ${theme.colors.useCases.typography.textDisabled}`
+                borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textDisabled}`
             }
         },
         summaryContent: {
@@ -200,14 +200,14 @@ const useStyles = tss
             paddingLeft: theme.spacing(4)
         },
         summaryExpandIconWrapper: {
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             [`.${classes.summary}:hover &`]: {
-                color: theme.colors.useCases.typography.textFocus
+                color: theme.legacy.colors.useCases.typography.textFocus
             }
         },
         details: {
             paddingTop: theme.spacing(4),
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             paddingLeft: theme.spacing(4)
         },
         group: {

@@ -137,9 +137,9 @@ const useStyles = tss
             color: (() => {
                 switch (lastClusterEventSeverity) {
                     case "error":
-                        return theme.colors.useCases.alertSeverity.error.main;
+                        return theme.legacy.colors.useCases.alertSeverity.error.main;
                     case "warning":
-                        return theme.colors.useCases.alertSeverity.warning.main;
+                        return theme.legacy.colors.useCases.alertSeverity.warning.main;
                     case "info":
                     case undefined:
                         return undefined;

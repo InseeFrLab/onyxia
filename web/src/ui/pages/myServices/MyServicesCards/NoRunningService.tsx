@@ -55,7 +55,7 @@ const useStyles = tss.withName({ NoRunningService }).create(({ theme }) => ({
         maxWidth: 500
     },
     svg: {
-        fill: theme.colors.palette.dark.greyVariant2,
+        fill: theme.legacy.colors.palette.dark.greyVariant2,
         width: 100,
         margin: 0
     },

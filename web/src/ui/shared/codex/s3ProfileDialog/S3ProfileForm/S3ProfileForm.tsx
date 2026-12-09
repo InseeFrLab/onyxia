@@ -586,7 +586,7 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
         display: "flex",
         flexDirection: "column",
         minWidth: 0,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     body: {
         flex: 1,
@@ -620,7 +620,7 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
     },
     switchLabel: {
         minWidth: 0,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     credentialsFields: {
         display: "flex",
@@ -636,8 +636,8 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
         gap: theme.spacing(2),
         paddingTop: theme.spacing(2.5),
         marginTop: theme.spacing(2),
-        borderTop: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-        backgroundColor: theme.colors.useCases.surfaces.surface1
+        borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
     }
 }));
 
@@ -648,7 +648,7 @@ const useStyles_Section = tss.withName({ Section }).create(({ theme }) => ({
         gap: theme.spacing(2.5),
         minWidth: 0,
         paddingBottom: theme.spacing(4),
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         "& + &": {
             marginTop: theme.spacing(4)
         },
@@ -667,10 +667,10 @@ const useStyles_SectionHeading = tss.withName({ SectionHeading }).create(({ them
         minWidth: 0
     },
     title: {
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     subtitle: {
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     }
 }));
 
@@ -682,37 +682,37 @@ const useStyles_FormTextField = tss.withName({ FormTextField }).create(({ theme 
         minWidth: 0
     },
     input: {
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         minHeight: 52,
         borderRadius: 12,
         border: "2px solid transparent",
-        backgroundColor: theme.colors.useCases.surfaces.background,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background,
         transition: "border-color 160ms ease, background-color 160ms ease",
         "&:hover": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             borderColor: "transparent"
         },
         "&.Mui-focused": {
-            borderColor: theme.colors.useCases.typography.textFocus
+            borderColor: theme.legacy.colors.useCases.typography.textFocus
         },
         "&.Mui-error": {
-            borderColor: theme.colors.useCases.alertSeverity.error.main
+            borderColor: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         "& .MuiInputBase-input": {
             ...theme.typography.variants["body 1"].style,
             padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             "&::placeholder": {
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 opacity: 1
             }
         }
     },
     helper: {
-        color: theme.colors.useCases.typography.textTertiary
+        color: theme.legacy.colors.useCases.typography.textTertiary
     },
     error: {
-        color: theme.colors.useCases.alertSeverity.error.main
+        color: theme.legacy.colors.useCases.alertSeverity.error.main
     }
 }));
 
@@ -726,13 +726,13 @@ const useStyles_UrlStyleOption = tss.withName({ UrlStyleOption }).create(({ them
         borderRadius: 8,
         border: `2px solid transparent`,
         ":hover": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
-        backgroundColor: alpha(theme.colors.useCases.surfaces.surface2, 0.56),
+        backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.surface2, 0.56),
         cursor: "pointer"
     },
     rootSelected: {
-        borderColor: theme.colors.useCases.buttons.actionActive
+        borderColor: theme.legacy.colors.useCases.buttons.actionActive
     },
 
     radio: {
@@ -746,10 +746,10 @@ const useStyles_UrlStyleOption = tss.withName({ UrlStyleOption }).create(({ them
         paddingTop: theme.spacing(0.75)
     },
     title: {
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     example: {
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         overflowWrap: "anywhere"
     }
 }));

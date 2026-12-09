@@ -121,6 +121,6 @@ export type I18n = typeof i18n;
 
 const useStyles = tss.withName({ AccountGitTab }).create(({ theme }) => ({
     focus: {
-        color: theme.colors.useCases.typography.textFocus
+        color: theme.legacy.colors.useCases.typography.textFocus
     }
 }));

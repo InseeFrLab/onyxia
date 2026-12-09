@@ -181,7 +181,8 @@ export const MyServicesCard = memo((props: Props) => {
                                 title={t("share tooltip - belong to someone else", {
                                     ownerUsername: service.ownership.ownerUsername,
                                     projectName: groupProjectName,
-                                    focusColor: theme.colors.useCases.typography.textFocus
+                                    focusColor:
+                                        theme.legacy.colors.useCases.typography.textFocus
                                 })}
                             >
                                 <Icon icon={getIconUrlByName("Diversity3")} />
@@ -194,7 +195,8 @@ export const MyServicesCard = memo((props: Props) => {
                             <Tooltip
                                 title={t("share tooltip - belong to you, shared", {
                                     projectName: groupProjectName,
-                                    focusColor: theme.colors.useCases.typography.textFocus
+                                    focusColor:
+                                        theme.legacy.colors.useCases.typography.textFocus
                                 })}
                             >
                                 <IconButton
@@ -210,7 +212,8 @@ export const MyServicesCard = memo((props: Props) => {
                         <Tooltip
                             title={t("share tooltip - belong to you, not shared", {
                                 projectName: groupProjectName,
-                                focusColor: theme.colors.useCases.typography.textFocus
+                                focusColor:
+                                    theme.legacy.colors.useCases.typography.textFocus
                             })}
                         >
                             <IconButton
@@ -398,7 +401,7 @@ const useStyles = tss
         root: {
             borderRadius: 8,
             boxShadow: theme.shadows[1],
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             "&:hover": {
                 boxShadow: theme.shadows[6]
             },
@@ -407,7 +410,7 @@ const useStyles = tss
         },
         aboveDivider: {
             padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
-            borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`,
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
             boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
@@ -418,7 +421,7 @@ const useStyles = tss
             marginLeft: theme.spacing(3),
             "&:hover": {
                 color: isServiceTitleALink
-                    ? theme.colors.useCases.typography.textFocus
+                    ? theme.legacy.colors.useCases.typography.textFocus
                     : undefined
             }
         },
@@ -426,7 +429,7 @@ const useStyles = tss
             ? { display: "none" }
             : {
                   marginLeft: theme.spacing(3),
-                  color: theme.colors.useCases.alertSeverity.warning.main
+                  color: theme.legacy.colors.useCases.alertSeverity.warning.main
               },
         belowDivider: {
             padding: theme.spacing(4),

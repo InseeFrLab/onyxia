@@ -315,7 +315,7 @@ const useStyles = tss
                 border: "unset"
             },
             "& .MuiTableHead-root": {
-                borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`
+                borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`
             },
             //So the error on the input of the last row is not cropped.
             overflow: "visible"

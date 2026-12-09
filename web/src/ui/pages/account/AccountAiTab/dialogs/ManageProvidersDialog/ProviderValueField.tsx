@@ -169,8 +169,11 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
             "&&": fieldStyle.frame_error
         },
         codeFrameCopied: {
-            borderColor: alpha(theme.colors.useCases.alertSeverity.success.main, 0.36),
-            backgroundColor: theme.colors.useCases.alertSeverity.success.background
+            borderColor: alpha(
+                theme.legacy.colors.useCases.alertSeverity.success.main,
+                0.36
+            ),
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.background
         },
         codeFrameValue: {
             flex: 1,
@@ -178,7 +181,7 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         codeFrameInput: {
             flex: 1,
@@ -186,12 +189,12 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
             border: 0,
             outline: 0,
             padding: 0,
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             backgroundColor: "transparent",
             ...theme.typography.variants["label 1"].style,
             "&::placeholder": fieldStyle.placeholder,
             "&:disabled": {
-                color: theme.colors.useCases.typography.textDisabled
+                color: theme.legacy.colors.useCases.typography.textDisabled
             }
         },
         codeFrameIconButton: fieldStyle.embeddedControl,
@@ -203,11 +206,12 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
         },
         codeFrameButtonCopied: {
             "&&": {
-                color: theme.colors.useCases.typography.textPrimary,
-                backgroundColor: theme.colors.useCases.alertSeverity.success.main,
-                borderColor: theme.colors.useCases.alertSeverity.success.main,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.main,
+                borderColor: theme.legacy.colors.useCases.alertSeverity.success.main,
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.alertSeverity.success.main
+                    backgroundColor:
+                        theme.legacy.colors.useCases.alertSeverity.success.main
                 }
             }
         },
@@ -215,7 +219,7 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
             flexShrink: 0
         },
         errorMessage: {
-            color: theme.colors.useCases.alertSeverity.error.main
+            color: theme.legacy.colors.useCases.alertSeverity.error.main
         }
     };
 });

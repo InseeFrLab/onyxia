@@ -165,21 +165,21 @@ const useStyles = tss
     .create(({ theme, variant, disabled }) => {
         const textColor = (() => {
             if (disabled) {
-                return theme.colors.useCases.typography.textDisabled;
+                return theme.legacy.colors.useCases.typography.textDisabled;
             }
 
             switch (variant) {
                 case "primary": {
-                    return theme.colors.useCases.typography.textFocus;
+                    return theme.legacy.colors.useCases.typography.textFocus;
                 }
                 case "secondary":
                 case "ternary":
-                    return theme.colors.useCases.typography.textPrimary;
+                    return theme.legacy.colors.useCases.typography.textPrimary;
             }
         })();
 
         const hoverBackgroundColor =
-            theme.colors.useCases.buttons[
+            theme.legacy.colors.useCases.buttons[
                 (() => {
                     switch (variant) {
                         case "primary":
@@ -193,7 +193,7 @@ const useStyles = tss
 
         const hoverTextColor = (() => {
             if (variant !== "primary") {
-                return theme.colors.getUseCases({
+                return theme.legacy.colors.getUseCases({
                     isDarkModeEnabled: !theme.isDarkModeEnabled,
                 }).typography.textPrimary;
             }
@@ -203,8 +203,8 @@ const useStyles = tss
                 false,
             ].map(
                 isDarkModeEnabled =>
-                    theme.colors.getUseCases({ isDarkModeEnabled }).typography
-                        .textPrimary,
+                    theme.legacy.colors.getUseCases({ isDarkModeEnabled })
+                        .typography.textPrimary,
             );
 
             const contrastRatioPref = getContrastRatio({
@@ -251,15 +251,16 @@ const useStyles = tss
                 return {
                     textTransform: "unset" as const,
                     backgroundColor: disabled
-                        ? theme.colors.useCases.buttons.actionDisabledBackground
+                        ? theme.legacy.colors.useCases.buttons
+                              .actionDisabledBackground
                         : (() => {
                               switch (variant) {
                                   case "primary":
                                   case "secondary":
                                       return "transparent";
                                   case "ternary":
-                                      return theme.colors.useCases.surfaces
-                                          .background;
+                                      return theme.legacy.colors.useCases
+                                          .surfaces.background;
                               }
                           })(),
                     borderRadius: approxHeight / 2,

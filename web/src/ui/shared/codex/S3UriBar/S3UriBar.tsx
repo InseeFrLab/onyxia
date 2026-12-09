@@ -1800,12 +1800,12 @@ const useStyles = tss
     .withParams<{ isEditing: boolean }>()
     .create(({ theme, isEditing }) => {
         const barHeight = 56;
-        const accentColor = theme.colors.useCases.buttons.actionActive;
+        const accentColor = theme.legacy.colors.useCases.buttons.actionActive;
         const labelStyle = theme.typography.variants["label 1"].style;
-        const publicColor = theme.colors.useCases.typography.textFocus;
-        const publicSurfaceColor = theme.colors.useCases.surfaces.surfaceFocus1;
+        const publicColor = theme.legacy.colors.useCases.typography.textFocus;
+        const publicSurfaceColor = theme.legacy.colors.useCases.surfaces.surfaceFocus1;
         const segmentHoverOverlay = alpha(
-            theme.colors.useCases.typography.textPrimary,
+            theme.legacy.colors.useCases.typography.textPrimary,
             0.08
         );
 
@@ -1827,8 +1827,8 @@ const useStyles = tss
                 paddingRight: theme.spacing(2),
                 boxSizing: "border-box",
                 borderRadius: "16px",
-                border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
+                border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
                 transition:
                     "box-shadow 0.2s ease, border-color 0.2s ease, background-color 120ms ease",
                 boxShadow: isEditing ? `inset 0 -2px 0 ${accentColor}` : undefined,
@@ -1847,8 +1847,8 @@ const useStyles = tss
                 width: 32,
                 height: 32,
                 borderRadius: 12,
-                backgroundColor: theme.colors.useCases.surfaces.surface2,
-                color: theme.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -1857,7 +1857,7 @@ const useStyles = tss
             inactiveHomePlaceholder: {
                 ...labelStyle,
                 fontWeight: 500,
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 minWidth: 0,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
@@ -1870,7 +1870,7 @@ const useStyles = tss
                 overflow: "hidden",
                 whiteSpace: "nowrap",
                 textOverflow: "ellipsis",
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             copiedPathDisplay: {
                 display: "inline-flex",
@@ -1885,8 +1885,9 @@ const useStyles = tss
 
                 padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
                 borderRadius: "12px",
-                backgroundColor: theme.colors.useCases.alertSeverity.success.background,
-                color: theme.colors.useCases.typography.textPrimary
+                backgroundColor:
+                    theme.legacy.colors.useCases.alertSeverity.success.background,
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             copiedPathText: {
                 ...labelStyle,
@@ -1910,8 +1911,8 @@ const useStyles = tss
                 paddingRight: "10px",
                 borderRadius: "12px",
                 boxSizing: "border-box",
-                backgroundColor: theme.colors.useCases.surfaces.surface2,
-                boxShadow: `inset 0 0 0 1px ${theme.colors.useCases.surfaces.surface2}`
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+                boxShadow: `inset 0 0 0 1px ${theme.legacy.colors.useCases.surfaces.surface2}`
             },
             publicKeyGroup: {
                 display: "inline-flex",
@@ -1940,11 +1941,11 @@ const useStyles = tss
                 whiteSpace: "nowrap"
             },
             segmentGroupTagBucket: {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 backgroundColor: "transparent"
             },
             segmentGroupTagKey: {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 backgroundColor: "transparent"
             },
             keyEditButton: {
@@ -1954,12 +1955,12 @@ const useStyles = tss
                 boxSizing: "border-box",
                 cursor: "pointer",
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
                 }
             },
             separator: {
                 margin: `0 ${theme.spacing(2)}`,
-                color: theme.colors.useCases.typography.textSecondary
+                color: theme.legacy.colors.useCases.typography.textSecondary
             },
             segmentButton: {
                 display: "inline-flex",
@@ -1987,18 +1988,18 @@ const useStyles = tss
             },
             segmentRoot: {
                 fontWeight: 600,
-                borderColor: theme.colors.useCases.surfaces.surface2,
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                borderColor: theme.legacy.colors.useCases.surfaces.surface2,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             },
             segmentBucket: {
                 fontWeight: 700,
-                borderColor: theme.colors.useCases.surfaces.surface2,
-                backgroundColor: theme.colors.useCases.surfaces.surface2,
+                borderColor: theme.legacy.colors.useCases.surfaces.surface2,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
                 paddingRight: "14px"
             },
             segmentPrefix: {
-                borderColor: theme.colors.useCases.surfaces.surface2,
-                backgroundColor: theme.colors.useCases.surfaces.background
+                borderColor: theme.legacy.colors.useCases.surfaces.surface2,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.background
             },
             directoryMenuChevron: {
                 width: 16,
@@ -2009,12 +2010,12 @@ const useStyles = tss
                 fontWeight: 700
             },
             segmentPublic: {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 borderColor: publicSurfaceColor,
                 backgroundColor: publicSurfaceColor
             },
             segmentPublicInsideKeyGroup: {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 borderColor: "transparent",
                 backgroundColor: "transparent"
             },
@@ -2041,7 +2042,7 @@ const useStyles = tss
                 }
             },
             publicSeparator: {
-                color: theme.colors.useCases.typography.textSecondary
+                color: theme.legacy.colors.useCases.typography.textSecondary
             },
             rootIcon: {
                 display: "inline-flex",
@@ -2071,7 +2072,7 @@ const useStyles = tss
                 fontSize: "1.05rem",
                 lineHeight: "28px",
                 fontWeight: 600,
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             trailingActions: {
                 display: "flex",
@@ -2087,8 +2088,9 @@ const useStyles = tss
                 minHeight: 32,
                 padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
                 borderRadius: 8,
-                backgroundColor: theme.colors.useCases.alertSeverity.success.background,
-                color: theme.colors.useCases.typography.textPrimary,
+                backgroundColor:
+                    theme.legacy.colors.useCases.alertSeverity.success.background,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 whiteSpace: "nowrap"
             },
             actionButton: {
@@ -2104,7 +2106,7 @@ const useStyles = tss
                 alignItems: "center",
                 justifyContent: "center",
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
                 },
                 "& .MuiSvgIcon-root, & svg, & img": {
                     width: "20px",
@@ -2125,7 +2127,7 @@ const useStyles = tss
                 alignItems: "center",
                 justifyContent: "center",
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
                 },
                 "& .MuiSvgIcon-root, & svg, & img": {
                     width: "20px",
@@ -2134,9 +2136,9 @@ const useStyles = tss
                 }
             },
             bookmarkButtonActive: {
-                backgroundColor: theme.colors.palette.focus.mainAlpha10,
+                backgroundColor: theme.legacy.colors.palette.focus.mainAlpha10,
                 "&:hover": {
-                    backgroundColor: theme.colors.palette.focus.mainAlpha20
+                    backgroundColor: theme.legacy.colors.palette.focus.mainAlpha20
                 },
                 color: accentColor,
                 "& .MuiSvgIcon-root, & img, & svg, & path": {
@@ -2146,7 +2148,7 @@ const useStyles = tss
             },
 
             bookmarkButtonReadonly: {
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
                 opacity: 0.65
             },
             hintsPanel: {
@@ -2162,8 +2164,8 @@ const useStyles = tss
                 maxHeight: "260px",
                 overflowY: "auto",
                 borderRadius: "10px",
-                border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
+                border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
                 boxShadow: theme.shadows[4]
             },
             hintsList: {
@@ -2180,7 +2182,7 @@ const useStyles = tss
                 padding: `0 ${theme.spacing(3)} ${theme.spacing(1)}`
             },
             hintsLoadingText: {
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 fontSize: theme.typography.rootFontSizePx * 0.95
             },
             hintItem: {
@@ -2197,7 +2199,7 @@ const useStyles = tss
                 cursor: "pointer"
             },
             hintItemActive: {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             },
             hintType: {
                 display: "inline-flex",
@@ -2205,20 +2207,20 @@ const useStyles = tss
                 justifyContent: "center",
                 width: "32px",
                 height: "32px",
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 flexShrink: 0
             },
             hintTypeBookmark: {
                 color: accentColor
             },
             hintTypeBucket: {
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             hintTypeFolder: {
-                color: theme.colors.useCases.typography.textFocus
+                color: theme.legacy.colors.useCases.typography.textFocus
             },
             hintTypeObject: {
-                color: theme.colors.useCases.typography.textSecondary
+                color: theme.legacy.colors.useCases.typography.textSecondary
             },
             hintTypeSvgIcon: {
                 width: 20,
@@ -2240,7 +2242,7 @@ const useStyles = tss
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             measure: {
                 position: "absolute",
@@ -2251,7 +2253,7 @@ const useStyles = tss
                 top: 0
             },
             ellipsis: {
-                color: theme.colors.useCases.typography.textSecondary,
+                color: theme.legacy.colors.useCases.typography.textSecondary,
                 padding: `${theme.spacing(1)} ${theme.spacing(2)}`
             },
             srOnly: {

@@ -113,19 +113,20 @@ const useStyles = tss
     .withName({ Footer })
     .create(({ theme }) => ({
         root: {
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             display: "flex",
             alignItems: "center",
             "& a": {
                 textDecoration: "none",
                 "&:hover": {
                     textDecoration: "underline",
-                    textDecorationColor: theme.colors.useCases.typography.textPrimary
+                    textDecorationColor:
+                        theme.legacy.colors.useCases.typography.textPrimary
                 }
             }
         },
         icon: {
-            fill: theme.colors.useCases.typography.textPrimary,
+            fill: theme.legacy.colors.useCases.typography.textPrimary,
             height: `calc(${theme.typography.variants["body 1"].style.lineHeight} * 0.8)`
         },
         linkAnchor: {

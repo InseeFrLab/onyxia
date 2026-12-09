@@ -361,7 +361,7 @@ const useStyles = tss
         root: {
             width: 960,
             padding: 32,
-            boxShadow: `0 4px 8px ${alpha(theme.colors.useCases.typography.textPrimary, 0.1)}`
+            boxShadow: `0 4px 8px ${alpha(theme.legacy.colors.useCases.typography.textPrimary, 0.1)}`
         },
         title: { marginBottom: 24, fontSize: 24, lineHeight: "32px" },
         body: {
@@ -376,7 +376,7 @@ const useStyles = tss
             gap: theme.spacing(1),
             padding: theme.spacing(1),
             borderRadius: 12,
-            background: theme.colors.useCases.surfaces.surface2,
+            background: theme.legacy.colors.useCases.surfaces.surface2,
             minWidth: 0
         },
         homeControl: {
@@ -388,7 +388,7 @@ const useStyles = tss
         },
         entryPointHint: {
             padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         bookmarkGroups: {
             display: "flex",
@@ -399,7 +399,7 @@ const useStyles = tss
             margin: `0 0 ${theme.spacing(3)}px`,
             fontSize: 16,
             fontWeight: 600,
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         bookmarkGrid: {
             display: "grid",
@@ -416,21 +416,21 @@ const useStyles = tss
             padding: theme.spacing(4),
             border: 0,
             borderRadius: 16,
-            background: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textPrimary,
+            background: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             textAlign: "left",
             font: "inherit",
             cursor: "pointer",
-            "&:hover": { background: theme.colors.useCases.surfaces.surface3 },
+            "&:hover": { background: theme.legacy.colors.useCases.surfaces.surface3 },
             "&:focus-visible": {
-                outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                 outlineOffset: 2
             }
         },
         bookmarkName: { fontWeight: 600, overflowWrap: "anywhere" },
         bookmarkUri: {
             fontSize: 12,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             overflowWrap: "anywhere"
         },
         breadcrumbs: { display: "flex", flex: 1, minWidth: 0, overflowX: "auto" },
@@ -448,16 +448,16 @@ const useStyles = tss
                 border: 0,
                 borderRadius: 8,
                 padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 background: "transparent",
                 "&:hover, &[aria-current]": {
-                    background: theme.colors.useCases.surfaces.surface3
+                    background: theme.legacy.colors.useCases.surfaces.surface3
                 }
             }
         },
         separator: {
             margin: `0 ${theme.spacing(1)}px`,
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         editPath: {
             width: "100%",
@@ -468,8 +468,8 @@ const useStyles = tss
         },
         folders: {
             boxSizing: "border-box",
-            borderTop: `1px solid ${theme.colors.useCases.surfaces.surface3}`,
-            borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface3}`,
+            borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`,
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`,
             height: 314,
             overflowY: "auto",
             padding: "16px 0"
@@ -482,13 +482,13 @@ const useStyles = tss
             textAlign: "left",
             border: 0,
             font: "inherit",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             background: "transparent",
             cursor: "pointer",
             padding: "8px 16px",
             borderRadius: 8,
             "&:hover, &:focus-visible": {
-                background: theme.colors.useCases.surfaces.surface2
+                background: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         message: {
@@ -500,7 +500,10 @@ const useStyles = tss
             padding: theme.spacing(4),
             overflowWrap: "anywhere"
         },
-        error: { color: theme.colors.useCases.alertSeverity.error.main, margin: 0 },
+        error: {
+            color: theme.legacy.colors.useCases.alertSeverity.error.main,
+            margin: 0
+        },
         newFolder: {
             display: "flex",
             alignItems: "center",

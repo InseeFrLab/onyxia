@@ -89,7 +89,7 @@ const useStyles = tss
         }) => ({
             root: {
                 ...theme.typography.variants[typo].style,
-                color: theme.colors.useCases.typography[
+                color: theme.legacy.colors.useCases.typography[
                     (() => {
                         switch (color) {
                             case "primary":

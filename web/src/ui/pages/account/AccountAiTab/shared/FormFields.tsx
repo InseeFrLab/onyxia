@@ -190,7 +190,7 @@ const useStyles = tss
             },
             label: {
                 ...theme.typography.variants["label 1"].style,
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             input: {
                 // NOTE: Override MUI's `label + .MuiInput-formControl` top margin
@@ -206,7 +206,7 @@ const useStyles = tss
                     ...theme.typography.variants["label 1"].style,
                     ...fieldStyle.padding,
                     height: "auto",
-                    color: theme.colors.useCases.typography.textPrimary,
+                    color: theme.legacy.colors.useCases.typography.textPrimary,
                     "&::placeholder": fieldStyle.placeholder
                 }
             },
@@ -231,7 +231,7 @@ const useStyles = tss
                     minHeight: "unset"
                 },
                 "& .MuiSelect-icon": {
-                    color: theme.colors.useCases.typography.textPrimary,
+                    color: theme.legacy.colors.useCases.typography.textPrimary,
                     right: theme.spacing(2.5)
                 }
             },
@@ -248,8 +248,8 @@ const useStyles = tss
                 ...theme.typography.variants["label 1"].style,
                 padding: theme.spacing(2),
                 borderRadius: theme.spacing(2),
-                backgroundColor: theme.colors.useCases.surfaces.background,
-                color: theme.colors.useCases.typography.textTertiary
+                backgroundColor: theme.legacy.colors.useCases.surfaces.background,
+                color: theme.legacy.colors.useCases.typography.textTertiary
             },
             placeholder: fieldStyle.placeholder,
             menuItem: {
@@ -260,7 +260,7 @@ const useStyles = tss
                 padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
                 borderRadius: theme.spacing(2),
                 "&.Mui-selected, &.Mui-selected:hover, &.Mui-focusVisible": {
-                    backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1
                 }
             },
             optionIcon: {

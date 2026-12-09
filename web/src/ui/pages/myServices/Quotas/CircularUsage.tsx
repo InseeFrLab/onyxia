@@ -58,7 +58,7 @@ export function CircularUsage(props: Props) {
 
 const useStyles = tss.withName({ CircularUsage }).create(({ theme }) => ({
     root: {
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         borderRadius: theme.spacing(2),
         padding: theme.spacing(3),
         boxShadow: theme.shadows[1],

@@ -127,10 +127,10 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
         fontWeight: 600
     },
     sectionTitlePrimary: {
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     sectionTitleSecondary: {
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     grid: {
         display: "grid",
@@ -142,11 +142,11 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
     },
     emptyState: {
         ...theme.typography.variants["body 1"].style,
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         padding: theme.spacing(5),
         borderRadius: 16,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         width: "fit-content",
         minWidth: 280,
         maxWidth: "100%"

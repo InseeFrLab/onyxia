@@ -504,7 +504,7 @@ The header and rows must remain perfectly aligned.
 
 ### Global surface
 
-- Background: `theme.colors.useCases.surfaces.surface1`
+- Background: `theme.legacy.colors.useCases.surfaces.surface1`
 - Border radius: `radius.xl` or equivalent large radius token
 - No strong elevation
 - Clean and neutral container
@@ -515,7 +515,7 @@ The component should visually blend with the storage page while remaining clearl
 
 - Background: `transparent`
 - Typography: `Label1`
-- Color: `theme.colors.useCases.typography.secondary`
+- Color: `theme.legacy.colors.useCases.typography.secondary`
 - Header labels aligned with row content
 - Sort affordances displayed inline with labels
 
@@ -530,11 +530,11 @@ The header checkbox is always visible.
 
 #### Hover
 
-Background: `theme.colors.useCases.surfaces.surface3`
+Background: `theme.legacy.colors.useCases.surfaces.surface3`
 
 #### Selected
 
-Background: `theme.colors.useCases.surfaces.surfaceFocus1`
+Background: `theme.legacy.colors.useCases.surfaces.surfaceFocus1`
 Checkbox uses accent.primary
 
 The selected row style must visually align with the S3SelectionActionBar summary pill and accent family.
@@ -548,29 +548,29 @@ The current UI introduces a soft rounded square container behind file/folder ico
 Rules:
 
 - Small rounded container
-- Background: `theme.colors.useCases.surfaces.surface2`
+- Background: `theme.legacy.colors.useCases.surfaces.surface2`
 - Border radius: `8px`
 - Fixed square size
 - Icon centered inside
 - Folder icon / extension-specific object icon
 - Size: `4/3em` relative to the standard small icon size (`24px` to `32px` at
   the default scale)
-- Folder color: `theme.colors.useCases.typography.textFocus`
-- Object color: `theme.colors.useCases.typography.textPrimary`
+- Folder color: `theme.legacy.colors.useCases.typography.textFocus`
+- Object color: `theme.legacy.colors.useCases.typography.textPrimary`
 
 ### Typography
 
 #### Item label
 
 - Style: `theme.typography.variants["label 1"]`
-- Color: `theme.colors.useCases.typography.primary`
+- Color: `theme.legacy.colors.useCases.typography.primary`
 - Single line
 - Ellipsis if needed
 
 #### Metadata
 
 - Style: `theme.typography.variants["body 2"]`
-- Color: `theme.colors.useCases.typography.secondary`
+- Color: `theme.legacy.colors.useCases.typography.secondary`
 - Single line
 - Right-aligned where relevant (e.g. size)
 
@@ -580,7 +580,7 @@ Rules:
 - Inline on the row
 - Hidden by default
 - Visible on hover or focus
-- Hover background feedback: `theme.colors.useCases.surfaces.surface3`
+- Hover background feedback: `theme.legacy.colors.useCases.surfaces.surface3`
 - Must not dominate over item label and metadata
 
 ## File operations

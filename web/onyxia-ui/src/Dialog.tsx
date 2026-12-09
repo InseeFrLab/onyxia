@@ -163,7 +163,7 @@ const useStyles = tss
     }>()
     .create(({ theme, isOpen }) => ({
         root: {
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             backgroundImage: "unset",
             borderRadius: 5,
             padding: theme.spacing(4),
@@ -195,7 +195,7 @@ const useStyles = tss
             marginBottom: theme.spacing(3),
         },
         body: {
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             overflow: "visible",
         },
     }));

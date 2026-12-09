@@ -109,28 +109,28 @@ const useStyles = tss
                         colorScheme: "light"
                     },
                     "*": {
-                        color: `${theme.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary}`
+                        color: `${theme.legacy.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary}`
                     },
                     "& .kcLabelClass": {
-                        color: `${theme.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary} !important`
+                        color: `${theme.legacy.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary} !important`
                     },
                     "& .kcFormOptionsWrapperClass": {
                         "& span": {
-                            color: `${theme.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary} !important`
+                            color: `${theme.legacy.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary} !important`
                         }
                     },
                     /*
                     "& .kcButtonClass:hover": {
-                        "outline": `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                        "outline": `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                     },
                     */
-                    background: `${theme.colors.useCases.surfaces.background}`,
+                    background: `${theme.legacy.colors.useCases.surfaces.background}`,
                     "& a": {
-                        color: `${theme.colors.useCases.typography.textFocus}`
+                        color: `${theme.legacy.colors.useCases.typography.textFocus}`
                     },
                     "& label": {
                         fontSize: 14,
-                        color: theme.colors.palette.light.greyVariant3,
+                        color: theme.legacy.colors.palette.light.greyVariant3,
                         fontWeight: "normal"
                     },
                     [`& .${classes.kcHeaderWrapperClass}`]: {
@@ -159,38 +159,39 @@ const useStyles = tss
                 kcFormHeaderClass: {
                     "&& h1": {
                         ...theme.typography.variants["page heading"].style,
-                        color: theme.colors.palette.dark.main
+                        color: theme.legacy.colors.palette.dark.main
                     }
                 },
                 kcFormCardClass: {
                     borderRadius: 10,
-                    borderColor: theme.colors.useCases.typography.textFocus
+                    borderColor: theme.legacy.colors.useCases.typography.textFocus
                 },
                 kcButtonPrimaryClass: {
                     backgroundColor: "unset",
                     backgroundImage: "unset",
-                    borderColor: `${theme.colors.useCases.typography.textFocus}`,
+                    borderColor: `${theme.legacy.colors.useCases.typography.textFocus}`,
                     borderWidth: "2px",
                     borderRadius: `20px`,
                     borderStyle: "solid",
-                    color: theme.colors.useCases.typography.textFocus,
+                    color: theme.legacy.colors.useCases.typography.textFocus,
                     textTransform: "uppercase",
                     "&:hover:not(:active)": {
-                        backgroundColor: theme.colors.useCases.typography.textFocus,
-                        color: theme.colors.palette.light.greyVariant1
+                        backgroundColor:
+                            theme.legacy.colors.useCases.typography.textFocus,
+                        color: theme.legacy.colors.palette.light.greyVariant1
                     }
                 },
                 kcInputClass: {
                     borderRadius: "unset",
                     border: "unset",
                     boxShadow: "unset",
-                    borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`,
+                    borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
                     "&:focus": {
                         borderColor: "unset",
-                        borderBottom: `1px solid ${theme.colors.useCases.typography.textFocus}`,
+                        borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                         outline: "none"
                     },
-                    color: `${theme.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary} !important`
+                    color: `${theme.legacy.colors.getUseCases({ isDarkModeEnabled: false }).typography.textPrimary} !important`
                 },
                 kcHeaderWrapperClass: {},
                 kcAlertClass: {

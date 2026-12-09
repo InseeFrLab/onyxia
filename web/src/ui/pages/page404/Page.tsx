@@ -24,7 +24,7 @@ const useStyles = tss.withName({ Page404 }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: theme.colors.useCases.surfaces.background
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background
     }
 }));
 

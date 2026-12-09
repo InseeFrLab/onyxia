@@ -3,7 +3,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import "minimal-polyfills/Object.fromEntries";
 import { useState, useContext, useEffect, type ReactNode } from "react";
 import * as mui from "@mui/material/styles";
-import type { PaletteBase, ColorUseCasesBase } from "./color.js";
+import type { PaletteBase } from "./color.js";
 import { createSplashScreen, type SplashScreenParams } from "./SplashScreen.js";
 import { assert } from "tsafe/assert";
 import { typeGuard } from "tsafe/typeGuard";
@@ -24,6 +24,7 @@ import { getIsDarkModeEnabledOsDefault } from "../tools/getIsDarkModeEnabledOsDe
 import { getEvtRootFontSizePx } from "../tools/evtRootFontSizePx.js";
 import { getEvtWindowInnerSize } from "../tools/evtWindowInnerSize.js";
 import { Evt, type StatefulReadonlyEvt } from "evt";
+import { onlyIfChanged } from "evt/operators/onlyIfChanged";
 
 let hasCreateOnyxiaUiBeenCalled = false;
 
@@ -46,19 +47,13 @@ let hasCreateOnyxiaUiBeenCalled = false;
  */
 export function createOnyxiaUi<
     Palette extends PaletteBase = PaletteBase,
-    ColorUseCases extends ColorUseCasesBase = ColorUseCasesBase,
     CustomTypographyVariantName extends string = never,
     IsScoped extends boolean = false,
 >(
-    params: ParamsOfCreateThemeFactory<
-        Palette,
-        ColorUseCases,
-        CustomTypographyVariantName
-    > & {
+    params: ParamsOfCreateThemeFactory<Palette, CustomTypographyVariantName> & {
         isScoped?: IsScoped;
         splashScreenParams?: SplashScreenParams;
         defaultIsDarkModeEnabled?: boolean;
-        getIconUrl?: (iconName: string) => string;
     },
 ): {
     OnyxiaUi: (props: {
@@ -66,12 +61,12 @@ export function createOnyxiaUi<
         darkMode?: boolean;
         children: ReactNode;
     }) => JSX.Element;
-    ofTypeTheme: Theme<Palette, ColorUseCases, CustomTypographyVariantName>;
+    ofTypeTheme: Theme<Palette, CustomTypographyVariantName>;
 } & (IsScoped extends true
     ? {}
     : {
           evtTheme: StatefulReadonlyEvt<
-              Theme<Palette, ColorUseCases, CustomTypographyVariantName> & {
+              Theme<Palette, CustomTypographyVariantName> & {
                   setIsDarkModeEnabled: (isDarkModeEnabled: boolean) => void;
               }
           >;
@@ -89,11 +84,6 @@ export function createOnyxiaUi<
         isScoped = false,
         splashScreenParams,
         defaultIsDarkModeEnabled = getIsDarkModeEnabledOsDefault(),
-        getIconUrl = () => {
-            throw new Error(
-                "No dynamic icon resolver have been configured. Checkout @onyxia-ui/icons",
-            );
-        },
         ...paramsOfCreateTheme
     } = params;
 
@@ -111,35 +101,6 @@ export function createOnyxiaUi<
                     windowInnerWidth,
                     rootFontSizePx,
                 });
-
-                add_theme_meta_to_document: {
-                    if (isScoped) {
-                        break add_theme_meta_to_document;
-                    }
-
-                    const backgroundColor =
-                        theme.colors.useCases.surfaces.background;
-
-                    document.documentElement.style.backgroundColor =
-                        backgroundColor;
-
-                    while (true) {
-                        const element = document.querySelector(
-                            "meta[name=theme-color]",
-                        );
-
-                        if (element === null) {
-                            break;
-                        }
-
-                        element.remove();
-                    }
-
-                    document.head.insertAdjacentHTML(
-                        "beforeend",
-                        `<meta name="theme-color" content="${backgroundColor}">`,
-                    );
-                }
 
                 return theme;
             },
@@ -162,7 +123,9 @@ export function createOnyxiaUi<
 
     const evtIsDarkModeEnabled = isScoped
         ? undefined
-        : createUseIsDarkModeEnabledGlobalState({ defaultIsDarkModeEnabled });
+        : createUseIsDarkModeEnabledGlobalState({
+              defaultIsDarkModeEnabled,
+          });
 
     const DarkModeProvider: (props: {
         darkMode: boolean | undefined;
@@ -329,6 +292,65 @@ export function createOnyxiaUi<
                       },
                   },
               ]);
+
+    if (!isScoped) {
+        assert(evtIsDarkModeEnabled !== undefined);
+        assert(evtTheme !== undefined);
+
+        evtIsDarkModeEnabled.pipe(onlyIfChanged()).attach(() => {
+            const theme = evtTheme.state;
+
+            // IMPORTANT: Implicit coupling with web/onyxia-ui/early-color-scheme.html
+            // the two implementation must be kept in sync.
+
+            const BACKGROUND_COLOR_WHEN_DARK_MODE = theme.colors.getUseCases({
+                isDarkModeEnabled: true,
+            }).backgrounds.background;
+            const BACKGROUND_COLOR_WHEN_LIGHT_MODE = theme.colors.getUseCases({
+                isDarkModeEnabled: true,
+            }).backgrounds.background;
+
+            const isDarkModeEnabled = theme.isDarkModeEnabled;
+
+            {
+                const backgroundColor = isDarkModeEnabled
+                    ? BACKGROUND_COLOR_WHEN_DARK_MODE
+                    : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
+
+                document.documentElement.style.backgroundColor =
+                    backgroundColor;
+
+                while (true) {
+                    const element = document.querySelector(
+                        "meta[name=theme-color]",
+                    );
+
+                    if (element === null) {
+                        break;
+                    }
+
+                    element.remove();
+                }
+
+                document.head.insertAdjacentHTML(
+                    "beforeend",
+                    '<meta name="theme-color" content="' +
+                        backgroundColor +
+                        '">',
+                );
+            }
+
+            document.documentElement.style.colorScheme = isDarkModeEnabled
+                ? "dark"
+                : "light";
+
+            // To enable custom css stylesheets to target a specific theme
+            document.documentElement.setAttribute(
+                "theme",
+                isDarkModeEnabled ? "dark" : "light",
+            );
+        });
+    }
 
     return {
         OnyxiaUi,

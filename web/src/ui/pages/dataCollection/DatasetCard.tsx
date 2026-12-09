@@ -200,7 +200,7 @@ const useStyles = tss.withName({ DatasetCard }).create(({ theme }) => ({
     root: {
         borderRadius: 8,
         boxShadow: theme.shadows[1],
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         "&:hover": {
             boxShadow: theme.shadows[6]
         },
@@ -211,7 +211,7 @@ const useStyles = tss.withName({ DatasetCard }).create(({ theme }) => ({
 
     landingPageUrl: {
         display: "flex",
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         textDecoration: "none",
         "&:hover": {
             textDecoration: "underline"
@@ -224,7 +224,7 @@ const useStyles = tss.withName({ DatasetCard }).create(({ theme }) => ({
         marginBottom: theme.spacing(2)
     },
     keywordsChip: {
-        backgroundColor: theme.colors.useCases.surfaces.surface2
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
     },
     distributionTitle: {
         marginBottom: theme.spacing(2)

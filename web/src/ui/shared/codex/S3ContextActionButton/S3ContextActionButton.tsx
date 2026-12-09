@@ -50,19 +50,19 @@ const useStyles = tss.withName({ S3ContextActionButton }).create(({ theme }) => 
         alignItems: "center",
         justifyContent: "center",
         flexShrink: 0,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
-        color: theme.colors.useCases.typography.textPrimary,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         cursor: "pointer",
         transition: "background-color 120ms ease, color 120ms ease, opacity 120ms ease",
         "&:hover": {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         "&:active": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textFocus
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         "&:focus-visible": {
-            outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+            outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
             outlineOffset: "2px"
         },
         "&:disabled": {
@@ -70,8 +70,8 @@ const useStyles = tss.withName({ S3ContextActionButton }).create(({ theme }) => 
             opacity: 0.5
         },
         "&:disabled:hover, &:disabled:active": {
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
-            color: theme.colors.useCases.typography.textPrimary
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+            color: theme.legacy.colors.useCases.typography.textPrimary
         }
     }
 }));

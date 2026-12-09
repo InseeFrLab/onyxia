@@ -43,9 +43,9 @@ const useStyles = tss
             color: (() => {
                 switch (iconId) {
                     case "directory":
-                        return theme.colors.useCases.typography.textFocus;
+                        return theme.legacy.colors.useCases.typography.textFocus;
                     default:
-                        return theme.colors.palette[
+                        return theme.legacy.colors.palette[
                             theme.isDarkModeEnabled ? "light" : "dark"
                         ].main;
                 }

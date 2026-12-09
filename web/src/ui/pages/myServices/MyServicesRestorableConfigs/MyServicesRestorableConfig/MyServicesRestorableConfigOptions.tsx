@@ -173,17 +173,17 @@ const useStyles = tss
     .withName({ MyServicesRestorableConfigOptions })
     .create(({ theme }) => ({
         icon: {
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         menu: {
             "& .Mui-selected": {
-                backgroundColor: theme.colors.useCases.surfaces.surface1
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
             },
             "& .MuiPaper-root": {
-                backgroundColor: theme.colors.useCases.surfaces.background
+                backgroundColor: theme.legacy.colors.useCases.surfaces.background
             },
             "& a": {
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             }
         },
         menuTypo: {

@@ -1,0 +1,167 @@
+
+<!-- 
+    This is a snippet of code that you can copy paste in your head 
+    if you are using onyxia-ui in an SPA to avoid having white flash.
+    If you have customized the color palette you should update the value
+    of BACKGROUND_COLOR_WHEN_DARK_MODE and BACKGROUND_COLOR_WHEN_LIGHT_MODE
+    to match the ones of your theme.
+
+    NOTE: For usage in onyxia-web context keep manually in sync with: web/index.html
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- 
+    NOTE: This is an optimization to avoid having a white flash
+    while the main app bundle is being downloaded and evaluated
+    -->
+    <script data-script-purpose="Set dark/light mode ASAP">
+    {
+
+        // Should match theme.colors.getUseCases({ isDarkModeEnabled: true }).backgrounds.background;
+        // equivalent to theme.colors.palette.neutral["neutral-950"]
+        const BACKGROUND_COLOR_WHEN_DARK_MODE = "#22262F";
+        // Should match theme.colors.getUseCases({ isDarkModeEnabled: false }).backgrounds.background;
+        // equivalent to theme.colors.palette.neutral["neutral-100"]
+        const BACKGROUND_COLOR_WHEN_LIGHT_MODE = "#ECEEF2";
+
+        const isDarkModeEnabled = /true/.test(
+            (() => {
+
+                /*
+                // NOTE: Only for Onyxia
+                {
+                    const envValue = "<%= import.meta.env.DARK_MODE %>";
+
+                    if(envValue !== ""){
+                        return envValue;
+                    }
+                }
+                */
+
+                // string | null
+                let value = null;
+
+                try {
+                    value = new URLSearchParams(location.search).get("theme");
+                } catch(_) {}
+
+                if (value === "light") {
+                    return "true";
+                }
+
+                if (value === "dark") {
+                    return "false";
+                }
+
+                value = null;
+
+                const POWERHOOKS_KEY =
+                    "powerhooks_useGlobalState_isDarkModeEnabled";
+
+                try {
+                    value = new URLSearchParams(location.search).get(
+                        POWERHOOKS_KEY,
+                    );
+                } catch(_) {}
+
+                if (value !== null) {
+                    return value;
+                }
+
+                try {
+                    value = localStorage.getItem(POWERHOOKS_KEY);
+                } catch(_) {}
+
+                if (value !== null) {
+                    return value;
+                }
+
+                try {
+                    value = window.matchMedia("(prefers-color-scheme: dark)")
+                        .matches
+                        ? "true"
+                        : "false";
+                } catch(_) {}
+
+                if (value !== null) {
+                    return value;
+                }
+
+                return "false";
+            })(),
+        );
+
+        {
+
+            /*
+            <%
+                const PALETTE_OVERRIDE = import.meta.env.PALETTE_OVERRIDE;
+
+                const palette = PALETTE_OVERRIDE === "" ? {}: JSON5.parse(PALETTE_OVERRIDE);
+
+                const [backgroundColorWhenLightMode, backgroundColorWhenDarkMode] = [false, true].map(isDarkModeEnabled=> {
+
+                    custom: {
+
+                        const wrap= palette[isDarkModeEnabled ? "dark" : "light"];
+
+                        if(wrap === undefined){
+                            break custom;
+                        }
+
+                        const backgroundColor = wrap.main;
+
+                        if( backgroundColor === undefined ){
+                            break custom;
+                        }
+
+                        return backgroundColor;
+
+                    }
+
+                    return isDarkModeEnabled ? BACKGROUND_COLOR_WHEN_DARK_MODE : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
+
+                });
+            %>
+
+            const backgroundColor = isDarkModeEnabled ? "<%= backgroundColorWhenDarkMode %>" : "<%= backgroundColorWhenLightMode %>";
+            */
+
+            const backgroundColor = isDarkModeEnabled ? BACKGROUND_COLOR_WHEN_DARK_MODE : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
+            
+            document.documentElement.style.backgroundColor = backgroundColor;
+            
+            while (true) {
+            
+                const element = document.querySelector("meta[name=theme-color]");
+            
+                if (element === null) {
+                	break;
+                }
+            
+                element.remove();
+            
+            }
+            
+            document.head.insertAdjacentHTML(
+                "beforeend",
+                '<meta name="theme-color" content="' + backgroundColor + '">',
+            );
+
+        }
+
+        document.documentElement.style.colorScheme = isDarkModeEnabled ? "dark" : "light";
+
+        // To enable custom css stylesheets to target a specific theme
+        document.documentElement.setAttribute(
+            "theme",
+            isDarkModeEnabled ? "dark" : "light",
+        );
+
+    }
+    </script>
+
+
+</head>
+</html>

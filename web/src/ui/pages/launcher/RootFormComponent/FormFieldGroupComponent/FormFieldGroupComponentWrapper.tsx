@@ -78,7 +78,7 @@ const useStyles = tss
     .withParams<{ headingWrapperBackgroundColor: string; isAutoInjected: boolean }>()
     .create(({ theme, headingWrapperBackgroundColor, isAutoInjected }) => ({
         root: {
-            border: `1px ${isAutoInjected ? "solid" : "dashed"} ${theme.colors.useCases.typography.textTertiary}`,
+            border: `1px ${isAutoInjected ? "solid" : "dashed"} ${theme.legacy.colors.useCases.typography.textTertiary}`,
             borderRadius: theme.spacing(3),
 
             position: "relative"
@@ -98,7 +98,7 @@ const useStyles = tss
         headingTexts: {
             color: isAutoInjected
                 ? undefined
-                : theme.colors.useCases.typography.textDisabled
+                : theme.legacy.colors.useCases.typography.textDisabled
         },
         removeButton: {
             position: "absolute",
@@ -106,6 +106,6 @@ const useStyles = tss
             top: -theme.typography.rootFontSizePx * 0.1
         },
         removeButtonIcon: {
-            color: theme.colors.useCases.alertSeverity.error.main
+            color: theme.legacy.colors.useCases.alertSeverity.error.main
         }
     }));

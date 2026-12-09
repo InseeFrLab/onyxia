@@ -163,15 +163,15 @@ This row behaves like a menu action, not like a list item selection.
 
 ### Color surfaces specs :
 
-- default color surface : `theme.colors.useCases.surfaces.surface2`
-- Top trigger row active color surface (when the dropdown panel is open) : `theme.colors.useCases.surfaces.surface1`
-- default item color surface : `theme.colors.useCases.surfaces.surface1`
-- hover color surface : `theme.colors.useCases.surfaces.surface1`
-- hover item color surface : `theme.colors.useCases.surfaces.surface2`
-- Active color surface : `theme.colors.palette.focus.mainAlpha10`
-- hover on Active color surface : `theme.colors.palette.focus.mainAlpha20`
-- color background for edit button : `theme.colors.useCases.surfaces.surface2`
-- hover background for parameters button : `theme.colors.useCases.surfaces.surface3`
+- default color surface : `theme.legacy.colors.useCases.surfaces.surface2`
+- Top trigger row active color surface (when the dropdown panel is open) : `theme.legacy.colors.useCases.surfaces.surface1`
+- default item color surface : `theme.legacy.colors.useCases.surfaces.surface1`
+- hover color surface : `theme.legacy.colors.useCases.surfaces.surface1`
+- hover item color surface : `theme.legacy.colors.useCases.surfaces.surface2`
+- Active color surface : `theme.legacy.colors.palette.focus.mainAlpha10`
+- hover on Active color surface : `theme.legacy.colors.palette.focus.mainAlpha20`
+- color background for edit button : `theme.legacy.colors.useCases.surfaces.surface2`
+- hover background for parameters button : `theme.legacy.colors.useCases.surfaces.surface3`
 
 The static label has no background surface.
 

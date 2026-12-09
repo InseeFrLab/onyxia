@@ -28,7 +28,7 @@ const useStyles = tss
     .withParams<{ iconSizeName: IconSizeName }>()
     .create(({ theme, iconSizeName }) => ({
         fallback: {
-            fill: theme.colors.useCases.typography.textPrimary
+            fill: theme.legacy.colors.useCases.typography.textPrimary
         },
         root: {
             ...(() => {

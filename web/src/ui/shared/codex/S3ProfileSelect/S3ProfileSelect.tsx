@@ -241,7 +241,7 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             padding: theme.spacing(1.5),
             minHeight: 56,
             borderRadius: 16,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             transition: "background-color 120ms ease, box-shadow 120ms ease",
             boxSizing: "border-box",
             width: "100%"
@@ -263,7 +263,7 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             background: "transparent",
             padding: theme.spacing(1.5),
             textAlign: "left",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             "&:focus": {
                 outline: "none"
             }
@@ -277,7 +277,7 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
         triggerLabel: {
             ...labelStyle,
             fontWeight: 500,
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             whiteSpace: "nowrap",
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -285,7 +285,7 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             maxWidth: "100%"
         },
         chevron: {
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "transform 120ms ease",
             flexShrink: 0
         },
@@ -294,8 +294,8 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
         },
         editButton: {
             border: "none",
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             width: 40,
             height: 40,
             borderRadius: 12,
@@ -306,7 +306,7 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             flexShrink: 0,
             transition: "background-color 120ms ease, opacity 120ms ease",
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface3
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
             }
         },
         dropdown: {
@@ -321,14 +321,14 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             gap: theme.spacing(1.5),
             padding: theme.spacing(1.5),
             borderRadius: 12,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             boxShadow: theme.shadows[3],
             boxSizing: "border-box"
         },
         divider: {
             width: "100%",
             height: 1,
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         list: {
             display: "flex",
@@ -348,24 +348,24 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             gap: theme.spacing(1.5),
             cursor: "pointer",
             minHeight: 44,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "background-color 120ms ease",
             minWidth: 0,
             overflow: "hidden",
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         profileRowSelected: {
-            backgroundColor: theme.colors.palette.focus.mainAlpha10,
+            backgroundColor: theme.legacy.colors.palette.focus.mainAlpha10,
             "&:hover": {
-                backgroundColor: theme.colors.palette.focus.mainAlpha20
+                backgroundColor: theme.legacy.colors.palette.focus.mainAlpha20
             }
         },
         profileName: {
             ...labelStyle,
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             whiteSpace: "nowrap",
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -381,7 +381,7 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             flexShrink: 0
         },
         checkIcon: {
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         createRow: {
             border: "none",
@@ -395,25 +395,25 @@ const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
             gap: theme.spacing(1),
             cursor: "pointer",
             minHeight: 44,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "background-color 120ms ease",
             minWidth: 0,
             overflow: "hidden",
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             }
         },
         createLabel: {
             ...labelStyle,
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             minWidth: 0,
             whiteSpace: "nowrap",
             overflow: "hidden",
             textOverflow: "ellipsis"
         },
         createIcon: {
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         }
     };
 });

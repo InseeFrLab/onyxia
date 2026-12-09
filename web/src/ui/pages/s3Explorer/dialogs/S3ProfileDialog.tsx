@@ -149,7 +149,7 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
         alignItems: "stretch",
         padding: `64px ${theme.spacing(2)}px 32px`,
         boxSizing: "border-box",
-        backgroundColor: alpha(theme.colors.useCases.surfaces.background, 0.72),
+        backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.background, 0.72),
         backdropFilter: "blur(1px)"
     },
     panel: {
@@ -160,8 +160,8 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
         flexDirection: "column",
         overflow: "hidden",
         borderRadius: 16,
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         boxShadow: theme.shadows[4],
         animation: `${keyframes`
             from {
@@ -180,11 +180,11 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
         justifyContent: "space-between",
         gap: theme.spacing(2),
         padding: `${theme.spacing(4)}px ${theme.spacing(4)}px ${theme.spacing(2)}px`,
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface3}`
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`
     },
     title: {
         minWidth: 0,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     closeButton: {
         flex: "none"

@@ -131,7 +131,7 @@ const useStyles = tss
             marginTop: theme.spacing(4),
             display: "inline-flex",
             gap: theme.spacing(2),
-            backgroundColor: theme.colors.useCases.surfaces.surface1
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
         }
     }));
 

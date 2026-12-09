@@ -101,41 +101,5 @@ export function createUseIsDarkModeEnabledGlobalState(params: {
         evtIsDarkModeEnabled.state = isDarkModeEnabled;
     })();
 
-    evtIsDarkModeEnabled.attach(isDarkModeEnabled => {
-        {
-            // WARNING: Logic duplicated in earlyInit
-            const id = "root-color-scheme";
-
-            remove_existing_element: {
-                const element = document.getElementById(id);
-
-                if (element === null) {
-                    break remove_existing_element;
-                }
-
-                element.remove();
-            }
-
-            const element = document.createElement("style");
-
-            element.id = id;
-
-            element.innerHTML = `
-				:root {
-					color-scheme: ${isDarkModeEnabled ? "dark" : "light"}
-				}
-		`;
-
-            document.getElementsByTagName("head")[0].appendChild(element);
-        }
-
-        // To enable custom css stylesheets to target a specific theme
-        // WARNING: Logic duplicated in earlyInit
-        document.documentElement.setAttribute(
-            "theme",
-            isDarkModeEnabled ? "dark" : "light",
-        );
-    });
-
     return evtIsDarkModeEnabled;
 }

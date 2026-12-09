@@ -344,7 +344,7 @@ const { LoginDivider } = (() => {
         },
         separator: {
             height: 1,
-            backgroundColor: theme.colors.useCases.typography.textSecondary,
+            backgroundColor: theme.legacy.colors.useCases.typography.textSecondary,
             flex: 1
         },
         text: {

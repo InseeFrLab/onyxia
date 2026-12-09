@@ -30,7 +30,7 @@ const useStyles = tss.withName({ LoadingDots }).create(({ theme }) => ({
         borderRadius: "50%",
         margin: theme.spacing(1),
         animation: `${keyframes`
-                0% { background-color: ${theme.colors.useCases.typography.textFocus}; }
+                0% { background-color: ${theme.legacy.colors.useCases.typography.textFocus}; }
                 50%, 100% { background-color: transparent; }
             `} 1s infinite linear alternate`,
         "&:nth-of-type(1)": { animationDelay: "0s" },

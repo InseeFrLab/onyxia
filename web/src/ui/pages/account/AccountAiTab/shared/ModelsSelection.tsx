@@ -151,8 +151,8 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
                     paddingTop: theme.spacing(1),
                     paddingBottom: theme.spacing(1)
                 },
-                backgroundColor: theme.colors.useCases.surfaces.surface2,
-                color: theme.colors.useCases.typography.textPrimary
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             // NOTE: Read-only, not greyed out: the selected models must stay readable
             "& .MuiAutocomplete-tag.Mui-disabled": {
@@ -170,20 +170,20 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
                 padding: 0,
                 borderRadius: 0,
                 ...theme.typography.variants["body 1"].style,
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 backgroundColor: "transparent",
                 whiteSpace: "nowrap"
             },
             "& .MuiAutocomplete-clearIndicator": {
                 visibility: "visible",
                 opacity: 1,
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             "& .MuiAutocomplete-popupIndicator": {
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             "& .MuiAutocomplete-popupIndicator.Mui-disabled": {
-                color: theme.colors.useCases.typography.textDisabled
+                color: theme.legacy.colors.useCases.typography.textDisabled
             }
         },
         paper: fieldStyle.menuPaper,
@@ -204,11 +204,11 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
                 padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
                 borderRadius: theme.spacing(2),
                 ...theme.typography.variants["label 1"].style,
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             "& .MuiAutocomplete-option.Mui-focused, & .MuiAutocomplete-option[aria-selected='true'], & .MuiAutocomplete-option[aria-selected='true'].Mui-focused":
                 {
-                    backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1
                 }
         },
         checkbox: {

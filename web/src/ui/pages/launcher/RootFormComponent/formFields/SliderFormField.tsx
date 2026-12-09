@@ -113,6 +113,6 @@ const useStyles = tss.withName({ SliderFormField }).create(({ theme }) => ({
         justifyContent: "space-between"
     },
     bound: {
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     }
 }));

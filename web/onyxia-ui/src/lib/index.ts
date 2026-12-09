@@ -1,16 +1,5 @@
-export type {
-    PaletteBase,
-    ColorUseCasesBase,
-    CreateColorUseCase,
-} from "./color.js";
-
-export {
-    defaultPalette,
-    francePalette,
-    ultravioletPalette,
-    verdantPalette,
-    createDefaultColorUseCases,
-} from "./color.js";
+export { type PaletteBase, type ColorUseCases, paletteBase } from "./color.js";
+export { type LegacyPalette, createLegacyPalette } from "./color.legacy.js";
 
 export type {
     TypographyDesc,

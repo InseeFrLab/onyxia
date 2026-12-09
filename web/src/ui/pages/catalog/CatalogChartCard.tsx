@@ -97,10 +97,10 @@ const useStyles = tss
         root: {
             borderRadius: 16,
             boxShadow: theme.shadows[1],
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             "&:hover": {
                 boxShadow: theme.shadows[6],
-                // outline: `2px solid ${theme.colors.useCases.typography.textPrimary}`, Marc changes color system need to update onyxia-ui
+                // outline: `2px solid ${theme.legacy.colors.useCases.typography.textPrimary}`, Marc changes color system need to update onyxia-ui
                 [`& .${classes.learnMoreButton}`]: {
                     visibility: "visible"
                 }
@@ -110,7 +110,7 @@ const useStyles = tss
         },
         aboveDivider: {
             padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
-            borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`,
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
             boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
@@ -134,7 +134,7 @@ const useStyles = tss
             //"overflow": "auto"
         },
         bodyTypo: {
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         buttonsWrapper: {
             display: "flex",
@@ -146,6 +146,6 @@ const useStyles = tss
             visibility: "hidden"
         },
         highlightedChar: {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         }
     }));

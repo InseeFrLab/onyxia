@@ -33,17 +33,17 @@ const useStyles = tss.withName({ AddCustomProviderButton }).create(({ theme }) =
         width: "100%",
         boxSizing: "border-box",
         padding: theme.spacing(4),
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         borderRadius: theme.spacing(3),
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         backgroundColor: "transparent",
         textAlign: "left",
         cursor: "pointer",
         "&:hover": {
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         "&:focus-visible": {
-            outline: `2px solid ${theme.colors.useCases.buttons.actionActive}`,
+            outline: `2px solid ${theme.legacy.colors.useCases.buttons.actionActive}`,
             outlineOffset: 2
         }
     }

@@ -236,7 +236,7 @@ const useStyles = tss.withName({ DirectoryCreationDialog }).create(({ theme }) =
     },
     description: {
         margin: 0,
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         ...theme.typography.variants["body 1"].style,
         lineHeight: 1.5
     }

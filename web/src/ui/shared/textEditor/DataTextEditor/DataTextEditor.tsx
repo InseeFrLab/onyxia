@@ -409,7 +409,7 @@ const useStyles = tss
             boxSizing: "border-box",
             outline: !isErrored
                 ? undefined
-                : `1px solid ${theme.colors.useCases.alertSeverity.error.main}`
+                : `1px solid ${theme.legacy.colors.useCases.alertSeverity.error.main}`
         },
         formatWrapper: {
             position: "absolute",
@@ -417,8 +417,8 @@ const useStyles = tss
             top: theme.spacing(2),
             right: theme.spacing(2),
             borderRadius: 5,
-            border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             boxShadow: theme.shadows[2],
             padding: theme.spacing(2),
             display: "flex",
@@ -438,15 +438,15 @@ const useStyles = tss
             zIndex: 1
         },
         errorTextWrapper: {
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             borderRadius: 5
         },
         errorText: {
-            color: theme.colors.useCases.alertSeverity.error.main,
+            color: theme.legacy.colors.useCases.alertSeverity.error.main,
             padding: theme.spacing(2),
             borderRadius: 5,
-            border: `1px solid ${theme.colors.useCases.alertSeverity.error.background}`,
-            backgroundColor: theme.colors.useCases.alertSeverity.error.background,
+            border: `1px solid ${theme.legacy.colors.useCases.alertSeverity.error.background}`,
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.error.background,
             boxShadow: theme.shadows[2]
         },
         allDefaultsLabel: {

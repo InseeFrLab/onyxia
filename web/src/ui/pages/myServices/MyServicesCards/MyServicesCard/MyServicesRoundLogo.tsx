@@ -28,11 +28,11 @@ const useStyles = tss
             borderColor: (() => {
                 switch (severity) {
                     case "pending":
-                        return theme.colors.palette[
+                        return theme.legacy.colors.palette[
                             theme.isDarkModeEnabled ? "dark" : "light"
                         ].greyVariant2;
                     default:
-                        return theme.colors.useCases.alertSeverity[severity].main;
+                        return theme.legacy.colors.useCases.alertSeverity[severity].main;
                 }
             })(),
             borderStyle: "solid",

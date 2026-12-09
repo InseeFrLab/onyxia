@@ -136,6 +136,6 @@ const { i18n } = declareComponentKeys<
 export type I18n = typeof i18n;
 const useStyles = tss.withName({ CustomDataGrid }).create(({ theme }) => ({
     iconSeparator: {
-        "&&&&": { color: theme.colors.useCases.typography.textDisabled }
+        "&&&&": { color: theme.legacy.colors.useCases.typography.textDisabled }
     }
 }));

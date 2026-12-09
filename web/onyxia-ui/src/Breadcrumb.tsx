@@ -203,14 +203,15 @@ const { Section } = (() => {
                           cursor: "pointer",
                           "&:hover, &:focus": {
                               fontWeight: hoverFontWeight,
-                              color: theme.colors.useCases.typography
+                              color: theme.legacy.colors.useCases.typography
                                   .textPrimary,
                           },
                           "&:active": {
-                              color: theme.colors.useCases.typography.textFocus,
+                              color: theme.legacy.colors.useCases.typography
+                                  .textFocus,
                           },
                       }),
-                color: theme.colors.useCases.typography[
+                color: theme.legacy.colors.useCases.typography[
                     isFocused
                         ? "textFocus"
                         : isLast

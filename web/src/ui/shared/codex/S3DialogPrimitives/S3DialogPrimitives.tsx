@@ -448,25 +448,28 @@ const useStyles_S3Dialog = tss.withName({ useS3DialogClasses }).create(({ theme 
 
     overlayRoot: {
         "& .MuiBackdrop-root": {
-            backgroundColor: alpha(theme.colors.useCases.surfaces.background, 0.72),
+            backgroundColor: alpha(
+                theme.legacy.colors.useCases.surfaces.background,
+                0.72
+            ),
             backdropFilter: "blur(1px)"
         }
     },
     title: {
         marginBottom: theme.spacing(4),
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
 
     subtitle: {
         marginBottom: theme.spacing(4),
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         lineHeight: 1.5
     },
 
     body: {
         width: "100%",
         overflow: "visible",
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
 
     buttons: {
@@ -505,28 +508,28 @@ const useStyles_S3DialogTextInput = tss
             minWidth: 0
         },
         label: {
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         input: {
             minHeight: 52,
             borderRadius: 12,
             border: "2px solid transparent",
-            backgroundColor: theme.colors.useCases.surfaces.background,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "border-color 160ms ease, background-color 160ms ease",
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
                 borderColor: "transparent"
             },
             "&.Mui-focused": {
-                borderColor: theme.colors.useCases.typography.textFocus
+                borderColor: theme.legacy.colors.useCases.typography.textFocus
             },
             "& .MuiInputBase-input": {
                 ...theme.typography.variants["body 1"].style,
                 padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 "&::placeholder": {
-                    color: theme.colors.useCases.typography.textSecondary,
+                    color: theme.legacy.colors.useCases.typography.textSecondary,
                     opacity: 1
                 }
             }
@@ -537,13 +540,13 @@ const useStyles_S3DialogTextInput = tss
             }
         },
         inputError: {
-            borderColor: theme.colors.useCases.alertSeverity.error.main
+            borderColor: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         error: {
-            color: theme.colors.useCases.alertSeverity.error.main
+            color: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         helperText: {
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         }
     }));
 
@@ -562,14 +565,17 @@ const useStyles_S3DialogCopyField = tss
                 0.75
             )}px ${theme.spacing(2)}px`,
             borderRadius: 12,
-            border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-            backgroundColor: theme.colors.useCases.surfaces.background,
+            border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             boxSizing: "border-box",
             transition: "background-color 180ms ease, border-color 180ms ease"
         },
         rootCopied: {
-            borderColor: alpha(theme.colors.useCases.alertSeverity.success.main, 0.36),
-            backgroundColor: theme.colors.useCases.alertSeverity.success.background
+            borderColor: alpha(
+                theme.legacy.colors.useCases.alertSeverity.success.main,
+                0.36
+            ),
+            backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.background
         },
         rootMultiline: {
             display: "block",
@@ -583,7 +589,7 @@ const useStyles_S3DialogCopyField = tss
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             ...theme.typography.variants["body 1"].style
         },
         valueMultiline: {
@@ -614,22 +620,35 @@ const useStyles_S3DialogCopyField = tss
             right: theme.spacing(2),
             marginTop: 0,
             "&&": {
-                color: theme.colors.useCases.typography.textFocus,
-                borderColor: alpha(theme.colors.useCases.typography.textFocus, 0.46),
-                backgroundColor: alpha(theme.colors.useCases.typography.textFocus, 0.08)
+                color: theme.legacy.colors.useCases.typography.textFocus,
+                borderColor: alpha(
+                    theme.legacy.colors.useCases.typography.textFocus,
+                    0.46
+                ),
+                backgroundColor: alpha(
+                    theme.legacy.colors.useCases.typography.textFocus,
+                    0.08
+                )
             },
             "&&:hover": {
-                borderColor: alpha(theme.colors.useCases.typography.textFocus, 0.78),
-                backgroundColor: alpha(theme.colors.useCases.typography.textFocus, 0.14)
+                borderColor: alpha(
+                    theme.legacy.colors.useCases.typography.textFocus,
+                    0.78
+                ),
+                backgroundColor: alpha(
+                    theme.legacy.colors.useCases.typography.textFocus,
+                    0.14
+                )
             }
         },
         copyButtonCopied: {
             "&&": {
-                color: theme.colors.useCases.typography.textPrimary,
-                backgroundColor: theme.colors.useCases.alertSeverity.success.main,
-                borderColor: theme.colors.useCases.alertSeverity.success.main,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.main,
+                borderColor: theme.legacy.colors.useCases.alertSeverity.success.main,
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.alertSeverity.success.main
+                    backgroundColor:
+                        theme.legacy.colors.useCases.alertSeverity.success.main
                 }
             }
         },
@@ -646,7 +665,7 @@ const useStyles_S3DialogCopyField = tss
                 textDecoration: "none"
             },
             "&:focus-visible": {
-                outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                 outlineOffset: 2,
                 borderRadius: 4
             }
@@ -654,7 +673,7 @@ const useStyles_S3DialogCopyField = tss
         plainUrlPreview: {
             display: "block",
             minWidth: 0,
-            color: theme.colors.useCases.typography.textFocus,
+            color: theme.legacy.colors.useCases.typography.textFocus,
             textDecoration: "none",
             overflowWrap: "anywhere",
             wordBreak: "break-word",
@@ -663,7 +682,7 @@ const useStyles_S3DialogCopyField = tss
                 textDecoration: "underline"
             },
             "&:focus-visible": {
-                outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                 outlineOffset: 2,
                 borderRadius: 4
             }
@@ -681,28 +700,28 @@ const useStyles_S3DialogCopyField = tss
         urlBase: {
             minWidth: 0,
             overflowWrap: "anywhere",
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         urlQuestion: {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         urlSyntax: {
             flex: "none",
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         urlQueryParamName: {
             minWidth: 0,
             overflowWrap: "anywhere",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             fontWeight: 700
         },
         urlQueryParamValue: {
             minWidth: 0,
             overflowWrap: "anywhere",
-            color: theme.colors.useCases.typography.textSecondary
+            color: theme.legacy.colors.useCases.typography.textSecondary
         },
         urlQueryParamValueElision: {
-            color: alpha(theme.colors.useCases.typography.textSecondary, 0.58)
+            color: alpha(theme.legacy.colors.useCases.typography.textSecondary, 0.58)
         }
     }));
 
@@ -724,18 +743,18 @@ const useStyles_S3DialogItemSummary = tss
             alignItems: "center",
             justifyContent: "center",
             flex: "none",
-            color: theme.colors.useCases.typography.textPrimary,
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            color: theme.legacy.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         iconSurfaceFolder: {
-            color: theme.colors.useCases.typography.textFocus
+            color: theme.legacy.colors.useCases.typography.textFocus
         },
         name: {
             minWidth: 0,
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         publicPill: {
             ...theme.typography.variants["label 2"].style,
@@ -745,8 +764,11 @@ const useStyles_S3DialogItemSummary = tss
             minHeight: 24,
             padding: `0 ${theme.spacing(1)}px`,
             borderRadius: 999,
-            color: theme.colors.useCases.typography.textPrimary,
-            backgroundColor: alpha(theme.colors.useCases.alertSeverity.error.main, 0.12),
+            color: theme.legacy.colors.useCases.typography.textPrimary,
+            backgroundColor: alpha(
+                theme.legacy.colors.useCases.alertSeverity.error.main,
+                0.12
+            ),
             flex: "none"
         }
     }));

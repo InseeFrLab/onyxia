@@ -234,7 +234,7 @@ const useStyles = tss
             flexDirection: "column",
             gap: theme.spacing(2.5),
             paddingBottom: theme.spacing(4),
-            borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             "&:last-child": {
                 borderBottom: "none",
                 paddingBottom: 0
@@ -260,11 +260,11 @@ const useStyles = tss
             borderWidth: 0,
             padding: `${theme.spacing(1)}px ${theme.spacing(2.5)}px`,
             // Figma's `surface-action-secondary`: the inverse of the current surface
-            backgroundColor: theme.colors.useCases.typography.textPrimary,
-            color: theme.colors.useCases.surfaces.background,
+            backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.surfaces.background,
             "&:hover": {
-                backgroundColor: theme.colors.useCases.typography.textPrimary,
-                color: theme.colors.useCases.surfaces.background
+                backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.surfaces.background
             },
             "& .MuiButton-startIcon": {
                 marginLeft: 0,
@@ -275,8 +275,8 @@ const useStyles = tss
                 height: theme.spacing(3)
             },
             "&.Mui-disabled": {
-                backgroundColor: theme.colors.useCases.typography.textPrimary,
-                color: theme.colors.useCases.surfaces.background,
+                backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.surfaces.background,
                 opacity: 0.3
             }
         },
@@ -306,14 +306,17 @@ const useStyles_SuccessMessage = tss.withName({ SuccessMessage }).create(({ them
         padding: `${theme.spacing(2)}px ${theme.spacing(3)}px`,
         borderRadius: theme.spacing(2),
         boxSizing: "border-box",
-        color: theme.colors.useCases.typography.textPrimary,
-        backgroundColor: alpha(theme.colors.useCases.alertSeverity.success.main, 0.2)
+        color: theme.legacy.colors.useCases.typography.textPrimary,
+        backgroundColor: alpha(
+            theme.legacy.colors.useCases.alertSeverity.success.main,
+            0.2
+        )
     },
     dot: {
         flex: "none",
         width: theme.spacing(3),
         height: theme.spacing(3),
         borderRadius: "50%",
-        backgroundColor: theme.colors.useCases.alertSeverity.success.main
+        backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.main
     }
 }));

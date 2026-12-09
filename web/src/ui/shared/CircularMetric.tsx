@@ -61,13 +61,13 @@ const useStyles = tss
         circularProgress: {
             verticalAlign: "top",
             color: isInverted
-                ? theme.colors.useCases.surfaces.background
-                : theme.colors.useCases.alertSeverity[severity].main,
+                ? theme.legacy.colors.useCases.surfaces.background
+                : theme.legacy.colors.useCases.alertSeverity[severity].main,
             position: "relative"
         },
         backLayerCircularProgress: {
             verticalAlign: "top",
-            color: theme.colors.useCases.alertSeverity[severity][
+            color: theme.legacy.colors.useCases.alertSeverity[severity][
                 isInverted ? "main" : "background"
             ]
         },

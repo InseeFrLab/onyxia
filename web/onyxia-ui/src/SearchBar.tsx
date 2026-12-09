@@ -250,40 +250,40 @@ const useStyles = tss
             "& > div": {
                 display: "flex",
                 alignItems: "center",
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
                 cursor: isActive ? undefined : "pointer",
                 overflow: "hidden",
                 border: "solid 2px transparent",
                 "&:hover": {
                     borderBottomColor:
-                        theme.colors.useCases.buttons.actionActive,
+                        theme.legacy.colors.useCases.buttons.actionActive,
                 },
             },
         },
         input: {
             flex: 1,
-            caretColor: theme.colors.useCases.typography.textFocus,
+            caretColor: theme.legacy.colors.useCases.typography.textFocus,
             ...theme.typography.variants["body 1"].style,
             outline: "none",
             borderWidth: 0,
             border: "none",
             backgroundColor: "transparent",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             "&::placeholder": {
-                color: theme.colors.useCases.typography.textDisabled,
+                color: theme.legacy.colors.useCases.typography.textDisabled,
                 opacity: 1,
             },
         },
         icon: {
             margin: `${theme.spacing(2) - 2}px ${theme.spacing(3) - 2}px`,
             color: isActive
-                ? theme.colors.useCases.typography.textFocus
+                ? theme.legacy.colors.useCases.typography.textFocus
                 : undefined,
         },
         searchLabel: {
             ...(theme.muiTheme.typography.button as any),
             display: "block",
             flex: 1,
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
         },
     }));

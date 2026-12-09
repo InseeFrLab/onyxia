@@ -146,20 +146,20 @@ When `variant="entryPoint"`, the serialized S3 URI is also displayed below the m
 
 ### Color surfaces specs if the component can be deleted (not read-only)
 
-- default color surface: `theme.colors.useCases.surfaces.surfaceFocus1`
-- hover color surface: `theme.colors.useCases.surfaces.surfaceFocus2`
-- active color surface: `theme.colors.useCases.surfaces.surfaceFocus1`
+- default color surface: `theme.legacy.colors.useCases.surfaces.surfaceFocus1`
+- hover color surface: `theme.legacy.colors.useCases.surfaces.surfaceFocus2`
+- active color surface: `theme.legacy.colors.useCases.surfaces.surfaceFocus1`
 
 ### Color surfaces specs if the component can't be deleted (read-only)
 
-- default color surface: `theme.colors.useCases.surfaces.surface1`
-- hover color surface: `theme.colors.useCases.surfaces.surface2`
-- active color surface: `theme.colors.useCases.surfaces.surface1`
+- default color surface: `theme.legacy.colors.useCases.surfaces.surface1`
+- hover color surface: `theme.legacy.colors.useCases.surfaces.surface2`
+- active color surface: `theme.legacy.colors.useCases.surfaces.surface1`
 
 ### Active state border
 
 On active state (both variants), add a `2px` border stroke on the right and bottom with:
-`theme.colors.useCases.buttons.actionHoverPrimary`
+`theme.legacy.colors.useCases.buttons.actionHoverPrimary`
 
 ### Typography spec
 

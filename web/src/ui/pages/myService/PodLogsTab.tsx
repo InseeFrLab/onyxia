@@ -173,11 +173,11 @@ const useStyles = tss.withName({ PodLogsTab }).create(({ theme }) => ({
     newLogsText: {
         marginTop: theme.spacing(4),
         fontStyle: "italic",
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     },
     pre: {
         padding: theme.spacing(5),
-        backgroundColor: theme.colors.useCases.surfaces.background,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background,
         borderRadius: theme.spacing(2),
         position: "relative",
         flex: 1,

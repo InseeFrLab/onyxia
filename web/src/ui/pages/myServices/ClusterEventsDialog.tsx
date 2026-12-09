@@ -143,16 +143,16 @@ const useStyles = tss
         body: {
             height: windowInnerHeight - 200,
             overflowY: "auto",
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             ...theme.spacing.rightLeft("padding", 3)
         },
         warningMessage: {
-            color: theme.colors.useCases.alertSeverity.warning.main
+            color: theme.legacy.colors.useCases.alertSeverity.warning.main
         },
         messageDate: {
             display: "inline-flex",
             width: messageDateMaxCharCount * theme.typography.rootFontSizePx * 0.67,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             "&::before": {
                 content: "'• '",
                 color: "transparent"
@@ -160,10 +160,10 @@ const useStyles = tss
         },
         messageDateNew: {
             "&::before": {
-                color: theme.colors.useCases.typography.textFocus
+                color: theme.legacy.colors.useCases.typography.textFocus
             }
         },
         errorMessage: {
-            color: theme.colors.useCases.alertSeverity.error.main
+            color: theme.legacy.colors.useCases.alertSeverity.error.main
         }
     }));

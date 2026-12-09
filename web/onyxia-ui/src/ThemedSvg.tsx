@@ -59,8 +59,8 @@ const useStyles = tss.withName({ ThemedSvg }).create(({ theme }) => ({
     root: {
         ...Object.fromEntries(
             getClassesAndColors({
-                palette: theme.colors.palette,
-                useCases: theme.colors.useCases,
+                palette: theme.legacy.colors.palette,
+                useCases: theme.legacy.colors.useCases,
             }).map(({ className, color, attributeName }) => [
                 ["&.", "& ."].map(prefix => `${prefix}${className}`).join(", "),
                 { [attributeName]: color },

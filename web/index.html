@@ -121,12 +121,21 @@ const langAttrAndValue = languageToSetAsHtmlAttr === undefined ? "" : `lang="${l
     <meta name="keycloakify-ignore-end">
     <style><%= fontFaceRules %></style>
 
+
     <!-- 
     NOTE: This is an optimization to avoid having a white flash
     while the main app bundle is being downloaded and evaluated
     -->
     <script data-script-purpose="Set dark/light mode ASAP">
     {
+
+        // Should match theme.colors.getUseCases({ isDarkModeEnabled: true }).backgrounds.background;
+        // equivalent to theme.colors.palette.neutral["neutral-950"]
+        const BACKGROUND_COLOR_WHEN_DARK_MODE = "#22262F";
+        // Should match theme.colors.getUseCases({ isDarkModeEnabled: false }).backgrounds.background;
+        // equivalent to theme.colors.palette.neutral["neutral-100"]
+        const BACKGROUND_COLOR_WHEN_LIGHT_MODE = "#ECEEF2";
+
         const isDarkModeEnabled = /true/.test(
             (() => {
 
@@ -218,7 +227,7 @@ const langAttrAndValue = languageToSetAsHtmlAttr === undefined ? "" : `lang="${l
 
                     }
 
-                    return isDarkModeEnabled ? "#2C323F" : "#F1F0EB";
+                    return isDarkModeEnabled ? BACKGROUND_COLOR_WHEN_DARK_MODE : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
 
                 });
             %>
@@ -246,31 +255,7 @@ const langAttrAndValue = languageToSetAsHtmlAttr === undefined ? "" : `lang="${l
 
         }
 
-        {
-            const id = "root-color-scheme";
-
-            remove_existing_element: {
-                const element = document.getElementById(id);
-
-                if (element === null) {
-                    break remove_existing_element;
-                }
-
-                element.remove();
-            }
-
-            const element = document.createElement("style");
-
-            element.id = id;
-
-            element.innerHTML = [
-                ":root {",
-                "   color-scheme: " + (isDarkModeEnabled ? "dark" : "light"),
-                "}"
-            ].join("\n");
-
-            document.getElementsByTagName("head")[0].appendChild(element);
-        }
+        document.documentElement.style.colorScheme = isDarkModeEnabled ? "dark" : "light";
 
         // To enable custom css stylesheets to target a specific theme
         document.documentElement.setAttribute(
@@ -280,6 +265,7 @@ const langAttrAndValue = languageToSetAsHtmlAttr === undefined ? "" : `lang="${l
 
     }
     </script>
+
 
     <%= import.meta.env.CUSTOM_HTML_HEAD %>
 

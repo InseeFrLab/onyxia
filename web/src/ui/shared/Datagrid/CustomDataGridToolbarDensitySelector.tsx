@@ -135,6 +135,6 @@ const useStyles = tss
     .withName({ CustomDataGridToolbarDensitySelector })
     .create(({ theme }) => ({
         icon: {
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         }
     }));

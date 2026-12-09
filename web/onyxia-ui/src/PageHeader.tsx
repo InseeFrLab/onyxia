@@ -236,7 +236,7 @@ const useStyles = tss
         },
         help: {
             display: "flex",
-            backgroundColor: theme.colors.useCases.surfaces.surface2,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             alignItems: "start",
             padding: theme.spacing(3),
             borderRadius: helperHeight * 0.15,
@@ -249,7 +249,7 @@ const useStyles = tss
         },
         helpIcon: {
             marginRight: theme.spacing(3),
-            color: theme.colors.useCases.typography.textFocus,
+            color: theme.legacy.colors.useCases.typography.textFocus,
         },
         closeButton: {
             padding: 0,

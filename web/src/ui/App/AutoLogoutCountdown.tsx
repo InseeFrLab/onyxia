@@ -72,7 +72,7 @@ const useStyles = tss.withName({ AutoLogoutCountdown }).create(({ theme }) => ({
         width: "100%",
         top: 0,
         left: 0,
-        backgroundColor: alpha(theme.colors.useCases.surfaces.background, 0.6),
+        backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.background, 0.6),
         backdropFilter: "blur(10px)",
         display: "flex",
         justifyContent: "center",

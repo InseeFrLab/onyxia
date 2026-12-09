@@ -182,7 +182,7 @@ const useStyles = tss
         root: {
             borderRadius: 16,
             boxShadow: theme.shadows[1],
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             "&:hover": {
                 boxShadow: theme.shadows[6]
             },

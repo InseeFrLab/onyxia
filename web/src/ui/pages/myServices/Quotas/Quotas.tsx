@@ -154,7 +154,7 @@ const useStyles = tss.withName({ Quotas }).create(({ theme }) => ({
         ...theme.spacing.topBottom("margin", 2)
     },
     checkIcon: {
-        color: theme.colors.useCases.alertSeverity.success.main
+        color: theme.legacy.colors.useCases.alertSeverity.success.main
     },
     loadingWrapper: {
         display: "flex",
@@ -163,12 +163,12 @@ const useStyles = tss.withName({ Quotas }).create(({ theme }) => ({
         height: theme.typography.rootFontSizePx * 10
     },
     loading: {
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     podDeletingCircularProgress: {
         position: "relative",
         top: 5,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     circularUsagesWrapper: {
         display: "flex",

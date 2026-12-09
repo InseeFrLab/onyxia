@@ -57,7 +57,7 @@ const useStyles = tss.withName({ CatalogNoSearchMatches }).create(({ theme }) =>
         maxWidth: 500
     },
     svg: {
-        fill: theme.colors.palette.dark.greyVariant2,
+        fill: theme.legacy.colors.palette.dark.greyVariant2,
         width: 100,
         margin: 0
     },
@@ -66,7 +66,7 @@ const useStyles = tss.withName({ CatalogNoSearchMatches }).create(({ theme }) =>
     },
     typo: {
         marginBottom: theme.spacing(1),
-        color: theme.colors.palette.light.greyVariant3
+        color: theme.legacy.colors.palette.light.greyVariant3
     },
     link: {
         cursor: "pointer"

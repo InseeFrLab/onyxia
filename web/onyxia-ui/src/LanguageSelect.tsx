@@ -159,13 +159,16 @@ const useStyles = tss
         },
         menu: {
             "&& .Mui-selected:hover": {
-                backgroundColor: theme.colors.useCases.buttons.actionActive,
+                backgroundColor:
+                    theme.legacy.colors.useCases.buttons.actionActive,
             },
             "& .Mui-selected": {
-                backgroundColor: theme.colors.useCases.surfaces.surfaceFocus2,
+                backgroundColor:
+                    theme.legacy.colors.useCases.surfaces.surfaceFocus2,
             },
             "& .MuiPaper-root": {
-                backgroundColor: theme.colors.useCases.surfaces.background,
+                backgroundColor:
+                    theme.legacy.colors.useCases.surfaces.background,
                 width: (() => {
                     switch (variant) {
                         case "big":
@@ -176,10 +179,10 @@ const useStyles = tss
                 })(),
             },
             "& a": {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
             },
         },
         icon: {
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
         },
     }));

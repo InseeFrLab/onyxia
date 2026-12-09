@@ -309,7 +309,7 @@ const useStyles = tss
     .create(({ theme, isInEditingState, isDarker }) => ({
         root: {
             backgroundColor: isDarker
-                ? theme.colors.useCases.surfaces.background
+                ? theme.legacy.colors.useCases.surfaces.background
                 : "transparent",
             "& .MuiTextField-root": {
                 width: "100%"
@@ -317,8 +317,8 @@ const useStyles = tss
         },
         dollarSign: {
             color: isInEditingState
-                ? theme.colors.useCases.typography.textDisabled
-                : theme.colors.useCases.typography.textFocus
+                ? theme.legacy.colors.useCases.typography.textDisabled
+                : theme.legacy.colors.useCases.typography.textFocus
         },
         valueAndResolvedValue: {
             padding: theme.spacing({ topBottom: 3, rightLeft: 2 })

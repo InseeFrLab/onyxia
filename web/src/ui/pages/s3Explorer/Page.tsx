@@ -474,7 +474,7 @@ function S3Explorer() {
                                         alignItems: "center",
                                         justifyContent: "center",
                                         backgroundColor:
-                                            theme.colors.useCases.surfaces.surface2
+                                            theme.legacy.colors.useCases.surfaces.surface2
                                     })}
                                 >
                                     <Icon
@@ -485,7 +485,7 @@ function S3Explorer() {
                                 <div
                                     className={css({
                                         ...theme.typography.variants["label 1"].style,
-                                        color: theme.colors.useCases.typography
+                                        color: theme.legacy.colors.useCases.typography
                                             .textPrimary
                                     })}
                                 >
@@ -494,7 +494,7 @@ function S3Explorer() {
                                 <div
                                     className={css({
                                         maxWidth: 520,
-                                        color: theme.colors.useCases.typography
+                                        color: theme.legacy.colors.useCases.typography
                                             .textSecondary,
                                         lineHeight: 1.6
                                     })}
@@ -852,8 +852,9 @@ function S3Explorer() {
                                             justifyContent: "center",
                                             alignItems: "center",
                                             backgroundColor:
-                                                theme.colors.useCases.surfaces.surface1,
-                                            border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+                                                theme.legacy.colors.useCases.surfaces
+                                                    .surface1,
+                                            border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
                                             borderRadius: theme.spacing(1)
                                         })
                                     );
@@ -1005,25 +1006,27 @@ function S3Explorer() {
                                                             borderRadius:
                                                                 theme.spacing(1),
                                                             backgroundColor:
-                                                                theme.colors.useCases
-                                                                    .surfaces.surface2,
-                                                            color: theme.colors.useCases
-                                                                .typography.textPrimary,
+                                                                theme.legacy.colors
+                                                                    .useCases.surfaces
+                                                                    .surface2,
+                                                            color: theme.legacy.colors
+                                                                .useCases.typography
+                                                                .textPrimary,
                                                             cursor: "pointer",
                                                             ...theme.typography.variants[
                                                                 "body 1"
                                                             ].style,
                                                             "&:hover": {
                                                                 backgroundColor:
-                                                                    theme.colors.useCases
-                                                                        .surfaces
+                                                                    theme.legacy.colors
+                                                                        .useCases.surfaces
                                                                         .surface3,
-                                                                color: theme.colors
+                                                                color: theme.legacy.colors
                                                                     .useCases.typography
                                                                     .textFocus
                                                             },
                                                             "&:focus-visible": {
-                                                                outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                                                                outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                                                                 outlineOffset: 2
                                                             }
                                                         })}

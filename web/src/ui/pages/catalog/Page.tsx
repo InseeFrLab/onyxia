@@ -276,7 +276,7 @@ const useStyles = tss
             paddingTop: theme.spacing(3),
             paddingLeft: theme.spacing(2),
             paddingRight: theme.spacing(3),
-            borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+            borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
         },
         cards: {
             ...(filteredCardCount === 0

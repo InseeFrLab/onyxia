@@ -262,7 +262,7 @@ const useStyles = tss
             marginBottom: theme.spacing(5)
         },
         cardsWrapper: {
-            borderTop: `1px solid ${theme.colors.useCases.typography.textPrimary}`,
+            borderTop: `1px solid ${theme.legacy.colors.useCases.typography.textPrimary}`,
             display: "flex",
             ...theme.spacing.topBottom("padding", 4),
             paddingBottom: theme.spacing(3),

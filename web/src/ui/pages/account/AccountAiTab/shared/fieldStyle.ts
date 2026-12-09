@@ -12,8 +12,8 @@ export function getFieldStyle(params: { theme: Theme }) {
             boxSizing: "border-box",
             borderRadius: theme.spacing(2),
             border: "2px solid transparent",
-            backgroundColor: theme.colors.useCases.surfaces.background,
-            color: theme.colors.useCases.typography.textPrimary,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.background,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "background-color 160ms ease, border-color 160ms ease"
         },
         padding: {
@@ -23,17 +23,17 @@ export function getFieldStyle(params: { theme: Theme }) {
             paddingRight: theme.spacing(2.5)
         },
         frame_hover: {
-            backgroundColor: theme.colors.useCases.surfaces.surface2
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         frame_focused: {
-            borderColor: theme.colors.useCases.buttons.actionActive
+            borderColor: theme.legacy.colors.useCases.buttons.actionActive
         },
         frame_error: {
-            borderColor: theme.colors.useCases.alertSeverity.error.main
+            borderColor: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         frame_readOnly: {
             // NOTE: Not surface2: in dark mode it is darker than the card, the border would not show
-            borderColor: theme.colors.useCases.surfaces.surface3,
+            borderColor: theme.legacy.colors.useCases.surfaces.surface3,
             backgroundColor: "transparent"
         },
         /**
@@ -46,14 +46,14 @@ export function getFieldStyle(params: { theme: Theme }) {
         },
         placeholder: {
             ...theme.typography.variants["body 1"].style,
-            color: theme.colors.useCases.typography.textSecondary,
+            color: theme.legacy.colors.useCases.typography.textSecondary,
             opacity: 1
         },
         /** The dropdown of a select or an autocomplete */
         menuPaper: {
             marginTop: theme.spacing(1),
             borderRadius: theme.spacing(2.5),
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             backgroundImage: "none",
             boxShadow: theme.shadows[2]
         },

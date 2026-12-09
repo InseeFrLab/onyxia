@@ -40,7 +40,7 @@ const useStyles = tss.withName({ Card }).create(({ theme }) => ({
     root: {
         borderRadius: 8,
         boxShadow: theme.shadows[1],
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         "&:hover": {
             boxShadow: theme.shadows[6],
         },
@@ -49,7 +49,7 @@ const useStyles = tss.withName({ Card }).create(({ theme }) => ({
     },
     aboveDivider: {
         padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
-        borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`,
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
         boxSizing: "border-box",
     },
     belowDivider: {

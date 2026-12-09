@@ -692,9 +692,9 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         paddingBottom: theme.spacing(2),
         marginBottom: theme.spacing(3),
         borderRadius: 10,
-        backgroundColor: theme.colors.useCases.surfaces.surface2,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
         boxShadow: `0 ${theme.spacing(1)}px ${theme.spacing(2)}px ${
-            theme.colors.useCases.surfaces.surface1
+            theme.legacy.colors.useCases.surfaces.surface1
         }`,
         "&::before": {
             content: '""',
@@ -704,7 +704,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
             right: -theme.spacing(4),
             bottom: -theme.spacing(1),
             left: -theme.spacing(4),
-            backgroundColor: theme.colors.useCases.surfaces.surface1
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
         }
     },
     profileIdentity: {
@@ -728,9 +728,9 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         minHeight: 28,
         padding: `${theme.spacing(0.5)}px ${theme.spacing(1.5)}px`,
         borderRadius: 999,
-        color: theme.colors.useCases.typography.textSecondary,
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        color: theme.legacy.colors.useCases.typography.textSecondary,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     editButton: {
         flex: "none"
@@ -744,7 +744,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         gap: theme.spacing(2.5),
         minWidth: 0,
         paddingBottom: theme.spacing(4),
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         "& + &": {
             marginTop: theme.spacing(4)
         },
@@ -760,7 +760,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         minWidth: 0
     },
     envVarName: {
-        color: theme.colors.useCases.typography.textFocus,
+        color: theme.legacy.colors.useCases.typography.textFocus,
         fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
         fontSize: "0.92em"
     },
@@ -774,7 +774,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         marginTop: theme.spacing(0.5)
     },
     credentialsExpiration: {
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         minWidth: 0
     },
     renewButton: {
@@ -800,17 +800,17 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         minWidth: 280,
         maxWidth: "100%",
         "& .MuiInputBase-root": {
-            color: theme.colors.useCases.typography.textPrimary
+            color: theme.legacy.colors.useCases.typography.textPrimary
         }
     },
     codeEditor: {
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         boxSizing: "border-box"
     },
     editorFallback: {
         height: 220,
         borderRadius: 8,
-        backgroundColor: theme.colors.useCases.surfaces.surface2
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
     }
 }));
 
@@ -828,7 +828,7 @@ const useStyles_ProfileDropdown = tss
             trigger: {
                 border: "none",
                 background: "transparent",
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 padding: 0,
                 marginRight: 0,
                 display: "inline-flex",
@@ -840,20 +840,20 @@ const useStyles_ProfileDropdown = tss
                 textAlign: "left",
                 borderRadius: 8,
                 "&:focus-visible": {
-                    outline: `2px solid ${theme.colors.useCases.typography.textFocus}`,
+                    outline: `2px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
                     outlineOffset: 3
                 }
             },
             triggerOpen: {},
             triggerLabel: {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 minWidth: 0,
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap"
             },
             chevron: {
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 transition: "transform 120ms ease",
                 flexShrink: 0
             },
@@ -873,14 +873,14 @@ const useStyles_ProfileDropdown = tss
                 gap: theme.spacing(1.5),
                 padding: theme.spacing(1.5),
                 borderRadius: 12,
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
                 boxShadow: theme.shadows[3],
                 boxSizing: "border-box"
             },
             divider: {
                 width: "100%",
                 height: 1,
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             },
             list: {
                 display: "flex",
@@ -900,24 +900,24 @@ const useStyles_ProfileDropdown = tss
                 gap: theme.spacing(1.5),
                 cursor: "pointer",
                 minHeight: 44,
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
-                color: theme.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 transition: "background-color 120ms ease",
                 minWidth: 0,
                 overflow: "hidden",
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
                 }
             },
             profileRowSelected: {
-                backgroundColor: theme.colors.palette.focus.mainAlpha10,
+                backgroundColor: theme.legacy.colors.palette.focus.mainAlpha10,
                 "&:hover": {
-                    backgroundColor: theme.colors.palette.focus.mainAlpha20
+                    backgroundColor: theme.legacy.colors.palette.focus.mainAlpha20
                 }
             },
             profileName: {
                 ...labelStyle,
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -933,7 +933,7 @@ const useStyles_ProfileDropdown = tss
                 flexShrink: 0
             },
             checkIcon: {
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             createRow: {
                 border: "none",
@@ -947,25 +947,25 @@ const useStyles_ProfileDropdown = tss
                 gap: theme.spacing(1),
                 cursor: "pointer",
                 minHeight: 44,
-                backgroundColor: theme.colors.useCases.surfaces.surface1,
-                color: theme.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 transition: "background-color 120ms ease",
                 minWidth: 0,
                 overflow: "hidden",
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.surfaces.surface2
+                    backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
                 }
             },
             createLabel: {
                 ...labelStyle,
-                color: theme.colors.useCases.typography.textPrimary,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
                 minWidth: 0,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis"
             },
             createIcon: {
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             }
         };
     });
@@ -978,10 +978,10 @@ const useStyles_SectionHeading = tss.withName({ SectionHeading }).create(({ them
         minWidth: 0
     },
     title: {
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     subtitle: {
-        color: theme.colors.useCases.typography.textSecondary
+        color: theme.legacy.colors.useCases.typography.textSecondary
     }
 }));
 
@@ -993,7 +993,7 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
         minWidth: 0
     },
     label: {
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         minWidth: 0
     },
     valueAndCopy: {
@@ -1006,14 +1006,14 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
             0.75
         )}px ${theme.spacing(2)}px`,
         borderRadius: 8,
-        border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-        backgroundColor: theme.colors.useCases.surfaces.background,
+        border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.background,
         boxSizing: "border-box",
         transition: "background-color 180ms ease, border-color 180ms ease"
     },
     valueAndCopyCopied: {
-        borderColor: alpha(theme.colors.useCases.alertSeverity.success.main, 0.36),
-        backgroundColor: theme.colors.useCases.alertSeverity.success.background
+        borderColor: alpha(theme.legacy.colors.useCases.alertSeverity.success.main, 0.36),
+        backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.background
     },
     value: {
         minWidth: 0,
@@ -1021,7 +1021,7 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
         overflow: "hidden",
         textOverflow: "ellipsis",
         whiteSpace: "nowrap",
-        color: theme.colors.useCases.typography.textPrimary,
+        color: theme.legacy.colors.useCases.typography.textPrimary,
         fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
         fontSize: 13,
         textAlign: "left"
@@ -1030,7 +1030,7 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
         letterSpacing: 0
     },
     helperText: {
-        color: theme.colors.useCases.typography.textTertiary,
+        color: theme.legacy.colors.useCases.typography.textTertiary,
         paddingLeft: theme.spacing(0.5)
     }
 }));
@@ -1055,11 +1055,12 @@ const useStyles_CompactCopyButton = tss
         },
         rootCopied: {
             "&&": {
-                color: theme.colors.useCases.typography.textPrimary,
-                backgroundColor: theme.colors.useCases.alertSeverity.success.main,
-                borderColor: theme.colors.useCases.alertSeverity.success.main,
+                color: theme.legacy.colors.useCases.typography.textPrimary,
+                backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.main,
+                borderColor: theme.legacy.colors.useCases.alertSeverity.success.main,
                 "&:hover": {
-                    backgroundColor: theme.colors.useCases.alertSeverity.success.main
+                    backgroundColor:
+                        theme.legacy.colors.useCases.alertSeverity.success.main
                 }
             }
         }

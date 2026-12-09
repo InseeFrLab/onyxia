@@ -30,6 +30,6 @@ const useStyles = tss
             color:
                 color !== "textPrimary"
                     ? undefined
-                    : theme.colors.useCases.typography.textPrimary,
+                    : theme.legacy.colors.useCases.typography.textPrimary,
         },
     }));

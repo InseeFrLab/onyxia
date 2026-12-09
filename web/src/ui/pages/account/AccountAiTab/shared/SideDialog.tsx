@@ -56,7 +56,7 @@ export function SideDialog(props: {
 
 const useStyles = tss.withName({ SideDialog }).create(({ theme }) => ({
     backdrop: {
-        backgroundColor: alpha(theme.colors.useCases.surfaces.background, 0.7),
+        backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.background, 0.7),
         backdropFilter: "blur(1px)"
     },
     // NOTE: Positioned by its insets, its size follows from the viewport it floats in
@@ -74,7 +74,7 @@ const useStyles = tss.withName({ SideDialog }).create(({ theme }) => ({
         boxSizing: "border-box",
         padding: `${theme.spacing(4)}px ${theme.spacing(5)}px`,
         borderRadius: theme.spacing(3),
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         backgroundImage: "none",
         boxShadow: theme.shadows[1],
         [`@media (max-width: ${breakpointsValues.sm}px)`]: {
@@ -93,7 +93,7 @@ const useStyles = tss.withName({ SideDialog }).create(({ theme }) => ({
     title: {
         flex: 1,
         minWidth: 0,
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     closeButton: {
         flex: "none",

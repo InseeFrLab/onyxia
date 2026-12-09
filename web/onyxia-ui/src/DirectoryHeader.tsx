@@ -70,7 +70,7 @@ const useStyles = tss.withName({ DirectoryHeader }).create(({ theme }) => ({
     root: {
         display: "flex",
         alignItems: "center",
-        borderBottom: `1px solid ${theme.colors.useCases.typography.textTertiary}`,
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
     },
     imageWrapper: {
         margin: theme.spacing({ topBottom: 4, rightLeft: 3 }),
@@ -97,7 +97,7 @@ const useStyles = tss.withName({ DirectoryHeader }).create(({ theme }) => ({
     },
     subtitle: {
         marginTop: theme.spacing(2),
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         textTransform: "capitalize",
     },
 }));

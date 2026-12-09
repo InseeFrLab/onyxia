@@ -345,7 +345,7 @@ const useStyles = tss.withName({ S3BookmarksBar }).create(({ theme }) => {
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
-            color: theme.colors.useCases.typography.textPrimary,
+            color: theme.legacy.colors.useCases.typography.textPrimary,
             padding: "0 2px",
             minWidth: 16,
             flexShrink: 0
@@ -369,7 +369,7 @@ const useStyles = tss.withName({ S3BookmarksBar }).create(({ theme }) => {
                 width: 1,
                 height: 14,
                 borderRadius: 9999,
-                backgroundColor: theme.colors.useCases.typography.textTertiary,
+                backgroundColor: theme.legacy.colors.useCases.typography.textTertiary,
                 opacity: 0.45
             }
         },
@@ -382,23 +382,23 @@ const useStyles = tss.withName({ S3BookmarksBar }).create(({ theme }) => {
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
-            color: theme.colors.useCases.typography.textTertiary,
+            color: theme.legacy.colors.useCases.typography.textTertiary,
             cursor: "pointer",
             flexShrink: 0,
             transition: "background-color 120ms ease, color 120ms ease",
             "&:hover": {
-                backgroundColor: theme.colors.useCases.surfaces.surface3,
-                color: theme.colors.useCases.typography.textPrimary
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface3,
+                color: theme.legacy.colors.useCases.typography.textPrimary
             }
         },
         moreButtonActive: {
-            backgroundColor: theme.colors.useCases.surfaces.surfaceFocus1,
-            color: theme.colors.useCases.typography.textPrimary
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
+            color: theme.legacy.colors.useCases.typography.textPrimary
         },
         morePanel: {
-            backgroundColor: theme.colors.useCases.surfaces.surface1,
+            backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             borderRadius: 12,
-            border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
+            border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             boxShadow: theme.shadows[4],
             padding: theme.spacing(2),
             minWidth: 260,

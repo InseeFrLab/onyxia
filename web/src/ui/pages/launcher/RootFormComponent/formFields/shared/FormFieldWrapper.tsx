@@ -99,10 +99,14 @@ const useStyles = tss
     }>()
     .create(({ theme, isErrored, isResetToDefaultButtonVisible, hasEmptyTitle }) => ({
         title: {
-            color: !isErrored ? undefined : theme.colors.useCases.alertSeverity.error.main
+            color: !isErrored
+                ? undefined
+                : theme.legacy.colors.useCases.alertSeverity.error.main
         },
         description: {
-            color: !isErrored ? undefined : theme.colors.useCases.alertSeverity.error.main
+            color: !isErrored
+                ? undefined
+                : theme.legacy.colors.useCases.alertSeverity.error.main
         },
         header: {
             display: "flex",
@@ -115,7 +119,7 @@ const useStyles = tss
             left: -theme.typography.rootFontSizePx * 2.5
         },
         removeButtonIcon: {
-            color: theme.colors.useCases.alertSeverity.error.main
+            color: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         childrenWrapper: {
             marginTop: hasEmptyTitle ? undefined : theme.spacing(4)
@@ -125,7 +129,7 @@ const useStyles = tss
             minHeight: theme.typography.rootFontSizePx * 1.5
         },
         error: {
-            color: theme.colors.useCases.alertSeverity.error.main
+            color: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         resetToDefaultButton: {
             visibility: isResetToDefaultButtonVisible ? "visible" : "hidden",

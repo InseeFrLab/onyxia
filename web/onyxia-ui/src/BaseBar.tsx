@@ -19,7 +19,7 @@ BaseBar.displayName = symToStr({ BaseBar });
 
 const useStyles = tss.withName({ BaseBar }).create(({ theme }) => ({
     root: {
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         boxShadow: theme.shadows[1],
         borderRadius: 8,
         overflow: "hidden",

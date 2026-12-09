@@ -35,7 +35,7 @@ const useStyles = tss
     .withParams<{ isOvertime: boolean }>()
     .create(({ theme, isOvertime }) => {
         const color = isOvertime
-            ? theme.colors.useCases.alertSeverity.warning.main
+            ? theme.legacy.colors.useCases.alertSeverity.warning.main
             : undefined;
 
         return {

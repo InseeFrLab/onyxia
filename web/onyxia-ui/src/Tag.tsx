@@ -33,15 +33,17 @@ export const Tag = memo((props: TagProps) => {
 const useStyles = tss.withName({ Tag }).create(({ theme }) => ({
     root: {
         backgroundColor:
-            theme.colors.palette[theme.isDarkModeEnabled ? "light" : "dark"]
-                .main,
+            theme.legacy.colors.palette[
+                theme.isDarkModeEnabled ? "light" : "dark"
+            ].main,
         padding: theme.spacing({ topBottom: 1, rightLeft: 2 }),
         borderRadius: theme.spacing(3),
         display: "inline-block",
         cursor: "pointer",
     },
     text: {
-        color: theme.colors.palette[theme.isDarkModeEnabled ? "dark" : "light"]
-            .main,
+        color: theme.legacy.colors.palette[
+            theme.isDarkModeEnabled ? "dark" : "light"
+        ].main,
     },
 }));

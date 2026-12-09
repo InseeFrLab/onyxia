@@ -186,7 +186,7 @@ const useStyles = tss.withName({ DataGrid }).create(({ theme }) => ({
         }
     },
     dataGridPanelWrapper: {
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         padding: theme.spacing(2)
     },
     dataGridPanelFooter: {
@@ -197,13 +197,13 @@ const useStyles = tss.withName({ DataGrid }).create(({ theme }) => ({
     dataGridMenu: {
         "& .MuiMenuItem-root": {
             "&.Mui-selected": {
-                backgroundColor: theme.colors.useCases.surfaces.surface2
+                backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
             },
             "& svg": {
-                color: theme.colors.useCases.typography.textPrimary
+                color: theme.legacy.colors.useCases.typography.textPrimary
             },
             "&:hover": {
-                backgroundColor: theme.colors.palette.focus.light
+                backgroundColor: theme.legacy.colors.palette.focus.light
             }
         }
     },

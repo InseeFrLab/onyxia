@@ -30,7 +30,7 @@ const useStyles = tss.withName({ Document }).create(({ theme }) => ({
     },
     markdown: {
         borderRadius: theme.spacing(2),
-        backgroundColor: theme.colors.useCases.surfaces.surface1,
+        backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         maxWidth: 900,
         padding: theme.spacing(4),
         "&:hover": {

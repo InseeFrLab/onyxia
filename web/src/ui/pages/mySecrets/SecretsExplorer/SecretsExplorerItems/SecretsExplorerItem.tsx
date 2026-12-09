@@ -224,7 +224,7 @@ const useStyles = tss
             //"color": theme.palette.text[isSelected ? "primary" : "secondary"]
             //"color": !isSelected ? "rgba(0, 0, 0, 0.62)" : undefined
             color: alpha(
-                theme.colors.useCases.typography.textPrimary,
+                theme.legacy.colors.useCases.typography.textPrimary,
                 isSelected ? 1.2 : 0.8
             ),
             wordBreak: /[_\- ]/.test(basename) ? undefined : "break-all"

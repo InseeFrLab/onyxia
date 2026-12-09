@@ -58,7 +58,7 @@ const useStyles = tss.withName({ S3SharePrefixDialog }).create(({ theme }) => ({
         boxSizing: "border-box"
     },
     prefixSection: {
-        borderBottom: `1px solid ${theme.colors.useCases.surfaces.surface2}`
+        borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     prefixSummary: {
         minHeight: 56,
@@ -67,8 +67,8 @@ const useStyles = tss.withName({ S3SharePrefixDialog }).create(({ theme }) => ({
             width: 54,
             height: 54,
             borderRadius: 10,
-            border: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-            backgroundColor: alpha(theme.colors.useCases.surfaces.surface2, 0.38)
+            border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+            backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.surface2, 0.38)
         },
         "& > :nth-child(2)": {
             whiteSpace: "normal",
@@ -88,11 +88,11 @@ const useStyles = tss.withName({ S3SharePrefixDialog }).create(({ theme }) => ({
         gap: theme.spacing(2),
         alignItems: "start",
         paddingTop: theme.spacing(3),
-        borderTop: `1px solid ${theme.colors.useCases.surfaces.surface2}`,
-        color: theme.colors.useCases.typography.textFocus
+        borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
+        color: theme.legacy.colors.useCases.typography.textFocus
     },
     infoText: {
-        color: theme.colors.useCases.typography.textSecondary,
+        color: theme.legacy.colors.useCases.typography.textSecondary,
         lineHeight: 1.55,
         maxWidth: 720
     }

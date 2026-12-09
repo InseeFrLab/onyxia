@@ -624,7 +624,7 @@ const useStyles = tss
                 },
                 "& .MuiFormLabel-root": {
                     color: isInputInErroredState
-                        ? theme.colors.useCases.alertSeverity.error.main
+                        ? theme.legacy.colors.useCases.alertSeverity.error.main
                         : undefined,
                 },
                 "&:focus": {
@@ -643,12 +643,12 @@ const useStyles = tss
                             case "safari":
                                 return {
                                     WebkitTextFillColor:
-                                        theme.colors.useCases.typography[
+                                        theme.legacy.colors.useCases.typography[
                                             theme.isDarkModeEnabled
                                                 ? "textPrimary"
                                                 : "textSecondary"
                                         ],
-                                    WebkitBoxShadow: `0 0 0 1000px ${theme.colors.useCases.surfaces.surface1} inset`,
+                                    WebkitBoxShadow: `0 0 0 1000px ${theme.legacy.colors.useCases.surfaces.surface1} inset`,
                                 };
                             default:
                                 return {};
@@ -665,8 +665,8 @@ const useStyles = tss
             },
             helperText: {
                 color: isInputInErroredState
-                    ? theme.colors.useCases.alertSeverity.error.main
-                    : theme.colors.useCases.typography.textSecondary,
+                    ? theme.legacy.colors.useCases.alertSeverity.error.main
+                    : theme.legacy.colors.useCases.typography.textSecondary,
                 whiteSpace: "nowrap",
             },
             questionMark: {

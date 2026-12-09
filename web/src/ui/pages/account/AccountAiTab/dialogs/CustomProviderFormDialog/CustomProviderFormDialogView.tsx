@@ -97,7 +97,7 @@ const useStyles = tss.withName({ CustomProviderFormDialogView }).create(({ theme
         display: "flex",
         flexDirection: "column",
         gap: theme.spacing(3),
-        color: theme.colors.useCases.typography.textPrimary
+        color: theme.legacy.colors.useCases.typography.textPrimary
     },
     body: {
         border: 0,
@@ -117,6 +117,6 @@ const useStyles = tss.withName({ CustomProviderFormDialogView }).create(({ theme
         justifyContent: "flex-end",
         gap: theme.spacing(1),
         paddingTop: theme.spacing(3),
-        borderTop: `1px solid ${theme.colors.useCases.surfaces.surface3}`
+        borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`
     }
 }));
