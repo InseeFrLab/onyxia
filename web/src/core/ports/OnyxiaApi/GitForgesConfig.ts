@@ -58,7 +58,7 @@ namespace GIT_FORGES_EnvValue_ExpectedShape {
          * Supported combinations (`ui` / `service`):
          * - `personal-access-token` / `personal-access-token`: every forge type.
          * - `oauth` / `oauth`: GitLab, Forgejo.
-         * - `oauth` / `scoped-access-token`: GitLab 19.2 or later (recommended).
+         * - `oauth` / `scoped-access-token`: GitLab 19.2 or later.
          *
          * Onyxia refuses any other combination at startup.
          */
