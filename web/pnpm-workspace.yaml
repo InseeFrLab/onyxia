@@ -1,3 +1,6 @@
+nodeLinker: hoisted
+packageImportMethod: clone
+
 packages:
     - onyxia-ui
     - onyxia-ui/test-app
