@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   onyxia:
   - apiVersion: v2
+    created: "2026-12-09T07:50:05.881437101Z"
+    description: Onyxia is your datalab's hub.
+    digest: 6dbf72da3425a1dd3978a4e2b4e14fbecdc8e1da17c6a7f8604cf7e5d0a5a26c
+    icon: https://inseefrlab.github.io/onyxia/icon.svg
+    name: onyxia
+    type: application
+    urls:
+    - https://github.com/InseeFrLab/onyxia/releases/download/v12.1.2/onyxia-12.1.2.tgz
+    version: 12.1.2
+  - apiVersion: v2
     created: "2026-12-08T11:17:50.939600638Z"
     description: Onyxia is your datalab's hub.
     digest: 285ff1b1f8a9a9b5bbb349255e506f6c6972cde3f599e08244d216bb015be9ef
@@ -4471,4 +4481,4 @@ entries:
     urls:
     - https://github.com/InseeFrLab/onyxia/releases/download/v4.1.1/onyxia-4.1.1.tgz
     version: 4.1.1
-generated: "2026-12-08T11:17:50.938258623Z"
+generated: "2026-12-09T07:50:05.879963759Z"
