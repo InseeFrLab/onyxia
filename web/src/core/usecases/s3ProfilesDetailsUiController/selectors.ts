@@ -8,11 +8,24 @@ import {
     type Technology
 } from "./decoupledLogic/codeSnippets";
 import * as s3ProfilesManagement from "core/usecases/s3ProfilesManagement";
+import * as userConfigs from "core/usecases/userConfigs";
+import { getRootContext } from "core/rootContext";
 import { assert } from "tsafe";
 import { stringifyS3Uri } from "core/tools/S3Uri";
 import type { LocalizedString } from "core/ports/OnyxiaApi";
 
 const state = (rootState: RootState) => rootState[name];
+
+/** Sub profiles can only be created and edited in beta mode (still used and deleted otherwise) */
+const isBetaModeEnabled = (rootState: RootState): boolean => {
+    const { oidc } = getRootContext();
+
+    if (!oidc.isUserLoggedIn) {
+        return false;
+    }
+
+    return userConfigs.selectors.userConfigs(rootState).isBetaModeEnabled;
+};
 
 export type MainView = {
     availableProfileNames: string[];
@@ -57,7 +70,8 @@ const mainView = createSelector(
     createSelector(s3ProfilesManagement.selectors.s3Profiles, s3Profiles =>
         s3Profiles.map(s3Profile => s3Profile.profileName)
     ),
-    (state, s3Profile, availableProfileNames): MainView => {
+    isBetaModeEnabled,
+    (state, s3Profile, availableProfileNames, isBetaModeEnabled): MainView => {
         assert(s3Profile !== undefined);
 
         return {
@@ -68,8 +82,9 @@ const mainView = createSelector(
             isEditable: (() => {
                 switch (s3Profile.origin) {
                     case "created by user (or group project member)":
-                    case "sub profile created by user (or group project member)":
                         return true;
+                    case "sub profile created by user (or group project member)":
+                        return isBetaModeEnabled;
                     case "onyxia instance config (setup by admin)":
                         return false;
                 }
@@ -87,6 +102,7 @@ const mainView = createSelector(
                 }
             })(),
             canCreateSubProfile:
+                isBetaModeEnabled &&
                 s3Profile.origin === "onyxia instance config (setup by admin)" &&
                 s3Profile.paramsOfCreateS3Client.isStsEnabled,
             subProfileGrants:
