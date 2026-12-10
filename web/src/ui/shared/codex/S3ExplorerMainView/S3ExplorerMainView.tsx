@@ -29,7 +29,7 @@ import { assert, type Equals } from "tsafe/assert";
 import { tss } from "tss";
 import { Button } from "onyxia-ui/legacy-Button";
 import { Dialog } from "onyxia-ui/legacy-Dialog";
-import { Icon, type IconProps } from "onyxia-ui/legacy-Icon";
+import { Icon, type IconProps } from "onyxia-ui/Icon";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { Tooltip } from "onyxia-ui/legacy-Tooltip";
 import { getIconUrlByName } from "lazy-icons";

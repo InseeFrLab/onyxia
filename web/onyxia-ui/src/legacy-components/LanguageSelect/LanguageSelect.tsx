@@ -10,7 +10,7 @@ import type { ButtonProps as MuiButtonProps } from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { objectKeys } from "tsafe/objectKeys";
-import { Icon } from "../Icon/Icon.js";
+import { Icon } from "../../components/Icon/Icon.js";
 import PublicIcon from "@mui/icons-material/Public";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 

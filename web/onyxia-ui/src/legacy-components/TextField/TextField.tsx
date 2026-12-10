@@ -17,7 +17,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 import type { NonPostableEvtLike } from "evt";
 import { useNonPostableEvtLike } from "../../tools/useNonPostableEvtLike.js";
 import { IconButton } from "../IconButton/IconButton.js";
-import { Icon } from "../Icon/Icon.js";
+import { Icon } from "../../components/Icon/Icon.js";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import HelpIcon from "@mui/icons-material/Help";

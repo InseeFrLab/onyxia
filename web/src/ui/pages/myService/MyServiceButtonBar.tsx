@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { ButtonBar } from "onyxia-ui/legacy-ButtonBar";
 import { getIconUrlByName } from "lazy-icons";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { assert } from "tsafe/assert";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 

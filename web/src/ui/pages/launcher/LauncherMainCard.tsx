@@ -9,7 +9,7 @@ import { useConstCallback } from "powerhooks/useConstCallback";
 import { TextField } from "onyxia-ui/legacy-TextField";
 import type { TextFieldProps } from "onyxia-ui/legacy-TextField";
 import { Tooltip } from "onyxia-ui/legacy-Tooltip";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { capitalize } from "tsafe/capitalize";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";

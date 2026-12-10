@@ -21,7 +21,7 @@ import { useStateRef } from "powerhooks/useStateRef";
 import { assert } from "tsafe/assert";
 import type { NonPostableEvtLike } from "evt";
 import { useNonPostableEvtLike } from "../../tools/useNonPostableEvtLike.js";
-import { createSpecificIcon } from "../Icon/Icon.js";
+import { createSpecificIcon } from "../../components/Icon/Icon.js";
 import { Button } from "../Button/Button.js";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";

@@ -9,7 +9,7 @@ import type { Equals } from "tsafe";
 import { useMergeRefs } from "powerhooks/useMergeRefs";
 import type { NonPostableEvtLike } from "evt";
 import { useNonPostableEvtLike } from "../../tools/useNonPostableEvtLike.js";
-import { Icon } from "../Icon/Icon.js";
+import { Icon } from "../../components/Icon/Icon.js";
 import { IconButton } from "../IconButton/IconButton.js";
 import CancelIcon from "@mui/icons-material/Cancel";
 import SearchIcon from "@mui/icons-material/Search";

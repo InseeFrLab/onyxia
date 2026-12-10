@@ -1,5 +1,5 @@
 import { alpha } from "@mui/material/styles";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";

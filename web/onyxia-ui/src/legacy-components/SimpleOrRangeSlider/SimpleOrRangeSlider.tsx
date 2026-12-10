@@ -10,7 +10,7 @@ import { capitalize } from "tsafe/capitalize";
 import { useWithProps } from "powerhooks/useWithProps";
 import { useDomRect } from "powerhooks/useDomRect";
 import { Tooltip } from "../Tooltip/Tooltip.js";
-import { Icon } from "../Icon/Icon.js";
+import { Icon } from "../../components/Icon/Icon.js";
 import HelpIcon from "@mui/icons-material/Help";
 
 export type SimpleOrRangeSliderProps = {

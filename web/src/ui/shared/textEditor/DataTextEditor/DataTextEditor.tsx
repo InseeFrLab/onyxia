@@ -39,7 +39,7 @@ import { capitalize } from "tsafe/capitalize";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import ErrorIcon from "@mui/icons-material/Error";
 import { same } from "evt/tools/inDepth/same";
 import { JsonSchemaDialog } from "./JsonSchemaDialog";

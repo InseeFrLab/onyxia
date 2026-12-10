@@ -14,7 +14,7 @@ import type { LocalizedString } from "ui/i18n";
 import type { Link } from "type-route";
 import { S3BookmarkItem } from "../S3BookmarksBarItem";
 import { declareComponentKeys, useResolveLocalizedString, useTranslation } from "ui/i18n";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { getIconUrlByName } from "lazy-icons";
 
 export type S3BookmarksBarProps = {

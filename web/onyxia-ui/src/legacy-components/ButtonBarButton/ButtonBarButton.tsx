@@ -3,7 +3,7 @@ import { forwardRef, memo } from "react";
 import { tss } from "../../lib/tss.js";
 import { Button } from "../Button/Button.js";
 import { symToStr } from "tsafe/symToStr";
-import type { IconProps } from "../Icon/Icon.js";
+import type { IconProps } from "../../components/Icon/Icon.js";
 
 export type ButtonBarButtonProps =
     | ButtonBarButtonProps.Regular

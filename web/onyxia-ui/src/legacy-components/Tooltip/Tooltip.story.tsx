@@ -1,6 +1,6 @@
 import React from "react";
 import { Tooltip } from "./Tooltip.js";
-import { Icon } from "../Icon/Icon.js";
+import { Icon } from "../../components/Icon/Icon.js";
 import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import type { MuiIconComponentName } from "../MuiIconComponentName";

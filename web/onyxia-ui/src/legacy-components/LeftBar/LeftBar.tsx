@@ -9,7 +9,7 @@ import { symToStr } from "tsafe/symToStr";
 import { assert } from "tsafe/assert";
 import type { Equals } from "tsafe";
 import type { UseNamedStateReturnType } from "powerhooks/useNamedState";
-import { Icon, type IconProps } from "../Icon/Icon.js";
+import { Icon, type IconProps } from "../../components/Icon/Icon.js";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { exclude } from "tsafe/exclude";
 

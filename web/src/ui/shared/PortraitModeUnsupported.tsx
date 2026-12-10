@@ -2,7 +2,7 @@ import { memo } from "react";
 import { useTranslation } from "ui/i18n";
 import { tss } from "tss";
 import { Text } from "onyxia-ui/legacy-Text";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { declareComponentKeys } from "i18nifty";
 import { getIconUrlByName } from "lazy-icons";
 

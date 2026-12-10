@@ -108,7 +108,7 @@ export type OnyxiaImportModules = {
     "onyxia-ui/legacy-Dialog": typeof import("onyxia-ui/legacy-Dialog");
     "onyxia-ui/legacy-DirectoryHeader": typeof import("onyxia-ui/legacy-DirectoryHeader");
     "onyxia-ui/legacy-GitHubPicker": typeof import("onyxia-ui/legacy-GitHubPicker");
-    "onyxia-ui/legacy-Icon": typeof import("onyxia-ui/legacy-Icon");
+    "onyxia-ui/Icon": typeof import("onyxia-ui/Icon");
     "onyxia-ui/legacy-IconButton": typeof import("onyxia-ui/legacy-IconButton");
     "onyxia-ui/legacy-LanguageSelect": typeof import("onyxia-ui/legacy-LanguageSelect");
     "onyxia-ui/legacy-LeftBar": typeof import("onyxia-ui/legacy-LeftBar");
@@ -394,7 +394,7 @@ export function onyxia_import(
         | "onyxia-ui/legacy-Dialog"
         | "onyxia-ui/legacy-DirectoryHeader"
         | "onyxia-ui/legacy-GitHubPicker"
-        | "onyxia-ui/legacy-Icon"
+        | "onyxia-ui/Icon"
         | "onyxia-ui/legacy-IconButton"
         | "onyxia-ui/legacy-LanguageSelect"
         | "onyxia-ui/legacy-LeftBar"
@@ -745,8 +745,8 @@ export function onyxia_import(
             return import("onyxia-ui/legacy-DirectoryHeader");
         case "onyxia-ui/legacy-GitHubPicker":
             return import("onyxia-ui/legacy-GitHubPicker");
-        case "onyxia-ui/legacy-Icon":
-            return import("onyxia-ui/legacy-Icon");
+        case "onyxia-ui/Icon":
+            return import("onyxia-ui/Icon");
         case "onyxia-ui/legacy-IconButton":
             return import("onyxia-ui/legacy-IconButton");
         case "onyxia-ui/legacy-LanguageSelect":

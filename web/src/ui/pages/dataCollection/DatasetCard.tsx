@@ -7,7 +7,7 @@ import { declareComponentKeys } from "i18nifty";
 import { tss } from "tss";
 import { Button } from "onyxia-ui/legacy-Button";
 import { Text } from "onyxia-ui/legacy-Text";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { getIconUrlByName } from "lazy-icons";
 import { fileSizePrettyPrint } from "ui/tools/fileSizePrettyPrint";
 import { useTranslation, useResolveLocalizedString, type LocalizedString } from "ui/i18n";

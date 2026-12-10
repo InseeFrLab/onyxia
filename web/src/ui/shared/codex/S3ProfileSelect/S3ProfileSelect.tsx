@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { tss } from "tss";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { getIconUrlByName } from "lazy-icons";
 import { useClickAway } from "powerhooks/useClickAway";
 import { declareComponentKeys, useTranslation } from "ui/i18n";

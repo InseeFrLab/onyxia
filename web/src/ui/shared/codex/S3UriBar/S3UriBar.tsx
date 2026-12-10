@@ -14,7 +14,7 @@ import {
 import { tss } from "tss";
 import { Tooltip } from "onyxia-ui/legacy-Tooltip";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import LinearProgress from "@mui/material/LinearProgress";
 import { alpha } from "@mui/material/styles";
 import FolderIcon from "@mui/icons-material/Folder";

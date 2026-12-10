@@ -13,7 +13,7 @@ import { memo, useId, useState, useRef } from "react";
 import MenuList from "@mui/material/MenuList";
 import MenuItem from "@mui/material/MenuItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { isHideMenuKey } from "@mui/x-data-grid/utils/keyboardUtils";
 import { tss } from "tss";
 

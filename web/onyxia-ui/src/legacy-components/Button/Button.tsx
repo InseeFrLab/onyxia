@@ -7,7 +7,7 @@ import type { Equals } from "tsafe/Equals";
 import { breakpointsValues } from "../../lib/breakpoints.js";
 import { variantNameUsedForMuiButton } from "../../lib/typography.js";
 import { pxToNumber } from "../../tools/pxToNumber.js";
-import { Icon, type IconProps } from "../Icon/Icon.js";
+import { Icon, type IconProps } from "../../components/Icon/Icon.js";
 import { symToStr } from "tsafe/symToStr";
 import { getContrastRatio } from "../../tools/getContrastRatio.js";
 

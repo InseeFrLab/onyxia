@@ -3,7 +3,7 @@ import { alpha } from "@mui/material/styles";
 import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { Button } from "onyxia-ui/legacy-Button";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import bucketIcon from "ui/assets/svg/S3UriBucket.svg";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";

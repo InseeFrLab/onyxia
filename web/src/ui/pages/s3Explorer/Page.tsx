@@ -29,7 +29,7 @@ import { customIcons, getIconUrlByName } from "lazy-icons";
 import { S3ContextActionButton } from "ui/shared/codex/S3ContextActionButton";
 import { declareComponentKeys, useResolveLocalizedString, useTranslation } from "ui/i18n";
 import { CodeTextEditor } from "ui/shared/textEditor/CodeTextEditor";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Button } from "onyxia-ui/legacy-Button";
 import { getFileBasenameFromUrl } from "core/tools/triggerBrowserDownload";
 

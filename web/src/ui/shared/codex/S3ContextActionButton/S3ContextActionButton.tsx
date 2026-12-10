@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Tooltip } from "onyxia-ui/legacy-Tooltip";
 import { tss } from "tss";
-import { Icon, type IconProps } from "onyxia-ui/legacy-Icon";
+import { Icon, type IconProps } from "onyxia-ui/Icon";
 
 export type S3ContextActionButtonProps = {
     className?: string;

@@ -3,7 +3,7 @@ import { memo, useState, useReducer, useEffect, type ReactNode } from "react";
 import { useDomRect } from "powerhooks/useDomRect";
 import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { Button } from "onyxia-ui/legacy-Button";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { assert } from "tsafe/assert";
 import { useStateRef } from "powerhooks/useStateRef";

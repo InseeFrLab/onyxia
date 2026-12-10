@@ -3,7 +3,7 @@ import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import { ButtonBarButton } from "../ButtonBarButton/ButtonBarButton.js";
 import { symToStr } from "tsafe/symToStr";
 import { BaseBar } from "../BaseBar/BaseBar.js";
-import type { IconProps } from "../Icon/Icon.js";
+import type { IconProps } from "../../components/Icon/Icon.js";
 
 export type ButtonBarProps<ButtonId extends string = never> = {
     className?: string;

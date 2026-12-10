@@ -1,7 +1,7 @@
 import { tss } from "../../lib/tss.js";
 import { forwardRef, memo } from "react";
 import MuiIconButton from "@mui/material/IconButton";
-import { Icon, type IconProps } from "../Icon/Icon.js";
+import { Icon, type IconProps } from "../../components/Icon/Icon.js";
 import { assert } from "tsafe/assert";
 import type { Equals } from "tsafe";
 import { symToStr } from "tsafe/symToStr";

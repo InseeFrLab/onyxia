@@ -7,7 +7,7 @@ import MuiAccordion from "@mui/material/Accordion";
 import MuiAccordionSummary from "@mui/material/AccordionSummary";
 import MuiAccordionDetails from "@mui/material/AccordionDetails";
 import { tss } from "tss";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import { FormFieldGroupComponent } from "./FormFieldGroupComponent";
 import type { FormCallbacks } from "./FormCallbacks";

@@ -1,5 +1,4 @@
 import { Icon } from "./Icon.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { customIcons } from "../../tools/storybook/theme.js";
 import HomeIcon from "@mui/icons-material/Home";
@@ -14,7 +13,7 @@ const icons = [
 ] as const;
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
+    sectionName: "components",
     wrappedComponent: { Icon },
     argTypes: {
         icon: {

@@ -6,7 +6,7 @@ import type { NonPostableEvt } from "evt";
 import { useEvt } from "evt/hooks";
 import { CircularUsage } from "./CircularUsage";
 import { CollapsibleSectionHeader } from "onyxia-ui/legacy-CollapsibleSectionHeader";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { getIconUrlByName } from "lazy-icons";

@@ -10,7 +10,7 @@ import Tooltip from "@mui/material/Tooltip";
 import { alpha } from "@mui/material/styles";
 import { Button } from "onyxia-ui/legacy-Button";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";

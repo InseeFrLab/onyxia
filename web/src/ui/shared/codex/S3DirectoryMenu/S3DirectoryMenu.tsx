@@ -5,7 +5,7 @@ import MenuList from "@mui/material/MenuList";
 import Paper from "@mui/material/Paper";
 import Popper from "@mui/material/Popper";
 import Divider from "@mui/material/Divider";
-import { Icon, type IconProps } from "onyxia-ui/legacy-Icon";
+import { Icon, type IconProps } from "onyxia-ui/Icon";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";
 

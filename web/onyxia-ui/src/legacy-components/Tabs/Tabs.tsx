@@ -10,7 +10,7 @@ import type { Equals } from "tsafe";
 import { useEvt } from "evt/hooks";
 import { useStateRef } from "powerhooks/useStateRef";
 import { Evt } from "evt";
-import { Icon } from "../Icon/Icon.js";
+import { Icon } from "../../components/Icon/Icon.js";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 
 export type TabProps<TabId extends string = string> = {

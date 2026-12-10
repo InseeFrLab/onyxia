@@ -4,7 +4,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import { alpha } from "@mui/material/styles";
 import { Button } from "onyxia-ui/legacy-Button";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";

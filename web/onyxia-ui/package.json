@@ -188,10 +188,10 @@
             "types": "./dist/legacy-components/GitHubPicker/index.d.ts",
             "default": "./dist/legacy-components/GitHubPicker/index.js"
         },
-        "./legacy-Icon": {
-            "onyxia-source": "./src/legacy-components/Icon/index.ts",
-            "types": "./dist/legacy-components/Icon/index.d.ts",
-            "default": "./dist/legacy-components/Icon/index.js"
+        "./Icon": {
+            "onyxia-source": "./src/components/Icon/index.ts",
+            "types": "./dist/components/Icon/index.d.ts",
+            "default": "./dist/components/Icon/index.js"
         },
         "./legacy-IconButton": {
             "onyxia-source": "./src/legacy-components/IconButton/index.ts",
@@ -458,6 +458,9 @@
             ],
             "dist/*": [
                 "dist/*"
+            ],
+            "Icon": [
+                "dist/components/Icon/index.d.ts"
             ]
         }
     },

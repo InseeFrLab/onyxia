@@ -4,7 +4,7 @@ import { useConstCallback } from "powerhooks/useConstCallback";
 import MuiButton from "@mui/material/Button";
 import type { ButtonProps as MuiButtonProps } from "@mui/material/Button";
 import { tss } from "tss";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";

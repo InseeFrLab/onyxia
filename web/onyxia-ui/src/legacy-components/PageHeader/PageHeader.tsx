@@ -9,7 +9,7 @@ import {
     CollapsibleWrapper,
     type CollapseParams,
 } from "../CollapsibleWrapper/CollapsibleWrapper.js";
-import { Icon, type IconProps } from "../Icon/Icon.js";
+import { Icon, type IconProps } from "../../components/Icon/Icon.js";
 import { IconButton } from "../IconButton/IconButton.js";
 import CloseIcon from "@mui/icons-material/Close";
 

@@ -3,7 +3,7 @@ import LinearProgress from "@mui/material/LinearProgress";
 import MuiLink from "@mui/material/Link";
 import type { Link } from "type-route";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Button } from "onyxia-ui/legacy-Button";
 import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { getIconUrlByName } from "lazy-icons";

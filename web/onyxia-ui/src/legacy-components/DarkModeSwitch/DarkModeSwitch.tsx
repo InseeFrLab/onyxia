@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import { useDarkMode } from "../../lib/index.js";
-import type { IconProps } from "../Icon/Icon.js";
+import type { IconProps } from "../../components/Icon/Icon.js";
 import { tss } from "../../lib/tss.js";
 import { IconButton } from "../IconButton/IconButton.js";
 import { symToStr } from "tsafe/symToStr";

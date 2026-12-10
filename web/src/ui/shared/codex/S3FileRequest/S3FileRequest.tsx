@@ -8,7 +8,7 @@ import {
 } from "react";
 import { tss } from "tss";
 import { alpha } from "@mui/material/styles";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { Button } from "onyxia-ui/legacy-Button";
 import { Text } from "onyxia-ui/legacy-Text";

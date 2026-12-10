@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type SyntheticEvent } from "react
 import MuiLink from "@mui/material/Link";
 import MuiTooltip, { tooltipClasses } from "@mui/material/Tooltip";
 import { tss } from "tss";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { getIconUrlByName } from "lazy-icons";
 import { stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
 import {

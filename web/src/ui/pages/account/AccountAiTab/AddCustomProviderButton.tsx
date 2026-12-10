@@ -1,5 +1,5 @@
 import { getIconUrlByName } from "lazy-icons";
-import { Icon } from "onyxia-ui/legacy-Icon";
+import { Icon } from "onyxia-ui/Icon";
 import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
 
