@@ -1,6 +1,12 @@
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import CssBaseline from "@mui/material/CssBaseline";
-import { useState, useContext, useEffect, type ReactNode } from "react";
+import {
+    useState,
+    useContext,
+    useEffect,
+    type ReactNode,
+    type ReactElement,
+} from "react";
 import * as mui from "@mui/material/styles";
 import { createSplashScreen, type SplashScreenParams } from "./SplashScreen.js";
 import { assert } from "tsafe/assert";
@@ -57,7 +63,7 @@ export function createOnyxiaUi<
         /** To dynamically force the mode */
         darkMode?: boolean;
         children: ReactNode;
-    }) => JSX.Element;
+    }) => ReactElement;
     ofTypeTheme: Theme<CustomTypographyVariantName>;
 } & (IsScoped extends true
     ? {}
@@ -109,7 +115,7 @@ export function createOnyxiaUi<
 
     const CssGlobalBaselineOrScopedBaseline: (props: {
         children: ReactNode;
-    }) => JSX.Element = !isScoped
+    }) => ReactElement = !isScoped
         ? ({ children }) => (
               <>
                   <CssBaseline />
@@ -127,7 +133,7 @@ export function createOnyxiaUi<
     const DarkModeProvider: (props: {
         darkMode: boolean | undefined;
         children: ReactNode;
-    }) => JSX.Element = isScoped
+    }) => ReactElement = isScoped
         ? ({ darkMode, children }) => {
               const [isDarkModeEnabled, setIsDarkModeEnabled] = useState(
                   darkMode ?? defaultIsDarkModeEnabled,
@@ -235,7 +241,7 @@ export function createOnyxiaUi<
         );
     }
 
-    const MaybeSplashScreen: (props: { children: ReactNode }) => JSX.Element =
+    const MaybeSplashScreen: (props: { children: ReactNode }) => ReactElement =
         splashScreenParams === undefined
             ? ({ children }) => <>{children}</>
             : (assert(

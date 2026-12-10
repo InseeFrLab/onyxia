@@ -1,4 +1,11 @@
-import { forwardRef, useEffect, useMemo, useState, memo } from "react";
+import {
+    forwardRef,
+    useEffect,
+    useMemo,
+    useState,
+    memo,
+    type SVGProps,
+} from "react";
 import memoize from "memoizee";
 import { symToStr } from "tsafe/symToStr";
 import {
@@ -34,7 +41,7 @@ type SvgTheme = Pick<Theme, "isDarkModeEnabled"> & {
  * };
  * <ThemedSvg {...props} />
  */
-export type ThemedSvgProps = Omit<React.SVGProps<SVGSVGElement>, "ref"> & {
+export type ThemedSvgProps = Omit<SVGProps<SVGSVGElement>, "ref"> & {
     svgUrl: ThemedAssetUrl;
 };
 

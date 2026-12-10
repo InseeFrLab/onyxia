@@ -1,4 +1,11 @@
-import { memo, useMemo, createElement, lazy, Suspense } from "react";
+import {
+    memo,
+    useMemo,
+    createElement,
+    lazy,
+    Suspense,
+    type ComponentProps,
+} from "react";
 import ReactMarkdown from "react-markdown";
 import MuiLink from "@mui/material/Link";
 import { symToStr } from "tsafe/symToStr";
@@ -21,7 +28,7 @@ export type MarkdownProps = {
 export namespace MarkdownProps {
     export type GetLinkProps = (params: {
         href: string;
-    }) => React.ComponentProps<typeof MuiLink>;
+    }) => ComponentProps<typeof MuiLink>;
 }
 
 const useRehypeRaw = createUseAsync(() =>
@@ -86,7 +93,6 @@ export const Markdown = memo((props: MarkdownProps) => {
                                   />
                               }
                           >
-                              {/*@ts-expect-error: Just a mismatch between react type, will go away when updating react */}
                               <Code {...props} />
                           </Suspense>
                       ),

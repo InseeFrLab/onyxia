@@ -1,4 +1,4 @@
-import { useMemo, memo } from "react";
+import { useMemo, memo, type ReactNode } from "react";
 import Slider from "@mui/material/Slider";
 import type { SliderProps } from "@mui/material/Slider";
 import { assert, is } from "tsafe/assert";
@@ -21,9 +21,9 @@ export type SimpleOrRangeSliderProps = {
     max: number;
     step: number;
     unit: string;
-    lowExtremitySemantic?: string | JSX.Element;
-    highExtremitySemantic?: string | JSX.Element;
-    label?: JSX.Element | string;
+    lowExtremitySemantic?: ReactNode;
+    highExtremitySemantic?: ReactNode;
+    label?: ReactNode;
     extraInfo?: string;
 
     valueLow: number;
@@ -182,7 +182,7 @@ const useStyles = tss
 const { ValueDisplay } = (() => {
     type Props = {
         unit: string;
-        semantic: string | JSX.Element | undefined;
+        semantic: ReactNode;
         value: number;
         maxValue: number;
     };

@@ -1,4 +1,5 @@
 import type { ExtraProps } from "react-markdown";
+import type { ComponentPropsWithoutRef } from "react";
 import { tss } from "../../lib/tss.js";
 import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism";
 import {
@@ -8,9 +9,7 @@ import {
 import { assert } from "tsafe/assert";
 
 export default function Code(
-    props: React.ClassAttributes<HTMLElement> &
-        React.HTMLAttributes<HTMLElement> &
-        ExtraProps,
+    props: ComponentPropsWithoutRef<"code"> & ExtraProps,
 ) {
     const { children, className, node, ...rest } = props;
 
@@ -27,7 +26,6 @@ export default function Code(
     const { theme, classes, cx } = useStyles({ isInline });
 
     return (
-        //@ts-expect-error: As documented
         <SyntaxHighlighter
             {...rest}
             className={cx(classes.root, className)}

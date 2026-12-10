@@ -4,7 +4,7 @@ import { createI18nApi, declareComponentKeys } from "i18nifty";
 const { i18n } = declareComponentKeys<
     | "github picker label"
     | { K: "github picker create tag"; P: { tag: string } }
-    | { K: "github picker done"; R: JSX.Element }
+    | { K: "github picker done"; R: React.ReactNode }
     | "something else"
 >()({ Picker: null });
 

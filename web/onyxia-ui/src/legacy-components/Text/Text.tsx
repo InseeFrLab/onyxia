@@ -1,4 +1,4 @@
-import { memo, forwardRef, createElement } from "react";
+import { memo, forwardRef, createElement, type ComponentProps } from "react";
 import { assert, type Equals } from "tsafe/assert";
 import { tss } from "../../lib/tss.js";
 import type { Theme } from "../../lib/theme.js";
@@ -12,7 +12,7 @@ export type TextProps = {
     color?: "primary" | "secondary" | "disabled" | "focus";
     children: React.ReactNode;
     htmlComponent?: TypographyDesc.HtmlComponent;
-    componentProps?: JSX.IntrinsicElements[TypographyDesc.HtmlComponent];
+    componentProps?: ComponentProps<TypographyDesc.HtmlComponent>;
 
     fixedSize_enabled?: boolean;
     fixedSize_content?: string;
