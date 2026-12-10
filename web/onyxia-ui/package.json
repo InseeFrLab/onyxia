@@ -15,6 +15,7 @@
         "format": "pnpm run _format --write",
         "format:check": "pnpm run _format --list-different",
         "storybook": "start-storybook -p 6006 --static-dir ./.storybook/static",
+        "playground": "cd playground && vite",
         "start-test-app": "pnpm run build && pnpm --dir test-app start",
         "prepack": "pnpm run build"
     },

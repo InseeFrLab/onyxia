@@ -69,7 +69,7 @@ You can see more advanced examples here: [test app of this repo](https://github.
 
 The source of `onyxia-ui` lives in [`InseeFrLab/onyxia`](https://github.com/InseeFrLab/onyxia/tree/main/web/onyxia-ui). Its npm name and versioning remain independent of the Onyxia app and Helm chart.
 
-From `web/`, run `pnpm install` and `pnpm dev` to develop UI changes in Onyxia. No linking script or prior library build is needed. To run the standalone CRA demo, use `pnpm --filter onyxia-ui start-test-app`. To build the npm package, use `pnpm --filter onyxia-ui build` or `pnpm --filter onyxia-ui pack`.
+From `web/`, run `pnpm install` and `pnpm dev` to develop UI changes in Onyxia. No linking script or prior library build is needed. For the standalone Vite playground, run `pnpm run playground` from `web/onyxia-ui`; it also uses the library source directly with live updates. The older CRA demo remains available through `pnpm --filter onyxia-ui start-test-app`. To build the npm package, use `pnpm --filter onyxia-ui build` or `pnpm --filter onyxia-ui pack`.
 
 Import theme APIs from `onyxia-ui`, legacy components from paths such as `onyxia-ui/legacy-Button`, current components from `onyxia-ui/Markdown` or `onyxia-ui/ThemedImage`, and tools from paths such as `onyxia-ui/tools-LazySvg`. Font assets remain available through `onyxia-ui/assets/fonts/WorkSans/font.css`. The app explicitly enables the `onyxia-source` condition; normal package consumers receive compiled files from `dist/`.
 

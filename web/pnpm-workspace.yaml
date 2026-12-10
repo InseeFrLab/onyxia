@@ -3,6 +3,7 @@ packageImportMethod: clone
 
 packages:
     - onyxia-ui
+    - onyxia-ui/playground
     - onyxia-ui/test-app
 
 # Install dependencies explicitly with pnpm install; running scripts must not reinstall them.
