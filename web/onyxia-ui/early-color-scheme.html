@@ -1,5 +1,7 @@
 
 <!-- 
+    AGENT: If this is updated, web/onyxia-ui/early-color-scheme.ejs must be updated too.
+
     This is a snippet of code that you can copy paste in your head 
     if you are using onyxia-ui in an SPA to avoid having white flash.
     If you have customized the color palette you should update the value
@@ -27,17 +29,6 @@
 
         const isDarkModeEnabled = /true/.test(
             (() => {
-
-                /*
-                // NOTE: Only for Onyxia
-                {
-                    const envValue = "<%= import.meta.env.DARK_MODE %>";
-
-                    if(envValue !== ""){
-                        return envValue;
-                    }
-                }
-                */
 
                 // string | null
                 let value = null;
@@ -93,40 +84,6 @@
         );
 
         {
-
-            /*
-            <%
-                const PALETTE_OVERRIDE = import.meta.env.PALETTE_OVERRIDE;
-
-                const palette = PALETTE_OVERRIDE === "" ? {}: JSON5.parse(PALETTE_OVERRIDE);
-
-                const [backgroundColorWhenLightMode, backgroundColorWhenDarkMode] = [false, true].map(isDarkModeEnabled=> {
-
-                    custom: {
-
-                        const wrap= palette[isDarkModeEnabled ? "dark" : "light"];
-
-                        if(wrap === undefined){
-                            break custom;
-                        }
-
-                        const backgroundColor = wrap.main;
-
-                        if( backgroundColor === undefined ){
-                            break custom;
-                        }
-
-                        return backgroundColor;
-
-                    }
-
-                    return isDarkModeEnabled ? BACKGROUND_COLOR_WHEN_DARK_MODE : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
-
-                });
-            %>
-
-            const backgroundColor = isDarkModeEnabled ? "<%= backgroundColorWhenDarkMode %>" : "<%= backgroundColorWhenLightMode %>";
-            */
 
             const backgroundColor = isDarkModeEnabled ? BACKGROUND_COLOR_WHEN_DARK_MODE : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
             

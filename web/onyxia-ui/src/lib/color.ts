@@ -1,8 +1,8 @@
-import { alpha } from "@mui/material/styles";
+import { alpha, getContrastRatio } from "@mui/material/styles";
 import type { PaletteOptions as MuiPaletteOptions } from "@mui/material/styles/createPalette.js";
 import {
-    createLegacyPalette,
-    createLegacyColorUseCases,
+    type ColorPaletteLegacy,
+    createColorUseCasesLegacy,
 } from "./color.legacy.js";
 
 /**
@@ -15,7 +15,7 @@ import {
  * Keep semantic aliases in createColorUseCases aligned when tokens change, and
  * update early-color-scheme.html when changing the values marked below.
  */
-export const paletteBase = {
+export const colorPalette_default = {
     neutral: {
         "neutral-50": "#F6F7F9",
         // NOTE: If this value is ever changed, update web/onyxia-ui/early-color-scheme.html
@@ -116,7 +116,7 @@ export const paletteBase = {
     },
 };
 
-export type PaletteBase = typeof paletteBase;
+export type ColorPalette = typeof colorPalette_default;
 export type ColorUseCases = ReturnType<typeof createColorUseCases>;
 
 /**
@@ -132,248 +132,355 @@ export type ColorUseCases = ReturnType<typeof createColorUseCases>;
  */
 export function createColorUseCases(params: {
     isDarkModeEnabled: boolean;
-    palette: PaletteBase;
+    colorPalette: ColorPalette;
 }) {
-    const { isDarkModeEnabled, palette } = params;
+    const { isDarkModeEnabled, colorPalette } = params;
 
     return {
         backgrounds: {
             // NOTE: If this mapping is ever changed, update the comment in web/onyxia-ui/early-color-scheme.html
             background: isDarkModeEnabled
-                ? palette.neutral["neutral-950"]
-                : palette.neutral["neutral-100"],
+                ? colorPalette.neutral["neutral-950"]
+                : colorPalette.neutral["neutral-100"],
         },
         contents: {
             "content-primary": isDarkModeEnabled
-                ? palette.neutral["neutral-100"]
-                : palette.neutral["neutral-950"],
+                ? colorPalette.neutral["neutral-100"]
+                : colorPalette.neutral["neutral-950"],
             "content-secondary": isDarkModeEnabled
-                ? palette.neutral["neutral-300"]
-                : palette.neutral["neutral-800"],
+                ? colorPalette.neutral["neutral-300"]
+                : colorPalette.neutral["neutral-800"],
             "content-tertiary": isDarkModeEnabled
-                ? palette.neutral["neutral-400"]
-                : palette.neutral["neutral-600"],
+                ? colorPalette.neutral["neutral-400"]
+                : colorPalette.neutral["neutral-600"],
             "content-decoration": isDarkModeEnabled
-                ? palette.neutral["neutral-700"]
-                : palette.neutral["neutral-300"],
+                ? colorPalette.neutral["neutral-700"]
+                : colorPalette.neutral["neutral-300"],
             "content-disabled": isDarkModeEnabled
-                ? palette.neutral["neutral-500"]
-                : palette.neutral["neutral-400"],
+                ? colorPalette.neutral["neutral-500"]
+                : colorPalette.neutral["neutral-400"],
             "content-inverse": isDarkModeEnabled
-                ? palette.neutral["neutral-950"]
-                : palette.neutral["neutral-100"],
+                ? colorPalette.neutral["neutral-950"]
+                : colorPalette.neutral["neutral-100"],
             "content-focus": isDarkModeEnabled
-                ? palette.accent.primary["primary-400"]
-                : palette.accent.primary["primary-600"],
+                ? colorPalette.accent.primary["primary-400"]
+                : colorPalette.accent.primary["primary-600"],
             "content-color-secondary": isDarkModeEnabled
-                ? palette.accent.secondary["secondary-400"]
-                : palette.accent.secondary["secondary-600"],
+                ? colorPalette.accent.secondary["secondary-400"]
+                : colorPalette.accent.secondary["secondary-600"],
             "content-success": isDarkModeEnabled
-                ? palette.alert.success["success-400"]
-                : palette.alert.success["success-600"],
+                ? colorPalette.alert.success["success-400"]
+                : colorPalette.alert.success["success-600"],
             "content-danger": isDarkModeEnabled
-                ? palette.alert.danger["danger-400"]
-                : palette.alert.danger["danger-600"],
+                ? colorPalette.alert.danger["danger-400"]
+                : colorPalette.alert.danger["danger-600"],
             "content-warning": isDarkModeEnabled
-                ? palette.alert.warning["warning-400"]
-                : palette.alert.warning["warning-600"],
+                ? colorPalette.alert.warning["warning-400"]
+                : colorPalette.alert.warning["warning-600"],
             "content-info": isDarkModeEnabled
-                ? palette.alert.info["info-500"]
-                : palette.alert.info["info-600"],
+                ? colorPalette.alert.info["info-500"]
+                : colorPalette.alert.info["info-600"],
         },
         surface: {
             "surface-primary": isDarkModeEnabled
-                ? palette.neutral["neutral-900"]
-                : palette.neutral["neutral-50"],
+                ? colorPalette.neutral["neutral-900"]
+                : colorPalette.neutral["neutral-50"],
             "surface-secondary": isDarkModeEnabled
-                ? palette.neutral["neutral-950"]
-                : palette.neutral["neutral-100"],
+                ? colorPalette.neutral["neutral-950"]
+                : colorPalette.neutral["neutral-100"],
             "surface-tertiary": isDarkModeEnabled
-                ? palette.neutral["neutral-1000"]
-                : palette.neutral["neutral-200"],
+                ? colorPalette.neutral["neutral-1000"]
+                : colorPalette.neutral["neutral-200"],
             "surface-hover": isDarkModeEnabled
-                ? palette.neutral["neutral-800"]
-                : palette.neutral["neutral-300"],
+                ? colorPalette.neutral["neutral-800"]
+                : colorPalette.neutral["neutral-300"],
             "surface-focus-primary": alpha(
-                palette.accent.primary["primary-500"],
+                colorPalette.accent.primary["primary-500"],
                 0.1,
             ),
             "surface-selected-primary": alpha(
-                palette.accent.primary["primary-500"],
+                colorPalette.accent.primary["primary-500"],
                 0.2,
             ),
             "surface-focus-secondary": alpha(
-                palette.accent.secondary["secondary-500"],
+                colorPalette.accent.secondary["secondary-500"],
                 0.1,
             ),
             "surface-selected-secondary": alpha(
-                palette.accent.secondary["secondary-500"],
+                colorPalette.accent.secondary["secondary-500"],
                 0.2,
             ),
             "surface-contrast-success": alpha(
-                palette.alert.success["success-500"],
+                colorPalette.alert.success["success-500"],
                 0.2,
             ),
             "surface-contrast-danger": alpha(
-                palette.alert.danger["danger-500"],
+                colorPalette.alert.danger["danger-500"],
                 0.2,
             ),
             "surface-contrast-warning": alpha(
-                palette.alert.warning["warning-500"],
+                colorPalette.alert.warning["warning-500"],
                 0.2,
             ),
-            "surface-contrast-info": alpha(palette.alert.info["info-500"], 0.2),
+            "surface-contrast-info": alpha(
+                colorPalette.alert.info["info-500"],
+                0.2,
+            ),
             "surface-action-primary": isDarkModeEnabled
-                ? palette.accent.primary["primary-400"]
-                : palette.accent.primary["primary-600"],
+                ? colorPalette.accent.primary["primary-400"]
+                : colorPalette.accent.primary["primary-600"],
             "surface-action-primary-hover": isDarkModeEnabled
-                ? palette.accent.primary["primary-300"]
-                : palette.accent.primary["primary-500"],
+                ? colorPalette.accent.primary["primary-300"]
+                : colorPalette.accent.primary["primary-500"],
             "surface-action-primary-pressed": isDarkModeEnabled
-                ? palette.accent.primary["primary-200"]
-                : palette.accent.primary["primary-400"],
+                ? colorPalette.accent.primary["primary-200"]
+                : colorPalette.accent.primary["primary-400"],
             "surface-action-secondary": isDarkModeEnabled
-                ? palette.neutral["neutral-100"]
-                : palette.neutral["neutral-900"],
+                ? colorPalette.neutral["neutral-100"]
+                : colorPalette.neutral["neutral-900"],
             "surface-action-secondary-hover": isDarkModeEnabled
-                ? palette.neutral["neutral-300"]
-                : palette.neutral["neutral-1000"],
+                ? colorPalette.neutral["neutral-300"]
+                : colorPalette.neutral["neutral-1000"],
             "surface-action-secondary-pressed": isDarkModeEnabled
-                ? palette.neutral["neutral-200"]
-                : palette.neutral["neutral-800"],
+                ? colorPalette.neutral["neutral-200"]
+                : colorPalette.neutral["neutral-800"],
             "surface-action-success": isDarkModeEnabled
-                ? palette.alert.success["success-400"]
-                : palette.alert.success["success-500"],
+                ? colorPalette.alert.success["success-400"]
+                : colorPalette.alert.success["success-500"],
             "surface-action-danger": isDarkModeEnabled
-                ? palette.alert.danger["danger-400"]
-                : palette.alert.danger["danger-500"],
+                ? colorPalette.alert.danger["danger-400"]
+                : colorPalette.alert.danger["danger-500"],
             "surface-action-warning": isDarkModeEnabled
-                ? palette.alert.warning["warning-400"]
-                : palette.alert.warning["warning-500"],
+                ? colorPalette.alert.warning["warning-400"]
+                : colorPalette.alert.warning["warning-500"],
             "surface-action-info": isDarkModeEnabled
-                ? palette.alert.info["info-400"]
-                : palette.alert.info["info-500"],
+                ? colorPalette.alert.info["info-400"]
+                : colorPalette.alert.info["info-500"],
         },
         borders: {
             "border-neutral-primary": isDarkModeEnabled
-                ? palette.neutral["neutral-800"]
-                : palette.neutral["neutral-200"],
+                ? colorPalette.neutral["neutral-800"]
+                : colorPalette.neutral["neutral-200"],
             "border-secondary": isDarkModeEnabled
-                ? palette.neutral["neutral-600"]
-                : palette.neutral["neutral-400"],
+                ? colorPalette.neutral["neutral-600"]
+                : colorPalette.neutral["neutral-400"],
             "border-neutral-high": isDarkModeEnabled
-                ? palette.neutral["neutral-300"]
-                : palette.neutral["neutral-700"],
+                ? colorPalette.neutral["neutral-300"]
+                : colorPalette.neutral["neutral-700"],
             "border-focus": isDarkModeEnabled
-                ? palette.accent.primary["primary-400"]
-                : palette.accent.primary["primary-500"],
+                ? colorPalette.accent.primary["primary-400"]
+                : colorPalette.accent.primary["primary-500"],
             "border-focus-low": alpha(
-                palette.accent.primary["primary-500"],
+                colorPalette.accent.primary["primary-500"],
                 0.2,
             ),
             "border-success": isDarkModeEnabled
-                ? palette.alert.success["success-400"]
-                : palette.alert.success["success-500"],
+                ? colorPalette.alert.success["success-400"]
+                : colorPalette.alert.success["success-500"],
             "border-danger": isDarkModeEnabled
-                ? palette.alert.danger["danger-400"]
-                : palette.alert.danger["danger-500"],
+                ? colorPalette.alert.danger["danger-400"]
+                : colorPalette.alert.danger["danger-500"],
             "border-warning": isDarkModeEnabled
-                ? palette.alert.warning["warning-400"]
-                : palette.alert.warning["warning-500"],
+                ? colorPalette.alert.warning["warning-400"]
+                : colorPalette.alert.warning["warning-500"],
             "border-info": isDarkModeEnabled
-                ? palette.alert.info["info-400"]
-                : palette.alert.info["info-500"],
+                ? colorPalette.alert.info["info-400"]
+                : colorPalette.alert.info["info-500"],
         },
         overlay: {
             default: alpha(
                 isDarkModeEnabled
-                    ? palette.neutral["neutral-1000"]
-                    : palette.neutral["neutral-100"],
+                    ? colorPalette.neutral["neutral-1000"]
+                    : colorPalette.neutral["neutral-100"],
                 isDarkModeEnabled ? 0.85 : 0.7,
             ),
         },
         shadow: {
             "shadow-color-1": alpha(
-                palette.neutral["neutral-1000"],
+                colorPalette.neutral["neutral-1000"],
                 isDarkModeEnabled ? 0.25 : 0.05,
             ),
             "shadow-color-2": alpha(
-                palette.neutral["neutral-1000"],
+                colorPalette.neutral["neutral-1000"],
                 isDarkModeEnabled ? 0.35 : 0.1,
             ),
             "shadow-color-3": alpha(
-                palette.neutral["neutral-1000"],
+                colorPalette.neutral["neutral-1000"],
                 isDarkModeEnabled ? 0.5 : 0.15,
             ),
             "shadow-color-4": alpha(
-                palette.neutral["neutral-1000"],
+                colorPalette.neutral["neutral-1000"],
                 isDarkModeEnabled ? 0.85 : 0.2,
             ),
         },
     };
 }
 
-export function createMuiPaletteOptions(params: {
-    isDarkModeEnabled: boolean;
-    palette: PaletteBase;
-}): MuiPaletteOptions {
-    const { isDarkModeEnabled, palette } = params;
+export function createMuiPaletteOptions(
+    params: {
+        isDarkModeEnabled: boolean;
+    } & (
+        | {
+              isLegacyColorPalette: true;
+              colorPaletteLegacy: ColorPaletteLegacy;
+          }
+        | {
+              isLegacyColorPalette: false;
+              colorPalette: ColorPalette;
+          }
+    ),
+): MuiPaletteOptions {
+    const { isDarkModeEnabled } = params;
 
-    const legacyPalette = createLegacyPalette(palette);
+    if (params.isLegacyColorPalette) {
+        const { colorPaletteLegacy } = params;
 
-    const legacyColorUseCases = createLegacyColorUseCases({
-        legacyPalette,
-        isDarkModeEnabled,
-    });
+        const legacyColorUseCases = createColorUseCasesLegacy({
+            colorPaletteLegacy,
+            isDarkModeEnabled,
+        });
 
-    return {
-        mode: isDarkModeEnabled ? "dark" : "light",
-        primary: {
-            main: legacyPalette.focus[isDarkModeEnabled ? "light" : "main"],
-            light: legacyPalette.focus.light2,
-        },
-        secondary: {
-            main: legacyColorUseCases.typography.textPrimary,
-            light: legacyColorUseCases.typography.textSecondary,
-        },
-        error: {
-            light: legacyColorUseCases.alertSeverity.error.background,
-            main: legacyColorUseCases.alertSeverity.error.main,
-            contrastText: legacyColorUseCases.typography.textPrimary,
-        },
-        success: {
-            light: legacyColorUseCases.alertSeverity.success.background,
-            main: legacyColorUseCases.alertSeverity.success.main,
-            contrastText: legacyColorUseCases.typography.textPrimary,
-        },
-        info: {
-            light: legacyColorUseCases.alertSeverity.info.background,
-            main: legacyColorUseCases.alertSeverity.info.main,
-            contrastText: legacyColorUseCases.typography.textPrimary,
-        },
-        warning: {
-            light: legacyColorUseCases.alertSeverity.warning.background,
-            main: legacyColorUseCases.alertSeverity.warning.main,
-            contrastText: legacyColorUseCases.typography.textPrimary,
-        },
-        text: {
-            primary: legacyColorUseCases.typography.textPrimary,
-            secondary: legacyColorUseCases.typography.textSecondary,
-            disabled: legacyColorUseCases.typography.textDisabled,
-        },
-        divider: legacyColorUseCases.buttons.actionDisabledBackground,
-        background: {
-            paper: legacyColorUseCases.surfaces.surface1,
-            default: legacyColorUseCases.surfaces.background,
-        },
-        action: {
-            active: legacyColorUseCases.buttons.actionActive,
-            hover: legacyPalette.focus.light,
-            selected: legacyColorUseCases.buttons.actionSelected,
-            disabled: legacyColorUseCases.typography.textDisabled,
-            disabledBackground:
-                legacyColorUseCases.buttons.actionDisabledBackground,
-            focus: legacyColorUseCases.typography.textFocus,
-        },
-    } as const;
+        return {
+            mode: isDarkModeEnabled ? "dark" : "light",
+            primary: {
+                main: colorPaletteLegacy.focus[
+                    isDarkModeEnabled ? "light" : "main"
+                ],
+                light: colorPaletteLegacy.focus.light2,
+            },
+            secondary: {
+                main: legacyColorUseCases.typography.textPrimary,
+                light: legacyColorUseCases.typography.textSecondary,
+            },
+            error: {
+                light: legacyColorUseCases.alertSeverity.error.background,
+                main: legacyColorUseCases.alertSeverity.error.main,
+                contrastText: legacyColorUseCases.typography.textPrimary,
+            },
+            success: {
+                light: legacyColorUseCases.alertSeverity.success.background,
+                main: legacyColorUseCases.alertSeverity.success.main,
+                contrastText: legacyColorUseCases.typography.textPrimary,
+            },
+            info: {
+                light: legacyColorUseCases.alertSeverity.info.background,
+                main: legacyColorUseCases.alertSeverity.info.main,
+                contrastText: legacyColorUseCases.typography.textPrimary,
+            },
+            warning: {
+                light: legacyColorUseCases.alertSeverity.warning.background,
+                main: legacyColorUseCases.alertSeverity.warning.main,
+                contrastText: legacyColorUseCases.typography.textPrimary,
+            },
+            text: {
+                primary: legacyColorUseCases.typography.textPrimary,
+                secondary: legacyColorUseCases.typography.textSecondary,
+                disabled: legacyColorUseCases.typography.textDisabled,
+            },
+            divider: legacyColorUseCases.buttons.actionDisabledBackground,
+            background: {
+                paper: legacyColorUseCases.surfaces.surface1,
+                default: legacyColorUseCases.surfaces.background,
+            },
+            action: {
+                active: legacyColorUseCases.buttons.actionActive,
+                hover: colorPaletteLegacy.focus.light,
+                selected: legacyColorUseCases.buttons.actionSelected,
+                disabled: legacyColorUseCases.typography.textDisabled,
+                disabledBackground:
+                    legacyColorUseCases.buttons.actionDisabledBackground,
+                focus: legacyColorUseCases.typography.textFocus,
+            },
+        };
+    } else {
+        const { colorPalette } = params;
+        const { contents, surface, borders, backgrounds } = createColorUseCases(
+            {
+                isDarkModeEnabled,
+                colorPalette,
+            },
+        );
+
+        // Filled controls need a readable foreground, including for light accents
+        // such as secondary green. Keep both candidates in the supplied theme.
+        const getContrastText = (background: string) => {
+            const primary = contents["content-primary"];
+            const inverse = contents["content-inverse"];
+            return getContrastRatio(background, primary) >=
+                getContrastRatio(background, inverse)
+                ? primary
+                : inverse;
+        };
+        const createMuiColor = (main: string, light: string, dark: string) => ({
+            main,
+            light,
+            dark,
+            contrastText: getContrastText(main),
+        });
+
+        return {
+            mode: isDarkModeEnabled ? "dark" : "light",
+            primary: createMuiColor(
+                surface["surface-action-primary"],
+                colorPalette.accent.primary["primary-300"],
+                colorPalette.accent.primary["primary-700"],
+            ),
+            secondary: createMuiColor(
+                contents["content-color-secondary"],
+                colorPalette.accent.secondary["secondary-300"],
+                colorPalette.accent.secondary["secondary-700"],
+            ),
+            error: createMuiColor(
+                contents["content-danger"],
+                colorPalette.alert.danger["danger-300"],
+                colorPalette.alert.danger["danger-700"],
+            ),
+            success: createMuiColor(
+                contents["content-success"],
+                colorPalette.alert.success["success-300"],
+                colorPalette.alert.success["success-700"],
+            ),
+            info: createMuiColor(
+                contents["content-info"],
+                colorPalette.alert.info["info-300"],
+                colorPalette.alert.info["info-700"],
+            ),
+            warning: createMuiColor(
+                contents["content-warning"],
+                colorPalette.alert.warning["warning-300"],
+                colorPalette.alert.warning["warning-700"],
+            ),
+            grey: {
+                50: colorPalette.neutral["neutral-50"],
+                100: colorPalette.neutral["neutral-100"],
+                200: colorPalette.neutral["neutral-200"],
+                300: colorPalette.neutral["neutral-300"],
+                400: colorPalette.neutral["neutral-400"],
+                500: colorPalette.neutral["neutral-500"],
+                600: colorPalette.neutral["neutral-600"],
+                700: colorPalette.neutral["neutral-700"],
+                800: colorPalette.neutral["neutral-800"],
+                900: colorPalette.neutral["neutral-900"],
+            },
+            text: {
+                primary: contents["content-primary"],
+                secondary: contents["content-secondary"],
+                disabled: contents["content-disabled"],
+            },
+            divider: borders["border-neutral-primary"],
+            background: {
+                paper: surface["surface-primary"],
+                default: backgrounds.background,
+            },
+            action: {
+                active: contents["content-primary"],
+                hover: surface["surface-hover"],
+                selected: surface["surface-selected-primary"],
+                disabled: contents["content-disabled"],
+                disabledBackground: surface["surface-tertiary"],
+                focus: surface["surface-focus-primary"],
+            },
+            getContrastText,
+        };
+    }
 }

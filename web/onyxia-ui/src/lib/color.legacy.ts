@@ -1,14 +1,66 @@
 import { alpha } from "@mui/material/styles";
-import type { PaletteBase } from "./color.js";
+import { colorPalette_default, type ColorPalette } from "./color.js";
 
-export type LegacyPalette = ReturnType<typeof createLegacyPalette>;
+export type ColorPaletteLegacy = typeof colorPaletteLegacy_default;
 
-export function createLegacyPalette(palette: PaletteBase) {
+export const colorPaletteLegacy_default = {
+    focus: {
+        main: "#E92700",
+        light: "#FF6C47",
+        light2: "#FFC1A8",
+        get mainAlpha20() {
+            return alpha(this.main, 0.2);
+        },
+        get mainAlpha10() {
+            return alpha(this.main, 0.1);
+        },
+    },
+    dark: {
+        main: "#22262F",
+        light: "#2E333F",
+        greyVariant1: "#1C1F27",
+        greyVariant2: "#3A4352",
+        greyVariant3: "#516078",
+        greyVariant4: "#B0BCCD",
+        greyVariant5: "#CBD2DD",
+    },
+    light: {
+        main: "#ECEEF2",
+        light: "#F6F7F9",
+        greyVariant1: "#E2E5EB",
+        greyVariant2: "#E2E5EB",
+        greyVariant3: "#B0BCCD",
+        greyVariant4: "#516078",
+        greyVariant5: "#516078",
+    },
+    redError: {
+        main: "#CC0B0B",
+        light: "#FEECEB",
+    },
+    greenSuccess: {
+        main: "#29CC2F",
+        light: "#EEFAEE",
+    },
+    orangeWarning: {
+        main: "#FF8800",
+        light: "#FFF5E5",
+    },
+    blueInfo: {
+        main: "#2196F3",
+        light: "#E9F5FE",
+    },
+};
+
+export function convertColorPalette_currentToLegacy(params: {
+    colorPalette: ColorPalette;
+}): ColorPaletteLegacy {
+    const { colorPalette } = params;
+
     return {
         focus: {
-            main: palette.accent.primary["primary-600"],
-            light: palette.accent.primary["primary-400"],
-            light2: palette.accent.primary["primary-200"],
+            main: colorPalette.accent.primary["primary-600"],
+            light: colorPalette.accent.primary["primary-400"],
+            light2: colorPalette.accent.primary["primary-200"],
             get mainAlpha20() {
                 return alpha(this.main, 0.2);
             },
@@ -17,119 +69,204 @@ export function createLegacyPalette(palette: PaletteBase) {
             },
         },
         dark: {
-            main: palette.neutral["neutral-950"],
-            light: palette.neutral["neutral-900"],
-            greyVariant1: palette.neutral["neutral-1000"],
-            greyVariant2: palette.neutral["neutral-800"],
-            greyVariant3: palette.neutral["neutral-600"],
-            greyVariant4: palette.neutral["neutral-400"],
-            greyVariant5: palette.neutral["neutral-300"],
+            main: colorPalette.neutral["neutral-950"],
+            light: colorPalette.neutral["neutral-900"],
+            greyVariant1: colorPalette.neutral["neutral-1000"],
+            greyVariant2: colorPalette.neutral["neutral-800"],
+            greyVariant3: colorPalette.neutral["neutral-600"],
+            greyVariant4: colorPalette.neutral["neutral-400"],
+            greyVariant5: colorPalette.neutral["neutral-300"],
         },
         light: {
-            main: palette.neutral["neutral-100"],
-            light: palette.neutral["neutral-50"],
-            greyVariant1: palette.neutral["neutral-200"],
-            greyVariant2: palette.neutral["neutral-200"],
-            greyVariant3: palette.neutral["neutral-400"],
-            greyVariant4: palette.neutral["neutral-600"],
-            greyVariant5: palette.neutral["neutral-600"],
+            main: colorPalette.neutral["neutral-100"],
+            light: colorPalette.neutral["neutral-50"],
+            greyVariant1: colorPalette.neutral["neutral-200"],
+            greyVariant2: colorPalette.neutral["neutral-200"],
+            greyVariant3: colorPalette.neutral["neutral-400"],
+            greyVariant4: colorPalette.neutral["neutral-600"],
+            greyVariant5: colorPalette.neutral["neutral-600"],
         },
         redError: {
-            main: palette.alert.danger["danger-700"],
-            light: palette.alert.danger["danger-50"],
+            main: colorPalette.alert.danger["danger-700"],
+            light: colorPalette.alert.danger["danger-50"],
         },
         greenSuccess: {
-            main: palette.alert.success["success-500"],
-            light: palette.alert.success["success-50"],
+            main: colorPalette.alert.success["success-500"],
+            light: colorPalette.alert.success["success-50"],
         },
         orangeWarning: {
-            main: palette.alert.warning["warning-500"],
-            light: palette.alert.warning["warning-50"],
+            main: colorPalette.alert.warning["warning-500"],
+            light: colorPalette.alert.warning["warning-50"],
         },
         blueInfo: {
-            main: palette.alert.info["info-600"],
-            light: palette.alert.info["info-50"],
+            main: colorPalette.alert.info["info-600"],
+            light: colorPalette.alert.info["info-50"],
         },
     } as const;
 }
 
-export type LegacyColorUseCases = ReturnType<typeof createLegacyColorUseCases>;
+export function convertColorPalette_legacyToCurrent(params: {
+    colorPaletteLegacy: ColorPaletteLegacy;
+}): ColorPalette {
+    const {
+        light,
+        dark,
+        focus,
+        greenSuccess,
+        blueInfo,
+        orangeWarning,
+        redError,
+        ...rest
+    } = params.colorPaletteLegacy;
 
-export function createLegacyColorUseCases(params: {
+    // This is a best-effort bridge for current components. Legacy consumers must
+    // keep the original palette: several legacy fields share a current token.
+    // Prefer customized values; conflicting overrides use the first candidate.
+    const getNeutralColor = (defaultColor: string, ...candidates: string[]) =>
+        candidates.find(color => color !== defaultColor) ?? defaultColor;
+
+    return {
+        ...colorPalette_default,
+        ...rest,
+        neutral: {
+            ...colorPalette_default.neutral,
+            "neutral-50": light.light,
+            "neutral-100": light.main,
+            "neutral-200": getNeutralColor(
+                colorPalette_default.neutral["neutral-200"],
+                light.greyVariant1,
+                light.greyVariant2,
+            ),
+            "neutral-300": dark.greyVariant5,
+            "neutral-400": getNeutralColor(
+                colorPalette_default.neutral["neutral-400"],
+                dark.greyVariant4,
+                light.greyVariant3,
+            ),
+            "neutral-600": getNeutralColor(
+                colorPalette_default.neutral["neutral-600"],
+                dark.greyVariant3,
+                light.greyVariant4,
+                light.greyVariant5,
+            ),
+            "neutral-800": dark.greyVariant2,
+            "neutral-900": dark.light,
+            "neutral-950": dark.main,
+            "neutral-1000": dark.greyVariant1,
+        },
+        accent: {
+            ...colorPalette_default.accent,
+            primary: {
+                ...colorPalette_default.accent.primary,
+                "primary-200": focus.light2,
+                "primary-400": focus.light,
+                "primary-600": focus.main,
+            },
+        },
+        alert: {
+            ...colorPalette_default.alert,
+            success: {
+                ...colorPalette_default.alert.success,
+                "success-50": greenSuccess.light,
+                "success-500": greenSuccess.main,
+            },
+            danger: {
+                ...colorPalette_default.alert.danger,
+                "danger-50": redError.light,
+                "danger-700": redError.main,
+            },
+            warning: {
+                ...colorPalette_default.alert.warning,
+                "warning-50": orangeWarning.light,
+                "warning-500": orangeWarning.main,
+            },
+            info: {
+                ...colorPalette_default.alert.info,
+                "info-50": blueInfo.light,
+                "info-600": blueInfo.main,
+            },
+        },
+    };
+}
+
+export type ColorUseCasesLegacy = ReturnType<typeof createColorUseCasesLegacy>;
+
+export function createColorUseCasesLegacy(params: {
     isDarkModeEnabled: boolean;
-    legacyPalette: LegacyPalette;
+    colorPaletteLegacy: ColorPaletteLegacy;
 }) {
-    const { isDarkModeEnabled, legacyPalette } = params;
+    const { isDarkModeEnabled, colorPaletteLegacy } = params;
 
     return {
         typography: {
             textPrimary:
-                legacyPalette[isDarkModeEnabled ? "light" : "dark"].main,
+                colorPaletteLegacy[isDarkModeEnabled ? "light" : "dark"].main,
             textSecondary:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"]
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"]
                     .greyVariant5,
             textTertiary:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"]
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"]
                     .greyVariant4,
             textDisabled:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"]
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"]
                     .greyVariant3,
             textFocus:
-                legacyPalette.focus[isDarkModeEnabled ? "light" : "main"],
+                colorPaletteLegacy.focus[isDarkModeEnabled ? "light" : "main"],
         },
         buttons: {
             actionHoverPrimary:
-                legacyPalette.focus[isDarkModeEnabled ? "light" : "main"],
+                colorPaletteLegacy.focus[isDarkModeEnabled ? "light" : "main"],
             actionHoverSecondary: isDarkModeEnabled
-                ? legacyPalette.light.light
-                : legacyPalette.dark.main,
-            actionHoverTernary: legacyPalette.light.main,
+                ? colorPaletteLegacy.light.light
+                : colorPaletteLegacy.dark.main,
+            actionHoverTernary: colorPaletteLegacy.light.main,
             actionSelected: isDarkModeEnabled
-                ? legacyPalette.dark.light
-                : legacyPalette.light.greyVariant1,
+                ? colorPaletteLegacy.dark.light
+                : colorPaletteLegacy.light.greyVariant1,
             actionActive:
-                legacyPalette.focus[isDarkModeEnabled ? "light" : "main"],
+                colorPaletteLegacy.focus[isDarkModeEnabled ? "light" : "main"],
             actionDisabledBackground:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"]
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"]
                     .greyVariant1,
         },
         surfaces: {
             background:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"].main,
-            surface1: legacyPalette[isDarkModeEnabled ? "dark" : "light"].light,
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"].main,
+            surface1:
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"].light,
             surface2:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"]
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"]
                     .greyVariant1,
             surface3:
-                legacyPalette[isDarkModeEnabled ? "dark" : "light"]
+                colorPaletteLegacy[isDarkModeEnabled ? "dark" : "light"]
                     .greyVariant2,
-            surfaceFocus1: legacyPalette.focus.mainAlpha10,
-            surfaceFocus2: legacyPalette.focus.mainAlpha20,
+            surfaceFocus1: colorPaletteLegacy.focus.mainAlpha10,
+            surfaceFocus2: colorPaletteLegacy.focus.mainAlpha20,
         },
         alertSeverity: {
             error: {
-                main: legacyPalette.redError.main,
+                main: colorPaletteLegacy.redError.main,
                 background: isDarkModeEnabled
-                    ? alpha(legacyPalette.redError.main, 0.2)
-                    : legacyPalette.redError.light,
+                    ? alpha(colorPaletteLegacy.redError.main, 0.2)
+                    : colorPaletteLegacy.redError.light,
             },
             success: {
-                main: legacyPalette.greenSuccess.main,
+                main: colorPaletteLegacy.greenSuccess.main,
                 background: isDarkModeEnabled
-                    ? alpha(legacyPalette.greenSuccess.main, 0.2)
-                    : legacyPalette.greenSuccess.light,
+                    ? alpha(colorPaletteLegacy.greenSuccess.main, 0.2)
+                    : colorPaletteLegacy.greenSuccess.light,
             },
             warning: {
-                main: legacyPalette.orangeWarning.main,
+                main: colorPaletteLegacy.orangeWarning.main,
                 background: isDarkModeEnabled
-                    ? alpha(legacyPalette.orangeWarning.main, 0.2)
-                    : legacyPalette.orangeWarning.light,
+                    ? alpha(colorPaletteLegacy.orangeWarning.main, 0.2)
+                    : colorPaletteLegacy.orangeWarning.light,
             },
             info: {
-                main: legacyPalette.blueInfo.main,
+                main: colorPaletteLegacy.blueInfo.main,
                 background: isDarkModeEnabled
-                    ? alpha(legacyPalette.blueInfo.main, 0.2)
-                    : legacyPalette.blueInfo.light,
+                    ? alpha(colorPaletteLegacy.blueInfo.main, 0.2)
+                    : colorPaletteLegacy.blueInfo.light,
             },
         },
     };

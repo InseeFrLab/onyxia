@@ -10,17 +10,29 @@ export async function loadThemedFavicon(params: {
     evtTheme: StatefulReadonlyEvt<Theme>;
 }) {
     const { evtTheme } = params;
+    let requestId = 0;
+    let ownedBlobUrl: string | undefined;
 
     evtTheme
         .pipe(() => [
             {
                 isDarkModeEnabled: evtTheme.state.isDarkModeEnabled,
-                palette: evtTheme.state.colors.palette,
-                useCases: evtTheme.state.colors.useCases
+                colors: {
+                    palette: evtTheme.state.colors.palette,
+                    useCases: evtTheme.state.colors.useCases
+                },
+                legacy: {
+                    colors: {
+                        palette: evtTheme.state.legacy.colors.palette,
+                        useCases: evtTheme.state.legacy.colors.useCases
+                    }
+                }
             }
         ])
         .pipe(onlyIfChanged())
-        .attach(async ({ isDarkModeEnabled, palette, useCases }) => {
+        .attach(async theme => {
+            const { isDarkModeEnabled } = theme;
+            const currentRequestId = ++requestId;
             const faviconUrl = resolveThemedAssetUrl({
                 isDarkModeEnabled,
                 themedAssetUrl: env.FAVICON
@@ -51,10 +63,8 @@ export async function loadThemedFavicon(params: {
 
                 try {
                     dataUrl = await getThemedSvgAsBlobUrl({
-                        isDarkModeEnabled,
                         svgUrl: faviconUrl,
-                        palette,
-                        useCases
+                        theme
                     });
                 } catch (error) {
                     console.warn(`Failed to fetch favicon ${String(error)}`);
@@ -71,6 +81,15 @@ export async function loadThemedFavicon(params: {
                 return;
             }
 
+            const blobUrl =
+                linkProps.type === "image/svg+xml" ? linkProps.href : undefined;
+            if (currentRequestId !== requestId) {
+                if (blobUrl !== undefined) {
+                    URL.revokeObjectURL(blobUrl);
+                }
+                return;
+            }
+
             Object.assign(link, linkProps);
 
             {
@@ -82,5 +101,9 @@ export async function loadThemedFavicon(params: {
             }
 
             document.getElementsByTagName("head")[0].prepend(link);
+            if (ownedBlobUrl !== undefined) {
+                URL.revokeObjectURL(ownedBlobUrl);
+            }
+            ownedBlobUrl = blobUrl;
         });
 }

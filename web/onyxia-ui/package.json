@@ -48,7 +48,6 @@
         "evt": "^2.5.9",
         "memoizee": "^0.4.17",
         "@types/memoizee": "^0.4.11",
-        "minimal-polyfills": "^2.2.3",
         "powerhooks": "^2.0.1",
         "react-markdown": "^10.1.0",
         "rehype-raw": "^7.0.0",

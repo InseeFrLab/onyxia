@@ -5,7 +5,13 @@ import type { Theme } from "ui/theme";
 export const { tss } = createTss({
     useContext: function useContext() {
         const theme = useTheme<Theme>();
-        return { theme };
+        const themeExt = {
+            limeGreen: {
+                main: "#BAFF29",
+                light: "#E2FFA6"
+            }
+        };
+        return { theme, themeExt };
     }
 });
 

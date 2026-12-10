@@ -1,5 +1,8 @@
-export { type PaletteBase, type ColorUseCases, paletteBase } from "./color.js";
-export { type LegacyPalette, createLegacyPalette } from "./color.legacy.js";
+export { type ColorPalette, type ColorUseCases } from "./color.js";
+export {
+    type ColorPaletteLegacy,
+    type ColorUseCasesLegacy,
+} from "./color.legacy.js";
 
 export type {
     TypographyDesc,

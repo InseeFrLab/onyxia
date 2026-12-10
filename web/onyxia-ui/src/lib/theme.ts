@@ -5,16 +5,18 @@ import {
 // cf https://mui.com/x/react-data-grid/getting-started/#typescript
 import type {} from "@mui/x-data-grid/themeAugmentation";
 import {
-    type PaletteBase,
-    ColorUseCases,
-    paletteBase,
+    type ColorPalette,
+    type ColorUseCases,
+    colorPalette_default,
     createColorUseCases,
 } from "./color.js";
 import {
-    type LegacyPalette,
-    type LegacyColorUseCases,
-    createLegacyPalette,
-    createLegacyColorUseCases,
+    type ColorPaletteLegacy,
+    type ColorUseCasesLegacy,
+    colorPaletteLegacy_default,
+    createColorUseCasesLegacy,
+    convertColorPalette_currentToLegacy,
+    convertColorPalette_legacyToCurrent,
 } from "./color.legacy.js";
 import type { GetTypographyDesc } from "./typography.js";
 import {
@@ -35,16 +37,14 @@ import type { ComputedTypography } from "./typography.js";
 import type { IconSizeName } from "./icon.js";
 import { useContext, createContext } from "react";
 import { memoize } from "../tools/memoize.js";
-import { alpha } from "@mui/material/styles";
 import { type GridRowClassNameParams } from "@mui/x-data-grid";
+import type { DeepPartial } from "../tools/DeepPartial.js";
+import { mergeDeep } from "../tools/mergeDeep.js";
 
-export type Theme<
-    Palette extends PaletteBase = PaletteBase,
-    CustomTypographyVariantName extends string = never,
-> = {
+export type Theme<CustomTypographyVariantName extends string = never> = {
     isDarkModeEnabled: boolean;
     colors: {
-        palette: Palette;
+        palette: ColorPalette;
         useCases: ColorUseCases;
         getUseCases: (params: { isDarkModeEnabled: boolean }) => ColorUseCases;
     };
@@ -56,20 +56,31 @@ export type Theme<
     windowInnerWidth: number;
     legacy: {
         colors: {
-            palette: LegacyPalette;
-            useCases: LegacyColorUseCases;
+            palette: ColorPaletteLegacy;
+            useCases: ColorUseCasesLegacy;
             getUseCases: (params: {
                 isDarkModeEnabled: boolean;
-            }) => LegacyColorUseCases;
+            }) => ColorUseCasesLegacy;
         };
     };
 };
 
 export type ParamsOfCreateThemeFactory<
-    Palette extends PaletteBase,
     CustomTypographyVariantName extends string,
 > = {
-    palette?: Palette | ((params: { isDarkModeEnabled: boolean }) => Palette);
+    colorPaletteOverride?:
+        | DeepPartial<ColorPalette>
+        | {
+              isLegacy: true;
+              colorPaletteLegacyOverride: DeepPartial<ColorPaletteLegacy>;
+          }
+        | ((params: { isDarkModeEnabled: boolean }) =>
+              | DeepPartial<ColorPalette>
+              | {
+                    isLegacy: true;
+                    colorPaletteLegacyOverride: DeepPartial<ColorPaletteLegacy>;
+                }
+              | undefined);
     isReactStrictModeEnabled?: boolean;
     getTypographyDesc?: GetTypographyDesc<CustomTypographyVariantName>;
     spacingConfig?: SpacingConfig;
@@ -77,12 +88,10 @@ export type ParamsOfCreateThemeFactory<
 };
 
 export function createThemeFactory<
-    Palette extends PaletteBase = PaletteBase,
     CustomTypographyVariantName extends string = never,
->(params: ParamsOfCreateThemeFactory<Palette, CustomTypographyVariantName>) {
+>(params: ParamsOfCreateThemeFactory<CustomTypographyVariantName>) {
     const {
-        //palette_params = defaultPalette as NonNullable<(typeof params)["palette"]>,
-        palette: palette_params,
+        colorPaletteOverride,
         getTypographyDesc = defaultGetTypographyDesc as NonNullable<
             (typeof params)["getTypographyDesc"]
         >,
@@ -91,26 +100,70 @@ export function createThemeFactory<
         getIconSizeInPx = defaultGetIconSizeInPx,
     } = params;
 
-    const getPalette = (params: { isDarkModeEnabled: boolean }): Palette => {
-        if (palette_params === undefined) {
-            // @ts-expect-error
-            return paletteBase;
+    const getColorPalettes = (params: {
+        isDarkModeEnabled: boolean;
+    }): {
+        isTruthSourceLegacy: boolean;
+        colorPaletteLegacy: ColorPaletteLegacy;
+        colorPalette: ColorPalette;
+    } => {
+        const value_default = {
+            isTruthSourceLegacy: false,
+            colorPalette: colorPalette_default,
+            colorPaletteLegacy: colorPaletteLegacy_default,
+        };
+
+        if (colorPaletteOverride === undefined) {
+            return value_default;
         }
 
         const { isDarkModeEnabled } = params;
 
-        if (typeof palette_params === "function") {
-            return palette_params({ isDarkModeEnabled });
+        const value = (() => {
+            if (typeof colorPaletteOverride === "function") {
+                return colorPaletteOverride({ isDarkModeEnabled });
+            }
+
+            return colorPaletteOverride;
+        })();
+
+        if (value === undefined) {
+            return value_default;
         }
 
-        return palette_params;
+        if ("isLegacy" in value) {
+            const { colorPaletteLegacyOverride } = value;
+
+            const colorPaletteLegacy = mergeDeep(
+                colorPaletteLegacy_default,
+                colorPaletteLegacyOverride,
+            );
+
+            return {
+                isTruthSourceLegacy: true,
+                colorPaletteLegacy,
+                colorPalette: convertColorPalette_legacyToCurrent({
+                    colorPaletteLegacy,
+                }),
+            };
+        }
+
+        const colorPalette = mergeDeep(colorPalette_default, value);
+
+        return {
+            isTruthSourceLegacy: false,
+            colorPalette,
+            colorPaletteLegacy: convertColorPalette_currentToLegacy({
+                colorPalette,
+            }),
+        };
     };
 
     function createTheme(params: {
         isDarkModeEnabled: boolean;
         windowInnerWidth: number;
         rootFontSizePx: number;
-    }): Theme<Palette, CustomTypographyVariantName> {
+    }): Theme<CustomTypographyVariantName> {
         const { isDarkModeEnabled, windowInnerWidth, rootFontSizePx } = params;
 
         const typographyDesc = getTypographyDesc({
@@ -118,37 +171,36 @@ export function createThemeFactory<
             rootFontSizePx,
         });
 
-        const getPalette_memoized = memoize((isDarkModeEnabled: boolean) =>
-            getPalette({ isDarkModeEnabled }),
+        const getColorPalettes_memoized = memoize(
+            (isDarkModeEnabled: boolean) =>
+                getColorPalettes({ isDarkModeEnabled }),
         );
 
         const createColorUseCases_memoized = memoize(
             (isDarkModeEnabled: boolean) =>
                 createColorUseCases({
-                    palette: getPalette_memoized(isDarkModeEnabled),
+                    colorPalette:
+                        getColorPalettes_memoized(isDarkModeEnabled)
+                            .colorPalette,
                     isDarkModeEnabled,
                 }),
         );
 
-        const createLegacyPalette_memoized = memoize(
+        const createColorUseCasesLegacy_memoized = memoize(
             (isDarkModeEnabled: boolean) =>
-                createLegacyPalette(getPalette_memoized(isDarkModeEnabled)),
-        );
-
-        const createLegacyColorUseCases_memoized = memoize(
-            (isDarkModeEnabled: boolean) =>
-                createLegacyColorUseCases({
+                createColorUseCasesLegacy({
+                    colorPaletteLegacy:
+                        getColorPalettes_memoized(isDarkModeEnabled)
+                            .colorPaletteLegacy,
                     isDarkModeEnabled,
-                    legacyPalette:
-                        createLegacyPalette_memoized(isDarkModeEnabled),
                 }),
         );
 
-        const palette = getPalette_memoized(isDarkModeEnabled);
+        const colorPalettes = getColorPalettes_memoized(isDarkModeEnabled);
+
         const colorUseCases = createColorUseCases_memoized(isDarkModeEnabled);
-        const legacyPalette = createLegacyPalette_memoized(isDarkModeEnabled);
-        const legacyColorUseCase =
-            createLegacyColorUseCases_memoized(isDarkModeEnabled);
+        const colorUseCasesLegacy =
+            createColorUseCasesLegacy_memoized(isDarkModeEnabled);
 
         const spacingConfig_local = (
             factorOrExplicitNumberOfPx: number | `${number}px`,
@@ -170,7 +222,15 @@ export function createThemeFactory<
             }),
             palette: createMuiPaletteOptions({
                 isDarkModeEnabled,
-                palette,
+                ...(colorPalettes.isTruthSourceLegacy
+                    ? {
+                          isLegacyColorPalette: true,
+                          colorPaletteLegacy: colorPalettes.colorPaletteLegacy,
+                      }
+                    : {
+                          isLegacyColorPalette: false,
+                          colorPalette: colorPalettes.colorPalette,
+                      }),
             }),
             spacing: spacingConfig_local,
             breakpoints: {
@@ -239,28 +299,28 @@ export function createThemeFactory<
                         row: () => {
                             const hoveredAndSelected = {
                                 "&.Mui-hovered": {
-                                    backgroundColor: alpha(
-                                        legacyColorUseCase.typography.textFocus,
-                                        0.6,
-                                    ),
+                                    backgroundColor:
+                                        colorUseCases.surface["surface-hover"],
                                 },
                                 "&.Mui-selected": {
-                                    backgroundColor: alpha(
-                                        legacyColorUseCase.typography.textFocus,
-                                        0.2,
-                                    ),
+                                    backgroundColor:
+                                        colorUseCases.surface[
+                                            "surface-selected-primary"
+                                        ],
                                 },
                             };
 
                             return {
                                 "&.even": {
                                     backgroundColor:
-                                        legacyColorUseCase.surfaces.surface2,
+                                        colorUseCases.surface[
+                                            "surface-tertiary"
+                                        ],
                                     ...hoveredAndSelected,
                                 },
                                 "&.odd": {
                                     backgroundColor:
-                                        legacyColorUseCase.surfaces.background,
+                                        colorUseCases.backgrounds.background,
                                     ...hoveredAndSelected,
                                 },
                             };
@@ -279,17 +339,17 @@ export function createThemeFactory<
 
         return {
             colors: {
-                palette,
+                palette: colorPalettes.colorPalette,
                 useCases: colorUseCases,
                 getUseCases: ({ isDarkModeEnabled }) =>
                     createColorUseCases_memoized(isDarkModeEnabled),
             },
             legacy: {
                 colors: {
-                    palette: legacyPalette,
-                    useCases: legacyColorUseCase,
+                    palette: colorPalettes.colorPaletteLegacy,
+                    useCases: colorUseCasesLegacy,
                     getUseCases: ({ isDarkModeEnabled }) =>
-                        createLegacyColorUseCases_memoized(isDarkModeEnabled),
+                        createColorUseCasesLegacy_memoized(isDarkModeEnabled),
                 },
             },
             typography: getComputedTypography({ typographyDesc }),
@@ -374,7 +434,7 @@ export function useTheme<T = Theme>(): T {
     if (theme === undefined) {
         // If storybook
         if ("__STORYBOOK_ADDONS" in window) {
-            // Storybook MDX is unrelyable, sometime the components gets rendered
+            // Storybook MDX is unreliable, sometime the components gets rendered
             // without the decorator
             return getAllRedTheme() as T;
         }
@@ -389,10 +449,10 @@ export function useTheme<T = Theme>(): T {
 
 const getAllRedTheme = memoize(() => {
     const { createTheme } = createThemeFactory({
-        palette: JSON.parse(
-            JSON.stringify(paletteBase).replace(
+        colorPaletteOverride: JSON.parse(
+            JSON.stringify(colorPalette_default).replace(
                 /"#[^"]"/g,
-                `"${createLegacyPalette(paletteBase).redError.main}"`,
+                `"${colorPaletteLegacy_default.redError.main}"`,
             ),
         ),
     });

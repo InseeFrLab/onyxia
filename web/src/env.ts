@@ -8,7 +8,7 @@ import { kcEnvNames } from "keycloak-theme/kc.gen";
 import { typeGuard } from "tsafe/typeGuard";
 import { id } from "tsafe/id";
 import { objectKeys } from "tsafe/objectKeys";
-import type { PaletteBase, LegacyPalette } from "onyxia-ui";
+import type { ColorPalette, ColorPaletteLegacy } from "onyxia-ui";
 import type { DeepPartial } from "keycloakify/tools/DeepPartial";
 import { parseThemedAssetUrl, zAssetVariantUrl } from "ui/shared/parseThemedAssetUrl";
 import type { ThemedAssetUrl } from "onyxia-ui";
@@ -72,7 +72,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<LegacyPalette> => {
+        }): DeepPartial<ColorPaletteLegacy> => {
             if (envValue === "") {
                 return {};
             }
@@ -86,7 +86,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<LegacyPalette>>(
+                typeGuard<DeepPartial<ColorPaletteLegacy>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&
@@ -104,7 +104,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<LegacyPalette> => {
+        }): DeepPartial<ColorPaletteLegacy> => {
             if (envValue === "") {
                 return {};
             }
@@ -118,7 +118,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<LegacyPalette>>(
+                typeGuard<DeepPartial<ColorPaletteLegacy>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&
@@ -136,7 +136,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<LegacyPalette> => {
+        }): DeepPartial<ColorPaletteLegacy> => {
             if (envValue === "") {
                 return {};
             }
@@ -150,7 +150,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<LegacyPalette>>(
+                typeGuard<DeepPartial<ColorPaletteLegacy>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&
@@ -168,7 +168,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<PaletteBase> => {
+        }): DeepPartial<ColorPalette> => {
             if (envValue === "") {
                 return {};
             }
@@ -182,7 +182,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<PaletteBase>>(
+                typeGuard<DeepPartial<ColorPalette>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&
@@ -200,7 +200,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<PaletteBase> => {
+        }): DeepPartial<ColorPalette> => {
             if (envValue === "") {
                 return {};
             }
@@ -214,7 +214,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<PaletteBase>>(
+                typeGuard<DeepPartial<ColorPalette>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&
@@ -232,7 +232,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({
             envValue,
             envName
-        }): DeepPartial<PaletteBase> => {
+        }): DeepPartial<ColorPalette> => {
             if (envValue === "") {
                 return {};
             }
@@ -246,7 +246,7 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
             }
 
             assert(
-                typeGuard<DeepPartial<PaletteBase>>(
+                typeGuard<DeepPartial<ColorPalette>>(
                     paletteOverride,
                     typeof paletteOverride === "object" &&
                         paletteOverride !== null &&

@@ -1,9 +1,7 @@
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import CssBaseline from "@mui/material/CssBaseline";
-import "minimal-polyfills/Object.fromEntries";
 import { useState, useContext, useEffect, type ReactNode } from "react";
 import * as mui from "@mui/material/styles";
-import type { PaletteBase } from "./color.js";
 import { createSplashScreen, type SplashScreenParams } from "./SplashScreen.js";
 import { assert } from "tsafe/assert";
 import { typeGuard } from "tsafe/typeGuard";
@@ -46,11 +44,10 @@ let hasCreateOnyxiaUiBeenCalled = false;
  * to have side effect beyond the scope of the children of the <OnyxiaUi /> component.
  */
 export function createOnyxiaUi<
-    Palette extends PaletteBase = PaletteBase,
     CustomTypographyVariantName extends string = never,
     IsScoped extends boolean = false,
 >(
-    params: ParamsOfCreateThemeFactory<Palette, CustomTypographyVariantName> & {
+    params: ParamsOfCreateThemeFactory<CustomTypographyVariantName> & {
         isScoped?: IsScoped;
         splashScreenParams?: SplashScreenParams;
         defaultIsDarkModeEnabled?: boolean;
@@ -61,12 +58,12 @@ export function createOnyxiaUi<
         darkMode?: boolean;
         children: ReactNode;
     }) => JSX.Element;
-    ofTypeTheme: Theme<Palette, CustomTypographyVariantName>;
+    ofTypeTheme: Theme<CustomTypographyVariantName>;
 } & (IsScoped extends true
     ? {}
     : {
           evtTheme: StatefulReadonlyEvt<
-              Theme<Palette, CustomTypographyVariantName> & {
+              Theme<CustomTypographyVariantName> & {
                   setIsDarkModeEnabled: (isDarkModeEnabled: boolean) => void;
               }
           >;

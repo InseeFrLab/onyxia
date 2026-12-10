@@ -203,32 +203,32 @@ const langAttrAndValue = languageToSetAsHtmlAttr === undefined ? "" : `lang="${l
         {
 
             <%
-                const PALETTE_OVERRIDE = import.meta.env.PALETTE_OVERRIDE;
+                const parsePalette = value => value ? JSON5.parse(value) : {};
+                const current = parsePalette(import.meta.env.COLOR_PALETTE_OVERRIDE);
+                const currentLight = parsePalette(import.meta.env.COLOR_PALETTE_OVERRIDE_LIGHT);
+                const currentDark = parsePalette(import.meta.env.COLOR_PALETTE_OVERRIDE_DARK);
+                const legacy = parsePalette(import.meta.env.PALETTE_OVERRIDE);
+                const legacyLight = parsePalette(import.meta.env.PALETTE_OVERRIDE_LIGHT);
+                const legacyDark = parsePalette(import.meta.env.PALETTE_OVERRIDE_DARK);
 
-                const palette = PALETTE_OVERRIDE === "" ? {}: JSON5.parse(PALETTE_OVERRIDE);
+                const [backgroundColorWhenLightMode, backgroundColorWhenDarkMode] = [false, true].map(isDarkModeEnabled => {
+                    const mode = isDarkModeEnabled ? "dark" : "light";
+                    const neutral = isDarkModeEnabled ? "neutral-950" : "neutral-100";
+                    const backgroundColor =
+                        (isDarkModeEnabled ? currentDark : currentLight)?.neutral?.[neutral] ??
+                        current?.neutral?.[neutral] ??
+                        (isDarkModeEnabled ? legacyDark : legacyLight)?.[mode]?.main ??
+                        legacy?.[mode]?.main;
 
-                const [backgroundColorWhenLightMode, backgroundColorWhenDarkMode] = [false, true].map(isDarkModeEnabled=> {
-
-                    custom: {
-
-                        const wrap= palette[isDarkModeEnabled ? "dark" : "light"];
-
-                        if(wrap === undefined){
-                            break custom;
-                        }
-
-                        const backgroundColor = wrap.main;
-
-                        if( backgroundColor === undefined ){
-                            break custom;
-                        }
-
-                        return backgroundColor;
-
+                    // The interpolations below are quoted JS strings. Emit a reference
+                    // to the browser-side default when no configured color is present.
+                    if (backgroundColor === undefined || backgroundColor === null) {
+                        return isDarkModeEnabled
+                            ? '" + BACKGROUND_COLOR_WHEN_DARK_MODE + "'
+                            : '" + BACKGROUND_COLOR_WHEN_LIGHT_MODE + "';
                     }
 
-                    return isDarkModeEnabled ? BACKGROUND_COLOR_WHEN_DARK_MODE : BACKGROUND_COLOR_WHEN_LIGHT_MODE;
-
+                    return JSON.stringify(backgroundColor).slice(1, -1);
                 });
             %>
 

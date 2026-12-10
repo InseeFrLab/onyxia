@@ -5,7 +5,7 @@ import {
     defaultSpacingConfig,
     defaultGetIconSizeInPx
 } from "onyxia-ui";
-import { getPalette } from "./palette";
+import { getColorPaletteOverride } from "./colorPalette";
 import { env } from "env";
 import { loadThemedFavicon as loadThemedFavicon_base } from "./loadThemedFavicon";
 import { Evt } from "evt";
@@ -30,7 +30,7 @@ const {
         }),
         fontFamily: `'${env.FONT.fontFamily}'`
     }),
-    palette: getPalette,
+    colorPaletteOverride: getColorPaletteOverride,
     splashScreenParams: isStorybook
         ? undefined
         : {

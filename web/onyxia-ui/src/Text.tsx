@@ -133,14 +133,12 @@ const useStyles = tss
     );
 
 type ExtractCustomTypographyVariantName<T> = T extends Theme<
-    any,
-    any,
     infer CustomTypographyVariantName
 >
     ? CustomTypographyVariantName
     : never;
 
-export function createTextWithCustomTypos<T extends Theme<any, any, any>>() {
+export function createTextWithCustomTypos<T extends Theme<any>>() {
     type TypographyVariantNameCustom = ExtractCustomTypographyVariantName<T>;
 
     return {
