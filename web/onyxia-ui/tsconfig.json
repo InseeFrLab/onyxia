@@ -19,5 +19,5 @@
         "skipLibCheck": true
     },
     "include": ["src"],
-    "exclude": ["src/stories"]
+    "exclude": ["src/**/*.story.tsx", "src/tools/storybook"]
 }

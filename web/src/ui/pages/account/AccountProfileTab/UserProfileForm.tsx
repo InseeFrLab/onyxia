@@ -1,5 +1,5 @@
 import { useCoreState, getCoreSync } from "core";
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { FormFieldGroupComponent } from "ui/pages/launcher/RootFormComponent/FormFieldGroupComponent";
 import { SettingSectionHeader } from "ui/shared/SettingSectionHeader";
 import { declareComponentKeys } from "i18nifty";

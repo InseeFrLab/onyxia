@@ -2,7 +2,7 @@ import { useMemo, useReducer, memo, forwardRef } from "react";
 import { useStyles } from "tss";
 import { symToStr } from "tsafe/symToStr";
 import { useResolveLocalizedString } from "ui/i18n";
-import { Alert } from "onyxia-ui/Alert";
+import { Alert } from "onyxia-ui/legacy-Alert";
 import { simpleHash } from "ui/tools/simpleHash";
 import { LocalizedMarkdown } from "ui/shared/Markdown";
 import { type LocalizedString } from "ui/i18n";

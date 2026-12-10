@@ -1,7 +1,7 @@
 import { memo, useState } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
-import { Button } from "onyxia-ui/Button";
-import type { TextFieldProps } from "onyxia-ui/TextField";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
+import { Button } from "onyxia-ui/legacy-Button";
+import type { TextFieldProps } from "onyxia-ui/legacy-TextField";
 import { getIconUrlByName } from "lazy-icons";
 import { symToStr } from "tsafe/symToStr";
 import { assert } from "tsafe/assert";

@@ -1,8 +1,8 @@
 import { alpha } from "@mui/material/styles";
 import { getIconUrlByName } from "lazy-icons";
-import { Button } from "onyxia-ui/Button";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
-import { Text } from "onyxia-ui/Text";
+import { Button } from "onyxia-ui/legacy-Button";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
+import { Text } from "onyxia-ui/legacy-Text";
 import type { ReactNode } from "react";
 import { tss } from "tss";
 import { useTranslation } from "ui/i18n";

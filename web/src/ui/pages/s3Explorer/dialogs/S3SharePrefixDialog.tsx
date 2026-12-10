@@ -1,7 +1,7 @@
 import type { Evt, UnpackEvt } from "evt";
 import { useEvt } from "evt/hooks/useEvt";
 import { useState } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { S3SharePrefixDialog as S3SharePrefixDialog_headless } from "ui/shared/codex/S3SharePrefixDialog";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { routes } from "ui/routes";

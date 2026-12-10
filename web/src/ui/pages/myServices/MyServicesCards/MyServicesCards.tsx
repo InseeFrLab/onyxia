@@ -1,12 +1,12 @@
 import { useMemo, memo } from "react";
 import { MyServicesCard } from "./MyServicesCard";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useTranslation } from "ui/i18n";
 import type { Link } from "type-route";
 import type { NonPostableEvt } from "evt";
 import { useEvt } from "evt/hooks";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { declareComponentKeys } from "i18nifty";
 import memoize from "memoizee";
 import { Evt } from "evt";

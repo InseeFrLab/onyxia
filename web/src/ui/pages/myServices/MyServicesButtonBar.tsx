@@ -1,6 +1,6 @@
 import { memo, useMemo } from "react";
 import { useTranslation } from "ui/i18n";
-import { ButtonBar, type ButtonBarProps } from "onyxia-ui/ButtonBar";
+import { ButtonBar, type ButtonBarProps } from "onyxia-ui/legacy-ButtonBar";
 import { declareComponentKeys } from "i18nifty";
 import { getIconUrlByName } from "lazy-icons";
 import { Badge } from "@mui/material";

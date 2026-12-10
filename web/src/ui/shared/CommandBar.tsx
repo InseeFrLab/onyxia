@@ -1,14 +1,14 @@
 import { tss } from "tss";
 import { memo, useState, useReducer, useEffect, type ReactNode } from "react";
 import { useDomRect } from "powerhooks/useDomRect";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
-import { Button } from "onyxia-ui/Button";
-import { Icon } from "onyxia-ui/Icon";
-import { IconButton } from "onyxia-ui/IconButton";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Icon } from "onyxia-ui/legacy-Icon";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { assert } from "tsafe/assert";
 import { useStateRef } from "powerhooks/useStateRef";
-import { Tooltip } from "onyxia-ui/Tooltip";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Tooltip } from "onyxia-ui/legacy-Tooltip";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import { declareComponentKeys } from "i18nifty";
 import { useTranslation } from "ui/i18n";
@@ -289,12 +289,12 @@ const useStyles = tss
         isExpended: boolean;
     }>()
     .withName({ CommandBar })
-    .create(({ theme, isExpended, maxHeight, headerHeight }) => {
+    .create(({ theme, themeExt, isExpended, maxHeight, headerHeight }) => {
         const borderRadius = `0 0 0 30px`;
 
         const textColor = theme.isDarkModeEnabled
             ? theme.legacy.colors.palette.dark.main
-            : theme.legacy.colors.palette.limeGreen.main;
+            : themeExt.limeGreen.main;
 
         return {
             root: {
@@ -356,7 +356,7 @@ const useStyles = tss
             },
             header: {
                 backgroundColor: theme.isDarkModeEnabled
-                    ? theme.legacy.colors.palette.limeGreen.main
+                    ? themeExt.limeGreen.main
                     : theme.legacy.colors.palette.dark.main,
                 ...(!isExpended ? {} : { borderRadius }),
                 borderRadius: `0 0 0 ${isExpended ? 0 : 30}px`,
@@ -387,7 +387,7 @@ const useStyles = tss
             preWrapper: {
                 flex: 1,
                 "& pre:nth-of-type(1)": {
-                    color: theme.legacy.colors.palette.limeGreen.main,
+                    color: themeExt.limeGreen.main,
                     marginTop: 2
                 },
                 "& pre:nth-of-type(2)": {
@@ -396,7 +396,7 @@ const useStyles = tss
             },
             dollarIcon: {
                 marginTop: 3,
-                color: theme.legacy.colors.palette.limeGreen.main
+                color: themeExt.limeGreen.main
             },
             helpDialog: {}
         };

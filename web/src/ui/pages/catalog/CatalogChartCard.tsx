@@ -1,8 +1,8 @@
 import { memo } from "react";
 import { tss } from "tss";
 import { RoundLogo } from "ui/shared/RoundLogo";
-import { Button } from "onyxia-ui/Button";
-import { Text } from "onyxia-ui/Text";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useTranslation } from "ui/i18n";
 import { declareComponentKeys } from "i18nifty";
 import { symToStr } from "tsafe/symToStr";

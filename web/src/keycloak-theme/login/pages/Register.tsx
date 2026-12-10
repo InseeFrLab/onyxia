@@ -6,8 +6,8 @@ import type { UserProfileFormFieldsProps } from "keycloakify/login/UserProfileFo
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { tss } from "tss";
-import { Button } from "onyxia-ui/Button";
-import { Tooltip } from "onyxia-ui/Tooltip";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Tooltip } from "onyxia-ui/legacy-Tooltip";
 
 type RegisterProps = PageProps<Extract<KcContext, { pageId: "register.ftl" }>, I18n> & {
     UserProfileFormFields: LazyOrNot<(props: UserProfileFormFieldsProps) => JSX.Element>;

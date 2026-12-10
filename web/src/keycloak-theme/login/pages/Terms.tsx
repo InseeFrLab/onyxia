@@ -4,8 +4,8 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { tss } from "tss";
-import { Button } from "onyxia-ui/Button";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { Button } from "onyxia-ui/legacy-Button";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { createResolveLocalizedStringFactory } from "i18nifty/LocalizedString/LocalizedString";
 import { env } from "env";
 

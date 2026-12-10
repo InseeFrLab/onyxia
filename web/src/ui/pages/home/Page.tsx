@@ -1,10 +1,10 @@
 import { useMemo, memo } from "react";
 import { routes } from "ui/routes";
 import { tss, useStyles as useClasslessStyles } from "tss";
-import { Text } from "onyxia-ui/Text";
-import { Button } from "onyxia-ui/Button";
+import { Text } from "onyxia-ui/legacy-Text";
+import { Button } from "onyxia-ui/legacy-Button";
 import { useTranslation } from "ui/i18n";
-import { Card as OnyxiaUiCard } from "onyxia-ui/Card";
+import { Card as OnyxiaUiCard } from "onyxia-ui/legacy-Card";
 import { env } from "env";
 import { declareComponentKeys } from "i18nifty";
 import { ThemedImage } from "onyxia-ui/ThemedImage";

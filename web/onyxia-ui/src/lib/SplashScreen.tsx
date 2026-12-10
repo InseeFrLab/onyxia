@@ -19,7 +19,7 @@ import * as runExclusive from "run-exclusive";
 import { useConst } from "powerhooks/useConst";
 import { statefulObservableToStatefulEvt } from "powerhooks/tools/StatefulObservable/statefulObservableToStatefulEvt";
 import { keyframes } from "tss-react";
-import { ThemedImage } from "../ThemedImage.js";
+import { ThemedImage } from "../components/ThemedImage/ThemedImage.js";
 import type { ThemedAssetUrl } from "./ThemedAssetUrl.js";
 
 let fadeOutDuration = 700;
@@ -357,7 +357,8 @@ export function createSplashScreen(params: SplashScreenParams) {
                     left: 0,
                     zIndex: 10,
                     backgroundColor: (() => {
-                        const color = theme.colors.useCases.surfaces.background;
+                        const color =
+                            theme.colors.useCases.backgrounds.background;
 
                         return isTransparencyEnabled
                             ? alpha(color, 0.6)

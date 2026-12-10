@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useTranslation } from "ui/i18n";
 import serviceNotFoundSvgUrl from "ui/assets/svg/ServiceNotFound.svg";
 import { ThemedImage } from "onyxia-ui/ThemedImage";

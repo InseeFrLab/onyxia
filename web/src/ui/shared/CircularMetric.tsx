@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 
 type Props = {
     className?: string;

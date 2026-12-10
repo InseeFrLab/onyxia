@@ -3,7 +3,7 @@ import { createMarkdown, Markdown as Markdown_base } from "onyxia-ui/Markdown";
 import type { Param0 } from "tsafe";
 import { type LocalizedString, useResolveLocalizedString } from "ui/i18n";
 import { ensureUrlIsSafe } from "./ensureUrlIsSafe";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import memoizee from "memoizee";
 import { assert } from "tsafe/assert";
 import { symToStr } from "tsafe/symToStr";

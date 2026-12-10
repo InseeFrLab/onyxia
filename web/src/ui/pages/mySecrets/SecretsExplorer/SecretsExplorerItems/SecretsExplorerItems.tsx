@@ -14,7 +14,7 @@ import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import memoize from "memoizee";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useConst } from "powerhooks/useConst";
 import type { Param0 } from "tsafe";
 import { useStateRef } from "powerhooks/useStateRef";

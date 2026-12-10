@@ -1,5 +1,5 @@
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useTranslation } from "ui/i18n";
 import { declareComponentKeys } from "i18nifty";
 import serviceNotFoundSvgUrl from "ui/assets/svg/ServiceNotFound.svg";

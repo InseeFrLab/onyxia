@@ -4,7 +4,7 @@ import { useState } from "react";
 import { withLoader } from "ui/tools/withLoader";
 import { getCore, useCoreState, getCoreSync } from "core";
 import type { S3Uri } from "core/tools/S3Uri";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { S3ShareObjectDialog as S3ShareObjectDialog_headless } from "ui/shared/codex/S3ShareObjectDialog";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 

@@ -1,6 +1,6 @@
 import { memo } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
-import { Button } from "onyxia-ui/Button";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
+import { Button } from "onyxia-ui/legacy-Button";
 import { symToStr } from "tsafe/symToStr";
 import { assert } from "tsafe/assert";
 import { Evt, type UnpackEvt } from "evt";

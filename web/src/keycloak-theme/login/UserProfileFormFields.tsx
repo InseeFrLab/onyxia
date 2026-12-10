@@ -12,7 +12,7 @@ import type { UserProfileFormFieldsProps } from "keycloakify/login/UserProfileFo
 import type { Attribute } from "keycloakify/login/KcContext";
 import type { KcContext } from "./KcContext";
 import type { I18n } from "./i18n";
-import { TextField } from "onyxia-ui/TextField";
+import { TextField } from "onyxia-ui/legacy-TextField";
 import { capitalize } from "tsafe/capitalize";
 import { regExpStrToEmailDomains } from "./emailDomainAcceptListHelper";
 import { createResolveLocalizedString } from "i18nifty/LocalizedString";

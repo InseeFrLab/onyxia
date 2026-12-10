@@ -1,10 +1,10 @@
 import { useState, memo } from "react";
 import { tss } from "tss";
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { useTranslation } from "ui/i18n";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { declareComponentKeys } from "i18nifty";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { Markdown } from "ui/shared/Markdown";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import type { NonPostableEvt } from "evt";

@@ -5,7 +5,7 @@ import { dirname, join, relative } from "node:path";
 
 async function copyAssets(dir) {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
-        if (entry.name === "stories") continue;
+        if (entry.name === "storybook") continue;
         const source = join(dir, entry.name);
         if (entry.isDirectory()) {
             await copyAssets(source);

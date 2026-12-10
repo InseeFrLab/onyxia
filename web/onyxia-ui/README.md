@@ -71,7 +71,9 @@ The source of `onyxia-ui` lives in [`InseeFrLab/onyxia`](https://github.com/Inse
 
 From `web/`, run `pnpm install` and `pnpm dev` to develop UI changes in Onyxia. No linking script or prior library build is needed. To run the standalone CRA demo, use `pnpm --filter onyxia-ui start-test-app`. To build the npm package, use `pnpm --filter onyxia-ui build` or `pnpm --filter onyxia-ui pack`.
 
-The package's `exports` map preserves short imports such as `onyxia-ui/Button`, `onyxia-ui/Markdown`, and `onyxia-ui/assets/fonts/WorkSans/font.css`. The app explicitly enables the `onyxia-source` condition; normal package consumers receive compiled files from `dist/`.
+Import theme APIs from `onyxia-ui`, legacy components from paths such as `onyxia-ui/legacy-Button`, current components from `onyxia-ui/Markdown` or `onyxia-ui/ThemedImage`, and tools from paths such as `onyxia-ui/tools-LazySvg`. Font assets remain available through `onyxia-ui/assets/fonts/WorkSans/font.css`. The app explicitly enables the `onyxia-source` condition; normal package consumers receive compiled files from `dist/`.
+
+Each public component lives in its own folder under `src/legacy-components/` or `src/components/`, with an `index.ts` barrel and a colocated `Component.story.tsx`. Shared Storybook helpers and documentation live in `src/tools/storybook/` and are excluded from the published package. Run `pnpm --filter onyxia-ui storybook` to browse the stories. The test app has not yet been migrated to these new imports.
 
 After this migration establishes the version baseline, increasing this package's `version` and merging into `main` publishes it after the web checks succeed. Prerelease versions use npm's `next` dist-tag. The workflow creates an `onyxia-ui-v<version>` GitHub release with `make_latest: false`, keeping the Latest designation on the Onyxia release. Editing UI source without changing the version does not publish.
 

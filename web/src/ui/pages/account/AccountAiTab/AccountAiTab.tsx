@@ -1,12 +1,12 @@
 import { useTranslation } from "ui/i18n";
 import { declareComponentKeys } from "i18nifty";
 import { useCoreState, getCoreSync, getCore } from "core";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { Stack, Box } from "@mui/material";
 import { ProviderCard } from "./ProviderCard";
 import { FormSelectField } from "./shared/FormFields";
 import { AiAlert } from "./shared/AiAlert";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { LocalizedMarkdown } from "ui/shared/Markdown";
 import { AddCustomProviderButton } from "./AddCustomProviderButton";
 import { ManageProvidersDialog } from "./dialogs/ManageProvidersDialog";

@@ -4,7 +4,7 @@ import { MyServicesRestorableConfig } from "./MyServicesRestorableConfig";
 import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import { useTranslation } from "ui/i18n";
 import type { Link } from "type-route";
-import { CollapsibleSectionHeader } from "onyxia-ui/CollapsibleSectionHeader";
+import { CollapsibleSectionHeader } from "onyxia-ui/legacy-CollapsibleSectionHeader";
 import { declareComponentKeys } from "i18nifty";
 import { symToStr } from "tsafe/symToStr";
 import { assert } from "tsafe/assert";

@@ -1,4 +1,4 @@
-import { CopyToClipboardIconButton as CopyToClipboardIconButtonNoTranslations } from "onyxia-ui/CopyToClipboardIconButton";
+import { CopyToClipboardIconButton as CopyToClipboardIconButtonNoTranslations } from "onyxia-ui/legacy-CopyToClipboardIconButton";
 import { declareComponentKeys } from "i18nifty";
 import { useTranslation } from "ui/i18n";
 

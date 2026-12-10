@@ -1,7 +1,7 @@
 import { getIconUrlByName } from "lazy-icons";
 import { type ThemedAssetUrl, useResolveThemedAssetUrl } from "onyxia-ui";
-import { Button } from "onyxia-ui/Button";
-import { Text } from "onyxia-ui/Text";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
 import { getFieldStyle } from "./shared/fieldStyle";
 import { declareComponentKeys, useTranslation } from "ui/i18n";

@@ -27,7 +27,9 @@ export default function TextEditor(props: Props) {
 
     const {
         isDarkModeEnabled,
-        colors: { useCases }
+        legacy: {
+            colors: { useCases }
+        }
     } = theme;
 
     const codeMirrorTheme = useMemo(() => {

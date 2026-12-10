@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { capitalize } from "tsafe/capitalize";
 import { useBackgroundColor } from "ui/tools/useBackgroundColor";
-import { IconButton } from "onyxia-ui/IconButton";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { getIconUrlByName } from "lazy-icons";
 import { Markdown } from "onyxia-ui/Markdown";
 import { AutoInjectSwitch } from "./AutoInjectSwitch";

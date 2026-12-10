@@ -1,4 +1,3 @@
-import "minimal-polyfills/Object.fromEntries";
 import React, { useEffect, useState, forwardRef, memo } from "react";
 import memoize from "memoizee";
 import { symToStr } from "tsafe/symToStr";

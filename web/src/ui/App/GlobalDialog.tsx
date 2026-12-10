@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Evt } from "evt";
 import { useEvt } from "evt/hooks";
 import type { LocalizedString } from "ui/i18n";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { LocalizedMarkdown } from "ui/shared/Markdown";
 
 // eslint-disable-next-line react-refresh/only-export-components

@@ -1,6 +1,6 @@
 import { memo, useId } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
-import { Button } from "onyxia-ui/Button";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
+import { Button } from "onyxia-ui/legacy-Button";
 import { CodeTextEditor } from "../CodeTextEditor";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 

@@ -6,7 +6,7 @@ import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import { copyToClipboard } from "ui/tools/copyToClipboard";
 import { declareComponentKeys } from "i18nifty";
 import { assert } from "tsafe/assert";
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { SettingSectionHeader } from "ui/shared/SettingSectionHeader";
 
 const UserProfileForm = lazy(() => import("./UserProfileForm"));

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
-import { IconButton } from "onyxia-ui/IconButton";
+import { Text } from "onyxia-ui/legacy-Text";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { getIconUrlByName } from "lazy-icons";
 import ToolTip from "@mui/material/Tooltip";
 import { declareComponentKeys, useTranslation } from "ui/i18n";

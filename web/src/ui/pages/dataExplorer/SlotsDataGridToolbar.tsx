@@ -1,10 +1,10 @@
 import { memo } from "react";
 import { GridToolbarContainer, useGridApiContext } from "@mui/x-data-grid";
-import { ButtonBarButton } from "onyxia-ui/ButtonBarButton";
+import { ButtonBarButton } from "onyxia-ui/legacy-ButtonBarButton";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";
 import { useTranslation } from "ui/i18n";
-import { BaseBar } from "onyxia-ui/BaseBar";
+import { BaseBar } from "onyxia-ui/legacy-BaseBar";
 import { CustomDataGridToolbarDensitySelector } from "ui/shared/Datagrid/CustomDataGridToolbarDensitySelector";
 import { CustomDataGridToolbarColumnsButton } from "ui/shared/Datagrid/CustomDataGridToolbarColumnsButton";
 import { autosizeOptions } from "ui/shared/Datagrid/CustomDataGrid";

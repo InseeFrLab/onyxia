@@ -3,8 +3,8 @@ import Drawer from "@mui/material/Drawer";
 import { alpha } from "@mui/material/styles";
 import { getIconUrlByName } from "lazy-icons";
 import { breakpointsValues } from "onyxia-ui";
-import { IconButton } from "onyxia-ui/IconButton";
-import { Text } from "onyxia-ui/Text";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
+import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
 
 /**

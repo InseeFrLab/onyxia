@@ -1,10 +1,10 @@
 import { useState, memo } from "react";
 import { useStyles } from "tss";
-import { Text } from "onyxia-ui/Text";
-import { Button } from "onyxia-ui/Button";
+import { Text } from "onyxia-ui/legacy-Text";
+import { Button } from "onyxia-ui/legacy-Button";
 import { type NonPostableEvt } from "evt";
 import { useEvt } from "evt/hooks";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { declareComponentKeys } from "i18nifty";
 import { useTranslation } from "ui/i18n";
 import { symToStr } from "tsafe/symToStr";

@@ -3,8 +3,8 @@ const packagePath = name => dirname(require.resolve(`${name}/package.json`));
 
 module.exports = {
     stories: [
-        "../src/stories/**/*.stories.mdx",
-        "../src/stories/**/*.stories.@(ts|tsx)",
+        "../src/tools/storybook/**/*.stories.mdx",
+        "../src/**/*.story.@(ts|tsx)",
     ],
     addons: [
         packagePath("@storybook/addon-links"),

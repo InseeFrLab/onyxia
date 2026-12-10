@@ -1,5 +1,5 @@
-import { Button } from "onyxia-ui/Button";
-import { ButtonBarButton } from "onyxia-ui/ButtonBarButton";
+import { Button } from "onyxia-ui/legacy-Button";
+import { ButtonBarButton } from "onyxia-ui/legacy-ButtonBarButton";
 import { useTranslation } from "ui/i18n";
 import { tss } from "tss";
 import { env } from "env";

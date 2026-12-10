@@ -7,18 +7,15 @@ import {
     createThemedSvg,
     getThemedSvgAsBlobUrl,
     useThemedSvgAsBlobUrl
-} from "../../../onyxia-ui/src/ThemedSvg";
-import {
-    colorPalette_default,
-    createColorUseCases
-} from "../../../onyxia-ui/src/lib/color";
+} from "onyxia-ui/ThemedSvg";
+import { colorPalette_default, createColorUseCases } from "onyxia-ui/lib/color";
 import {
     colorPaletteLegacy_default,
     createColorUseCasesLegacy
-} from "../../../onyxia-ui/src/lib/color.legacy";
-import { mergeDeep } from "../../../onyxia-ui/src/tools/mergeDeep";
-import { fetchSvgAsHTMLElement } from "../../../onyxia-ui/src/tools/LazySvg";
-import type { Theme } from "../../../onyxia-ui/src/lib/theme";
+} from "onyxia-ui/lib/color.legacy";
+import { mergeDeep } from "onyxia-ui/tools-mergeDeep";
+import { fetchSvgAsHTMLElement } from "onyxia-ui/tools-LazySvg";
+import type { Theme } from "onyxia-ui";
 import logo from "../../../public/logo.svg?raw";
 import { Evt } from "evt";
 import { loadThemedFavicon } from "./loadThemedFavicon";
@@ -29,12 +26,12 @@ const context = vi.hoisted(() => ({
     theme: undefined as Theme | undefined,
     reactContext: undefined as React.Context<Theme | undefined> | undefined
 }));
-vi.mock("../../../onyxia-ui/src/lib/theme", async () => {
+vi.mock("onyxia-ui/lib/theme", async () => {
     const { createContext, useContext } = await import("react");
     context.reactContext = createContext<Theme | undefined>(undefined);
     return { useTheme: () => useContext(context.reactContext!) };
 });
-vi.mock("../../../onyxia-ui/src/lib/darkMode", () => ({
+vi.mock("onyxia-ui/lib/darkMode", () => ({
     useDarkMode: () => ({
         isDarkModeEnabled: context.theme?.isDarkModeEnabled ?? false
     })

@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import type { RootForm } from "core/usecases/launcher/decoupledLogic/formTypes";
 import type { FormCallbacks } from "./FormCallbacks";
 import { ConfigurationTopLevelGroup } from "./ConfigurationTopLevelGroup";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { objectEntries } from "tsafe/objectEntries";
 import { capitalize } from "tsafe/capitalize";
 

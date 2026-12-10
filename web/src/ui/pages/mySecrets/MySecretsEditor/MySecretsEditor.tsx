@@ -15,8 +15,8 @@ import {
     type MySecretsEditorRowProps as RowProps
 } from "./MySecretsEditorRow";
 import { useArrayDiff } from "powerhooks/useArrayDiff";
-import { Text } from "onyxia-ui/Text";
-import { Button } from "onyxia-ui/Button";
+import { Text } from "onyxia-ui/legacy-Text";
+import { Button } from "onyxia-ui/legacy-Button";
 import {
     generateUniqDefaultName,
     buildNameFactory
@@ -28,7 +28,7 @@ import Table from "@mui/material/Table";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableBody from "@mui/material/TableBody";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { declareComponentKeys } from "i18nifty";
 import { getIconUrlByName } from "lazy-icons";
 

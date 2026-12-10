@@ -3,7 +3,7 @@ import { FormFieldWrapper } from "./shared/FormFieldWrapper";
 import { useFormField } from "./shared/useFormField";
 import Slider from "@mui/material/Slider";
 import { assert } from "tsafe/assert";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
 
 type Props = {

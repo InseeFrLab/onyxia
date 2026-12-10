@@ -7,10 +7,10 @@ import {
 } from "./MyServicesRestorableConfigOptions";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import { useTranslation } from "ui/i18n";
-import { IconButton } from "onyxia-ui/IconButton";
-import { Button } from "onyxia-ui/Button";
-import { Text } from "onyxia-ui/Text";
-import { TextField, type TextFieldProps } from "onyxia-ui/TextField";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Text } from "onyxia-ui/legacy-Text";
+import { TextField, type TextFieldProps } from "onyxia-ui/legacy-TextField";
 import type { Link } from "type-route";
 import { assert, type Equals } from "tsafe/assert";
 import { useStateRef } from "powerhooks/useStateRef";

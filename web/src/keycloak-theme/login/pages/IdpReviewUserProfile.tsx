@@ -6,8 +6,8 @@ import type { UserProfileFormFieldsProps } from "keycloakify/login/UserProfileFo
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { tss } from "tss";
-import { Button } from "onyxia-ui/Button";
-import { Tooltip } from "onyxia-ui/Tooltip";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Tooltip } from "onyxia-ui/legacy-Tooltip";
 
 type IdpReviewUserProfileProps = PageProps<
     Extract<KcContext, { pageId: "idp-review-user-profile.ftl" }>,

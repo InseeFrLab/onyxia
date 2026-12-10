@@ -3,8 +3,8 @@ import Input from "@mui/material/Input";
 import Radio from "@mui/material/Radio";
 import Switch from "@mui/material/Switch";
 import { alpha } from "@mui/material/styles";
-import { Button } from "onyxia-ui/Button";
-import { Text } from "onyxia-ui/Text";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Text } from "onyxia-ui/legacy-Text";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { tss } from "tss";
 

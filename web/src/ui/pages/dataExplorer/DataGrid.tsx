@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tss } from "tss";
 import { getCoreSync, useCoreState } from "core";
 import { assert } from "tsafe/assert";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useOnOpenBrowserSearch } from "ui/tools/useOnOpenBrowserSearch";
 import { autosizeOptions, CustomDataGrid } from "ui/shared/Datagrid/CustomDataGrid";
 import { SlotsDataGridToolbar } from "./SlotsDataGridToolbar";

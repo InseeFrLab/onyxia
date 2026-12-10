@@ -5,7 +5,7 @@ import { tss } from "tss";
 import { useFormField } from "./shared/useFormField";
 import YAML from "yaml";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { DataTextEditor } from "ui/shared/textEditor/DataTextEditor";
 import { useConst } from "powerhooks/useConst";
 

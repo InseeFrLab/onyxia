@@ -1,7 +1,7 @@
 import type { Evt, UnpackEvt } from "evt";
 import { useEvt } from "evt/hooks/useEvt";
 import { useState } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import type { S3Uri } from "core/tools/S3Uri";
 import { getCore, getCoreSync, useCoreState } from "core";
 import { withLoader } from "ui/tools/withLoader";

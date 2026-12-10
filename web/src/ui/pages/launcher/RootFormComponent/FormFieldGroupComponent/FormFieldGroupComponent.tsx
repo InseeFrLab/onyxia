@@ -14,7 +14,7 @@ import { RangeSliderFormField } from "../formFields/RangeSliderFormField";
 import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import type { Stringifyable } from "core/tools/Stringifyable";
 import type { FormCallbacks } from "../FormCallbacks";
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { getIconUrlByName } from "lazy-icons";
 

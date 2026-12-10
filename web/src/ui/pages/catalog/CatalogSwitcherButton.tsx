@@ -1,5 +1,5 @@
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { type ReactNode } from "react";
 
 export type Props = {

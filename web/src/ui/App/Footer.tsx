@@ -1,11 +1,11 @@
 import { memo, useMemo, Fragment } from "react";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
-import { LanguageSelect } from "onyxia-ui/LanguageSelect";
+import { Text } from "onyxia-ui/legacy-Text";
+import { LanguageSelect } from "onyxia-ui/legacy-LanguageSelect";
 import { languagesPrettyPrint } from "ui/i18n";
 import { useTranslation } from "ui/i18n";
 import { useLang } from "ui/i18n";
-import { DarkModeSwitch } from "onyxia-ui/DarkModeSwitch";
+import { DarkModeSwitch } from "onyxia-ui/legacy-DarkModeSwitch";
 import { declareComponentKeys } from "i18nifty";
 import { env } from "env";
 import { routes } from "ui/routes";

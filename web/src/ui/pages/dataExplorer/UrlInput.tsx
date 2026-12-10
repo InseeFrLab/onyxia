@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { tss } from "tss";
 import { getIconUrlByName } from "lazy-icons";
-import { SearchBar } from "onyxia-ui/SearchBar";
+import { SearchBar } from "onyxia-ui/legacy-SearchBar";
 import { useEffectOnValueChange } from "powerhooks/useEffectOnValueChange";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 

@@ -1,6 +1,6 @@
 import { memo, useId, useState } from "react";
 import { Autocomplete, Checkbox, Stack, TextField } from "@mui/material";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useTranslation, declareComponentKeys } from "ui/i18n";
 import { tss } from "tss";
 import { getFieldStyle } from "./fieldStyle";

@@ -1,4 +1,4 @@
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { memo, type FormEventHandler, useState } from "react";
 import { tss } from "tss";
 import { useTranslation } from "ui/i18n";

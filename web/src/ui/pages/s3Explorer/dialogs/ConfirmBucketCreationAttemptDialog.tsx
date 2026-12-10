@@ -1,11 +1,11 @@
 import { useState, memo } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
-import { Button } from "onyxia-ui/Button";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
+import { Button } from "onyxia-ui/legacy-Button";
 import { symToStr } from "tsafe/symToStr";
 import { assert } from "tsafe/assert";
 import type { Evt, UnpackEvt } from "evt";
 import { useEvt } from "evt/hooks";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 
 export type ConfirmBucketCreationAttemptDialogProps = {

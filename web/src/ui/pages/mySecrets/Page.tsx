@@ -1,5 +1,5 @@
 import { tss } from "tss";
-import { PageHeader } from "onyxia-ui/PageHeader";
+import { PageHeader } from "onyxia-ui/legacy-PageHeader";
 import { useEffect, useState, useMemo } from "react";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import { copyToClipboard } from "ui/tools/copyToClipboard";
@@ -11,7 +11,7 @@ import { routeGroup } from "./route";
 import { useSplashScreen } from "onyxia-ui";
 import { Evt } from "evt";
 import type { UnpackEvt } from "evt";
-import type { CollapseParams } from "onyxia-ui/CollapsibleWrapper";
+import type { CollapseParams } from "onyxia-ui/legacy-CollapsibleWrapper";
 import type { Param0 } from "tsafe";
 import { assert } from "tsafe/assert";
 import { MySecretsEditor } from "./MySecretsEditor";

@@ -7,7 +7,7 @@ import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { assert } from "tsafe/assert";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";
-import { IconButton } from "onyxia-ui/IconButton";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import Autocomplete from "@mui/material/Autocomplete";
 import CircularProgress from "@mui/material/CircularProgress";
 import { id } from "tsafe/id";

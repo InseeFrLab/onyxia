@@ -7,7 +7,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import { getIconUrlByName } from "lazy-icons";
 import { type ThemedAssetUrl, useResolveThemedAssetUrl } from "onyxia-ui";
-import { IconButton } from "onyxia-ui/IconButton";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { useId, useState } from "react";
 import { tss } from "tss";
 import { getFieldStyle } from "./fieldStyle";

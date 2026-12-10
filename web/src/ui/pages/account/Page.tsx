@@ -1,10 +1,10 @@
 import { Suspense, lazy, useEffect, useMemo } from "react";
-import { Tabs } from "onyxia-ui/Tabs";
+import { Tabs } from "onyxia-ui/legacy-Tabs";
 import { type AccountTabId, accountTabIds } from "ui/pages/account/accountTabIds";
 import { routes, useRoute } from "ui/routes";
 import { routeGroup } from "ui/pages/account/route";
 import { useTranslation } from "ui/i18n";
-import { PageHeader } from "onyxia-ui/PageHeader";
+import { PageHeader } from "onyxia-ui/legacy-PageHeader";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import { tss } from "tss";
 import { declareComponentKeys } from "i18nifty";
@@ -14,7 +14,7 @@ import { getIconUrlByName, customIcons } from "lazy-icons";
 import { withLoader } from "ui/tools/withLoader";
 import { enforceLogin } from "ui/shared/enforceLogin";
 import { env } from "env";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 
 const Page = withLoader({
     loader: enforceLogin,

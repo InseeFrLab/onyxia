@@ -1,10 +1,10 @@
 import { memo, useState } from "react";
 import Snackbar from "@mui/material/Snackbar";
-import { Alert } from "onyxia-ui/Alert";
+import { Alert } from "onyxia-ui/legacy-Alert";
 import { type NonPostableEvt } from "evt";
 import { useEvt } from "evt/hooks";
 import { tss } from "tss";
-import { IconButton } from "onyxia-ui/IconButton";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { getIconUrlByName } from "lazy-icons";
 
 export type ClusterEventsSnackbarProps = {

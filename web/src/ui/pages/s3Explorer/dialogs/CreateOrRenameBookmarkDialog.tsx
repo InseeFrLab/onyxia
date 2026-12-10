@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
-import { Dialog } from "onyxia-ui/Dialog";
-import { Button } from "onyxia-ui/Button";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
+import { Button } from "onyxia-ui/legacy-Button";
 import { getIconUrlByName } from "lazy-icons";
 import { symToStr } from "tsafe/symToStr";
 import { assert } from "tsafe/assert";

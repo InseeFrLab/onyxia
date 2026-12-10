@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { tss } from "tss";
-import { Button } from "onyxia-ui/Button";
+import { Button } from "onyxia-ui/legacy-Button";
 import { useState, useEffect, useMemo, memo } from "react";
 import type { RefObject } from "react";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import type { SecretsExplorerItemsProps as ItemsProps } from "./SecretsExplorerItems/SecretsExplorerItems";
-import { Breadcrumb } from "onyxia-ui/Breadcrumb";
-import type { BreadcrumbProps } from "onyxia-ui/Breadcrumb";
+import { Breadcrumb } from "onyxia-ui/legacy-Breadcrumb";
+import type { BreadcrumbProps } from "onyxia-ui/legacy-Breadcrumb";
 import { type SecretsExplorerButtonBarProps as ButtonBarProps } from "./SecretsExplorerButtonBar";
 import { Evt } from "evt";
 import { join as pathJoin, basename as pathBasename } from "pathe";
@@ -23,22 +23,22 @@ import { useEvt } from "evt/hooks";
 import { SecretsExplorerItems } from "./SecretsExplorerItems";
 import { SecretsExplorerButtonBar } from "./SecretsExplorerButtonBar";
 //TODO: The margin was set to itself be mindful when replacing by the onyxia-ui version.
-import { DirectoryHeader } from "onyxia-ui/DirectoryHeader";
+import { DirectoryHeader } from "onyxia-ui/legacy-DirectoryHeader";
 import { useDomRect } from "powerhooks/useDomRect";
 import { ExplorerIcon } from "./ExplorerIcon";
 import { getFormattedDate } from "ui/shared/formattedDate";
-import { Dialog } from "onyxia-ui/Dialog";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
 import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import { Deferred } from "evt/tools/Deferred";
 import { useConst } from "powerhooks/useConst";
 import type { Param0 } from "tsafe";
 import { useLang } from "ui/i18n";
-import { Card } from "onyxia-ui/Card";
-import { TextField } from "onyxia-ui/TextField";
-import type { TextFieldProps } from "onyxia-ui/TextField";
+import { Card } from "onyxia-ui/legacy-Card";
+import { TextField } from "onyxia-ui/legacy-TextField";
+import type { TextFieldProps } from "onyxia-ui/legacy-TextField";
 import { useRerenderOnStateChange } from "evt/hooks/useRerenderOnStateChange";
 import { declareComponentKeys } from "i18nifty";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 
 export type SecretsExplorerProps = {
     /**

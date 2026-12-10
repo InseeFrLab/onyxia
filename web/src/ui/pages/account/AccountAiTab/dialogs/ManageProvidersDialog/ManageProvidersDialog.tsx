@@ -1,8 +1,8 @@
 import { Link, MenuItem, Select } from "@mui/material";
-import { Button } from "onyxia-ui/Button";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
-import { Icon } from "onyxia-ui/Icon";
-import { Text } from "onyxia-ui/Text";
+import { Button } from "onyxia-ui/legacy-Button";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
+import { Icon } from "onyxia-ui/legacy-Icon";
+import { Text } from "onyxia-ui/legacy-Text";
 import { getIconUrlByName } from "lazy-icons";
 import { tss } from "tss";
 import { declareComponentKeys, useResolveLocalizedString, useTranslation } from "ui/i18n";

@@ -1,8 +1,8 @@
 import { memo } from "react";
 import type { ReactNode } from "react";
-import { Tooltip } from "onyxia-ui/Tooltip";
-import { Text } from "onyxia-ui/Text";
-import { Icon } from "onyxia-ui/Icon";
+import { Tooltip } from "onyxia-ui/legacy-Tooltip";
+import { Text } from "onyxia-ui/legacy-Text";
+import { Icon } from "onyxia-ui/legacy-Icon";
 import { tss } from "tss";
 import { getIconUrlByName } from "lazy-icons";
 

@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useMemo } from "react";
 import { env } from "env";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import type { Link } from "type-route";
 import { tss } from "tss";
 import { ThemedImage } from "onyxia-ui/ThemedImage";

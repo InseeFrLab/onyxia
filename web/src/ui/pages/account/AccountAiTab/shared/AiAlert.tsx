@@ -1,8 +1,8 @@
 import { alpha } from "@mui/material/styles";
 import { getIconUrlByName } from "lazy-icons";
-import { Button } from "onyxia-ui/Button";
-import { Icon } from "onyxia-ui/Icon";
-import { Text } from "onyxia-ui/Text";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Icon } from "onyxia-ui/legacy-Icon";
+import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
 
 type Props = {

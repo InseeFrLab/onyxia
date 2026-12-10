@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import Pagination from "@mui/material/Pagination";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { LoadingDots } from "ui/shared/LoadingDots";
 import { useCoreState, getCoreSync } from "core";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Switch from "@mui/material/Switch";
 import { declareComponentKeys, useTranslation } from "ui/i18n";

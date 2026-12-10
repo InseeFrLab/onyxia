@@ -4,7 +4,7 @@ import { useFormField } from "./shared/useFormField";
 import Input from "@mui/material/Input";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { assert } from "tsafe/assert";
-import { IconButton } from "onyxia-ui/IconButton";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { getIconUrlByName } from "lazy-icons";
 
 type Props = {

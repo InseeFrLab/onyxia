@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo, memo } from "react";
 import type { NonPostableEvt } from "evt";
 import { useEvt } from "evt/hooks";
-import { Dialog } from "onyxia-ui/Dialog";
-import { Button } from "onyxia-ui/Button";
+import { Dialog } from "onyxia-ui/legacy-Dialog";
+import { Button } from "onyxia-ui/legacy-Button";
 import { useCoreState, getCoreSync } from "core";
 import { fromNow } from "ui/shared/formattedDate";
 import { tss } from "tss";

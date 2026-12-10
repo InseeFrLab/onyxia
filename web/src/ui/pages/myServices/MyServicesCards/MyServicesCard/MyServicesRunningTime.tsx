@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { tss } from "tss";
-import { Icon } from "onyxia-ui/Icon";
-import { Text } from "onyxia-ui/Text";
+import { Icon } from "onyxia-ui/legacy-Icon";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useFromNow } from "ui/shared/formattedDate";
 import { getIconUrlByName } from "lazy-icons";
 

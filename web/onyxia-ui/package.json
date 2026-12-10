@@ -28,8 +28,9 @@
     "files": [
         "dist/",
         "src/",
-        "!src/stories/",
-        "!dist/tsconfig.tsbuildinfo"
+        "!dist/tsconfig.tsbuildinfo",
+        "!src/**/*.story.tsx",
+        "!src/tools/storybook/"
     ],
     "keywords": [],
     "peerDependencies": {
@@ -107,205 +108,175 @@
             "types": "./dist/lib/index.d.ts",
             "default": "./dist/lib/index.js"
         },
+        "./legacy-Alert": {
+            "onyxia-source": "./src/legacy-components/Alert/index.ts",
+            "types": "./dist/legacy-components/Alert/index.d.ts",
+            "default": "./dist/legacy-components/Alert/index.js"
+        },
+        "./legacy-BaseBar": {
+            "onyxia-source": "./src/legacy-components/BaseBar/index.ts",
+            "types": "./dist/legacy-components/BaseBar/index.d.ts",
+            "default": "./dist/legacy-components/BaseBar/index.js"
+        },
+        "./legacy-Breadcrumb": {
+            "onyxia-source": "./src/legacy-components/Breadcrumb/index.ts",
+            "types": "./dist/legacy-components/Breadcrumb/index.d.ts",
+            "default": "./dist/legacy-components/Breadcrumb/index.js"
+        },
+        "./legacy-Button": {
+            "onyxia-source": "./src/legacy-components/Button/index.ts",
+            "types": "./dist/legacy-components/Button/index.d.ts",
+            "default": "./dist/legacy-components/Button/index.js"
+        },
+        "./legacy-ButtonBar": {
+            "onyxia-source": "./src/legacy-components/ButtonBar/index.ts",
+            "types": "./dist/legacy-components/ButtonBar/index.d.ts",
+            "default": "./dist/legacy-components/ButtonBar/index.js"
+        },
+        "./legacy-ButtonBarButton": {
+            "onyxia-source": "./src/legacy-components/ButtonBarButton/index.ts",
+            "types": "./dist/legacy-components/ButtonBarButton/index.d.ts",
+            "default": "./dist/legacy-components/ButtonBarButton/index.js"
+        },
+        "./legacy-Card": {
+            "onyxia-source": "./src/legacy-components/Card/index.ts",
+            "types": "./dist/legacy-components/Card/index.d.ts",
+            "default": "./dist/legacy-components/Card/index.js"
+        },
+        "./legacy-Checkbox": {
+            "onyxia-source": "./src/legacy-components/Checkbox/index.ts",
+            "types": "./dist/legacy-components/Checkbox/index.d.ts",
+            "default": "./dist/legacy-components/Checkbox/index.js"
+        },
+        "./legacy-CircularProgress": {
+            "onyxia-source": "./src/legacy-components/CircularProgress/index.ts",
+            "types": "./dist/legacy-components/CircularProgress/index.d.ts",
+            "default": "./dist/legacy-components/CircularProgress/index.js"
+        },
+        "./legacy-CollapsibleSectionHeader": {
+            "onyxia-source": "./src/legacy-components/CollapsibleSectionHeader/index.ts",
+            "types": "./dist/legacy-components/CollapsibleSectionHeader/index.d.ts",
+            "default": "./dist/legacy-components/CollapsibleSectionHeader/index.js"
+        },
+        "./legacy-CollapsibleWrapper": {
+            "onyxia-source": "./src/legacy-components/CollapsibleWrapper/index.ts",
+            "types": "./dist/legacy-components/CollapsibleWrapper/index.d.ts",
+            "default": "./dist/legacy-components/CollapsibleWrapper/index.js"
+        },
+        "./legacy-CopyToClipboardIconButton": {
+            "onyxia-source": "./src/legacy-components/CopyToClipboardIconButton/index.ts",
+            "types": "./dist/legacy-components/CopyToClipboardIconButton/index.d.ts",
+            "default": "./dist/legacy-components/CopyToClipboardIconButton/index.js"
+        },
+        "./legacy-DarkModeSwitch": {
+            "onyxia-source": "./src/legacy-components/DarkModeSwitch/index.ts",
+            "types": "./dist/legacy-components/DarkModeSwitch/index.d.ts",
+            "default": "./dist/legacy-components/DarkModeSwitch/index.js"
+        },
+        "./legacy-Dialog": {
+            "onyxia-source": "./src/legacy-components/Dialog/index.ts",
+            "types": "./dist/legacy-components/Dialog/index.d.ts",
+            "default": "./dist/legacy-components/Dialog/index.js"
+        },
+        "./legacy-DirectoryHeader": {
+            "onyxia-source": "./src/legacy-components/DirectoryHeader/index.ts",
+            "types": "./dist/legacy-components/DirectoryHeader/index.d.ts",
+            "default": "./dist/legacy-components/DirectoryHeader/index.js"
+        },
+        "./legacy-GitHubPicker": {
+            "onyxia-source": "./src/legacy-components/GitHubPicker/index.ts",
+            "types": "./dist/legacy-components/GitHubPicker/index.d.ts",
+            "default": "./dist/legacy-components/GitHubPicker/index.js"
+        },
+        "./legacy-Icon": {
+            "onyxia-source": "./src/legacy-components/Icon/index.ts",
+            "types": "./dist/legacy-components/Icon/index.d.ts",
+            "default": "./dist/legacy-components/Icon/index.js"
+        },
+        "./legacy-IconButton": {
+            "onyxia-source": "./src/legacy-components/IconButton/index.ts",
+            "types": "./dist/legacy-components/IconButton/index.d.ts",
+            "default": "./dist/legacy-components/IconButton/index.js"
+        },
+        "./legacy-LanguageSelect": {
+            "onyxia-source": "./src/legacy-components/LanguageSelect/index.ts",
+            "types": "./dist/legacy-components/LanguageSelect/index.d.ts",
+            "default": "./dist/legacy-components/LanguageSelect/index.js"
+        },
+        "./legacy-LeftBar": {
+            "onyxia-source": "./src/legacy-components/LeftBar/index.ts",
+            "types": "./dist/legacy-components/LeftBar/index.d.ts",
+            "default": "./dist/legacy-components/LeftBar/index.js"
+        },
         "./Markdown": {
-            "onyxia-source": "./src/Markdown/index.ts",
-            "types": "./dist/Markdown/index.d.ts",
-            "default": "./dist/Markdown/index.js"
+            "onyxia-source": "./src/components/Markdown/index.ts",
+            "types": "./dist/components/Markdown/index.d.ts",
+            "default": "./dist/components/Markdown/index.js"
         },
-        "./RangeSlider": {
-            "onyxia-source": "./src/RangeSlider/index.ts",
-            "types": "./dist/RangeSlider/index.d.ts",
-            "default": "./dist/RangeSlider/index.js"
+        "./legacy-PageHeader": {
+            "onyxia-source": "./src/legacy-components/PageHeader/index.ts",
+            "types": "./dist/legacy-components/PageHeader/index.d.ts",
+            "default": "./dist/legacy-components/PageHeader/index.js"
         },
-        "./Alert": {
-            "onyxia-source": "./src/Alert.tsx",
-            "types": "./dist/Alert.d.ts",
-            "default": "./dist/Alert.js"
+        "./legacy-Picker": {
+            "onyxia-source": "./src/legacy-components/Picker/index.ts",
+            "types": "./dist/legacy-components/Picker/index.d.ts",
+            "default": "./dist/legacy-components/Picker/index.js"
         },
-        "./BaseBar": {
-            "onyxia-source": "./src/BaseBar.tsx",
-            "types": "./dist/BaseBar.d.ts",
-            "default": "./dist/BaseBar.js"
+        "./legacy-RangeSlider": {
+            "onyxia-source": "./src/legacy-components/RangeSlider/index.ts",
+            "types": "./dist/legacy-components/RangeSlider/index.d.ts",
+            "default": "./dist/legacy-components/RangeSlider/index.js"
         },
-        "./Breadcrumb": {
-            "onyxia-source": "./src/Breadcrumb.tsx",
-            "types": "./dist/Breadcrumb.d.ts",
-            "default": "./dist/Breadcrumb.js"
+        "./legacy-SearchBar": {
+            "onyxia-source": "./src/legacy-components/SearchBar/index.ts",
+            "types": "./dist/legacy-components/SearchBar/index.d.ts",
+            "default": "./dist/legacy-components/SearchBar/index.js"
         },
-        "./Button": {
-            "onyxia-source": "./src/Button.tsx",
-            "types": "./dist/Button.d.ts",
-            "default": "./dist/Button.js"
+        "./legacy-SimpleOrRangeSlider": {
+            "onyxia-source": "./src/legacy-components/SimpleOrRangeSlider/index.ts",
+            "types": "./dist/legacy-components/SimpleOrRangeSlider/index.d.ts",
+            "default": "./dist/legacy-components/SimpleOrRangeSlider/index.js"
         },
-        "./ButtonBar": {
-            "onyxia-source": "./src/ButtonBar.tsx",
-            "types": "./dist/ButtonBar.d.ts",
-            "default": "./dist/ButtonBar.js"
+        "./legacy-Slider": {
+            "onyxia-source": "./src/legacy-components/Slider/index.ts",
+            "types": "./dist/legacy-components/Slider/index.d.ts",
+            "default": "./dist/legacy-components/Slider/index.js"
         },
-        "./ButtonBarButton": {
-            "onyxia-source": "./src/ButtonBarButton.tsx",
-            "types": "./dist/ButtonBarButton.d.ts",
-            "default": "./dist/ButtonBarButton.js"
+        "./legacy-Tabs": {
+            "onyxia-source": "./src/legacy-components/Tabs/index.ts",
+            "types": "./dist/legacy-components/Tabs/index.d.ts",
+            "default": "./dist/legacy-components/Tabs/index.js"
         },
-        "./Card": {
-            "onyxia-source": "./src/Card.tsx",
-            "types": "./dist/Card.d.ts",
-            "default": "./dist/Card.js"
+        "./legacy-Tag": {
+            "onyxia-source": "./src/legacy-components/Tag/index.ts",
+            "types": "./dist/legacy-components/Tag/index.d.ts",
+            "default": "./dist/legacy-components/Tag/index.js"
         },
-        "./Checkbox": {
-            "onyxia-source": "./src/Checkbox.tsx",
-            "types": "./dist/Checkbox.d.ts",
-            "default": "./dist/Checkbox.js"
+        "./legacy-Text": {
+            "onyxia-source": "./src/legacy-components/Text/index.ts",
+            "types": "./dist/legacy-components/Text/index.d.ts",
+            "default": "./dist/legacy-components/Text/index.js"
         },
-        "./CircularProgress": {
-            "onyxia-source": "./src/CircularProgress.tsx",
-            "types": "./dist/CircularProgress.d.ts",
-            "default": "./dist/CircularProgress.js"
-        },
-        "./CollapsibleSectionHeader": {
-            "onyxia-source": "./src/CollapsibleSectionHeader.tsx",
-            "types": "./dist/CollapsibleSectionHeader.d.ts",
-            "default": "./dist/CollapsibleSectionHeader.js"
-        },
-        "./CollapsibleWrapper": {
-            "onyxia-source": "./src/CollapsibleWrapper.tsx",
-            "types": "./dist/CollapsibleWrapper.d.ts",
-            "default": "./dist/CollapsibleWrapper.js"
-        },
-        "./CopyToClipboardIconButton": {
-            "onyxia-source": "./src/CopyToClipboardIconButton.tsx",
-            "types": "./dist/CopyToClipboardIconButton.d.ts",
-            "default": "./dist/CopyToClipboardIconButton.js"
-        },
-        "./DarkModeSwitch": {
-            "onyxia-source": "./src/DarkModeSwitch.tsx",
-            "types": "./dist/DarkModeSwitch.d.ts",
-            "default": "./dist/DarkModeSwitch.js"
-        },
-        "./Dialog": {
-            "onyxia-source": "./src/Dialog.tsx",
-            "types": "./dist/Dialog.d.ts",
-            "default": "./dist/Dialog.js"
-        },
-        "./DirectoryHeader": {
-            "onyxia-source": "./src/DirectoryHeader.tsx",
-            "types": "./dist/DirectoryHeader.d.ts",
-            "default": "./dist/DirectoryHeader.js"
-        },
-        "./GitHubPicker": {
-            "onyxia-source": "./src/GitHubPicker.tsx",
-            "types": "./dist/GitHubPicker.d.ts",
-            "default": "./dist/GitHubPicker.js"
-        },
-        "./Icon": {
-            "onyxia-source": "./src/Icon.tsx",
-            "types": "./dist/Icon.d.ts",
-            "default": "./dist/Icon.js"
-        },
-        "./IconButton": {
-            "onyxia-source": "./src/IconButton.tsx",
-            "types": "./dist/IconButton.d.ts",
-            "default": "./dist/IconButton.js"
-        },
-        "./LanguageSelect": {
-            "onyxia-source": "./src/LanguageSelect.tsx",
-            "types": "./dist/LanguageSelect.d.ts",
-            "default": "./dist/LanguageSelect.js"
-        },
-        "./LeftBar": {
-            "onyxia-source": "./src/LeftBar.tsx",
-            "types": "./dist/LeftBar.d.ts",
-            "default": "./dist/LeftBar.js"
-        },
-        "./Markdown/Code": {
-            "onyxia-source": "./src/Markdown/Code.tsx",
-            "types": "./dist/Markdown/Code.d.ts",
-            "default": "./dist/Markdown/Code.js"
-        },
-        "./Markdown/Markdown": {
-            "onyxia-source": "./src/Markdown/Markdown.tsx",
-            "types": "./dist/Markdown/Markdown.d.ts",
-            "default": "./dist/Markdown/Markdown.js"
-        },
-        "./Markdown/index": {
-            "onyxia-source": "./src/Markdown/index.ts",
-            "types": "./dist/Markdown/index.d.ts",
-            "default": "./dist/Markdown/index.js"
-        },
-        "./PageHeader": {
-            "onyxia-source": "./src/PageHeader.tsx",
-            "types": "./dist/PageHeader.d.ts",
-            "default": "./dist/PageHeader.js"
-        },
-        "./Picker": {
-            "onyxia-source": "./src/Picker.tsx",
-            "types": "./dist/Picker.d.ts",
-            "default": "./dist/Picker.js"
-        },
-        "./RangeSlider/RangeSlider": {
-            "onyxia-source": "./src/RangeSlider/RangeSlider.tsx",
-            "types": "./dist/RangeSlider/RangeSlider.d.ts",
-            "default": "./dist/RangeSlider/RangeSlider.js"
-        },
-        "./RangeSlider/SimpleOrRangeSlider": {
-            "onyxia-source": "./src/RangeSlider/SimpleOrRangeSlider.tsx",
-            "types": "./dist/RangeSlider/SimpleOrRangeSlider.d.ts",
-            "default": "./dist/RangeSlider/SimpleOrRangeSlider.js"
-        },
-        "./RangeSlider/index": {
-            "onyxia-source": "./src/RangeSlider/index.ts",
-            "types": "./dist/RangeSlider/index.d.ts",
-            "default": "./dist/RangeSlider/index.js"
-        },
-        "./SearchBar": {
-            "onyxia-source": "./src/SearchBar.tsx",
-            "types": "./dist/SearchBar.d.ts",
-            "default": "./dist/SearchBar.js"
-        },
-        "./Slider": {
-            "onyxia-source": "./src/Slider.tsx",
-            "types": "./dist/Slider.d.ts",
-            "default": "./dist/Slider.js"
-        },
-        "./Tabs": {
-            "onyxia-source": "./src/Tabs.tsx",
-            "types": "./dist/Tabs.d.ts",
-            "default": "./dist/Tabs.js"
-        },
-        "./Tag": {
-            "onyxia-source": "./src/Tag.tsx",
-            "types": "./dist/Tag.d.ts",
-            "default": "./dist/Tag.js"
-        },
-        "./Text": {
-            "onyxia-source": "./src/Text.tsx",
-            "types": "./dist/Text.d.ts",
-            "default": "./dist/Text.js"
-        },
-        "./TextField": {
-            "onyxia-source": "./src/TextField.tsx",
-            "types": "./dist/TextField.d.ts",
-            "default": "./dist/TextField.js"
+        "./legacy-TextField": {
+            "onyxia-source": "./src/legacy-components/TextField/index.ts",
+            "types": "./dist/legacy-components/TextField/index.d.ts",
+            "default": "./dist/legacy-components/TextField/index.js"
         },
         "./ThemedImage": {
-            "onyxia-source": "./src/ThemedImage.tsx",
-            "types": "./dist/ThemedImage.d.ts",
-            "default": "./dist/ThemedImage.js"
+            "onyxia-source": "./src/components/ThemedImage/index.ts",
+            "types": "./dist/components/ThemedImage/index.d.ts",
+            "default": "./dist/components/ThemedImage/index.js"
         },
         "./ThemedSvg": {
-            "onyxia-source": "./src/ThemedSvg.tsx",
-            "types": "./dist/ThemedSvg.d.ts",
-            "default": "./dist/ThemedSvg.js"
+            "onyxia-source": "./src/components/ThemedSvg/index.ts",
+            "types": "./dist/components/ThemedSvg/index.d.ts",
+            "default": "./dist/components/ThemedSvg/index.js"
         },
-        "./Tooltip": {
-            "onyxia-source": "./src/Tooltip.tsx",
-            "types": "./dist/Tooltip.d.ts",
-            "default": "./dist/Tooltip.js"
-        },
-        "./earlyInit": {
-            "onyxia-source": "./src/earlyInit.ts",
-            "types": "./dist/earlyInit.d.ts",
-            "default": "./dist/earlyInit.js"
+        "./legacy-Tooltip": {
+            "onyxia-source": "./src/legacy-components/Tooltip/index.ts",
+            "types": "./dist/legacy-components/Tooltip/index.d.ts",
+            "default": "./dist/legacy-components/Tooltip/index.js"
         },
         "./lib/OnyxiaUi": {
             "onyxia-source": "./src/lib/OnyxiaUi.tsx",
@@ -327,15 +298,15 @@
             "types": "./dist/lib/breakpoints.d.ts",
             "default": "./dist/lib/breakpoints.js"
         },
+        "./lib/color.legacy": {
+            "onyxia-source": "./src/lib/color.legacy.ts",
+            "types": "./dist/lib/color.legacy.d.ts",
+            "default": "./dist/lib/color.legacy.js"
+        },
         "./lib/color": {
             "onyxia-source": "./src/lib/color.ts",
             "types": "./dist/lib/color.d.ts",
             "default": "./dist/lib/color.js"
-        },
-        "./lib/color.urgent": {
-            "onyxia-source": "./src/lib/color.urgent.ts",
-            "types": "./dist/lib/color.urgent.d.ts",
-            "default": "./dist/lib/color.urgent.js"
         },
         "./lib/darkMode": {
             "onyxia-source": "./src/lib/darkMode.ts",
@@ -377,67 +348,77 @@
             "types": "./dist/lib/typography.d.ts",
             "default": "./dist/lib/typography.js"
         },
-        "./tools/LazySvg": {
+        "./tools-DeepPartial": {
+            "onyxia-source": "./src/tools/DeepPartial.ts",
+            "types": "./dist/tools/DeepPartial.d.ts",
+            "default": "./dist/tools/DeepPartial.js"
+        },
+        "./tools-LazySvg": {
             "onyxia-source": "./src/tools/LazySvg.tsx",
             "types": "./dist/tools/LazySvg.d.ts",
             "default": "./dist/tools/LazySvg.js"
         },
-        "./tools/ReactComponent": {
+        "./tools-ReactComponent": {
             "onyxia-source": "./src/tools/ReactComponent.ts",
             "types": "./dist/tools/ReactComponent.d.ts",
             "default": "./dist/tools/ReactComponent.js"
         },
-        "./tools/evtRootFontSizePx": {
+        "./tools-evtRootFontSizePx": {
             "onyxia-source": "./src/tools/evtRootFontSizePx.ts",
             "types": "./dist/tools/evtRootFontSizePx.d.ts",
             "default": "./dist/tools/evtRootFontSizePx.js"
         },
-        "./tools/evtWindowInnerSize": {
+        "./tools-evtWindowInnerSize": {
             "onyxia-source": "./src/tools/evtWindowInnerSize.ts",
             "types": "./dist/tools/evtWindowInnerSize.d.ts",
             "default": "./dist/tools/evtWindowInnerSize.js"
         },
-        "./tools/getBrowser": {
+        "./tools-getBrowser": {
             "onyxia-source": "./src/tools/getBrowser.ts",
             "types": "./dist/tools/getBrowser.d.ts",
             "default": "./dist/tools/getBrowser.js"
         },
-        "./tools/getContrastRatio": {
+        "./tools-getContrastRatio": {
             "onyxia-source": "./src/tools/getContrastRatio.ts",
             "types": "./dist/tools/getContrastRatio.d.ts",
             "default": "./dist/tools/getContrastRatio.js"
         },
-        "./tools/getIsDarkModeEnabledOsDefault": {
+        "./tools-getIsDarkModeEnabledOsDefault": {
             "onyxia-source": "./src/tools/getIsDarkModeEnabledOsDefault.ts",
             "types": "./dist/tools/getIsDarkModeEnabledOsDefault.d.ts",
             "default": "./dist/tools/getIsDarkModeEnabledOsDefault.js"
         },
-        "./tools/getSafeUrl": {
+        "./tools-getSafeUrl": {
             "onyxia-source": "./src/tools/getSafeUrl.ts",
             "types": "./dist/tools/getSafeUrl.d.ts",
             "default": "./dist/tools/getSafeUrl.js"
         },
-        "./tools/memoize": {
+        "./tools-memoize": {
             "onyxia-source": "./src/tools/memoize.ts",
             "types": "./dist/tools/memoize.d.ts",
             "default": "./dist/tools/memoize.js"
         },
-        "./tools/noUndefined": {
+        "./tools-mergeDeep": {
+            "onyxia-source": "./src/tools/mergeDeep.ts",
+            "types": "./dist/tools/mergeDeep.d.ts",
+            "default": "./dist/tools/mergeDeep.js"
+        },
+        "./tools-noUndefined": {
             "onyxia-source": "./src/tools/noUndefined.ts",
             "types": "./dist/tools/noUndefined.d.ts",
             "default": "./dist/tools/noUndefined.js"
         },
-        "./tools/pxToNumber": {
+        "./tools-pxToNumber": {
             "onyxia-source": "./src/tools/pxToNumber.ts",
             "types": "./dist/tools/pxToNumber.d.ts",
             "default": "./dist/tools/pxToNumber.js"
         },
-        "./tools/useAsync": {
+        "./tools-useAsync": {
             "onyxia-source": "./src/tools/useAsync.ts",
             "types": "./dist/tools/useAsync.d.ts",
             "default": "./dist/tools/useAsync.js"
         },
-        "./tools/useNonPostableEvtLike": {
+        "./tools-useNonPostableEvtLike": {
             "onyxia-source": "./src/tools/useNonPostableEvtLike.ts",
             "types": "./dist/tools/useNonPostableEvtLike.d.ts",
             "default": "./dist/tools/useNonPostableEvtLike.js"
@@ -446,32 +427,36 @@
             "onyxia-source": "./src/assets/*",
             "default": "./dist/assets/*"
         },
-        "./tools/*.css": {
-            "onyxia-source": "./src/tools/*.css",
-            "default": "./dist/tools/*.css"
+        "./tools-LazySvg.css": {
+            "onyxia-source": "./src/tools/LazySvg.css",
+            "default": "./dist/tools/LazySvg.css"
         },
-        "./package.json": "./package.json",
-        "./*.js": "./dist/*.js",
-        "./src/*": "./src/*"
+        "./package.json": "./package.json"
     },
     "typesVersions": {
         "*": {
+            "legacy-*": [
+                "dist/legacy-components/*/index.d.ts"
+            ],
+            "tools-*": [
+                "dist/tools/*.d.ts"
+            ],
+            "Markdown": [
+                "dist/components/Markdown/index.d.ts"
+            ],
+            "ThemedImage": [
+                "dist/components/ThemedImage/index.d.ts"
+            ],
+            "ThemedSvg": [
+                "dist/components/ThemedSvg/index.d.ts"
+            ],
             "lib": [
                 "dist/lib/index.d.ts"
             ],
-            "Markdown": [
-                "dist/Markdown/index.d.ts"
-            ],
-            "RangeSlider": [
-                "dist/RangeSlider/index.d.ts"
+            "lib/*": [
+                "dist/lib/*"
             ],
             "dist/*": [
-                "dist/*"
-            ],
-            "src/*": [
-                "src/*"
-            ],
-            "*": [
                 "dist/*"
             ]
         }

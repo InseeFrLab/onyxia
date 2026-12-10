@@ -1,14 +1,14 @@
 import { useMemo, useState, useEffect, memo } from "react";
 import type { NonPostableEvt } from "evt";
-import type { TextFieldProps } from "onyxia-ui/TextField";
-import { TextField } from "onyxia-ui/TextField";
+import type { TextFieldProps } from "onyxia-ui/legacy-TextField";
+import { TextField } from "onyxia-ui/legacy-TextField";
 import { Evt } from "evt";
 import { useEvt } from "evt/hooks";
 import type { UnpackEvt } from "evt";
 import { useTranslation } from "ui/i18n";
 import { tss } from "tss";
-import { IconButton } from "onyxia-ui/IconButton";
-import { Text } from "onyxia-ui/Text";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useCallbackFactory } from "powerhooks/useCallbackFactory";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import TableRow from "@mui/material/TableRow";

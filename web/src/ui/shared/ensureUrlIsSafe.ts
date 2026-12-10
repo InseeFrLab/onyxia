@@ -1,4 +1,4 @@
-import { getSafeUrl as getSafeUrl_base } from "onyxia-ui/tools/getSafeUrl";
+import { getSafeUrl as getSafeUrl_base } from "onyxia-ui/tools-getSafeUrl";
 import { assert } from "tsafe/assert";
 
 /** Throws if urls isn't safe, returns url */

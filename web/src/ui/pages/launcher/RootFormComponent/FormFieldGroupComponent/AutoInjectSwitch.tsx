@@ -1,6 +1,6 @@
-import { IconButton } from "onyxia-ui/IconButton";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { getIconUrlByName } from "lazy-icons";
-import { Tooltip } from "onyxia-ui/Tooltip";
+import { Tooltip } from "onyxia-ui/legacy-Tooltip";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 
 type Props = {

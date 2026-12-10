@@ -1,7 +1,7 @@
 import { memo, useId } from "react";
 import { FormFieldWrapper } from "./shared/FormFieldWrapper";
 import { useFormField } from "./shared/useFormField";
-import { RangeSlider } from "onyxia-ui/RangeSlider";
+import { RangeSlider } from "onyxia-ui/legacy-RangeSlider";
 import { capitalize } from "tsafe/capitalize";
 import { same } from "evt/tools/inDepth/same";
 import { Markdown } from "ui/shared/Markdown";

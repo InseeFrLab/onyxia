@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Button, type ButtonProps } from "onyxia-ui/Button";
+import { Button, type ButtonProps } from "onyxia-ui/legacy-Button";
 import { useUrlToLink } from "ui/routes";
 import type { LinkFromConfig } from "ui/shared/LinkFromConfig";
 import { LocalizedMarkdown } from "ui/shared/Markdown";

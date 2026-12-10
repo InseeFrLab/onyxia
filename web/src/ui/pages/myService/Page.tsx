@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import { tss } from "tss";
-import { PageHeader } from "onyxia-ui/PageHeader";
+import { PageHeader } from "onyxia-ui/legacy-PageHeader";
 import { routes, useRoute } from "ui/routes";
 import { assert } from "tsafe";
 import { routeGroup } from "./route";
 import { customIcons } from "lazy-icons";
 import { MyServiceButtonBar } from "./MyServiceButtonBar";
-import { Tabs } from "onyxia-ui/Tabs";
+import { Tabs } from "onyxia-ui/legacy-Tabs";
 import { useCoreState, getCoreSync } from "core";
 import { PodLogsTab } from "./PodLogsTab";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { CommandBar } from "ui/shared/CommandBar";
 import { useEvt } from "evt/hooks";
 import { useDomRect } from "powerhooks/useDomRect";

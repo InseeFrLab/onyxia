@@ -1,0 +1,90 @@
+<!--- TextFields.stories.mdx 
+--->
+
+import { Fragment } from "react";
+import { Meta, Story, Canvas, ArgsTable } from "@storybook/addon-docs";
+import { OnyxiaUi } from "../../theme.js";
+import { Text } from "../../../../legacy-components/Text/Text.js";
+import { TextField } from "../../../../legacy-components/TextField/TextField.js";
+import { css } from "../../tss.js";
+import { useDarkMode } from "storybook-dark-mode";
+
+<Meta
+    title="documentation/Components/TextField"
+    component={TextField}
+    decorators={[
+        Story => (
+            <OnyxiaUi darkMode={useDarkMode()}>
+                <Story />
+            </OnyxiaUi>
+        ),
+    ]}
+    parameters={{
+        viewMode: "docs",
+        previewTabs: {
+            canvas: { hidden: true },
+        },
+    }}
+/>
+
+# TextField
+
+This is a documentation of `<Textfield/>` component.
+Text fields are used when the user is required to input short form content,
+including text, numbers, e-mail addresses, or passwords.
+
+-   [Structure](#structure)
+-   [States](#states)
+-   [Options](#options)
+-   [Rules of use](#rules-of-use)
+-   [Properties](#properties)
+
+## Structure
+
+The input field is made up of the following elements:
+
+-   one field - required.
+
+-   a label, linked to the field - mandatory.
+
+-   an additional description (helptext) - optional.
+
+-   one or two icons, which can be modified - optional.
+
+-   an error message - required if a change of state is to be notified to the user.
+
+### Field with help text
+
+An optional help text can be added to provide additional guidance to the user on how to interact with the component.
+
+### Field with a long help text
+
+A long help text improve the guidance of help text for the user on how to interact with the component.
+
+### Selection field
+
+Selection field provide a choice of options from a list. The selected components
+are typically used in a form to allow users to make the desired selection from the list of options.
+
+### Passwords
+
+If the information being entered by the user is sensitive, use the password option to protect it.
+
+## Rules of use
+
+-   Keep the same label for fields requesting the same information
+-   A help text may accompany this wording to clarify in particular the nature of the expected content.
+    If a precise format is expected, it should be indicated as clearly as possible and given examples.
+-   Information should not be hidden in a tooltip or infobox, if this content is essential to enter the field.
+-   The eye spontaneously read from bottom to top, display the fields in a vertical list to facilitate reading and optimize ergonomics
+-   Use a primary button to validate an input field or a form, the secondary button will be used to go back, reset the form or abandon the input.
+-   The submission of a field must be followed by a message indicating the success or not of the desired action
+-   Label the form as (optional) when the input is not required.
+-   Avoid the use of placeholder as it can confuse the user. However, if you wish to use, it is necessary
+    to respect the proposed color in order to remain accessible, and its content must present information
+    not essential to understanding the field. In no case can it replace a label and it is only to be reserved
+    for secondary input aids.
+
+## Properties
+
+<ArgsTable of={TextField} />

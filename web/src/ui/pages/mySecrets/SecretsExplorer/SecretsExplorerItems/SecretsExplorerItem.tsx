@@ -1,9 +1,9 @@
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { useState, useEffect, useMemo, memo } from "react";
 import { useConstCallback } from "powerhooks/useConstCallback";
-import { TextField } from "onyxia-ui/TextField";
-import type { TextFieldProps } from "onyxia-ui/TextField";
+import { TextField } from "onyxia-ui/legacy-TextField";
+import type { TextFieldProps } from "onyxia-ui/legacy-TextField";
 import { useClick } from "powerhooks/useClick";
 import { alpha } from "@mui/material/styles";
 import { useTranslation } from "ui/i18n";

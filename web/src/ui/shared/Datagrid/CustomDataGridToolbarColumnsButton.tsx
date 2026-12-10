@@ -5,7 +5,7 @@ import {
     useGridApiContext,
     useGridSelector
 } from "@mui/x-data-grid";
-import { ButtonBarButton } from "onyxia-ui/ButtonBarButton";
+import { ButtonBarButton } from "onyxia-ui/legacy-ButtonBarButton";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 import { memo, useEffect } from "react";
 import { autosizeOptions } from "./CustomDataGrid";

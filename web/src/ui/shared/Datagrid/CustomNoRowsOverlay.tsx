@@ -1,4 +1,4 @@
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
 import { declareComponentKeys, useTranslation } from "ui/i18n";
 

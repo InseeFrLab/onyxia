@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useCoreState, getCoreSync } from "core";
 import { tss } from "tss";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 import { alpha } from "@mui/material/styles";
 import { CircularMetric } from "ui/shared/CircularMetric";
 import { declareComponentKeys, useTranslation } from "ui/i18n";

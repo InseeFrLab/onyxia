@@ -18,8 +18,8 @@
  * - refresh package subpaths from the installed packages:
  *   - `powerhooks`: public `.d.ts` files from `web/node_modules/powerhooks`,
  *     excluding `index`;
- *   - `onyxia-ui`: public package files from `web/node_modules/onyxia-ui`,
- *     excluding `src/*` and `global`;
+ *   - `onyxia-ui`: JavaScript/TypeScript entries in its package.json `exports`,
+ *     including the root entry; exclude assets, CSS, and package metadata;
  *   - `@mui/material`: first-level package directories with both
  *     `package.json` and `index.js`;
  * - keep literal module names exactly equal to their `typeof import("...")` and
@@ -88,71 +88,71 @@ export type OnyxiaImportModules = {
     "powerhooks/useWindowInnerSize": typeof import("powerhooks/useWindowInnerSize");
     "powerhooks/useWithProps": typeof import("powerhooks/useWithProps");
     "powerhooks/withProps": typeof import("powerhooks/withProps");
-    "onyxia-ui/Alert": typeof import("onyxia-ui/Alert");
-    "onyxia-ui/BaseBar": typeof import("onyxia-ui/BaseBar");
-    "onyxia-ui/Breadcrumb": typeof import("onyxia-ui/Breadcrumb");
-    "onyxia-ui/Button": typeof import("onyxia-ui/Button");
-    "onyxia-ui/ButtonBar": typeof import("onyxia-ui/ButtonBar");
-    "onyxia-ui/ButtonBarButton": typeof import("onyxia-ui/ButtonBarButton");
-    "onyxia-ui/Card": typeof import("onyxia-ui/Card");
-    "onyxia-ui/Checkbox": typeof import("onyxia-ui/Checkbox");
-    "onyxia-ui/CircularProgress": typeof import("onyxia-ui/CircularProgress");
-    "onyxia-ui/CollapsibleSectionHeader": typeof import("onyxia-ui/CollapsibleSectionHeader");
-    "onyxia-ui/CollapsibleWrapper": typeof import("onyxia-ui/CollapsibleWrapper");
-    "onyxia-ui/CopyToClipboardIconButton": typeof import("onyxia-ui/CopyToClipboardIconButton");
-    "onyxia-ui/DarkModeSwitch": typeof import("onyxia-ui/DarkModeSwitch");
-    "onyxia-ui/Dialog": typeof import("onyxia-ui/Dialog");
-    "onyxia-ui/DirectoryHeader": typeof import("onyxia-ui/DirectoryHeader");
-    "onyxia-ui/earlyInit": typeof import("onyxia-ui/earlyInit");
-    "onyxia-ui/GitHubPicker": typeof import("onyxia-ui/GitHubPicker");
-    "onyxia-ui/Icon": typeof import("onyxia-ui/Icon");
-    "onyxia-ui/IconButton": typeof import("onyxia-ui/IconButton");
-    "onyxia-ui/LanguageSelect": typeof import("onyxia-ui/LanguageSelect");
-    "onyxia-ui/LeftBar": typeof import("onyxia-ui/LeftBar");
-    "onyxia-ui/lib/breakpoints": typeof import("onyxia-ui/lib/breakpoints");
-    "onyxia-ui/lib/color": typeof import("onyxia-ui/lib/color");
-    "onyxia-ui/lib/color.urgent": typeof import("onyxia-ui/lib/color.urgent");
-    "onyxia-ui/lib/darkMode": typeof import("onyxia-ui/lib/darkMode");
-    "onyxia-ui/lib/icon": typeof import("onyxia-ui/lib/icon");
-    "onyxia-ui/lib": typeof import("onyxia-ui/lib");
-    "onyxia-ui/lib/OnyxiaUi": typeof import("onyxia-ui/lib/OnyxiaUi");
-    "onyxia-ui/lib/shadows": typeof import("onyxia-ui/lib/shadows");
-    "onyxia-ui/lib/spacing": typeof import("onyxia-ui/lib/spacing");
-    "onyxia-ui/lib/SplashScreen": typeof import("onyxia-ui/lib/SplashScreen");
-    "onyxia-ui/lib/theme": typeof import("onyxia-ui/lib/theme");
-    "onyxia-ui/lib/ThemedAssetUrl": typeof import("onyxia-ui/lib/ThemedAssetUrl");
-    "onyxia-ui/lib/tss": typeof import("onyxia-ui/lib/tss");
-    "onyxia-ui/lib/typography": typeof import("onyxia-ui/lib/typography");
-    "onyxia-ui/Markdown/Code": typeof import("onyxia-ui/Markdown/Code");
+    "onyxia-ui": typeof import("onyxia-ui");
     "onyxia-ui/Markdown": typeof import("onyxia-ui/Markdown");
-    "onyxia-ui/Markdown/Markdown": typeof import("onyxia-ui/Markdown/Markdown");
-    "onyxia-ui/PageHeader": typeof import("onyxia-ui/PageHeader");
-    "onyxia-ui/Picker": typeof import("onyxia-ui/Picker");
-    "onyxia-ui/RangeSlider": typeof import("onyxia-ui/RangeSlider");
-    "onyxia-ui/RangeSlider/RangeSlider": typeof import("onyxia-ui/RangeSlider/RangeSlider");
-    "onyxia-ui/RangeSlider/SimpleOrRangeSlider": typeof import("onyxia-ui/RangeSlider/SimpleOrRangeSlider");
-    "onyxia-ui/SearchBar": typeof import("onyxia-ui/SearchBar");
-    "onyxia-ui/Slider": typeof import("onyxia-ui/Slider");
-    "onyxia-ui/Tabs": typeof import("onyxia-ui/Tabs");
-    "onyxia-ui/Tag": typeof import("onyxia-ui/Tag");
-    "onyxia-ui/Text": typeof import("onyxia-ui/Text");
-    "onyxia-ui/TextField": typeof import("onyxia-ui/TextField");
     "onyxia-ui/ThemedImage": typeof import("onyxia-ui/ThemedImage");
     "onyxia-ui/ThemedSvg": typeof import("onyxia-ui/ThemedSvg");
-    "onyxia-ui/tools/evtRootFontSizePx": typeof import("onyxia-ui/tools/evtRootFontSizePx");
-    "onyxia-ui/tools/evtWindowInnerSize": typeof import("onyxia-ui/tools/evtWindowInnerSize");
-    "onyxia-ui/tools/getBrowser": typeof import("onyxia-ui/tools/getBrowser");
-    "onyxia-ui/tools/getContrastRatio": typeof import("onyxia-ui/tools/getContrastRatio");
-    "onyxia-ui/tools/getIsDarkModeEnabledOsDefault": typeof import("onyxia-ui/tools/getIsDarkModeEnabledOsDefault");
-    "onyxia-ui/tools/getSafeUrl": typeof import("onyxia-ui/tools/getSafeUrl");
-    "onyxia-ui/tools/LazySvg": typeof import("onyxia-ui/tools/LazySvg");
-    "onyxia-ui/tools/memoize": typeof import("onyxia-ui/tools/memoize");
-    "onyxia-ui/tools/noUndefined": typeof import("onyxia-ui/tools/noUndefined");
-    "onyxia-ui/tools/pxToNumber": typeof import("onyxia-ui/tools/pxToNumber");
-    "onyxia-ui/tools/ReactComponent": typeof import("onyxia-ui/tools/ReactComponent");
-    "onyxia-ui/tools/useAsync": typeof import("onyxia-ui/tools/useAsync");
-    "onyxia-ui/tools/useNonPostableEvtLike": typeof import("onyxia-ui/tools/useNonPostableEvtLike");
-    "onyxia-ui/Tooltip": typeof import("onyxia-ui/Tooltip");
+    "onyxia-ui/legacy-Alert": typeof import("onyxia-ui/legacy-Alert");
+    "onyxia-ui/legacy-BaseBar": typeof import("onyxia-ui/legacy-BaseBar");
+    "onyxia-ui/legacy-Breadcrumb": typeof import("onyxia-ui/legacy-Breadcrumb");
+    "onyxia-ui/legacy-Button": typeof import("onyxia-ui/legacy-Button");
+    "onyxia-ui/legacy-ButtonBar": typeof import("onyxia-ui/legacy-ButtonBar");
+    "onyxia-ui/legacy-ButtonBarButton": typeof import("onyxia-ui/legacy-ButtonBarButton");
+    "onyxia-ui/legacy-Card": typeof import("onyxia-ui/legacy-Card");
+    "onyxia-ui/legacy-Checkbox": typeof import("onyxia-ui/legacy-Checkbox");
+    "onyxia-ui/legacy-CircularProgress": typeof import("onyxia-ui/legacy-CircularProgress");
+    "onyxia-ui/legacy-CollapsibleSectionHeader": typeof import("onyxia-ui/legacy-CollapsibleSectionHeader");
+    "onyxia-ui/legacy-CollapsibleWrapper": typeof import("onyxia-ui/legacy-CollapsibleWrapper");
+    "onyxia-ui/legacy-CopyToClipboardIconButton": typeof import("onyxia-ui/legacy-CopyToClipboardIconButton");
+    "onyxia-ui/legacy-DarkModeSwitch": typeof import("onyxia-ui/legacy-DarkModeSwitch");
+    "onyxia-ui/legacy-Dialog": typeof import("onyxia-ui/legacy-Dialog");
+    "onyxia-ui/legacy-DirectoryHeader": typeof import("onyxia-ui/legacy-DirectoryHeader");
+    "onyxia-ui/legacy-GitHubPicker": typeof import("onyxia-ui/legacy-GitHubPicker");
+    "onyxia-ui/legacy-Icon": typeof import("onyxia-ui/legacy-Icon");
+    "onyxia-ui/legacy-IconButton": typeof import("onyxia-ui/legacy-IconButton");
+    "onyxia-ui/legacy-LanguageSelect": typeof import("onyxia-ui/legacy-LanguageSelect");
+    "onyxia-ui/legacy-LeftBar": typeof import("onyxia-ui/legacy-LeftBar");
+    "onyxia-ui/legacy-PageHeader": typeof import("onyxia-ui/legacy-PageHeader");
+    "onyxia-ui/legacy-Picker": typeof import("onyxia-ui/legacy-Picker");
+    "onyxia-ui/legacy-RangeSlider": typeof import("onyxia-ui/legacy-RangeSlider");
+    "onyxia-ui/legacy-SearchBar": typeof import("onyxia-ui/legacy-SearchBar");
+    "onyxia-ui/legacy-SimpleOrRangeSlider": typeof import("onyxia-ui/legacy-SimpleOrRangeSlider");
+    "onyxia-ui/legacy-Slider": typeof import("onyxia-ui/legacy-Slider");
+    "onyxia-ui/legacy-Tabs": typeof import("onyxia-ui/legacy-Tabs");
+    "onyxia-ui/legacy-Tag": typeof import("onyxia-ui/legacy-Tag");
+    "onyxia-ui/legacy-Text": typeof import("onyxia-ui/legacy-Text");
+    "onyxia-ui/legacy-TextField": typeof import("onyxia-ui/legacy-TextField");
+    "onyxia-ui/legacy-Tooltip": typeof import("onyxia-ui/legacy-Tooltip");
+    "onyxia-ui/lib": typeof import("onyxia-ui/lib");
+    "onyxia-ui/lib/OnyxiaUi": typeof import("onyxia-ui/lib/OnyxiaUi");
+    "onyxia-ui/lib/SplashScreen": typeof import("onyxia-ui/lib/SplashScreen");
+    "onyxia-ui/lib/ThemedAssetUrl": typeof import("onyxia-ui/lib/ThemedAssetUrl");
+    "onyxia-ui/lib/breakpoints": typeof import("onyxia-ui/lib/breakpoints");
+    "onyxia-ui/lib/color": typeof import("onyxia-ui/lib/color");
+    "onyxia-ui/lib/color.legacy": typeof import("onyxia-ui/lib/color.legacy");
+    "onyxia-ui/lib/darkMode": typeof import("onyxia-ui/lib/darkMode");
+    "onyxia-ui/lib/icon": typeof import("onyxia-ui/lib/icon");
+    "onyxia-ui/lib/index": typeof import("onyxia-ui/lib/index");
+    "onyxia-ui/lib/shadows": typeof import("onyxia-ui/lib/shadows");
+    "onyxia-ui/lib/spacing": typeof import("onyxia-ui/lib/spacing");
+    "onyxia-ui/lib/theme": typeof import("onyxia-ui/lib/theme");
+    "onyxia-ui/lib/tss": typeof import("onyxia-ui/lib/tss");
+    "onyxia-ui/lib/typography": typeof import("onyxia-ui/lib/typography");
+    "onyxia-ui/tools-DeepPartial": typeof import("onyxia-ui/tools-DeepPartial");
+    "onyxia-ui/tools-LazySvg": typeof import("onyxia-ui/tools-LazySvg");
+    "onyxia-ui/tools-ReactComponent": typeof import("onyxia-ui/tools-ReactComponent");
+    "onyxia-ui/tools-evtRootFontSizePx": typeof import("onyxia-ui/tools-evtRootFontSizePx");
+    "onyxia-ui/tools-evtWindowInnerSize": typeof import("onyxia-ui/tools-evtWindowInnerSize");
+    "onyxia-ui/tools-getBrowser": typeof import("onyxia-ui/tools-getBrowser");
+    "onyxia-ui/tools-getContrastRatio": typeof import("onyxia-ui/tools-getContrastRatio");
+    "onyxia-ui/tools-getIsDarkModeEnabledOsDefault": typeof import("onyxia-ui/tools-getIsDarkModeEnabledOsDefault");
+    "onyxia-ui/tools-getSafeUrl": typeof import("onyxia-ui/tools-getSafeUrl");
+    "onyxia-ui/tools-memoize": typeof import("onyxia-ui/tools-memoize");
+    "onyxia-ui/tools-mergeDeep": typeof import("onyxia-ui/tools-mergeDeep");
+    "onyxia-ui/tools-noUndefined": typeof import("onyxia-ui/tools-noUndefined");
+    "onyxia-ui/tools-pxToNumber": typeof import("onyxia-ui/tools-pxToNumber");
+    "onyxia-ui/tools-useAsync": typeof import("onyxia-ui/tools-useAsync");
+    "onyxia-ui/tools-useNonPostableEvtLike": typeof import("onyxia-ui/tools-useNonPostableEvtLike");
     "@mui/material/Accordion": typeof import("@mui/material/Accordion");
     "@mui/material/AccordionActions": typeof import("@mui/material/AccordionActions");
     "@mui/material/AccordionDetails": typeof import("@mui/material/AccordionDetails");
@@ -374,71 +374,71 @@ export function onyxia_import(
         | "powerhooks/useWindowInnerSize"
         | "powerhooks/useWithProps"
         | "powerhooks/withProps"
-        | "onyxia-ui/Alert"
-        | "onyxia-ui/BaseBar"
-        | "onyxia-ui/Breadcrumb"
-        | "onyxia-ui/Button"
-        | "onyxia-ui/ButtonBar"
-        | "onyxia-ui/ButtonBarButton"
-        | "onyxia-ui/Card"
-        | "onyxia-ui/Checkbox"
-        | "onyxia-ui/CircularProgress"
-        | "onyxia-ui/CollapsibleSectionHeader"
-        | "onyxia-ui/CollapsibleWrapper"
-        | "onyxia-ui/CopyToClipboardIconButton"
-        | "onyxia-ui/DarkModeSwitch"
-        | "onyxia-ui/Dialog"
-        | "onyxia-ui/DirectoryHeader"
-        | "onyxia-ui/earlyInit"
-        | "onyxia-ui/GitHubPicker"
-        | "onyxia-ui/Icon"
-        | "onyxia-ui/IconButton"
-        | "onyxia-ui/LanguageSelect"
-        | "onyxia-ui/LeftBar"
-        | "onyxia-ui/lib/breakpoints"
-        | "onyxia-ui/lib/color"
-        | "onyxia-ui/lib/color.urgent"
-        | "onyxia-ui/lib/darkMode"
-        | "onyxia-ui/lib/icon"
-        | "onyxia-ui/lib"
-        | "onyxia-ui/lib/OnyxiaUi"
-        | "onyxia-ui/lib/shadows"
-        | "onyxia-ui/lib/spacing"
-        | "onyxia-ui/lib/SplashScreen"
-        | "onyxia-ui/lib/theme"
-        | "onyxia-ui/lib/ThemedAssetUrl"
-        | "onyxia-ui/lib/tss"
-        | "onyxia-ui/lib/typography"
-        | "onyxia-ui/Markdown/Code"
+        | "onyxia-ui"
         | "onyxia-ui/Markdown"
-        | "onyxia-ui/Markdown/Markdown"
-        | "onyxia-ui/PageHeader"
-        | "onyxia-ui/Picker"
-        | "onyxia-ui/RangeSlider"
-        | "onyxia-ui/RangeSlider/RangeSlider"
-        | "onyxia-ui/RangeSlider/SimpleOrRangeSlider"
-        | "onyxia-ui/SearchBar"
-        | "onyxia-ui/Slider"
-        | "onyxia-ui/Tabs"
-        | "onyxia-ui/Tag"
-        | "onyxia-ui/Text"
-        | "onyxia-ui/TextField"
         | "onyxia-ui/ThemedImage"
         | "onyxia-ui/ThemedSvg"
-        | "onyxia-ui/tools/evtRootFontSizePx"
-        | "onyxia-ui/tools/evtWindowInnerSize"
-        | "onyxia-ui/tools/getBrowser"
-        | "onyxia-ui/tools/getContrastRatio"
-        | "onyxia-ui/tools/getIsDarkModeEnabledOsDefault"
-        | "onyxia-ui/tools/getSafeUrl"
-        | "onyxia-ui/tools/LazySvg"
-        | "onyxia-ui/tools/memoize"
-        | "onyxia-ui/tools/noUndefined"
-        | "onyxia-ui/tools/pxToNumber"
-        | "onyxia-ui/tools/ReactComponent"
-        | "onyxia-ui/tools/useAsync"
-        | "onyxia-ui/tools/useNonPostableEvtLike"
-        | "onyxia-ui/Tooltip"
+        | "onyxia-ui/legacy-Alert"
+        | "onyxia-ui/legacy-BaseBar"
+        | "onyxia-ui/legacy-Breadcrumb"
+        | "onyxia-ui/legacy-Button"
+        | "onyxia-ui/legacy-ButtonBar"
+        | "onyxia-ui/legacy-ButtonBarButton"
+        | "onyxia-ui/legacy-Card"
+        | "onyxia-ui/legacy-Checkbox"
+        | "onyxia-ui/legacy-CircularProgress"
+        | "onyxia-ui/legacy-CollapsibleSectionHeader"
+        | "onyxia-ui/legacy-CollapsibleWrapper"
+        | "onyxia-ui/legacy-CopyToClipboardIconButton"
+        | "onyxia-ui/legacy-DarkModeSwitch"
+        | "onyxia-ui/legacy-Dialog"
+        | "onyxia-ui/legacy-DirectoryHeader"
+        | "onyxia-ui/legacy-GitHubPicker"
+        | "onyxia-ui/legacy-Icon"
+        | "onyxia-ui/legacy-IconButton"
+        | "onyxia-ui/legacy-LanguageSelect"
+        | "onyxia-ui/legacy-LeftBar"
+        | "onyxia-ui/legacy-PageHeader"
+        | "onyxia-ui/legacy-Picker"
+        | "onyxia-ui/legacy-RangeSlider"
+        | "onyxia-ui/legacy-SearchBar"
+        | "onyxia-ui/legacy-SimpleOrRangeSlider"
+        | "onyxia-ui/legacy-Slider"
+        | "onyxia-ui/legacy-Tabs"
+        | "onyxia-ui/legacy-Tag"
+        | "onyxia-ui/legacy-Text"
+        | "onyxia-ui/legacy-TextField"
+        | "onyxia-ui/legacy-Tooltip"
+        | "onyxia-ui/lib"
+        | "onyxia-ui/lib/OnyxiaUi"
+        | "onyxia-ui/lib/SplashScreen"
+        | "onyxia-ui/lib/ThemedAssetUrl"
+        | "onyxia-ui/lib/breakpoints"
+        | "onyxia-ui/lib/color"
+        | "onyxia-ui/lib/color.legacy"
+        | "onyxia-ui/lib/darkMode"
+        | "onyxia-ui/lib/icon"
+        | "onyxia-ui/lib/index"
+        | "onyxia-ui/lib/shadows"
+        | "onyxia-ui/lib/spacing"
+        | "onyxia-ui/lib/theme"
+        | "onyxia-ui/lib/tss"
+        | "onyxia-ui/lib/typography"
+        | "onyxia-ui/tools-DeepPartial"
+        | "onyxia-ui/tools-LazySvg"
+        | "onyxia-ui/tools-ReactComponent"
+        | "onyxia-ui/tools-evtRootFontSizePx"
+        | "onyxia-ui/tools-evtWindowInnerSize"
+        | "onyxia-ui/tools-getBrowser"
+        | "onyxia-ui/tools-getContrastRatio"
+        | "onyxia-ui/tools-getIsDarkModeEnabledOsDefault"
+        | "onyxia-ui/tools-getSafeUrl"
+        | "onyxia-ui/tools-memoize"
+        | "onyxia-ui/tools-mergeDeep"
+        | "onyxia-ui/tools-noUndefined"
+        | "onyxia-ui/tools-pxToNumber"
+        | "onyxia-ui/tools-useAsync"
+        | "onyxia-ui/tools-useNonPostableEvtLike"
         | "@mui/material/Accordion"
         | "@mui/material/AccordionActions"
         | "@mui/material/AccordionDetails"
@@ -705,136 +705,136 @@ export function onyxia_import(
             return import("powerhooks/useWithProps");
         case "powerhooks/withProps":
             return import("powerhooks/withProps");
-        case "onyxia-ui/Alert":
-            return import("onyxia-ui/Alert");
-        case "onyxia-ui/BaseBar":
-            return import("onyxia-ui/BaseBar");
-        case "onyxia-ui/Breadcrumb":
-            return import("onyxia-ui/Breadcrumb");
-        case "onyxia-ui/Button":
-            return import("onyxia-ui/Button");
-        case "onyxia-ui/ButtonBar":
-            return import("onyxia-ui/ButtonBar");
-        case "onyxia-ui/ButtonBarButton":
-            return import("onyxia-ui/ButtonBarButton");
-        case "onyxia-ui/Card":
-            return import("onyxia-ui/Card");
-        case "onyxia-ui/Checkbox":
-            return import("onyxia-ui/Checkbox");
-        case "onyxia-ui/CircularProgress":
-            return import("onyxia-ui/CircularProgress");
-        case "onyxia-ui/CollapsibleSectionHeader":
-            return import("onyxia-ui/CollapsibleSectionHeader");
-        case "onyxia-ui/CollapsibleWrapper":
-            return import("onyxia-ui/CollapsibleWrapper");
-        case "onyxia-ui/CopyToClipboardIconButton":
-            return import("onyxia-ui/CopyToClipboardIconButton");
-        case "onyxia-ui/DarkModeSwitch":
-            return import("onyxia-ui/DarkModeSwitch");
-        case "onyxia-ui/Dialog":
-            return import("onyxia-ui/Dialog");
-        case "onyxia-ui/DirectoryHeader":
-            return import("onyxia-ui/DirectoryHeader");
-        case "onyxia-ui/earlyInit":
-            return import("onyxia-ui/earlyInit");
-        case "onyxia-ui/GitHubPicker":
-            return import("onyxia-ui/GitHubPicker");
-        case "onyxia-ui/Icon":
-            return import("onyxia-ui/Icon");
-        case "onyxia-ui/IconButton":
-            return import("onyxia-ui/IconButton");
-        case "onyxia-ui/LanguageSelect":
-            return import("onyxia-ui/LanguageSelect");
-        case "onyxia-ui/LeftBar":
-            return import("onyxia-ui/LeftBar");
-        case "onyxia-ui/lib/breakpoints":
-            return import("onyxia-ui/lib/breakpoints");
-        case "onyxia-ui/lib/color":
-            return import("onyxia-ui/lib/color");
-        case "onyxia-ui/lib/color.urgent":
-            return import("onyxia-ui/lib/color.urgent");
-        case "onyxia-ui/lib/darkMode":
-            return import("onyxia-ui/lib/darkMode");
-        case "onyxia-ui/lib/icon":
-            return import("onyxia-ui/lib/icon");
-        case "onyxia-ui/lib":
-            return import("onyxia-ui/lib");
-        case "onyxia-ui/lib/OnyxiaUi":
-            return import("onyxia-ui/lib/OnyxiaUi");
-        case "onyxia-ui/lib/shadows":
-            return import("onyxia-ui/lib/shadows");
-        case "onyxia-ui/lib/spacing":
-            return import("onyxia-ui/lib/spacing");
-        case "onyxia-ui/lib/SplashScreen":
-            return import("onyxia-ui/lib/SplashScreen");
-        case "onyxia-ui/lib/theme":
-            return import("onyxia-ui/lib/theme");
-        case "onyxia-ui/lib/ThemedAssetUrl":
-            return import("onyxia-ui/lib/ThemedAssetUrl");
-        case "onyxia-ui/lib/tss":
-            return import("onyxia-ui/lib/tss");
-        case "onyxia-ui/lib/typography":
-            return import("onyxia-ui/lib/typography");
-        case "onyxia-ui/Markdown/Code":
-            return import("onyxia-ui/Markdown/Code");
+        case "onyxia-ui":
+            return import("onyxia-ui");
         case "onyxia-ui/Markdown":
             return import("onyxia-ui/Markdown");
-        case "onyxia-ui/Markdown/Markdown":
-            return import("onyxia-ui/Markdown/Markdown");
-        case "onyxia-ui/PageHeader":
-            return import("onyxia-ui/PageHeader");
-        case "onyxia-ui/Picker":
-            return import("onyxia-ui/Picker");
-        case "onyxia-ui/RangeSlider":
-            return import("onyxia-ui/RangeSlider");
-        case "onyxia-ui/RangeSlider/RangeSlider":
-            return import("onyxia-ui/RangeSlider/RangeSlider");
-        case "onyxia-ui/RangeSlider/SimpleOrRangeSlider":
-            return import("onyxia-ui/RangeSlider/SimpleOrRangeSlider");
-        case "onyxia-ui/SearchBar":
-            return import("onyxia-ui/SearchBar");
-        case "onyxia-ui/Slider":
-            return import("onyxia-ui/Slider");
-        case "onyxia-ui/Tabs":
-            return import("onyxia-ui/Tabs");
-        case "onyxia-ui/Tag":
-            return import("onyxia-ui/Tag");
-        case "onyxia-ui/Text":
-            return import("onyxia-ui/Text");
-        case "onyxia-ui/TextField":
-            return import("onyxia-ui/TextField");
         case "onyxia-ui/ThemedImage":
             return import("onyxia-ui/ThemedImage");
         case "onyxia-ui/ThemedSvg":
             return import("onyxia-ui/ThemedSvg");
-        case "onyxia-ui/tools/evtRootFontSizePx":
-            return import("onyxia-ui/tools/evtRootFontSizePx");
-        case "onyxia-ui/tools/evtWindowInnerSize":
-            return import("onyxia-ui/tools/evtWindowInnerSize");
-        case "onyxia-ui/tools/getBrowser":
-            return import("onyxia-ui/tools/getBrowser");
-        case "onyxia-ui/tools/getContrastRatio":
-            return import("onyxia-ui/tools/getContrastRatio");
-        case "onyxia-ui/tools/getIsDarkModeEnabledOsDefault":
-            return import("onyxia-ui/tools/getIsDarkModeEnabledOsDefault");
-        case "onyxia-ui/tools/getSafeUrl":
-            return import("onyxia-ui/tools/getSafeUrl");
-        case "onyxia-ui/tools/LazySvg":
-            return import("onyxia-ui/tools/LazySvg");
-        case "onyxia-ui/tools/memoize":
-            return import("onyxia-ui/tools/memoize");
-        case "onyxia-ui/tools/noUndefined":
-            return import("onyxia-ui/tools/noUndefined");
-        case "onyxia-ui/tools/pxToNumber":
-            return import("onyxia-ui/tools/pxToNumber");
-        case "onyxia-ui/tools/ReactComponent":
-            return import("onyxia-ui/tools/ReactComponent");
-        case "onyxia-ui/tools/useAsync":
-            return import("onyxia-ui/tools/useAsync");
-        case "onyxia-ui/tools/useNonPostableEvtLike":
-            return import("onyxia-ui/tools/useNonPostableEvtLike");
-        case "onyxia-ui/Tooltip":
-            return import("onyxia-ui/Tooltip");
+        case "onyxia-ui/legacy-Alert":
+            return import("onyxia-ui/legacy-Alert");
+        case "onyxia-ui/legacy-BaseBar":
+            return import("onyxia-ui/legacy-BaseBar");
+        case "onyxia-ui/legacy-Breadcrumb":
+            return import("onyxia-ui/legacy-Breadcrumb");
+        case "onyxia-ui/legacy-Button":
+            return import("onyxia-ui/legacy-Button");
+        case "onyxia-ui/legacy-ButtonBar":
+            return import("onyxia-ui/legacy-ButtonBar");
+        case "onyxia-ui/legacy-ButtonBarButton":
+            return import("onyxia-ui/legacy-ButtonBarButton");
+        case "onyxia-ui/legacy-Card":
+            return import("onyxia-ui/legacy-Card");
+        case "onyxia-ui/legacy-Checkbox":
+            return import("onyxia-ui/legacy-Checkbox");
+        case "onyxia-ui/legacy-CircularProgress":
+            return import("onyxia-ui/legacy-CircularProgress");
+        case "onyxia-ui/legacy-CollapsibleSectionHeader":
+            return import("onyxia-ui/legacy-CollapsibleSectionHeader");
+        case "onyxia-ui/legacy-CollapsibleWrapper":
+            return import("onyxia-ui/legacy-CollapsibleWrapper");
+        case "onyxia-ui/legacy-CopyToClipboardIconButton":
+            return import("onyxia-ui/legacy-CopyToClipboardIconButton");
+        case "onyxia-ui/legacy-DarkModeSwitch":
+            return import("onyxia-ui/legacy-DarkModeSwitch");
+        case "onyxia-ui/legacy-Dialog":
+            return import("onyxia-ui/legacy-Dialog");
+        case "onyxia-ui/legacy-DirectoryHeader":
+            return import("onyxia-ui/legacy-DirectoryHeader");
+        case "onyxia-ui/legacy-GitHubPicker":
+            return import("onyxia-ui/legacy-GitHubPicker");
+        case "onyxia-ui/legacy-Icon":
+            return import("onyxia-ui/legacy-Icon");
+        case "onyxia-ui/legacy-IconButton":
+            return import("onyxia-ui/legacy-IconButton");
+        case "onyxia-ui/legacy-LanguageSelect":
+            return import("onyxia-ui/legacy-LanguageSelect");
+        case "onyxia-ui/legacy-LeftBar":
+            return import("onyxia-ui/legacy-LeftBar");
+        case "onyxia-ui/legacy-PageHeader":
+            return import("onyxia-ui/legacy-PageHeader");
+        case "onyxia-ui/legacy-Picker":
+            return import("onyxia-ui/legacy-Picker");
+        case "onyxia-ui/legacy-RangeSlider":
+            return import("onyxia-ui/legacy-RangeSlider");
+        case "onyxia-ui/legacy-SearchBar":
+            return import("onyxia-ui/legacy-SearchBar");
+        case "onyxia-ui/legacy-SimpleOrRangeSlider":
+            return import("onyxia-ui/legacy-SimpleOrRangeSlider");
+        case "onyxia-ui/legacy-Slider":
+            return import("onyxia-ui/legacy-Slider");
+        case "onyxia-ui/legacy-Tabs":
+            return import("onyxia-ui/legacy-Tabs");
+        case "onyxia-ui/legacy-Tag":
+            return import("onyxia-ui/legacy-Tag");
+        case "onyxia-ui/legacy-Text":
+            return import("onyxia-ui/legacy-Text");
+        case "onyxia-ui/legacy-TextField":
+            return import("onyxia-ui/legacy-TextField");
+        case "onyxia-ui/legacy-Tooltip":
+            return import("onyxia-ui/legacy-Tooltip");
+        case "onyxia-ui/lib":
+            return import("onyxia-ui/lib");
+        case "onyxia-ui/lib/OnyxiaUi":
+            return import("onyxia-ui/lib/OnyxiaUi");
+        case "onyxia-ui/lib/SplashScreen":
+            return import("onyxia-ui/lib/SplashScreen");
+        case "onyxia-ui/lib/ThemedAssetUrl":
+            return import("onyxia-ui/lib/ThemedAssetUrl");
+        case "onyxia-ui/lib/breakpoints":
+            return import("onyxia-ui/lib/breakpoints");
+        case "onyxia-ui/lib/color":
+            return import("onyxia-ui/lib/color");
+        case "onyxia-ui/lib/color.legacy":
+            return import("onyxia-ui/lib/color.legacy");
+        case "onyxia-ui/lib/darkMode":
+            return import("onyxia-ui/lib/darkMode");
+        case "onyxia-ui/lib/icon":
+            return import("onyxia-ui/lib/icon");
+        case "onyxia-ui/lib/index":
+            return import("onyxia-ui/lib/index");
+        case "onyxia-ui/lib/shadows":
+            return import("onyxia-ui/lib/shadows");
+        case "onyxia-ui/lib/spacing":
+            return import("onyxia-ui/lib/spacing");
+        case "onyxia-ui/lib/theme":
+            return import("onyxia-ui/lib/theme");
+        case "onyxia-ui/lib/tss":
+            return import("onyxia-ui/lib/tss");
+        case "onyxia-ui/lib/typography":
+            return import("onyxia-ui/lib/typography");
+        case "onyxia-ui/tools-DeepPartial":
+            return import("onyxia-ui/tools-DeepPartial");
+        case "onyxia-ui/tools-LazySvg":
+            return import("onyxia-ui/tools-LazySvg");
+        case "onyxia-ui/tools-ReactComponent":
+            return import("onyxia-ui/tools-ReactComponent");
+        case "onyxia-ui/tools-evtRootFontSizePx":
+            return import("onyxia-ui/tools-evtRootFontSizePx");
+        case "onyxia-ui/tools-evtWindowInnerSize":
+            return import("onyxia-ui/tools-evtWindowInnerSize");
+        case "onyxia-ui/tools-getBrowser":
+            return import("onyxia-ui/tools-getBrowser");
+        case "onyxia-ui/tools-getContrastRatio":
+            return import("onyxia-ui/tools-getContrastRatio");
+        case "onyxia-ui/tools-getIsDarkModeEnabledOsDefault":
+            return import("onyxia-ui/tools-getIsDarkModeEnabledOsDefault");
+        case "onyxia-ui/tools-getSafeUrl":
+            return import("onyxia-ui/tools-getSafeUrl");
+        case "onyxia-ui/tools-memoize":
+            return import("onyxia-ui/tools-memoize");
+        case "onyxia-ui/tools-mergeDeep":
+            return import("onyxia-ui/tools-mergeDeep");
+        case "onyxia-ui/tools-noUndefined":
+            return import("onyxia-ui/tools-noUndefined");
+        case "onyxia-ui/tools-pxToNumber":
+            return import("onyxia-ui/tools-pxToNumber");
+        case "onyxia-ui/tools-useAsync":
+            return import("onyxia-ui/tools-useAsync");
+        case "onyxia-ui/tools-useNonPostableEvtLike":
+            return import("onyxia-ui/tools-useNonPostableEvtLike");
         case "@mui/material/Accordion":
             return import("@mui/material/Accordion");
         case "@mui/material/AccordionActions":

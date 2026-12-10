@@ -1,4 +1,4 @@
-import { PageHeader } from "onyxia-ui/PageHeader";
+import { PageHeader } from "onyxia-ui/legacy-PageHeader";
 import { getIconUrlByName } from "lazy-icons";
 import { getCoreSync, getCore, useCoreState } from "core";
 import { routes, getRoute, session } from "ui/routes";
@@ -6,8 +6,8 @@ import { declareComponentKeys } from "i18nifty";
 import { UrlInput } from "../dataExplorer/UrlInput";
 import { useEffect } from "react";
 import { routeGroup } from "./route";
-import { Alert } from "onyxia-ui/Alert";
-import { CircularProgress } from "onyxia-ui/CircularProgress";
+import { Alert } from "onyxia-ui/legacy-Alert";
+import { CircularProgress } from "onyxia-ui/legacy-CircularProgress";
 import { tss } from "tss";
 import type { Link } from "type-route";
 import { env } from "env";
@@ -17,7 +17,7 @@ import { withLoader } from "ui/tools/withLoader";
 import { useEvt } from "evt/hooks";
 import { useTranslation } from "ui/i18n";
 import type { QueryResponse } from "core/usecases/dataCollection/decoupledLogic/performQuery";
-import { Text } from "onyxia-ui/Text";
+import { Text } from "onyxia-ui/legacy-Text";
 
 const Page = withLoader({
     loader,

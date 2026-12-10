@@ -5,9 +5,9 @@ import { getFieldStyle } from "../../shared/fieldStyle";
 import { alpha } from "@mui/material/styles";
 import { declareComponentKeys } from "i18nifty";
 import { useConstCallback } from "powerhooks/useConstCallback";
-import { IconButton } from "onyxia-ui/IconButton";
-import { Button } from "onyxia-ui/Button";
-import { Text } from "onyxia-ui/Text";
+import { IconButton } from "onyxia-ui/legacy-IconButton";
+import { Button } from "onyxia-ui/legacy-Button";
+import { Text } from "onyxia-ui/legacy-Text";
 import { getIconUrlByName } from "lazy-icons";
 
 export type Props = {
