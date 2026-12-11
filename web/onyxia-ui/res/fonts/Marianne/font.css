@@ -25,13 +25,13 @@
 @font-face {
     font-family: Marianne;
     src: url("./Marianne-Regular.woff2") format("woff2");
-    font-weight: normal; /*400*/
+    font-weight: 400; /*normal*/
     font-style: normal;
 }
 @font-face {
     font-family: Marianne;
     src: url("./Marianne-Regular_Italic.woff2") format("woff2");
-    font-weight: normal; /*400*/
+    font-weight: 400; /*normal*/
     font-style: italic;
 }
 
@@ -46,12 +46,12 @@
 @font-face {
     font-family: Marianne;
     src: url("./Marianne-Bold.woff2") format("woff2");
-    font-weight: bold /*700*/;
+    font-weight: 700 /*bold*/;
     font-style: normal;
 }
 @font-face {
     font-family: Marianne;
     src: url("./Marianne-Bold_Italic.woff2") format("woff2");
-    font-weight: bold; /*700*/
+    font-weight: 700; /*bold*/
     font-style: italic;
 }

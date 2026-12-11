@@ -18,7 +18,7 @@ import {
 export const colorPalette_default = {
     neutral: {
         "neutral-50": "#F6F7F9",
-        // NOTE: If this value is ever changed, update web/onyxia-ui/early-color-scheme.html
+        // NOTE: If this value is ever changed, update web/onyxia-ui/res/early-color-scheme.html
         "neutral-100": "#ECEEF2",
         "neutral-200": "#E2E5EB",
         "neutral-300": "#CBD2DD",
@@ -28,7 +28,7 @@ export const colorPalette_default = {
         "neutral-700": "#465267",
         "neutral-800": "#3A4352",
         "neutral-900": "#2E333F",
-        // NOTE: If this value is ever changed, update web/onyxia-ui/early-color-scheme.html
+        // NOTE: If this value is ever changed, update web/onyxia-ui/res/early-color-scheme.html
         "neutral-950": "#22262F",
         "neutral-1000": "#1C1F27",
     },
@@ -138,7 +138,7 @@ export function createColorUseCases(params: {
 
     return {
         backgrounds: {
-            // NOTE: If this mapping is ever changed, update the comment in web/onyxia-ui/early-color-scheme.html
+            // NOTE: If this mapping is ever changed, update the comment in web/onyxia-ui/res/early-color-scheme.html
             background: isDarkModeEnabled
                 ? colorPalette.neutral["neutral-950"]
                 : colorPalette.neutral["neutral-100"],
