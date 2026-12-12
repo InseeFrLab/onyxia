@@ -16,24 +16,27 @@ export function toBytes(str: string) {
             return s.toLowerCase();
         }
 
-        if (s.endsWith("Ki") || s.endsWith("K")) {
-            return s.slice(0, -2) + "kb";
+        // NOTE: "Ki" -> "K", so that the unit is always a single trailing letter.
+        const sWithoutI = s.replace(/([KMGTP])i$/, "$1");
+
+        if (sWithoutI.endsWith("K")) {
+            return sWithoutI.slice(0, -1) + "kb";
         }
 
-        if (s.endsWith("Mi") || s.endsWith("M")) {
-            return s.slice(0, -2) + "mb";
+        if (sWithoutI.endsWith("M")) {
+            return sWithoutI.slice(0, -1) + "mb";
         }
 
-        if (s.endsWith("Gi") || s.endsWith("G")) {
-            return s.slice(0, -2) + "gb";
+        if (sWithoutI.endsWith("G")) {
+            return sWithoutI.slice(0, -1) + "gb";
         }
 
-        if (s.endsWith("Ti") || s.endsWith("T")) {
-            return s.slice(0, -2) + "tb";
+        if (sWithoutI.endsWith("T")) {
+            return sWithoutI.slice(0, -1) + "tb";
         }
 
-        if (s.endsWith("Pi") || s.endsWith("P")) {
-            return s.slice(0, -2) + "pb";
+        if (sWithoutI.endsWith("P")) {
+            return sWithoutI.slice(0, -1) + "pb";
         }
 
         return undefined;
