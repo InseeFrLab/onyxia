@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" role="img">
+  <title>Nighttime landscape</title>
+  <rect width="280" height="160" fill="#202A45" />
+  <path d="M230 22a20 20 0 1 0 12 35 21 21 0 0 1-12-35Z" fill="#F2E7B3" />
+  <g fill="#F2E7B3">
+    <circle cx="30" cy="24" r="2" /><circle cx="122" cy="20" r="2" /><circle cx="174" cy="42" r="2" />
+  </g>
+  <path d="M0 112 72 46 160 142H0Z" fill="#495578" />
+  <path d="m94 160 96-100 90 76v24Z" fill="#304C60" />
+  <path d="M0 136c58-28 102-8 150 8 50 16 88-16 130-12v28H0Z" fill="#48776A" />
+</svg>

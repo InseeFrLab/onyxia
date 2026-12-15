@@ -13,6 +13,7 @@
         "customConditions": ["onyxia-source"],
         /* Match Vite's React deduplication despite the library's React 18 dev dependencies. */
         "paths": {
+            "~/*": ["./src/*"],
             "react": ["./node_modules/@types/react/index.d.ts"],
             "react/*": ["./node_modules/@types/react/*"]
         },

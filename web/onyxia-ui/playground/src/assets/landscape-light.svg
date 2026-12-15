@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" role="img">
+  <title>Daytime landscape</title>
+  <rect width="280" height="160" fill="#E5F4FF" />
+  <circle cx="218" cy="42" r="20" fill="#FFBA42" />
+  <path d="M0 112 72 46 160 142H0Z" fill="#98BDD4" />
+  <path d="m94 160 96-100 90 76v24Z" fill="#618F83" />
+  <path d="M0 136c58-28 102-8 150 8 50 16 88-16 130-12v28H0Z" fill="#C0DB91" />
+</svg>

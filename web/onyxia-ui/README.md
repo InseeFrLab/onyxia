@@ -35,11 +35,11 @@ build or a manual linking step.
 
 Follow the playground files in this order:
 
-1. [src/theme.ts](./playground/src/theme.ts): create `OnyxiaUi`, configure typography
+1. [src/ui-toolkit.ts](./playground/src/ui-toolkit.ts): create `OnyxiaUi`, configure typography
    and the splash screen, and set up typed styles and lazy Material icons.
 2. [src/main.tsx](./playground/src/main.tsx): wrap the app with `OnyxiaUi` and handle
    lazy loading with a Suspense fallback.
-3. [src/App.tsx](./playground/src/App.tsx): use theme tokens, MUI and Onyxia UI
+3. [src/App/App.tsx](./playground/src/App/App.tsx): use theme tokens, MUI and Onyxia UI
    components, switch dark mode, and control splash screens.
 4. [index.html](./playground/index.html): load fonts and set the initial background
    and color scheme before the JavaScript app starts.

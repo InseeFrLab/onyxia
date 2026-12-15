@@ -38,7 +38,7 @@ preloads the font files:
 <link rel="stylesheet" href="/fonts/WorkSans/font.css" />
 ```
 
-Then tell `onyxia-ui` which font family to use in [src/theme.ts](./src/theme.ts):
+Then tell `onyxia-ui` which font family to use in [src/ui-toolkit.ts](./src/ui-toolkit.ts):
 
 ```tsx
 createOnyxiaUi({
@@ -72,14 +72,14 @@ respectively.
 
 ## 3. Dismiss the root splash screen when the app is ready
 
-The playground configures a splash screen in [src/theme.ts](./src/theme.ts) and
+The playground configures a splash screen in [src/ui-toolkit.ts](./src/ui-toolkit.ts) and
 wraps the app with `OnyxiaUi` in [src/main.tsx](./src/main.tsx).
 
 **When using this splash screen setup, calling `hideRootSplashScreen()` when the
 app is ready is mandatory. Without that call, the splash screen stays visible
 forever.** Rendering the app does not automatically dismiss it.
 
-See [src/App.tsx](./src/App.tsx):
+See [src/App/App.tsx](./src/App/App.tsx):
 
 ```tsx
 const { hideRootSplashScreen } = useSplashScreen();
@@ -98,7 +98,7 @@ screen.
 ## 4. Use the theme as the tss-react context
 
 `onyxia-ui` is designed to be used alongside `tss-react`, with the theme object
-provided through its styling context. [src/theme.ts](./src/theme.ts) derives a
+provided through its styling context. [src/ui-toolkit.ts](./src/ui-toolkit.ts) derives a
 `Theme` type from `createOnyxiaUi` and creates the app's styling API:
 
 ```tsx
@@ -123,8 +123,10 @@ const useStyles = tss.create(({ theme }) => ({
 ```
 
 Call `useStyles()` inside a component rendered under `OnyxiaUi`, then apply
-`classes.root` to its element. See [src/App.tsx](./src/App.tsx) for using `css`
-directly with the same theme context.
+`classes.root` to its element. See [src/App/DarkModeDemo.tsx](./src/App/DarkModeDemo.tsx) for reading
+`theme.isDarkModeEnabled` from this context, and
+[src/App/ResponsiveDesignDemo.tsx](./src/App/ResponsiveDesignDemo.tsx) for styles
+that adapt to `theme.windowInnerWidth`.
 
 ## 5. Load icons at runtime
 
@@ -140,7 +142,7 @@ Add `mui-icons-material-lazy` to your app and include
 already does this in [package.json](./package.json). A normal `pnpm install`
 generates the SVG assets in `public/mui-icons-material/`.
 
-[src/theme.ts](./src/theme.ts) exports URL helpers configured with Vite's base URL:
+[src/ui-toolkit.ts](./src/ui-toolkit.ts) exports URL helpers configured with Vite's base URL:
 
 ```tsx
 export const { getIconUrl, getIconUrlByName } = createGetIconUrl({
@@ -148,7 +150,7 @@ export const { getIconUrl, getIconUrlByName } = createGetIconUrl({
 });
 ```
 
-Use those helpers with `Icon`, as in [src/App.tsx](./src/App.tsx):
+Use those helpers with `Icon`, as in [src/App/IconDemo.tsx](./src/App/IconDemo.tsx):
 
 ```tsx
 <Icon icon={getIconUrlByName("Rocket")} />
@@ -157,9 +159,28 @@ Use those helpers with `Icon`, as in [src/App.tsx](./src/App.tsx):
 For a name supplied by runtime configuration, use `getIconUrl(name)` and provide
 a fallback such as `getIconUrlByName("Rocket")` if it returns `undefined`.
 
+## Source imports and demos
+
+The `~/` alias points to `src/` in both Vite and TypeScript. Import the app's
+styling and icon helpers with `import { tss } from "~/ui-toolkit"`, for example.
+
+The app lives in [src/App/](./src/App/). Its `index.ts` re-exports `App`, while
+[App.tsx](./src/App/App.tsx) composes the demos and dismisses the root splash
+screen once the lazy-loaded app is ready.
+
+| Demo                                                           | What it shows                                                                                                              |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [ResponsiveDesignDemo.tsx](./src/App/ResponsiveDesignDemo.tsx) | Use `breakpointsValues` and a `tss.create` closure over `theme.windowInnerWidth` to change the grid without media queries. |
+| [DarkModeDemo.tsx](./src/App/DarkModeDemo.tsx)                 | Read the mode from the tss theme context; get only the setter from `useDarkMode`.                                          |
+| [SplashScreenDemo.tsx](./src/App/SplashScreenDemo.tsx)         | Show a temporary loading overlay and clean up its timer and splash screen when loading ends or the demo unmounts.          |
+| [IconDemo.tsx](./src/App/IconDemo.tsx)                         | Select an icon name at runtime and render its SVG in different sizes.                                                      |
+| [MarkdownDemo.tsx](./src/App/MarkdownDemo.tsx)                 | Render rich Markdown, a code block and inline content.                                                                     |
+| [ThemedImageDemo.tsx](./src/App/ThemedImageDemo.tsx)           | Switch between light/dark assets and recolor a single SVG.                                                                 |
+| [ThemedSvgDemo.tsx](./src/App/ThemedSvgDemo.tsx)               | Resolve SVG fill and stroke classes against semantic colors and palette tokens.                                            |
+
 ## Developing and building
 
-Edit `playground/src/App.tsx` to try components. The app links the parent package
+Edit a demo under `playground/src/App/` to try components. The app links the parent package
 using `workspace:*` and enables its `onyxia-source` export condition in Vite and
 TypeScript. Changes to the library source appear live without building or linking
 the package manually. React and the shared styling dependencies are deduplicated.

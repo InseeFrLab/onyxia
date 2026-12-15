@@ -1,5 +1,5 @@
 import { createOnyxiaUi, useTheme, defaultGetTypographyDesc } from "onyxia-ui";
-import logoSvgUrl from "./assets/logo.svg?url";
+import logoSvgUrl from "~/assets/logo.svg?url";
 import { createTss } from "tss-react";
 import { createGetIconUrl } from "mui-icons-material-lazy";
 

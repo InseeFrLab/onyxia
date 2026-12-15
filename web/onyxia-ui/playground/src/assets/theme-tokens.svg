@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" role="img">
+  <title>SVG fill and stroke theme tokens</title>
+  <rect x="2" y="2" width="356" height="156" rx="16" fill="#ECEEF2" stroke="#B0BCCD" stroke-width="2" class="fill:theme.colors.useCases.surface['surface-secondary'] stroke:theme.colors.useCases.borders['border-neutral-primary']" />
+  <circle cx="80" cy="80" r="36" fill="#FE5634" class="fill:theme.colors.useCases.contents['content-focus']" />
+  <rect x="150" y="44" width="72" height="72" rx="12" fill="#FE3711" class="fill:theme.colors.palette.accent.primary['primary-500']" />
+  <path d="m254 82 22 22 40-48" fill="none" stroke="#2E333F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="stroke:theme.colors.useCases.contents['content-primary']" />
+</svg>
