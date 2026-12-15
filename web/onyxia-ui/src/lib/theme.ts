@@ -1,7 +1,4 @@
-import {
-    createTheme as createMuiTheme,
-    unstable_createMuiStrictModeTheme,
-} from "@mui/material/styles";
+import { createTheme as createMuiTheme } from "@mui/material/styles";
 // cf https://mui.com/x/react-data-grid/getting-started/#typescript
 import type {} from "@mui/x-data-grid/themeAugmentation";
 import {
@@ -81,7 +78,6 @@ export type ParamsOfCreateThemeFactory<
                     colorPaletteLegacyOverride: DeepPartial<ColorPaletteLegacy>;
                 }
               | undefined);
-    isReactStrictModeEnabled?: boolean;
     getTypographyDesc?: GetTypographyDesc<CustomTypographyVariantName>;
     spacingConfig?: SpacingConfig;
     getIconSizeInPx?: GetIconSizeInPx;
@@ -95,7 +91,6 @@ export function createThemeFactory<
         getTypographyDesc = defaultGetTypographyDesc as NonNullable<
             (typeof params)["getTypographyDesc"]
         >,
-        isReactStrictModeEnabled = false,
         spacingConfig = defaultSpacingConfig,
         getIconSizeInPx = defaultGetIconSizeInPx,
     } = params;
@@ -211,11 +206,7 @@ export function createThemeFactory<
                 rootFontSizePx: typographyDesc.rootFontSizePx,
             });
 
-        const muiTheme = (
-            isReactStrictModeEnabled
-                ? unstable_createMuiStrictModeTheme
-                : createMuiTheme
-        )({
+        const muiTheme = createMuiTheme({
             // https://material-ui.com/customization/palette/#using-a-color-object
             typography: createMuiTypographyOptions({
                 typographyDesc,

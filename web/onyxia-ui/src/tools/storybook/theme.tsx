@@ -11,7 +11,6 @@ console.log(tourSvgUrl, servicesSvgUrl);
 
 const { OnyxiaUi: OnyxiaUiWithoutEmotionCache } = createOnyxiaUi({
     isScoped: true,
-    isReactStrictModeEnabled: false,
     getTypographyDesc: params => ({
         ...defaultGetTypographyDesc(params),
         fontFamily: '"Work Sans", sans-serif',
