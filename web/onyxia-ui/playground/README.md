@@ -175,8 +175,38 @@ screen once the lazy-loaded app is ready.
 | [SplashScreenDemo.tsx](./src/App/SplashScreenDemo.tsx)         | Show a temporary loading overlay and clean up its timer and splash screen when loading ends or the demo unmounts.          |
 | [IconDemo.tsx](./src/App/IconDemo.tsx)                         | Select an icon name at runtime and render its SVG in different sizes.                                                      |
 | [MarkdownDemo.tsx](./src/App/MarkdownDemo.tsx)                 | Render rich Markdown, a code block and inline content.                                                                     |
-| [ThemedImageDemo.tsx](./src/App/ThemedImageDemo.tsx)           | Switch between light/dark assets and recolor a single SVG.                                                                 |
-| [ThemedSvgDemo.tsx](./src/App/ThemedSvgDemo.tsx)               | Resolve SVG fill and stroke classes against semantic colors and palette tokens.                                            |
+| [ThemedImageDemo.tsx](./src/App/ThemedImageDemo.tsx)           | Switch light/dark assets and apply SVG fill/stroke classes using semantic colors or palette tokens.                        |
+
+## Theme-aware SVG assets
+
+Use `ThemedImage` for both SVG and raster images. The SVG renderer is an internal
+implementation detail; there is no public `onyxia-ui/ThemedSvg` entry point.
+
+The [ThemedImage demo](./src/App/ThemedImageDemo.tsx) combines light/dark asset
+selection with an SVG whose individual shapes reference theme tokens. Open the
+[sample SVG](./src/assets/theme-tokens.svg) to see the classes in context:
+
+```xml
+<circle fill="#FE5634"
+    class="fill:theme.colors.useCases.contents['content-focus']" />
+<path stroke="#FE3711"
+    class="stroke:theme.colors.palette.accent.primary['primary-500']" />
+```
+
+The format is `<fill|stroke>:theme.colors.<useCases|palette>.<path>`. Put these
+classes on the SVG root or any descendant. Paths support dot notation and quoted
+brackets at any nesting depth; class names must not contain whitespace. Colors
+update with the theme. Missing or invalid paths leave the asset's fallback fill
+or stroke unchanged.
+
+Legacy `onyxia-fill-*` and `onyxia-stroke-*` classes remain supported against the
+legacy theme colors. A modern class takes precedence when both target the same
+property on the same element.
+
+For image URLs outside a component, use `getThemedImageUrl({ url, theme })` from
+`onyxia-ui/ThemedImage`. It returns an SVG Blob URL with the theme colors applied,
+or the resolved original URL for a raster image. Revoke returned Blob URLs when
+finished with them. In React, `useThemedImageUrl` manages this cleanup for you.
 
 ## Developing and building
 

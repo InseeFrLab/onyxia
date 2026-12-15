@@ -12,15 +12,15 @@ import {
     LazySvg,
     fetchSvgAsHTMLElement,
     type LazySvgProps,
-} from "../../tools/LazySvg.js";
-import { tss, useStyles as useTheme } from "../../lib/tss.js";
+} from "../../../tools/LazySvg.js";
+import { tss, useStyles as useTheme } from "../../../lib/tss.js";
 import { assert, type Equals } from "tsafe/assert";
 import {
     type ThemedAssetUrl,
     useResolveThemedAssetUrl,
     resolveThemedAssetUrl,
-} from "../../lib/ThemedAssetUrl.js";
-import type { Theme } from "../../lib/theme.js";
+} from "../../../lib/ThemedAssetUrl.js";
+import type { Theme } from "../../../lib/theme.js";
 
 type SvgTheme = Pick<Theme, "isDarkModeEnabled"> & {
     colors: Pick<Theme["colors"], "palette" | "useCases">;

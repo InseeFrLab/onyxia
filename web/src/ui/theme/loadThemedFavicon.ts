@@ -1,4 +1,4 @@
-import { getThemedSvgAsBlobUrl } from "onyxia-ui/ThemedSvg";
+import { getThemedImageUrl } from "onyxia-ui/ThemedImage";
 import { env } from "env";
 import { resolveThemedAssetUrl } from "onyxia-ui/lib/ThemedAssetUrl";
 import { assert } from "tsafe/assert";
@@ -62,8 +62,8 @@ export async function loadThemedFavicon(params: {
                 let dataUrl: string;
 
                 try {
-                    dataUrl = await getThemedSvgAsBlobUrl({
-                        svgUrl: faviconUrl,
+                    dataUrl = await getThemedImageUrl({
+                        url: faviconUrl,
                         theme
                     });
                 } catch (error) {

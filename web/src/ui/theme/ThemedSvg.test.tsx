@@ -2,12 +2,8 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-    ThemedSvg,
-    createThemedSvg,
-    getThemedSvgAsBlobUrl,
-    useThemedSvgAsBlobUrl
-} from "onyxia-ui/ThemedSvg";
+import { createThemedSvg } from "../../../onyxia-ui/src/components/internal/ThemedSvg";
+import { ThemedImage, getThemedImageUrl, useThemedImageUrl } from "onyxia-ui/ThemedImage";
 import { colorPalette_default, createColorUseCases } from "onyxia-ui/lib/color";
 import {
     colorPaletteLegacy_default,
@@ -121,9 +117,26 @@ describe("themed SVGs", () => {
     }
 
     async function convert(url: string, theme = context.theme!) {
-        const result = await getThemedSvgAsBlobUrl({ svgUrl: url, theme });
+        const result = await getThemedImageUrl({ url, theme });
         return readBlob(blobs.get(result)!);
     }
+
+    it("resolves raster assets through the public image API without fetching or creating Blobs", async () => {
+        const fetchSpy = vi.fn();
+        vi.stubGlobal("fetch", fetchSpy);
+        const url = { light: "/day.png", dark: "/night.png" };
+        expect(await getThemedImageUrl({ url, theme: context.theme! })).toBe("/day.png");
+        await render(<ThemedImage url={url} alt="Landscape" />);
+        expect(container.querySelector("img")!.getAttribute("src")).toBe("/day.png");
+        expect(container.querySelector("img")!.alt).toBe("Landscape");
+
+        context.theme = makeTheme(true);
+        expect(await getThemedImageUrl({ url, theme: context.theme })).toBe("/night.png");
+        await render(<ThemedImage url={url} alt="Landscape" />);
+        expect(container.querySelector("img")!.getAttribute("src")).toBe("/night.png");
+        expect(fetchSpy).not.toHaveBeenCalled();
+        expect(createObjectURL).not.toHaveBeenCalled();
+    });
 
     it("keeps the existing logo class bound to the original legacy focus color", async () => {
         const theme = context.theme!;
@@ -131,12 +144,12 @@ describe("themed SVGs", () => {
         theme.legacy.colors.useCases.typography.textFocus = "#445566";
         const url = svgUrl(logo);
 
-        await render(<ThemedSvg svgUrl={url} />);
+        await render(<ThemedImage url={url} />);
         expect(getComputedStyle(container.querySelector("svg")!).fill).toBe("#445566");
         expect((await convert(url)).getAttribute("fill")).toBe("#445566");
 
         context.theme = makeTheme(true);
-        await render(<ThemedSvg svgUrl={url} />);
+        await render(<ThemedImage url={url} />);
         expect(getComputedStyle(container.querySelector("svg")!).fill).toBe(
             context.theme.legacy.colors.useCases.typography.textFocus
         );
@@ -152,7 +165,7 @@ describe("themed SVGs", () => {
                 '<path id="b" class=\'stroke:theme.colors.palette["future.group"].deep["not-a-token"]\'/>'
         );
 
-        await render(<ThemedSvg svgUrl={url} />);
+        await render(<ThemedImage url={url} />);
         const result = await convert(url);
         expect(getComputedStyle(container.querySelector("#a")!).fill).toBe(
             theme.colors.useCases.surface["surface-primary"]
@@ -167,7 +180,7 @@ describe("themed SVGs", () => {
         Object.assign(context.theme.colors.palette, {
             "future.group": { deep: { "not-a-token": "#654321" } }
         });
-        await render(<ThemedSvg svgUrl={url} />);
+        await render(<ThemedImage url={url} />);
         expect(getComputedStyle(container.querySelector("#b")!).stroke).toBe("#654321");
     });
 
@@ -201,7 +214,7 @@ describe("themed SVGs", () => {
         );
         const source = await fetchSvgAsHTMLElement(url);
         const original = source!.outerHTML;
-        await render(<ThemedSvg svgUrl={url} />);
+        await render(<ThemedImage url={url} />);
         const light = await convert(url);
         expect(light.firstElementChild!.getAttribute("fill")).toBe(
             context.theme!.colors.useCases.surface["surface-primary"]
@@ -232,8 +245,8 @@ describe("themed SVGs", () => {
     it("resolves light/dark asset URLs and applies classes on the SVG root", async () => {
         const light = svgUrl(logo);
         const dark = svgUrl(logo.replace("#FF562C", "#abcdef"));
-        const url = await getThemedSvgAsBlobUrl({
-            svgUrl: { light, dark },
+        const url = await getThemedImageUrl({
+            url: { light, dark },
             theme: makeTheme(true)
         });
         expect((await readBlob(blobs.get(url)!)).getAttribute("fill")).toBe(
@@ -243,7 +256,7 @@ describe("themed SVGs", () => {
 
     it("updates Blob hooks on asset/theme changes and revokes URLs on replacement and unmount", async () => {
         function Preview({ url }: { url?: string }) {
-            const src = useThemedSvgAsBlobUrl(url);
+            const src = useThemedImageUrl(url);
             return <img src={src} alt="Preview" />;
         }
         const first = svgUrl(logo);
@@ -284,7 +297,7 @@ describe("themed SVGs", () => {
             )
         );
         function Preview() {
-            const src = useThemedSvgAsBlobUrl("/pending.svg");
+            const src = useThemedImageUrl("/pending.svg");
             return <img src={src} alt="Preview" />;
         }
         await render(<Preview />);

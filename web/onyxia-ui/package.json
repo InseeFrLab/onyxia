@@ -264,11 +264,6 @@
             "types": "./dist/components/ThemedImage/index.d.ts",
             "default": "./dist/components/ThemedImage/index.js"
         },
-        "./ThemedSvg": {
-            "onyxia-source": "./src/components/ThemedSvg/index.ts",
-            "types": "./dist/components/ThemedSvg/index.d.ts",
-            "default": "./dist/components/ThemedSvg/index.js"
-        },
         "./legacy-Tooltip": {
             "onyxia-source": "./src/legacy-components/Tooltip/index.ts",
             "types": "./dist/legacy-components/Tooltip/index.d.ts",
@@ -442,9 +437,6 @@
             ],
             "ThemedImage": [
                 "dist/components/ThemedImage/index.d.ts"
-            ],
-            "ThemedSvg": [
-                "dist/components/ThemedSvg/index.d.ts"
             ],
             "lib": [
                 "dist/lib/index.d.ts"

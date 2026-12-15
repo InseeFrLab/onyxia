@@ -1,6 +1,6 @@
 import * as React from "react";
-import "../../assets/fonts/WorkSans/font.css";
-import "../../assets/fonts/Marianne/font.css";
+import "../../../res/fonts/WorkSans/font.css";
+import "../../../res/fonts/Marianne/font.css";
 import { createOnyxiaUi, defaultGetTypographyDesc } from "../../lib/index.js";
 import { emotionCache } from "./emotionCache.js";
 import { CacheProvider } from "@emotion/react";

@@ -67,7 +67,6 @@ import { createOnyxiaUi, useTheme, useDarkMode } from "onyxia-ui";
 import { Icon } from "onyxia-ui/Icon";
 import { Markdown } from "onyxia-ui/Markdown";
 import { ThemedImage } from "onyxia-ui/ThemedImage";
-import { ThemedSvg } from "onyxia-ui/ThemedSvg";
 import { Button } from "onyxia-ui/legacy-Button";
 import { LazySvg } from "onyxia-ui/tools-LazySvg";
 ```
@@ -88,6 +87,12 @@ The package source lives in this repository and is published independently as
 
 Each public component has its own directory with an `index.ts`, implementation
 and colocated `Component.story.tsx`.
+
+Implementation details such as the SVG renderer live in
+[src/components/internal/](./src/components/internal/) and have no public entry
+points. Use `ThemedImage` for both SVG and raster assets; the
+[playground tutorial](./playground/README.md#theme-aware-svg-assets) explains the
+SVG classes that bind fill and stroke colors to the theme.
 
 From `web/onyxia-ui`:
 

@@ -1,6 +1,11 @@
-import { ThemedSvg, useThemedSvgAsBlobUrl } from "../ThemedSvg/ThemedSvg.js";
+import {
+    ThemedSvg,
+    getThemedSvgAsBlobUrl,
+    useThemedSvgAsBlobUrl,
+} from "../internal/ThemedSvg/ThemedSvg.js";
 import {
     type ThemedAssetUrl,
+    resolveThemedAssetUrl,
     useResolveThemedAssetUrl,
 } from "../../lib/ThemedAssetUrl.js";
 
@@ -16,6 +21,24 @@ function getIsSvg(url: string) {
     );
 }
 
+/**
+ * Renders an image from one URL or a light/dark URL pair. SVGs are rendered inline
+ * and recolored using classes on their root or descendants:
+ * `fill:theme.colors.useCases.contents['content-focus']`
+ * `stroke:theme.colors.palette.accent.primary['primary-500']`
+ *
+ * Both fill and stroke support any nested path under theme.colors.useCases or
+ * theme.colors.palette. Dot notation and quoted bracket notation can be mixed;
+ * paths must not contain whitespace. Missing paths preserve the SVG's fallback
+ * colors. Legacy onyxia-fill/stroke-* classes remain supported.
+ *
+ * @example
+ * <ThemedImage url={{ light: "/day.svg", dark: "/night.svg" }} alt="Landscape" />
+ *
+ * @example
+ * // In /logo.svg: <path class="fill:theme.colors.useCases.contents['content-focus']" ... />
+ * <ThemedImage url="/logo.svg" alt="Logo" />
+ */
 export function ThemedImage(props: Props) {
     const { className, alt = "" } = props;
 
@@ -30,6 +53,40 @@ export function ThemedImage(props: Props) {
     );
 }
 
+/**
+ * Resolves a light/dark image URL outside React. For SVGs, applies theme color
+ * classes and returns a Blob URL; other image URLs are returned unchanged.
+ * The caller owns any returned Blob URL and must revoke it when no longer used.
+ * Use useThemedImageUrl in React to manage that lifetime automatically.
+ *
+ * @example
+ * const url = await getThemedImageUrl({ url: "/logo.svg", theme });
+ * image.src = url;
+ * // After replacing/removing the image:
+ * if (url.startsWith("blob:")) URL.revokeObjectURL(url);
+ */
+export async function getThemedImageUrl(params: {
+    url: ThemedAssetUrl;
+    theme: Parameters<typeof getThemedSvgAsBlobUrl>[0]["theme"];
+}): Promise<string> {
+    const { theme } = params;
+    const url = resolveThemedAssetUrl({
+        themedAssetUrl: params.url,
+        isDarkModeEnabled: theme.isDarkModeEnabled,
+    });
+
+    return getIsSvg(url) ? getThemedSvgAsBlobUrl({ svgUrl: url, theme }) : url;
+}
+
+/**
+ * Resolves an image URL for the active theme, including recoloring SVGs as Blob
+ * URLs. Revokes generated Blob URLs when the asset/theme changes or on unmount.
+ * Returns undefined while an SVG loads or when no asset is provided.
+ *
+ * @example
+ * const url = useThemedImageUrl({ light: "/day.svg", dark: "/night.svg" });
+ * return <img src={url} alt="Landscape" />;
+ */
 export function useThemedImageUrl(
     themedAssetUrl: ThemedAssetUrl | undefined,
 ): string | undefined {

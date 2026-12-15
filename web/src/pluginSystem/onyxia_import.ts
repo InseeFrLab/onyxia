@@ -91,7 +91,6 @@ export type OnyxiaImportModules = {
     "onyxia-ui": typeof import("onyxia-ui");
     "onyxia-ui/Markdown": typeof import("onyxia-ui/Markdown");
     "onyxia-ui/ThemedImage": typeof import("onyxia-ui/ThemedImage");
-    "onyxia-ui/ThemedSvg": typeof import("onyxia-ui/ThemedSvg");
     "onyxia-ui/legacy-Alert": typeof import("onyxia-ui/legacy-Alert");
     "onyxia-ui/legacy-BaseBar": typeof import("onyxia-ui/legacy-BaseBar");
     "onyxia-ui/legacy-Breadcrumb": typeof import("onyxia-ui/legacy-Breadcrumb");
@@ -377,7 +376,6 @@ export function onyxia_import(
         | "onyxia-ui"
         | "onyxia-ui/Markdown"
         | "onyxia-ui/ThemedImage"
-        | "onyxia-ui/ThemedSvg"
         | "onyxia-ui/legacy-Alert"
         | "onyxia-ui/legacy-BaseBar"
         | "onyxia-ui/legacy-Breadcrumb"
@@ -711,8 +709,6 @@ export function onyxia_import(
             return import("onyxia-ui/Markdown");
         case "onyxia-ui/ThemedImage":
             return import("onyxia-ui/ThemedImage");
-        case "onyxia-ui/ThemedSvg":
-            return import("onyxia-ui/ThemedSvg");
         case "onyxia-ui/legacy-Alert":
             return import("onyxia-ui/legacy-Alert");
         case "onyxia-ui/legacy-BaseBar":

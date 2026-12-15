@@ -7,7 +7,6 @@ import { SplashScreenDemo } from "./SplashScreenDemo";
 import { IconDemo } from "./IconDemo";
 import { MarkdownDemo } from "./MarkdownDemo";
 import { ThemedImageDemo } from "./ThemedImageDemo";
-import { ThemedSvgDemo } from "./ThemedSvgDemo";
 
 export function App() {
     const { hideRootSplashScreen } = useSplashScreen();
@@ -33,7 +32,6 @@ export function App() {
             <IconDemo />
             <MarkdownDemo />
             <ThemedImageDemo />
-            <ThemedSvgDemo />
         </main>
     );
 }
