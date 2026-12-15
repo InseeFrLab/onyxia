@@ -5,7 +5,6 @@ import { capitalize } from "tsafe/capitalize";
 import { assert } from "tsafe";
 import type { Equals } from "tsafe/Equals";
 import { breakpointsValues } from "../../lib/breakpoints.js";
-import { variantNameUsedForMuiButton } from "../../lib/typography.js";
 import { pxToNumber } from "../../tools/pxToNumber.js";
 import { Icon, type IconProps } from "../../components/Icon/Icon.js";
 import { symToStr } from "tsafe/symToStr";
@@ -244,8 +243,7 @@ const useStyles = tss
                     2 * theme.spacing(paddingSpacingTopBottom) +
                     2 * borderWidth +
                     pxToNumber(
-                        theme.typography.variants[variantNameUsedForMuiButton]
-                            .style.lineHeight,
+                        theme.typography.variants["label 1"].style.lineHeight,
                     );
 
                 return {

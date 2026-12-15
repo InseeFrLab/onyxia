@@ -1,4 +1,4 @@
-import type { Theme } from "ui/theme";
+import type { Theme } from "onyxia-ui";
 
 /**
  * The look shared by every field of the AI providers tab (Figma's "CodeFrame").

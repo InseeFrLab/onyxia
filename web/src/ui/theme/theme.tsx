@@ -1,10 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import {
-    createOnyxiaUi,
-    defaultGetTypographyDesc,
-    defaultSpacingConfig,
-    defaultGetIconSizeInPx
-} from "onyxia-ui";
+import { createOnyxiaUi, defaultSpacingConfig, defaultGetIconSizeInPx } from "onyxia-ui";
 import { getColorPaletteOverride } from "./colorPalette";
 import { env } from "env";
 import { loadThemedFavicon as loadThemedFavicon_base } from "./loadThemedFavicon";
@@ -15,21 +10,12 @@ import { targetWindowInnerWidth } from "ui/theme/targetWindowInnerWidth";
 import { isStorybook } from "ui/tools/isStorybook";
 import { css, cx, emotionCache } from "./emotionCache";
 
-const {
-    OnyxiaUi: OnyxiaUiWithoutEmotionCache,
-    evtTheme,
-    ofTypeTheme
-} = createOnyxiaUi({
-    getTypographyDesc: params => ({
-        ...defaultGetTypographyDesc({
-            ...params,
-            // We don't want the font to be responsive
-            // By default, the font size change depending on the screen size,
-            // we don't want that here so we fix the windowInnerWidth.
-            windowInnerWidth: targetWindowInnerWidth
-        }),
-        fontFamily: `'${env.FONT.fontFamily}'`
-    }),
+const { OnyxiaUi: OnyxiaUiWithoutEmotionCache, evtTheme } = createOnyxiaUi({
+    fontFamily: `'${env.FONT.fontFamily}'`,
+    // Keep typography at XL sizes regardless of viewport width or screen-scaler.
+    responsiveness: {
+        typography: false
+    },
     colorPaletteOverride: getColorPaletteOverride,
     splashScreenParams: isStorybook
         ? undefined
@@ -65,8 +51,6 @@ export function OnyxiaUi(props: { children: React.ReactNode; darkMode?: boolean 
         </CacheProvider>
     );
 }
-
-export type Theme = typeof ofTypeTheme;
 
 export const loadThemedFavicon = () =>
     loadThemedFavicon_base({ evtTheme: Evt.loosenType(evtTheme) });

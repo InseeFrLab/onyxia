@@ -1,25 +1,19 @@
-import { createOnyxiaUi, useTheme, defaultGetTypographyDesc } from "onyxia-ui";
+import { createOnyxiaUi, useTheme } from "onyxia-ui";
 import logoSvgUrl from "~/assets/logo.svg?url";
 import { createTss } from "tss-react";
 import { createGetIconUrl } from "mui-icons-material-lazy";
 
-export const { OnyxiaUi, ofTypeTheme } = createOnyxiaUi({
-    getTypographyDesc: params => ({
-        ...defaultGetTypographyDesc(params),
-        fontFamily: '"Work Sans", sans-serif',
-    }),
+export const { OnyxiaUi } = createOnyxiaUi({
+    fontFamily: '"Work Sans", sans-serif',
     splashScreenParams: {
         assetUrl: logoSvgUrl,
         minimumDisplayDuration: 0,
     },
 });
 
-export type Theme = typeof ofTypeTheme;
-
 export const { tss } = createTss({
     useContext() {
-        const theme = useTheme<Theme>();
-
+        const theme = useTheme();
         return { theme };
     },
 });

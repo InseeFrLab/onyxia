@@ -1,18 +1,16 @@
 import { memo, forwardRef, createElement, type ComponentProps } from "react";
 import { assert, type Equals } from "tsafe/assert";
 import { tss } from "../../lib/tss.js";
-import type { Theme } from "../../lib/theme.js";
 import { symToStr } from "tsafe/symToStr";
-import type { TypographyDesc } from "../../lib/typography.js";
+import type { Typography } from "../../lib/typography.js";
 
 export type TextProps = {
     className?: string;
-    //typo: TypographyVariantNameCustom | TypographyDesc.VariantNameBase;
-    typo: TypographyDesc.VariantNameBase;
+    typo: Typography.VariantName;
     color?: "primary" | "secondary" | "disabled" | "focus";
     children: React.ReactNode;
-    htmlComponent?: TypographyDesc.HtmlComponent;
-    componentProps?: ComponentProps<TypographyDesc.HtmlComponent>;
+    htmlComponent?: keyof HTMLElementTagNameMap;
+    componentProps?: ComponentProps<keyof HTMLElementTagNameMap>;
 
     fixedSize_enabled?: boolean;
     fixedSize_content?: string;
@@ -131,26 +129,3 @@ const useStyles = tss
             },
         }),
     );
-
-type ExtractCustomTypographyVariantName<T> = T extends Theme<
-    infer CustomTypographyVariantName
->
-    ? CustomTypographyVariantName
-    : never;
-
-export function createTextWithCustomTypos<T extends Theme<any>>() {
-    type TypographyVariantNameCustom = ExtractCustomTypographyVariantName<T>;
-
-    return {
-        Text: Text as any as React.MemoExoticComponent<
-            React.ForwardRefExoticComponent<
-                (Omit<TextProps, "typo"> & {
-                    typo:
-                        | TypographyDesc.VariantNameBase
-                        | TypographyVariantNameCustom;
-                }) &
-                    React.RefAttributes<any>
-            >
-        >,
-    };
-}

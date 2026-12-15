@@ -1,5 +1,5 @@
 import { Text } from "./Text.js";
-import type { TypographyDesc } from "../../lib/typography.js";
+import type { Typography } from "../../lib/typography.js";
 import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { assert } from "tsafe/assert";
@@ -21,7 +21,7 @@ const variantNameBase = [
 ] as const;
 
 {
-    type A = TypographyDesc.VariantNameBase;
+    type A = Typography.VariantName;
     type B = (typeof variantNameBase)[number];
 
     type X = Exclude<A, B>;

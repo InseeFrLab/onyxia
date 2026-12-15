@@ -1,7 +1,7 @@
 import * as React from "react";
 import "../../../res/fonts/WorkSans/font.css";
 import "../../../res/fonts/Marianne/font.css";
-import { createOnyxiaUi, defaultGetTypographyDesc } from "../../lib/index.js";
+import { createOnyxiaUi } from "../../lib/index.js";
 import { emotionCache } from "./emotionCache.js";
 import { CacheProvider } from "@emotion/react";
 import tourSvgUrl from "./assets/svg/Tour.svg";
@@ -11,11 +11,7 @@ console.log(tourSvgUrl, servicesSvgUrl);
 
 const { OnyxiaUi: OnyxiaUiWithoutEmotionCache } = createOnyxiaUi({
     isScoped: true,
-    getTypographyDesc: params => ({
-        ...defaultGetTypographyDesc(params),
-        fontFamily: '"Work Sans", sans-serif',
-        //"fontFamily": "Marianne, sans-serif",
-    }),
+    fontFamily: '"Work Sans", sans-serif',
 });
 
 export function OnyxiaUi(props: {

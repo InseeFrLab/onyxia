@@ -42,10 +42,7 @@ Then tell `onyxia-ui` which font family to use in [src/ui-toolkit.ts](./src/ui-t
 
 ```tsx
 createOnyxiaUi({
-    getTypographyDesc: params => ({
-        ...defaultGetTypographyDesc(params),
-        fontFamily: '"Work Sans", sans-serif',
-    }),
+    fontFamily: '"Work Sans", sans-serif',
     // Other theme and splash screen options...
 });
 ```
@@ -98,13 +95,13 @@ screen.
 ## 4. Use the theme as the tss-react context
 
 `onyxia-ui` is designed to be used alongside `tss-react`, with the theme object
-provided through its styling context. [src/ui-toolkit.ts](./src/ui-toolkit.ts) derives a
-`Theme` type from `createOnyxiaUi` and creates the app's styling API:
+provided through its styling context. [src/ui-toolkit.ts](./src/ui-toolkit.ts) uses
+the typed `useTheme()` hook to create the app's styling API:
 
 ```tsx
 export const { tss } = createTss({
     useContext() {
-        return { theme: useTheme<Theme>() };
+        return { theme: useTheme() };
     },
 });
 ```

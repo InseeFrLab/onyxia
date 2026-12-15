@@ -1,10 +1,9 @@
 import { createTss } from "tss-react";
 import { useTheme } from "onyxia-ui";
-import type { Theme } from "onyxia-ui/lib/theme";
 
 export const { tss } = createTss({
     useContext: function useContext() {
-        const theme = useTheme<Theme>();
+        const theme = useTheme();
         return { theme };
     }
 });

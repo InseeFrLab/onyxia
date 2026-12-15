@@ -3,7 +3,7 @@ import { env } from "env";
 import { resolveThemedAssetUrl } from "onyxia-ui/lib/ThemedAssetUrl";
 import { assert } from "tsafe/assert";
 import type { StatefulReadonlyEvt } from "evt";
-import type { Theme } from "./theme";
+import type { Theme } from "onyxia-ui";
 import { onlyIfChanged } from "evt/operators/onlyIfChanged";
 
 export async function loadThemedFavicon(params: {

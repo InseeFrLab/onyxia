@@ -15,11 +15,10 @@ import {
     convertColorPalette_currentToLegacy,
     convertColorPalette_legacyToCurrent,
 } from "./color.legacy.js";
-import type { GetTypographyDesc } from "./typography.js";
 import {
-    defaultGetTypographyDesc,
+    type Typography,
+    createTypography,
     createMuiTypographyOptions,
-    getComputedTypography,
 } from "./typography.js";
 import { createMuiPaletteOptions } from "./color.js";
 import { shadows } from "./shadows.js";
@@ -30,7 +29,6 @@ import { defaultGetIconSizeInPx, getIconSizesInPxByName } from "./icon.js";
 import { breakpointsValues } from "./breakpoints.js";
 import { capitalize } from "tsafe/capitalize";
 import type { Theme as MuiTheme } from "@mui/material";
-import type { ComputedTypography } from "./typography.js";
 import type { IconSizeName } from "./icon.js";
 import { useContext, createContext } from "react";
 import { memoize } from "../tools/memoize.js";
@@ -38,14 +36,14 @@ import { type GridRowClassNameParams } from "@mui/x-data-grid";
 import type { DeepPartial } from "../tools/DeepPartial.js";
 import { mergeDeep } from "../tools/mergeDeep.js";
 
-export type Theme<CustomTypographyVariantName extends string = never> = {
+export type Theme = {
     isDarkModeEnabled: boolean;
     colors: {
         palette: ColorPalette;
         useCases: ColorUseCases;
         getUseCases: (params: { isDarkModeEnabled: boolean }) => ColorUseCases;
     };
-    typography: ComputedTypography<CustomTypographyVariantName>;
+    typography: Typography;
     shadows: typeof shadows;
     spacing: Spacing;
     muiTheme: MuiTheme;
@@ -62,9 +60,12 @@ export type Theme<CustomTypographyVariantName extends string = never> = {
     };
 };
 
-export type ParamsOfCreateThemeFactory<
-    CustomTypographyVariantName extends string,
-> = {
+export type ParamsOfCreateThemeFactory = {
+    fontFamily: string;
+    responsiveness?: {
+        /** Default true */
+        typography?: boolean;
+    };
     colorPaletteOverride?:
         | DeepPartial<ColorPalette>
         | {
@@ -78,21 +79,17 @@ export type ParamsOfCreateThemeFactory<
                     colorPaletteLegacyOverride: DeepPartial<ColorPaletteLegacy>;
                 }
               | undefined);
-    getTypographyDesc?: GetTypographyDesc<CustomTypographyVariantName>;
     spacingConfig?: SpacingConfig;
     getIconSizeInPx?: GetIconSizeInPx;
 };
 
-export function createThemeFactory<
-    CustomTypographyVariantName extends string = never,
->(params: ParamsOfCreateThemeFactory<CustomTypographyVariantName>) {
+export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
     const {
+        fontFamily,
         colorPaletteOverride,
-        getTypographyDesc = defaultGetTypographyDesc as NonNullable<
-            (typeof params)["getTypographyDesc"]
-        >,
         spacingConfig = defaultSpacingConfig,
         getIconSizeInPx = defaultGetIconSizeInPx,
+        responsiveness: { typography: responsiveness_typography = true } = {},
     } = params;
 
     const getColorPalettes = (params: {
@@ -158,11 +155,14 @@ export function createThemeFactory<
         isDarkModeEnabled: boolean;
         windowInnerWidth: number;
         rootFontSizePx: number;
-    }): Theme<CustomTypographyVariantName> {
+    }): Theme {
         const { isDarkModeEnabled, windowInnerWidth, rootFontSizePx } = params;
 
-        const typographyDesc = getTypographyDesc({
-            windowInnerWidth,
+        const typography = createTypography({
+            fontFamily,
+            windowInnerWidth: responsiveness_typography
+                ? windowInnerWidth
+                : breakpointsValues.xl,
             rootFontSizePx,
         });
 
@@ -203,14 +203,11 @@ export function createThemeFactory<
             spacingConfig({
                 factorOrExplicitNumberOfPx,
                 windowInnerWidth,
-                rootFontSizePx: typographyDesc.rootFontSizePx,
+                rootFontSizePx,
             });
 
         const muiTheme = createMuiTheme({
-            // https://material-ui.com/customization/palette/#using-a-color-object
-            typography: createMuiTypographyOptions({
-                typographyDesc,
-            }),
+            typography: createMuiTypographyOptions({ typography }),
             palette: createMuiPaletteOptions({
                 isDarkModeEnabled,
                 ...(colorPalettes.isTruthSourceLegacy
@@ -329,6 +326,7 @@ export function createThemeFactory<
         });
 
         return {
+            isDarkModeEnabled,
             colors: {
                 palette: colorPalettes.colorPalette,
                 useCases: colorUseCases,
@@ -343,8 +341,7 @@ export function createThemeFactory<
                         createColorUseCasesLegacy_memoized(isDarkModeEnabled),
                 },
             },
-            typography: getComputedTypography({ typographyDesc }),
-            isDarkModeEnabled,
+            typography,
             shadows,
             spacing: (() => {
                 const toFinalValue = (value: number | string) =>
@@ -406,7 +403,7 @@ export function createThemeFactory<
             iconSizesInPxByName: getIconSizesInPxByName({
                 getIconSizeInPx,
                 windowInnerWidth,
-                rootFontSizePx: typographyDesc.rootFontSizePx,
+                rootFontSizePx,
             }),
             windowInnerWidth,
         };
@@ -419,7 +416,7 @@ export function createThemeFactory<
 
 export const themeContext = createContext<Theme | undefined>(undefined);
 
-export function useTheme<T = Theme>(): T {
+export function useTheme(): Theme {
     const theme = useContext(themeContext);
 
     if (theme === undefined) {
@@ -427,7 +424,7 @@ export function useTheme<T = Theme>(): T {
         if ("__STORYBOOK_ADDONS" in window) {
             // Storybook MDX is unreliable, sometime the components gets rendered
             // without the decorator
-            return getAllRedTheme() as T;
+            return getAllRedTheme();
         }
 
         throw new Error(
@@ -435,11 +432,12 @@ export function useTheme<T = Theme>(): T {
         );
     }
 
-    return theme as T;
+    return theme;
 }
 
 const getAllRedTheme = memoize(() => {
     const { createTheme } = createThemeFactory({
+        fontFamily: "sans-serif",
         colorPaletteOverride: JSON.parse(
             JSON.stringify(colorPalette_default).replace(
                 /"#[^"]"/g,

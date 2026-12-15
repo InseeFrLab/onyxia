@@ -41,11 +41,8 @@ let hasCreateOnyxiaUiBeenCalled = false;
  * Set to true in storybook or in any context where you don't want OnyxiaUi
  * to have side effect beyond the scope of the children of the <OnyxiaUi /> component.
  */
-export function createOnyxiaUi<
-    CustomTypographyVariantName extends string = never,
-    IsScoped extends boolean = false,
->(
-    params: ParamsOfCreateThemeFactory<CustomTypographyVariantName> & {
+export function createOnyxiaUi<IsScoped extends boolean = false>(
+    params: ParamsOfCreateThemeFactory & {
         isScoped?: IsScoped;
         splashScreenParams?: SplashScreenParams;
         defaultIsDarkModeEnabled?: boolean;
@@ -56,12 +53,11 @@ export function createOnyxiaUi<
         darkMode?: boolean;
         children: ReactNode;
     }) => ReactElement;
-    ofTypeTheme: Theme<CustomTypographyVariantName>;
 } & (IsScoped extends true
     ? {}
     : {
           evtTheme: StatefulReadonlyEvt<
-              Theme<CustomTypographyVariantName> & {
+              Theme & {
                   setIsDarkModeEnabled: (isDarkModeEnabled: boolean) => void;
               }
           >;
@@ -349,7 +345,6 @@ export function createOnyxiaUi<
 
     return {
         OnyxiaUi,
-        ofTypeTheme: null as any,
         evtTheme: evtTheme as any,
     };
 }

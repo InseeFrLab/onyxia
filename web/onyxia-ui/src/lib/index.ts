@@ -4,14 +4,8 @@ export {
     type ColorUseCasesLegacy,
 } from "./color.legacy.js";
 
-export type {
-    TypographyDesc,
-    ComputedTypography,
-    GetTypographyDesc,
-} from "./typography.js";
-export { defaultGetTypographyDesc } from "./typography.js";
+export type { Typography } from "./typography.js";
 
-export * from "./breakpoints.js";
 export { breakpointsValues } from "./breakpoints.js";
 
 export type { SpacingConfig, Spacing } from "./spacing.js";
@@ -26,8 +20,7 @@ export {
     useResolveThemedAssetUrl,
 } from "./ThemedAssetUrl.js";
 
-export type { Theme } from "./theme.js";
-export { useTheme } from "./theme.js";
+export { type Theme, useTheme } from "./theme.js";
 export { useDarkMode } from "./darkMode.js";
 export { createOnyxiaUi } from "./OnyxiaUi.js";
 export { useSplashScreen } from "./SplashScreen.js";
