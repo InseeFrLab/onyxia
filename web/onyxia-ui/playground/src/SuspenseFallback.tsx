@@ -9,7 +9,6 @@ export function SuspenseFallback() {
         return () => {
             hideSplashScreen();
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return null;

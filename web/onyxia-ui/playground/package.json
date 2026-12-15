@@ -4,6 +4,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "postinstall": "mui-icons-material-lazy postinstall",
         "dev": "vite",
         "build": "tsc -b && vite build",
         "lint": "oxlint",
@@ -14,6 +15,8 @@
         "@emotion/styled": "^11.14.0",
         "@mui/material": "^6.4.12",
         "onyxia-ui": "workspace:*",
+        "tss-react": "^4.9.21",
+        "mui-icons-material-lazy": "^1.0.4",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
     },

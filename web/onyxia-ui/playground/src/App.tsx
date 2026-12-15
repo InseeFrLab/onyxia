@@ -1,22 +1,57 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Button from "@mui/material/Button";
-import { useDarkMode, useTheme } from "onyxia-ui";
 import { Markdown } from "onyxia-ui/Markdown";
+import { useStyles, getIconUrlByName } from "./theme";
+import { useDarkMode, useSplashScreen } from "onyxia-ui";
+import { Icon } from "onyxia-ui/Icon";
 
-export function App() {
-    const [count, setCount] = useState(0);
-    const { isDarkModeEnabled, setIsDarkModeEnabled } = useDarkMode();
-    const theme = useTheme();
+export default function App() {
+    {
+        const { hideRootSplashScreen } = useSplashScreen();
+
+        useEffect(() => {
+            //Call this when your component is in a state ready to be shown
+            hideRootSplashScreen();
+        }, []);
+    }
+
+    const { setIsDarkModeEnabled } = useDarkMode();
+
+    const { theme, css } = useStyles();
+
+    const [isLoading, setIsLoading] = useState(false);
+    {
+        const { showSplashScreen, hideSplashScreen } = useSplashScreen();
+
+        useEffect(() => {
+            if (isLoading) {
+                showSplashScreen({ enableTransparency: true });
+            } else {
+                hideSplashScreen();
+            }
+        }, [isLoading]);
+    }
 
     return (
         <main
-            style={{
+            className={css({
                 maxWidth: 960,
                 margin: "0 auto",
                 padding: theme.spacing(4),
-                color: theme.colors.useCases.contents["content-primary"],
-            }}
+            })}
         >
+            <Icon icon={getIconUrlByName("Rocket")} />
+            <Button
+                onClick={async () => {
+                    setIsLoading(true);
+
+                    await new Promise(resolve => setTimeout(resolve, 5000));
+
+                    setIsLoading(false);
+                }}
+            >
+                Show splash screen a few seconds
+            </Button>
             <Markdown>
                 {
                     "# Onyxia UI playground\n\nEdit this app or the parent UI package to see changes live."
@@ -34,16 +69,12 @@ export function App() {
                 }}
             >
                 <Button
-                    variant="contained"
-                    onClick={() => setCount(value => value + 1)}
-                >
-                    Count: {count}
-                </Button>
-                <Button
                     variant="outlined"
-                    onClick={() => setIsDarkModeEnabled(value => !value)}
+                    onClick={() =>
+                        setIsDarkModeEnabled(!theme.isDarkModeEnabled)
+                    }
                 >
-                    Switch to {isDarkModeEnabled ? "light" : "dark"} mode
+                    Switch to {theme.isDarkModeEnabled ? "light" : "dark"} mode
                 </Button>
             </section>
         </main>

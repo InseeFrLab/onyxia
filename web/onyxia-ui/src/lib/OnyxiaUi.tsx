@@ -33,14 +33,6 @@ import { onlyIfChanged } from "evt/operators/onlyIfChanged";
 let hasCreateOnyxiaUiBeenCalled = false;
 
 /**
- * BASE_URL:
- * If using Vite:
- * BASE_URL: import.meta.env.BASE_URL
- * If using CRA:
- * BASE_URL: process.env.PUBLIC_URL
- * If using something else:
- * Figure out what's the equivalent in your context.
- *
  * isScoped:
  *
  * Default: false
@@ -310,7 +302,7 @@ export function createOnyxiaUi<
                 isDarkModeEnabled: true,
             }).backgrounds.background;
             const BACKGROUND_COLOR_WHEN_LIGHT_MODE = theme.colors.getUseCases({
-                isDarkModeEnabled: true,
+                isDarkModeEnabled: false,
             }).backgrounds.background;
 
             const isDarkModeEnabled = theme.isDarkModeEnabled;

@@ -1,15 +1,16 @@
-import { StrictMode } from "react";
+import { StrictMode, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { createOnyxiaUi } from "onyxia-ui";
-import { App } from "./App.tsx";
-import "./style.css";
+import { SuspenseFallback } from "./SuspenseFallback";
+import { OnyxiaUi } from "./theme";
 
-const { OnyxiaUi } = createOnyxiaUi({});
+const App = lazy(() => import("./App.tsx"));
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
         <OnyxiaUi>
-            <App />
+            <Suspense fallback={<SuspenseFallback />}>
+                <App />
+            </Suspense>
         </OnyxiaUi>
     </StrictMode>,
 );
