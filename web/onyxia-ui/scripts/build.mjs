@@ -20,9 +20,8 @@ async function copyAssets(dir) {
 await rm("dist", { recursive: true, force: true });
 execFileSync(
     process.execPath,
-    // Storybook 6 needs TypeScript 4; use a separate compiler for package declarations.
     [
-        createRequire(import.meta.url).resolve("typescript-build/bin/tsc"),
+        createRequire(import.meta.url).resolve("typescript/bin/tsc"),
         "-p",
         "tsconfig.build.json",
     ],

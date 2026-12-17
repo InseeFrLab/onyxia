@@ -1,7 +1,6 @@
 import React from "react";
 import { Tabs } from "./Tabs.js";
 import type { TabProps } from "./Tabs.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { symToStr } from "tsafe/symToStr";
 import { useState } from "react";
@@ -47,12 +46,11 @@ function Component(
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     defaultWidth: 700,
     wrappedComponent: { [symToStr({ Tabs })]: Component },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Tabs" };
 
 export const VueSmall = getStory({
     size: "small",

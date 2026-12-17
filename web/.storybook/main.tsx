@@ -5,9 +5,8 @@ export default {
 
     addons: [
         "@storybook/addon-links",
-        "@storybook/addon-essentials",
+        "@storybook/addon-docs",
         "storybook-dark-mode",
-        "@storybook/addon-interactions",
         "@storybook/addon-themes",
         "@storybook/addon-a11y"
     ],

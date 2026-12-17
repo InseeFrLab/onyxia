@@ -1,8 +1,7 @@
 import * as React from "react";
-import type { Meta, Story } from "@storybook/react";
-import type { ArgType } from "@storybook/addons";
+import type { Meta, ReactRenderer } from "@storybook/react";
+import type { AnnotatedStoryFn, InputType } from "storybook/internal/types";
 import { useMemo } from "react";
-import { symToStr } from "tsafe/symToStr";
 import { useTheme, breakpointsValues } from "../../lib/index.js";
 import { id } from "tsafe/id";
 import { GlobalStyles } from "tss-react";
@@ -14,18 +13,12 @@ import { getIsDarkModeEnabledOsDefault } from "../getIsDarkModeEnabledOsDefault.
 import { assert, type Equals, is } from "tsafe/assert";
 
 export function getStoryFactory<Props extends Record<string, any>>(params: {
-    sectionName: string;
     wrappedComponent: Record<string, ReactComponent<Props>>;
     /** https://storybook.js.org/docs/react/essentials/controls */
-    argTypes?: Partial<Record<keyof Props, ArgType>>;
+    argTypes?: Partial<Record<keyof Props, InputType>>;
     defaultWidth?: number;
 }) {
-    const {
-        sectionName,
-        wrappedComponent,
-        argTypes = {},
-        defaultWidth,
-    } = params;
+    const { wrappedComponent, argTypes = {}, defaultWidth } = params;
 
     const Component: any = Object.entries(wrappedComponent).map(
         ([, component]) => component,
@@ -70,7 +63,10 @@ export function getStoryFactory<Props extends Record<string, any>>(params: {
 
     assert<Equals<keyof ReservedProps, (typeof reservedPropsName)[number]>>();
 
-    const Template: Story<Props & ReservedProps> = props => {
+    const Template: AnnotatedStoryFn<
+        ReactRenderer,
+        Props & ReservedProps
+    > = props => {
         const { darkMode, width, ...componentProps } = props;
 
         assert(
@@ -140,7 +136,6 @@ export function getStoryFactory<Props extends Record<string, any>>(params: {
 
     return {
         meta: id<Meta>({
-            title: `${sectionName}/${symToStr(wrappedComponent)}`,
             component: Component,
             argTypes: {
                 width: {

@@ -1,19 +1,16 @@
 import React from "react";
 import { Tooltip } from "./Tooltip.js";
 import { Icon } from "../../components/Icon/Icon.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
-import type { MuiIconComponentName } from "../MuiIconComponentName";
-import { id } from "tsafe/id";
+import HelpIcon from "@mui/icons-material/Help";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { Tooltip },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Tooltip" };
 
 export const Vue1 = getStory({
-    children: <Icon icon={id<MuiIconComponentName>("Help")} />,
+    children: <Icon icon={HelpIcon} />,
     title: "This is the title",
 });

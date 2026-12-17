@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { useEffect, useState } from "react";
 import type { S3Uri } from "core/tools/S3Uri";
 import { stringifyS3Uri } from "core/tools/S3Uri";

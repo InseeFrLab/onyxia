@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
-import { userEvent, within } from "@storybook/test";
+import { action } from "storybook/actions";
+import { userEvent, within } from "storybook/test";
 import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
 import { S3BookmarksEntryPointList, type S3BookmarksEntryPointListProps } from ".";
 import { assert } from "tsafe";

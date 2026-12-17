@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { CatalogNoSearchMatches } from "./CatalogNoSearchMatches";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 
 const meta = {
     title: "Pages/Catalog/CatalogNoSearchMatches",

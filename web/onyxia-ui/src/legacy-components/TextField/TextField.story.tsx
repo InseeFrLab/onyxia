@@ -1,23 +1,14 @@
 import { TextField } from "./TextField.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
 } from "../../tools/storybook/getStory.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { TextField },
-    argTypes: {
-        "inputProps_aria-invalid": {
-            control: {
-                type: "boolean",
-            },
-        },
-    },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/TextField" };
 
 export const VueDefault = getStory({
     defaultValue: "",

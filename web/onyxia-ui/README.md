@@ -99,6 +99,7 @@ From `web/onyxia-ui`:
 ```sh
 pnpm run playground
 pnpm run storybook
+pnpm run build-storybook
 pnpm run build
 pnpm pack
 ```
@@ -106,6 +107,10 @@ pnpm pack
 The playground enables the `onyxia-source` export condition in Vite and TypeScript
 so it consumes library source directly. Normal package consumers use the compiled
 files in `dist/`.
+
+Both this package and `web/` use Storybook 10 with Vite. `pnpm run storybook`
+starts the development server; `pnpm run build-storybook` writes the static site to
+`storybook-static/`.
 
 ## Publishing
 

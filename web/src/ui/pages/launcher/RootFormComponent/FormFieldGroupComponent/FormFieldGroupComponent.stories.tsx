@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { FormFieldGroupComponent } from "./FormFieldGroupComponent";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import type { FormField } from "core/usecases/launcher/decoupledLogic/formTypes";
 import { id } from "tsafe/id";
 import { assert } from "tsafe/assert";

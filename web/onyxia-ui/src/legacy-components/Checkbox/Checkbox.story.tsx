@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { useConstCallback } from "powerhooks/useConstCallback";
 import { Checkbox } from "./Checkbox.js";
 import type { CheckboxProps } from "./Checkbox.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { symToStr } from "tsafe/symToStr";
 
@@ -42,11 +41,10 @@ function Component(props: {
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ Checkbox })]: Component },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Checkbox" };
 
 export const VueControlled = getStory({
     mode: "controlled",

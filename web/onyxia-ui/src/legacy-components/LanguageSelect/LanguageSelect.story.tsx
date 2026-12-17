@@ -1,7 +1,6 @@
 import React from "react";
 import { useState } from "react";
 import { LanguageSelect, type LanguageSelectProps } from "./LanguageSelect.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { symToStr } from "tsafe/symToStr";
 import { id } from "tsafe/id";
@@ -32,7 +31,6 @@ function Component(
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ LanguageSelect })]: Component },
     argTypes: {
         variant: {
@@ -45,7 +43,7 @@ const { meta, getStory } = getStoryFactory({
     },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/LanguageSelect" };
 
 export const VueNoTitle = getStory({
     doShowIcon: true,

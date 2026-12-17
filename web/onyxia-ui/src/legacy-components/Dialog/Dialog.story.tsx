@@ -2,18 +2,16 @@ import React from "react";
 import { Dialog } from "./Dialog.js";
 import { Button } from "../Button/Button.js";
 import type { DialogProps } from "./Dialog.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
 } from "../../tools/storybook/getStory.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { Dialog },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Dialog" };
 
 const props: DialogProps = {
     /* spell-checker: disable */

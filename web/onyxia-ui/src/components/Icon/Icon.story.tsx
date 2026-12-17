@@ -13,7 +13,6 @@ const icons = [
 ] as const;
 
 const { meta, getStory } = getStoryFactory({
-    sectionName: "components",
     wrappedComponent: { Icon },
     argTypes: {
         icon: {
@@ -27,7 +26,7 @@ const { meta, getStory } = getStoryFactory({
     },
 });
 
-export default meta;
+export default { ...meta, title: "components/Icon" };
 
 export const Home = getStory({
     icon: icons[0],

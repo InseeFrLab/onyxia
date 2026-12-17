@@ -1,14 +1,12 @@
 import { Tag } from "./Tag.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { css } from "../../tools/storybook/tss.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { Tag },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Tag" };
 
 export const VueDefault = getStory({
     text: "Machine learning",

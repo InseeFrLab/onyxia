@@ -1,6 +1,5 @@
 import React from "react";
 import { PageHeader, type PageHeaderProps } from "./PageHeader.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { symToStr } from "tsafe/symToStr";
 import { useStateRef } from "powerhooks/useStateRef";
@@ -71,12 +70,11 @@ function Component(
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ PageHeader })]: Component },
     defaultWidth: 750,
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/PageHeader" };
 
 export const VueDefault = getStory({
     helpContent: "This is the content of the help",

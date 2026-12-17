@@ -1,16 +1,14 @@
 import { LeftBar } from "./LeftBar.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { customIcons } from "../../tools/storybook/theme.js";
 import HelpIcon from "@mui/icons-material/Help";
 import HomeIcon from "@mui/icons-material/Home";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { LeftBar },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/LeftBar" };
 
 export const VueNoTitle = getStory({
     defaultIsPanelOpen: true,

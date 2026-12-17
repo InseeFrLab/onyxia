@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { CheckboxFormField } from "./CheckboxFormField";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { css } from "ui/theme/emotionCache";
 import { useState } from "react";
 import Divider from "@mui/material/Divider";

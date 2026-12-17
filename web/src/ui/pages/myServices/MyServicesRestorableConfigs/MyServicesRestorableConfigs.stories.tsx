@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { MyServicesRestorableConfigs } from "./MyServicesRestorableConfigs";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 
 const launchLink = {
     href: "",

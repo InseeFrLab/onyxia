@@ -1,17 +1,15 @@
 import { CollapsibleSectionHeader } from "./CollapsibleSectionHeader.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
 } from "../../tools/storybook/getStory.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { CollapsibleSectionHeader },
     defaultWidth: 600,
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/CollapsibleSectionHeader" };
 
 export const VueCollapsed = getStory({
     isCollapsed: true,

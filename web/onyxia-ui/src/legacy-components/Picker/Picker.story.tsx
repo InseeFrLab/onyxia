@@ -4,7 +4,6 @@ import type { PickerProps } from "./Picker.js";
 import { Button } from "../Button/Button.js";
 import { useStateRef } from "powerhooks/useStateRef";
 import { useState } from "react";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { symToStr } from "tsafe/symToStr";
 import { Evt } from "evt";
@@ -15,11 +14,10 @@ import { useConstCallback } from "powerhooks/useConstCallback";
 import { useTranslation } from "../../tools/storybook/i18n.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ Picker })]: Component },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Picker" };
 
 function getTagColor(tag: string) {
     return getRandomColor(tag);
@@ -32,7 +30,7 @@ function getRandomColor(stringInput: string) {
     const s = 95,
         l = 35 / 100;
     const a = (s * Math.min(l, 1 - l)) / 100;
-    const f = n => {
+    const f = (n: number) => {
         const k = (n + h / 30) % 12;
         const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
         return Math.round(255 * color)

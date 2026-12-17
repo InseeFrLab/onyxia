@@ -1,5 +1,4 @@
 import { Button } from "./Button.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
@@ -8,7 +7,6 @@ import GoogleIcon from "@mui/icons-material/Google";
 import HelpIcon from "@mui/icons-material/Help";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     argTypes: {
         variant: {
             options: ["primary", "secondary", "ternary"],
@@ -18,7 +16,7 @@ const { meta, getStory } = getStoryFactory({
     wrappedComponent: { Button },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Button" };
 
 export const VueNoIcon = getStory({
     children: "Default",

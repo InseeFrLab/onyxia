@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { S3FileRequest, type S3FileRequestProps } from "./S3FileRequest";
 
 const meta = {

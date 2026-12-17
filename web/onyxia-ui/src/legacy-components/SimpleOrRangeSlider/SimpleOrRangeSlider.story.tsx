@@ -1,7 +1,6 @@
 import React from "react";
 import { SimpleOrRangeSlider } from "./index.js";
 import type { SimpleOrRangeSliderProps } from "./index.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { useState } from "react";
 import { symToStr } from "tsafe/symToStr";
@@ -34,11 +33,10 @@ function Component(
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ SimpleOrRangeSlider })]: Component },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/SimpleOrRangeSlider" };
 
 export const Vue1 = getStory({
     label: "Random-access memory (RAM)",

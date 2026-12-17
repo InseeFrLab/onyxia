@@ -42,6 +42,7 @@ jspm_packages
 
 /.yarn_home
 /dist
+/storybook-static/
 /src/MuiIconComponentName.ts
 /test-app/build/
 pnpm-debug.log*

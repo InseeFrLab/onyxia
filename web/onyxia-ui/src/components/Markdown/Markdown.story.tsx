@@ -1,14 +1,12 @@
 import { Markdown } from "./index.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { Markdown },
     defaultWidth: 500,
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Markdown" };
 
 export const DefaultView = getStory({
     children: `# This is a title  

@@ -21,6 +21,9 @@ const languagesGlobal = Object.entries(languagesPrettyPrint).map(([value, title]
 }));
 
 const preview: Preview = {
+    initialGlobals: {
+        locale: fallbackLanguage
+    },
     parameters: {
         backgrounds: { disable: true },
         darkMode: {
@@ -34,7 +37,6 @@ const preview: Preview = {
         locale: {
             name: "Locale",
             description: "Internationalization locale",
-            defaultValue: fallbackLanguage,
             toolbar: {
                 icon: "globe",
                 items: languagesGlobal

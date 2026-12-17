@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { useEffect, useMemo, useState } from "react";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Evt } from "evt";
 import { useConst } from "powerhooks";
 import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";

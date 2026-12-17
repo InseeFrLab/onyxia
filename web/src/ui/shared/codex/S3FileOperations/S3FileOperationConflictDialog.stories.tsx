@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { expect, fn, userEvent, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { S3FileOperationConflictDialog } from "./S3FileOperationConflictDialog";
 const meta = {
     tags: ["s3-file-operations"],

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { useEffect, useMemo, useState } from "react";
-import { userEvent, within } from "@storybook/test";
+import { userEvent, within } from "storybook/test";
 import { S3ProfileSelect, type S3ProfileSelectProps } from "./S3ProfileSelect";
 
 type Profile = S3ProfileSelectProps["selectedProfile"];

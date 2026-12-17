@@ -1,15 +1,13 @@
 import { CollapsibleWrapper } from "./CollapsibleWrapper.js";
 import { Text } from "../Text/index.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { CollapsibleWrapper },
     defaultWidth: 400,
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/CollapsibleWrapper" };
 
 export const Expanded = getStory({
     behavior: "controlled",

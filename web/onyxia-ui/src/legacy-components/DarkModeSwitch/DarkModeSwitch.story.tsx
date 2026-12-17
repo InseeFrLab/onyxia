@@ -1,9 +1,7 @@
 import { DarkModeSwitch } from "./DarkModeSwitch.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { DarkModeSwitch },
     argTypes: {
         size: {
@@ -13,7 +11,7 @@ const { meta, getStory } = getStoryFactory({
     },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/DarkModeSwitch" };
 
 export const VueDefault = getStory({
     size: "default",

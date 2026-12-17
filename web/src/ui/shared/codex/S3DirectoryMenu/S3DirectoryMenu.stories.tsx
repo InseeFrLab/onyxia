@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useId, useState } from "react";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { getIconUrlByName } from "lazy-icons";
 import { S3DirectoryMenu, type S3DirectoryMenuProps } from "./S3DirectoryMenu";
 

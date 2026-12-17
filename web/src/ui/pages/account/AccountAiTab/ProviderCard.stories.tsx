@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { useState } from "react";
 import type { ThemedAssetUrl } from "onyxia-ui";
 import { ProviderCard, type ProviderState } from "./ProviderCard";

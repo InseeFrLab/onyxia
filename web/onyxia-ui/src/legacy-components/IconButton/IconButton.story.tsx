@@ -1,5 +1,4 @@
 import { IconButton } from "./IconButton.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
@@ -16,7 +15,6 @@ const icons = [
 ] as const;
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { IconButton },
     argTypes: {
         icon: {
@@ -26,7 +24,7 @@ const { meta, getStory } = getStoryFactory({
     },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/IconButton" };
 
 export const Vue = getStory({
     icon: icons[0],

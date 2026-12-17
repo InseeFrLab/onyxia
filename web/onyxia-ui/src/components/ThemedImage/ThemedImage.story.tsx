@@ -4,12 +4,11 @@ import logoUrl from "../../../res/logo.svg";
 import rasterUrl from "../../tools/storybook/assets/img/utilitr.png";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName: "components",
     wrappedComponent: { ThemedImage },
     defaultWidth: 300,
 });
 
-export default meta;
+export default { ...meta, title: "components/ThemedImage" };
 
 export const Svg = getStory({ url: logoUrl, alt: "Themed Onyxia logo" });
 export const Raster = getStory({ url: rasterUrl, alt: "Utilitr illustration" });

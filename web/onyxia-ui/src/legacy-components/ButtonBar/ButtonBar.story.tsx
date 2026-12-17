@@ -1,5 +1,4 @@
 import { ButtonBar } from "./ButtonBar.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
@@ -10,11 +9,10 @@ import TourIcon from "@mui/icons-material/Tour";
 import { customIcons } from "../../tools/storybook/theme.js";
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { ButtonBar },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/ButtonBar" };
 
 export const VueDefault = getStory({
     buttons: [

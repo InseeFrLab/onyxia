@@ -2,7 +2,6 @@ import React from "react";
 import { useState } from "react";
 import { SearchBar } from "./SearchBar.js";
 import type { SearchBarProps } from "./SearchBar.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
@@ -16,12 +15,11 @@ function Component(props: Omit<SearchBarProps, "search" | "onSearchChange">) {
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ SearchBar })]: Component },
     defaultWidth: 700,
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/SearchBar" };
 
 export const VueDefault = getStory({
     ...logCallbacks(["onKeyPress"]),

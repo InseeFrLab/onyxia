@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";
 import { S3BookmarksBar, type S3BookmarksBarProps } from "./S3BookmarksBar";
 import { assert } from "tsafe";
-import { userEvent, within } from "@storybook/test";
+import { userEvent, within } from "storybook/test";
 
 const meta = {
     title: "Shared/S3BookmarksBar",

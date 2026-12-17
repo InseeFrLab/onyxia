@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, fn, userEvent, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { S3FileOperations, type S3FileOperationsProps } from "./S3FileOperations";
 const operation: S3FileOperationsProps["operations"][number] = {
     id: "move",

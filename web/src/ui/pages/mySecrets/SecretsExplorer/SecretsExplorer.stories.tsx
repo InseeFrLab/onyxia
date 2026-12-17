@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SecretsExplorer } from "./SecretsExplorer";
 import { Evt } from "evt";
-import { action } from "@storybook/addon-actions";
+import { action } from "storybook/actions";
 import React from "react";
 
 const meta = {

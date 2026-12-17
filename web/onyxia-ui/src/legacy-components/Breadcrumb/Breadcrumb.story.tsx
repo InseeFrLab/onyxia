@@ -2,7 +2,6 @@ import { useReducer, useState } from "react";
 import { useEffectOnValueChange } from "powerhooks/useEffectOnValueChange";
 import { Breadcrumb } from "./Breadcrumb.js";
 import type { BreadcrumbProps } from "./Breadcrumb.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import {
     getStoryFactory,
     logCallbacks,
@@ -56,7 +55,6 @@ function Component(
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { [symToStr({ Breadcrumb })]: Component },
     argTypes: {
         tick: {
@@ -67,7 +65,7 @@ const { meta, getStory } = getStoryFactory({
     },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Breadcrumb" };
 
 export const VueDefault = getStory({
     path: ["aaa", "bbb", "cccc", "dddd"],

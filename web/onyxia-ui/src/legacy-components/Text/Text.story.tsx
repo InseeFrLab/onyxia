@@ -1,6 +1,5 @@
 import { Text } from "./Text.js";
 import type { Typography } from "../../lib/typography.js";
-import { sectionName } from "../../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { assert } from "tsafe/assert";
 import type { Equals } from "tsafe";
@@ -32,7 +31,6 @@ const variantNameBase = [
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { Text },
     argTypes: {
         typo: {
@@ -42,7 +40,7 @@ const { meta, getStory } = getStoryFactory({
     },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/Text" };
 
 export const Vue1 = getStory({
     typo: "body 1",

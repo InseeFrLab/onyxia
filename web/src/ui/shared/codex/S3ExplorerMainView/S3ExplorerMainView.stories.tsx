@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { action } from "@storybook/addon-actions";
-import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
+import { action } from "storybook/actions";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { useEffect, useState } from "react";
 import { Evt } from "evt";
 import { parseS3Uri, stringifyS3Uri, type S3Uri } from "core/tools/S3Uri";

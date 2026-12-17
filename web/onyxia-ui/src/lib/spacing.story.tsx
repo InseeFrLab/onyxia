@@ -1,6 +1,5 @@
 import React from "react";
 import { useTheme } from "./index.js";
-import { sectionName } from "../tools/storybook/sectionName.js";
 import { getStoryFactory } from "../tools/storybook/getStory.js";
 
 function TestSpacing() {
@@ -30,10 +29,9 @@ function TestSpacing() {
 }
 
 const { meta, getStory } = getStoryFactory({
-    sectionName,
     wrappedComponent: { TestSpacing },
 });
 
-export default meta;
+export default { ...meta, title: "sandbox/TestSpacing" };
 
 export const VueDefault = getStory({});
