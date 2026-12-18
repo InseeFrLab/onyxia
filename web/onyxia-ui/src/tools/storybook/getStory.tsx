@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Meta, ReactRenderer } from "@storybook/react";
 import type { AnnotatedStoryFn, InputType } from "storybook/internal/types";
 import { useMemo } from "react";
-import { useTheme, breakpointsValues } from "../../lib/index.js";
+import { useTheme } from "../../lib/index.js";
 import { id } from "tsafe/id";
 import { GlobalStyles } from "tss-react";
 import { useWindowInnerSize } from "powerhooks/useWindowInnerSize";
@@ -26,26 +26,27 @@ export function getStoryFactory<Props extends Record<string, any>>(params: {
 
     function ScreenSize() {
         const { windowInnerWidth } = useWindowInnerSize();
+        const { breakpointValues } = useTheme();
 
         const range = useMemo(() => {
-            if (windowInnerWidth >= breakpointsValues["xl"]) {
+            if (windowInnerWidth >= breakpointValues["xl"]) {
                 return "xl-∞";
             }
 
-            if (windowInnerWidth >= breakpointsValues["lg"]) {
+            if (windowInnerWidth >= breakpointValues["lg"]) {
                 return "lg-xl";
             }
 
-            if (windowInnerWidth >= breakpointsValues["md"]) {
+            if (windowInnerWidth >= breakpointValues["md"]) {
                 return "md-lg";
             }
 
-            if (windowInnerWidth >= breakpointsValues["sm"]) {
+            if (windowInnerWidth >= breakpointValues["sm"]) {
                 return "sm-md";
             }
 
             return "0-sm";
-        }, [windowInnerWidth]);
+        }, [windowInnerWidth, breakpointValues]);
 
         return (
             <Text typo="body 1">

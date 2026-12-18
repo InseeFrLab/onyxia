@@ -421,7 +421,7 @@ function S3Explorer() {
                                 flex: 1,
                                 minWidth: 0,
                                 height:
-                                    theme.typography.rootFontSizePx * 1.7 +
+                                    theme.legacy.typography.rootFontSizePx * 1.7 +
                                     2 * theme.spacing(2),
                                 position: "relative"
                             })}
@@ -484,7 +484,8 @@ function S3Explorer() {
                                 </div>
                                 <div
                                     className={css({
-                                        ...theme.typography.variants["label 1"].style,
+                                        ...theme.legacy.typography.variants["label 1"]
+                                            .style,
                                         color: theme.legacy.colors.useCases.typography
                                             .textPrimary
                                     })}
@@ -1013,9 +1014,8 @@ function S3Explorer() {
                                                                 .useCases.typography
                                                                 .textPrimary,
                                                             cursor: "pointer",
-                                                            ...theme.typography.variants[
-                                                                "body 1"
-                                                            ].style,
+                                                            ...theme.legacy.typography
+                                                                .variants["body 1"].style,
                                                             "&:hover": {
                                                                 backgroundColor:
                                                                     theme.legacy.colors

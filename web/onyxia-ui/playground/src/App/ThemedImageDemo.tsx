@@ -101,7 +101,7 @@ const useStyles = tss.withName({ ThemedImageDemo }).create(({ theme }) => ({
         height: "auto",
     },
     heading: {
-        ...theme.typography.variants["object heading"].style,
+        ...theme.typography.useCases["heading/sm"].style,
         marginTop: theme.spacing(5),
     },
     tokensPreview: {

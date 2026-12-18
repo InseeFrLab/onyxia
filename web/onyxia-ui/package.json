@@ -253,6 +253,11 @@
             "types": "./dist/legacy-components/TextField/index.d.ts",
             "default": "./dist/legacy-components/TextField/index.js"
         },
+        "./Typography": {
+            "onyxia-source": "./src/components/Typography/index.ts",
+            "types": "./dist/components/Typography/index.d.ts",
+            "default": "./dist/components/Typography/index.js"
+        },
         "./ThemedImage": {
             "onyxia-source": "./src/components/ThemedImage/index.ts",
             "types": "./dist/components/ThemedImage/index.d.ts",
@@ -428,6 +433,9 @@
             ],
             "Markdown": [
                 "dist/components/Markdown/index.d.ts"
+            ],
+            "Typography": [
+                "dist/components/Typography/index.d.ts"
             ],
             "ThemedImage": [
                 "dist/components/ThemedImage/index.d.ts"

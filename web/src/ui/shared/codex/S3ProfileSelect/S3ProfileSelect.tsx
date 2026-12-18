@@ -225,7 +225,7 @@ export function S3ProfileSelect(props: S3ProfileSelectProps) {
 }
 
 const useStyles = tss.withName({ S3ProfileSelect }).create(({ theme }) => {
-    const labelStyle = theme.typography.variants["label 1"].style;
+    const labelStyle = theme.legacy.typography.variants["label 1"].style;
 
     return {
         root: {

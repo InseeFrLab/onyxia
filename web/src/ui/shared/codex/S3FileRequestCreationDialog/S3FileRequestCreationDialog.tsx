@@ -303,7 +303,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         lineHeight: 1.5
     },
     createEmptyFolderLink: {
-        ...theme.typography.variants["label 1"].style,
+        ...theme.legacy.typography.variants["label 1"].style,
         color: theme.legacy.colors.useCases.typography.textFocus,
         textAlign: "left"
     },
@@ -356,7 +356,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
             paddingTop: theme.spacing(1.5),
             paddingBottom: theme.spacing(1.5),
             paddingLeft: theme.spacing(2),
-            ...theme.typography.variants["body 1"].style
+            ...theme.legacy.typography.variants["body 1"].style
         },
         "& .MuiSelect-icon": {
             color: theme.legacy.colors.useCases.typography.textFocus

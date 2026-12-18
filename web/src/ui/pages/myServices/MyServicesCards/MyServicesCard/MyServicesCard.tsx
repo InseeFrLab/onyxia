@@ -271,8 +271,9 @@ export const MyServicesCard = memo((props: Props) => {
                                             <CircularProgress
                                                 className={classes.circularProgress}
                                                 size={
-                                                    theme.typography.variants["label 1"]
-                                                        .style.fontSize
+                                                    theme.legacy.typography.variants[
+                                                        "label 1"
+                                                    ].style.fontSize
                                                 }
                                             />
                                         </Text>

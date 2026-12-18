@@ -5,9 +5,13 @@ import { loadThemedFavicon as loadThemedFavicon_base } from "ui/theme/loadThemed
 import { Evt } from "evt";
 
 const { OnyxiaUi, evtTheme } = createOnyxiaUi({
-    fontFamily: `'${env.FONT.fontFamily}', 'Roboto', sans-serif`,
+    fontFamilies: {
+        primary: `'${env.FONT.fontFamily}', 'Roboto', sans-serif`,
+        secondary: "monospace"
+    },
     responsiveness: {
-        typography: false
+        adaptFontSizeToScreenSize: false,
+        fontSizeProportionalToRootFontSize: true
     },
     colorPaletteOverride: getColorPaletteOverride,
     splashScreenParams: undefined

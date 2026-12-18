@@ -245,7 +245,7 @@ const useStyles = tss.withName({ S3DirectoryMenu }).create(({ theme }) => ({
         padding: theme.spacing(2)
     },
     item: {
-        ...theme.typography.variants["label 1"].style,
+        ...theme.legacy.typography.variants["label 1"].style,
         minHeight: 32,
         gap: theme.spacing(1),
         padding: `${theme.spacing(1)} ${theme.spacing(2)}`,

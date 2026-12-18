@@ -7,7 +7,6 @@ import { useStateRef } from "powerhooks/useStateRef";
 import { declareComponentKeys } from "i18nifty";
 import { routes, useRoute } from "ui/routes";
 import { routeGroup } from "./route";
-import { breakpointsValues } from "onyxia-ui";
 import { Text } from "onyxia-ui/legacy-Text";
 import { useEvt } from "evt/hooks";
 import { SearchBar, type SearchBarProps } from "onyxia-ui/legacy-SearchBar";
@@ -284,10 +283,14 @@ const useStyles = tss
                 : {
                       display: "grid",
                       gridTemplateColumns: `repeat(${(() => {
-                          if (theme.windowInnerWidth >= breakpointsValues.xl) {
+                          if (
+                              theme.windowInnerWidth >= theme.legacy.breakpointValues.xl
+                          ) {
                               return 4;
                           }
-                          if (theme.windowInnerWidth >= breakpointsValues.lg) {
+                          if (
+                              theme.windowInnerWidth >= theme.legacy.breakpointValues.lg
+                          ) {
                               return 3;
                           }
 

@@ -263,7 +263,7 @@ const useStyles = tss
         input: {
             flex: 1,
             caretColor: theme.legacy.colors.useCases.typography.textFocus,
-            ...theme.typography.variants["body 1"].style,
+            ...theme.legacy.typography.variants["body 1"].style,
             outline: "none",
             borderWidth: 0,
             border: "none",

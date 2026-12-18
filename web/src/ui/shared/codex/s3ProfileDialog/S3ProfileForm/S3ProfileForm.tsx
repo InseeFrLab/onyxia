@@ -699,7 +699,7 @@ const useStyles_FormTextField = tss.withName({ FormTextField }).create(({ theme 
             borderColor: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         "& .MuiInputBase-input": {
-            ...theme.typography.variants["body 1"].style,
+            ...theme.legacy.typography.variants["body 1"].style,
             padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
             color: theme.legacy.colors.useCases.typography.textPrimary,
             "&::placeholder": {

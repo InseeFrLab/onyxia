@@ -67,6 +67,7 @@ import { createOnyxiaUi, useTheme, useDarkMode } from "onyxia-ui";
 import { Icon } from "onyxia-ui/Icon";
 import { Markdown } from "onyxia-ui/Markdown";
 import { ThemedImage } from "onyxia-ui/ThemedImage";
+import { Typography } from "onyxia-ui/Typography";
 import { Button } from "onyxia-ui/legacy-Button";
 import { LazySvg } from "onyxia-ui/tools-LazySvg";
 ```

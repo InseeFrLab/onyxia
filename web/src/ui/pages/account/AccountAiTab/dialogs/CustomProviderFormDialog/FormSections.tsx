@@ -256,7 +256,7 @@ const useStyles = tss
         },
         testButton: {
             flex: "none",
-            ...theme.typography.variants["label 2"].style,
+            ...theme.legacy.typography.variants["label 2"].style,
             borderWidth: 0,
             padding: `${theme.spacing(1)}px ${theme.spacing(2.5)}px`,
             // Figma's `surface-action-secondary`: the inverse of the current surface

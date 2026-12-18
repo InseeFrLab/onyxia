@@ -40,7 +40,7 @@ const useStyles = tss.withName({ PortraitModeUnsupported }).create(({ theme }) =
         justifyContent: "center"
     },
     icon: {
-        fontSize: 5 * theme.typography.rootFontSizePx
+        fontSize: 5 * theme.legacy.typography.rootFontSizePx
     },
     wrapper: {
         textAlign: "center"

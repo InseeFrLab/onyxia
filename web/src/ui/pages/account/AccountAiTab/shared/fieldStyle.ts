@@ -45,7 +45,7 @@ export function getFieldStyle(params: { theme: Theme }) {
             marginBottom: -theme.spacing(2)
         },
         placeholder: {
-            ...theme.typography.variants["body 1"].style,
+            ...theme.legacy.typography.variants["body 1"].style,
             color: theme.legacy.colors.useCases.typography.textSecondary,
             opacity: 1
         },

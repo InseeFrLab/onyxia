@@ -206,7 +206,7 @@ const useStyles = tss
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: theme.typography.rootFontSizePx * 20
+            height: theme.legacy.typography.rootFontSizePx * 20
         },
         tabs: {
             height: "100%",

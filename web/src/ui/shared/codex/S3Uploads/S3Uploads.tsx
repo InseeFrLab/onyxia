@@ -387,7 +387,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         paddingBottom: theme.spacing(2)
     },
     headerTitle: {
-        ...theme.typography.variants["label 1"].style,
+        ...theme.legacy.typography.variants["label 1"].style,
         color: theme.legacy.colors.useCases.typography.textPrimary
     },
     headerActions: {
@@ -469,14 +469,14 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         flex: 1
     },
     fileName: {
-        ...theme.typography.variants["label 1"].style,
+        ...theme.legacy.typography.variants["label 1"].style,
         color: theme.legacy.colors.useCases.typography.textPrimary,
         whiteSpace: "nowrap",
         overflow: "hidden",
         textOverflow: "ellipsis"
     },
     meta: {
-        ...theme.typography.variants["caption"].style,
+        ...theme.legacy.typography.variants["caption"].style,
         color: theme.legacy.colors.useCases.typography.textSecondary,
         whiteSpace: "nowrap",
         overflow: "hidden",

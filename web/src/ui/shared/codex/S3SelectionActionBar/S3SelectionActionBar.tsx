@@ -416,7 +416,7 @@ export function S3SelectionActionBar(props: S3SelectionActionBarProps) {
 }
 
 const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
-    const label1Style = theme.typography.variants["label 1"].style;
+    const label1Style = theme.legacy.typography.variants["label 1"].style;
     const accentColor = theme.legacy.colors.useCases.buttons.actionActive;
 
     return {
@@ -614,7 +614,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             flexShrink: 0
         },
         tooltipText: {
-            ...theme.typography.variants.caption.style,
+            ...theme.legacy.typography.variants.caption.style,
             color: theme.legacy.colors.palette.light.light,
             display: "inline-flex",
             alignItems: "center",

@@ -151,7 +151,8 @@ const useStyles = tss
         },
         messageDate: {
             display: "inline-flex",
-            width: messageDateMaxCharCount * theme.typography.rootFontSizePx * 0.67,
+            width:
+                messageDateMaxCharCount * theme.legacy.typography.rootFontSizePx * 0.67,
             color: theme.legacy.colors.useCases.typography.textSecondary,
             "&::before": {
                 content: "'• '",

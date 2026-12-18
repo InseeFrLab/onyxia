@@ -82,7 +82,7 @@ const useStyles = tss
             paddingTop:
                 0.183 *
                 pxToNumber(
-                    theme.typography.variants["section heading"].style
+                    theme.legacy.typography.variants["section heading"].style
                         .lineHeight,
                 ),
         },

@@ -1,4 +1,4 @@
-import { breakpointsValues } from "./breakpoints.js";
+import { breakpointValues } from "./breakpoints.js";
 import { assert } from "tsafe/assert";
 export interface Spacing {
     (value: number): number;
@@ -60,7 +60,7 @@ export const defaultSpacingConfig: SpacingConfig = ({
                 return (factor - 5) * callee(6);
             }
 
-            if (windowInnerWidth >= breakpointsValues.xl) {
+            if (windowInnerWidth >= breakpointValues.xl) {
                 switch (factor) {
                     case 1:
                         return 0.25;
@@ -77,7 +77,7 @@ export const defaultSpacingConfig: SpacingConfig = ({
                 }
             }
 
-            if (windowInnerWidth >= breakpointsValues.lg) {
+            if (windowInnerWidth >= breakpointValues.lg) {
                 switch (factor) {
                     case 1:
                         return 0.25;

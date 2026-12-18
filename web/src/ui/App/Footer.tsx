@@ -127,7 +127,7 @@ const useStyles = tss
         },
         icon: {
             fill: theme.legacy.colors.useCases.typography.textPrimary,
-            height: `calc(${theme.typography.variants["body 1"].style.lineHeight} * 0.8)`
+            height: `calc(${theme.legacy.typography.variants["body 1"].style.lineHeight} * 0.8)`
         },
         linkAnchor: {
             display: "flex",

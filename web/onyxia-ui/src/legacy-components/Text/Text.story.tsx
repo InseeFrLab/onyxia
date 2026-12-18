@@ -1,5 +1,5 @@
 import { Text } from "./Text.js";
-import type { Typography } from "../../lib/typography.js";
+import type { LegacyTypography } from "../../lib/typography.legacy.js";
 import { getStoryFactory } from "../../tools/storybook/getStory.js";
 import { assert } from "tsafe/assert";
 import type { Equals } from "tsafe";
@@ -20,7 +20,7 @@ const variantNameBase = [
 ] as const;
 
 {
-    type A = Typography.VariantName;
+    type A = LegacyTypography.VariantName;
     type B = (typeof variantNameBase)[number];
 
     type X = Exclude<A, B>;

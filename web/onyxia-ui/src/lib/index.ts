@@ -6,8 +6,6 @@ export {
 
 export type { Typography } from "./typography.js";
 
-export { breakpointsValues } from "./breakpoints.js";
-
 export type { SpacingConfig, Spacing } from "./spacing.js";
 export { defaultSpacingConfig } from "./spacing.js";
 

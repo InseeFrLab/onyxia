@@ -89,7 +89,7 @@ const useStyles = tss
             alignItems: "center",
             gap: theme.spacing(2),
             position: "relative",
-            top: -theme.typography.rootFontSizePx * 1.1,
+            top: -theme.legacy.typography.rootFontSizePx * 1.1,
             left: theme.spacing(4),
             backgroundColor: headingWrapperBackgroundColor,
             borderRadius: theme.spacing(3),
@@ -102,8 +102,8 @@ const useStyles = tss
         },
         removeButton: {
             position: "absolute",
-            left: -theme.typography.rootFontSizePx * 2.35,
-            top: -theme.typography.rootFontSizePx * 0.1
+            left: -theme.legacy.typography.rootFontSizePx * 2.35,
+            top: -theme.legacy.typography.rootFontSizePx * 0.1
         },
         removeButtonIcon: {
             color: theme.legacy.colors.useCases.alertSeverity.error.main

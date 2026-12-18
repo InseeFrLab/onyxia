@@ -18,15 +18,21 @@ import {
 import {
     type Typography,
     createTypography,
-    createMuiTypographyOptions,
+    DEFAULT_ROOT_FONT_SIZE_IN_PX,
 } from "./typography.js";
+import { breakpointValues } from "./breakpoints.js";
+import {
+    type LegacyTypography,
+    createLegacyTypography,
+    createMuiTypographyOptions,
+} from "./typography.legacy.js";
 import { createMuiPaletteOptions } from "./color.js";
 import { shadows } from "./shadows.js";
 import { defaultSpacingConfig } from "./spacing.js";
 import type { SpacingConfig, Spacing } from "./spacing.js";
 import type { GetIconSizeInPx } from "./icon.js";
 import { defaultGetIconSizeInPx, getIconSizesInPxByName } from "./icon.js";
-import { breakpointsValues } from "./breakpoints.js";
+import { legacyBreakpointValues } from "./breakpoints.legacy.js";
 import { capitalize } from "tsafe/capitalize";
 import type { Theme as MuiTheme } from "@mui/material";
 import type { IconSizeName } from "./icon.js";
@@ -43,6 +49,7 @@ export type Theme = {
         useCases: ColorUseCases;
         getUseCases: (params: { isDarkModeEnabled: boolean }) => ColorUseCases;
     };
+    breakpointValues: typeof breakpointValues;
     typography: Typography;
     shadows: typeof shadows;
     spacing: Spacing;
@@ -57,14 +64,18 @@ export type Theme = {
                 isDarkModeEnabled: boolean;
             }) => ColorUseCasesLegacy;
         };
+        typography: LegacyTypography;
+        breakpointValues: typeof legacyBreakpointValues;
     };
 };
 
 export type ParamsOfCreateThemeFactory = {
-    fontFamily: string;
+    fontFamilies: Record<Typography.FontFamilyName, string>;
     responsiveness?: {
-        /** Default true */
-        typography?: boolean;
+        /** default: true */
+        adaptFontSizeToScreenSize?: boolean;
+        /** default: true */
+        fontSizeProportionalToRootFontSize: boolean;
     };
     colorPaletteOverride?:
         | DeepPartial<ColorPalette>
@@ -85,11 +96,14 @@ export type ParamsOfCreateThemeFactory = {
 
 export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
     const {
-        fontFamily,
+        fontFamilies,
         colorPaletteOverride,
         spacingConfig = defaultSpacingConfig,
         getIconSizeInPx = defaultGetIconSizeInPx,
-        responsiveness: { typography: responsiveness_typography = true } = {},
+        responsiveness: {
+            fontSizeProportionalToRootFontSize = true,
+            adaptFontSizeToScreenSize = true,
+        } = {},
     } = params;
 
     const getColorPalettes = (params: {
@@ -158,12 +172,20 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
     }): Theme {
         const { isDarkModeEnabled, windowInnerWidth, rootFontSizePx } = params;
 
-        const typography = createTypography({
-            fontFamily,
-            windowInnerWidth: responsiveness_typography
+        const windowInnerWith_typography = adaptFontSizeToScreenSize
+            ? windowInnerWidth
+            : breakpointValues.xl;
+
+        const rootFontSize_typography = fontSizeProportionalToRootFontSize
+            ? rootFontSizePx
+            : DEFAULT_ROOT_FONT_SIZE_IN_PX;
+
+        const legacyTypography = createLegacyTypography({
+            fontFamily: fontFamilies.primary,
+            windowInnerWidth: adaptFontSizeToScreenSize
                 ? windowInnerWidth
-                : breakpointsValues.xl,
-            rootFontSizePx,
+                : legacyBreakpointValues.xl,
+            rootFontSizePx: rootFontSize_typography,
         });
 
         const getColorPalettes_memoized = memoize(
@@ -207,7 +229,7 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             });
 
         const muiTheme = createMuiTheme({
-            typography: createMuiTypographyOptions({ typography }),
+            typography: createMuiTypographyOptions({ legacyTypography }),
             palette: createMuiPaletteOptions({
                 isDarkModeEnabled,
                 ...(colorPalettes.isTruthSourceLegacy
@@ -222,7 +244,7 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             }),
             spacing: spacingConfig_local,
             breakpoints: {
-                values: { xs: 0, ...breakpointsValues },
+                values: { xs: 0, ...legacyBreakpointValues },
             },
             components: {
                 MuiLink: {
@@ -333,6 +355,7 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
                 getUseCases: ({ isDarkModeEnabled }) =>
                     createColorUseCases_memoized(isDarkModeEnabled),
             },
+            breakpointValues,
             legacy: {
                 colors: {
                     palette: colorPalettes.colorPaletteLegacy,
@@ -340,8 +363,14 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
                     getUseCases: ({ isDarkModeEnabled }) =>
                         createColorUseCasesLegacy_memoized(isDarkModeEnabled),
                 },
+                typography: legacyTypography,
+                breakpointValues: legacyBreakpointValues,
             },
-            typography,
+            typography: createTypography({
+                fontFamilies,
+                windowInnerWidth: windowInnerWith_typography,
+                currentRootFontSizePx: rootFontSize_typography,
+            }),
             shadows,
             spacing: (() => {
                 const toFinalValue = (value: number | string) =>
@@ -437,7 +466,10 @@ export function useTheme(): Theme {
 
 const getAllRedTheme = memoize(() => {
     const { createTheme } = createThemeFactory({
-        fontFamily: "sans-serif",
+        fontFamilies: {
+            primary: "sans-serif",
+            secondary: "sans-serif",
+        },
         colorPaletteOverride: JSON.parse(
             JSON.stringify(colorPalette_default).replace(
                 /"#[^"]"/g,

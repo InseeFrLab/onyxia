@@ -11,10 +11,14 @@ import { isStorybook } from "ui/tools/isStorybook";
 import { css, cx, emotionCache } from "./emotionCache";
 
 const { OnyxiaUi: OnyxiaUiWithoutEmotionCache, evtTheme } = createOnyxiaUi({
-    fontFamily: `'${env.FONT.fontFamily}'`,
+    fontFamilies: {
+        primary: `'${env.FONT.fontFamily}'`,
+        secondary: "monospace"
+    },
     // Keep typography at XL sizes regardless of viewport width or screen-scaler.
     responsiveness: {
-        typography: false
+        adaptFontSizeToScreenSize: false,
+        fontSizeProportionalToRootFontSize: true
     },
     colorPaletteOverride: getColorPaletteOverride,
     splashScreenParams: isStorybook

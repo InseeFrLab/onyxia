@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { breakpointsValues, useSplashScreen } from "onyxia-ui";
+import { useSplashScreen } from "onyxia-ui";
 import { tss } from "~/ui-toolkit";
 import { ResponsiveDesignDemo } from "./ResponsiveDesignDemo";
 import { DarkModeDemo } from "./DarkModeDemo";
@@ -7,6 +7,7 @@ import { SplashScreenDemo } from "./SplashScreenDemo";
 import { IconDemo } from "./IconDemo";
 import { MarkdownDemo } from "./MarkdownDemo";
 import { ThemedImageDemo } from "./ThemedImageDemo";
+import { TypographyDemo } from "./TypographyDemo";
 
 export function App() {
     const { hideRootSplashScreen } = useSplashScreen();
@@ -27,6 +28,7 @@ export function App() {
                 </p>
             </header>
             <ResponsiveDesignDemo />
+            <TypographyDemo />
             <DarkModeDemo />
             <SplashScreenDemo />
             <IconDemo />
@@ -42,7 +44,7 @@ const useStyles = tss.withName({ App }).create(({ theme }) => ({
         margin: "0 auto",
         padding: theme.spacing(
             (() => {
-                if (theme.windowInnerWidth >= breakpointsValues.sm) {
+                if (theme.windowInnerWidth >= theme.breakpointValues.sm) {
                     return 5;
                 }
 
@@ -54,11 +56,11 @@ const useStyles = tss.withName({ App }).create(({ theme }) => ({
         color: theme.colors.useCases.contents["content-primary"],
     },
     title: {
-        ...theme.typography.variants["page heading"].style,
+        ...theme.typography.useCases["heading/xl"].style,
         margin: 0,
     },
     introduction: {
-        ...theme.typography.variants["body 1"].style,
+        ...theme.typography.useCases["copy/md"].style,
         color: theme.colors.useCases.contents["content-secondary"],
         marginBottom: 0,
     },

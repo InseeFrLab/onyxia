@@ -1,335 +1,783 @@
-import type { TypographyOptions as MuiTypographyOptions } from "@mui/material/styles/createTypography";
-import { breakpointsValues } from "./breakpoints.js";
-import { objectKeys } from "tsafe/objectKeys";
+import { assert, type Equals, objectKeys } from "tsafe";
 
-const srcRecord = {
-    "display heading": {
-        htmlComponent: "h1",
-        fontWeight: 700,
-        sizes: {
-            xl: {
-                fontSizeRem: 2.8,
-                lineHeightRem: 3.25,
+import {
+    figmaVariablesCollections as figmaVariablesCollections_breakpoints,
+    getViewPortCategory,
+} from "./breakpoints.js";
+
+/**
+ * Source tables for the Figma Design System's "font-family", "font-weight", and
+ * "font-typography" collections. The latter is the typography-variant collection
+ * (VariableCollectionId:10:1124); check its identity if it is renamed "typography".
+ *
+ * Agents: inspect the live collections through the Figma MCP before each sync.
+ * Preserve font-family aliases as semantic names, map weights through their
+ * numeric values, and map scale-<category> modes to viewport-category keys.
+ * Variant paths and every mode's measurements come from Figma; HTML defaults
+ * currently belong to code. Corresponding public Typography unions must agree
+ * with these tables.
+ *
+ * @see https://www.figma.com/design/7VNDA9zdl8qDVPIwsGNzyO/Design-System
+ */
+namespace figmaVariablesCollections {
+    /**
+     * Exact variable names in Figma's "font-family" collection
+     * (VariableCollectionId:10:1185). A typography font-family alias references
+     * one of these names; its actual typeface depends on the collection's brand
+     * mode, not the typography viewport category.
+     *
+     * Agents: synchronize these keys and Typography.FontFamilyName, preserving
+     * alias identity even if multiple names resolve to the same typeface.
+     * Concrete CSS font families are supplied by the consumer via fontFamilies.
+     * @see https://www.figma.com/design/7VNDA9zdl8qDVPIwsGNzyO/Design-System
+     */
+    export type FontFamilyName = "primary" | "secondary";
+
+    /**
+     * Exact variable names in Figma's "font-weight" collection
+     * (VariableCollectionId:977:13), including the spelling "semi-bold".
+     *
+     * Agents: keep this union, fontWeightValues, and typography weight references
+     * aligned. The variant path "label/md/semibold" retains its own Figma spelling;
+     * its font-weight value uses the semantic name "semi-bold".
+     * @see https://www.figma.com/design/7VNDA9zdl8qDVPIwsGNzyO/Design-System
+     */
+    export type FontWeightName = "normal" | "medium" | "semi-bold" | "bold";
+
+    /**
+     * Figma "font-weight" collection, default mode:
+     * <name> -> fontWeightValues[<name>], a numeric CSS font weight.
+     *
+     * Agents: copy the current numeric values and update FontWeightName and
+     * Typography.FontWeight together. Typography variables may contain either
+     * aliases to this collection or literal numbers; map both to the matching
+     * FontWeightName instead of guessing from a variant's name.
+     * @see https://www.figma.com/design/7VNDA9zdl8qDVPIwsGNzyO/Design-System
+     */
+    export const fontWeightValues = {
+        normal: 400,
+        medium: 500,
+        "semi-bold": 600,
+        bold: 700,
+    } as const satisfies Record<FontWeightName, number>;
+
+    /**
+     * Figma "font-typography" collection (VariableCollectionId:10:1124):
+     * <use-case>/<property> in mode scale-<category> maps to
+     * typographyUseCases[<use-case>][<category>][<property>].
+     * For example, display/lg/font-size in scale-small -> ["display/lg"].small["font-size"].
+     * Variant-size segments such as lg/sm are preserved; they are not viewport modes.
+     *
+     * Agents: read every use case and all three modes through the Figma MCP.
+     * Keep font-family aliases as FontFamilyName keys, and translate numeric or
+     * aliased font weights through fontWeightValues. Store font-size and line-height
+     * as unscaled Figma pixel measurements. Preserve fractional measurements and
+     * unusual proportions; normalize only floating-point noise within 0.000001px
+     * (for example 27.200000762939453 -> 27.2).
+     *
+     * Current source naming exceptions:
+     * - font-weight-medium and font-weight-semi-bold both map to "font-weight".
+     * - copy/md-mono/mono-font-size maps to that use case's "font-size".
+     * - label/md/bold and label/md/semibold define only a weight override.
+     *   Their Figma text styles bind font-family, font-size, and line-height to
+     *   label/md/default/<property>; repeat those shared values for each viewport category.
+     *   Recheck these style bindings if the designer changes those variants.
+     *
+     * "html-component" is not yet a Figma variable. These are code-chosen defaults:
+     * display -> h1; heading xl/lg/md/sm -> h2/h3/h4/h5; copy (including mono) -> p;
+     * label and button text -> span, so they can be used inside actual controls.
+     * Keep each use case's tag stable across viewport categories. Preserve these
+     * defaults during token-only syncs until explicit HTML semantics exist in Figma.
+     *
+     * After adding, removing, or renaming a use case, update Typography.UseCaseName
+     * and Typography.HtmlComponent so their equality checks still match this table.
+     * @see https://www.figma.com/design/7VNDA9zdl8qDVPIwsGNzyO/Design-System
+     */
+    export const typographyUseCases = {
+        "display/lg": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 86,
+                "line-height": 84,
+                "html-component": "h1",
             },
-            lg: {
-                fontSizeRem: 2.25,
-                lineHeightRem: 2.5,
+            medium: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 64,
+                "line-height": 60,
+                "html-component": "h1",
             },
-            sm: {
-                fontSizeRem: 1.75,
-                lineHeightRem: 2.5,
-            },
-        },
-    },
-    "page heading": {
-        htmlComponent: "h2",
-        fontWeight: 700,
-        sizes: {
-            xl: {
-                fontSizeRem: 2.25,
-                lineHeightRem: 2.5,
-            },
-            lg: {
-                fontSizeRem: 1.75,
-                lineHeightRem: 2.25,
-            },
-            sm: {
-                fontSizeRem: 1.125,
-                lineHeightRem: 1.25,
-            },
-        },
-    },
-    subtitle: {
-        htmlComponent: "h3",
-        fontWeight: 400,
-        sizes: {
-            xl: {
-                fontSizeRem: 1.75,
-                lineHeightRem: 2.25,
-            },
-            lg: {
-                fontSizeRem: 1.5,
-                lineHeightRem: 2,
-            },
-            sm: {
-                fontSizeRem: 1,
-                lineHeightRem: 1.475,
-            },
-        },
-    },
-    "section heading": {
-        htmlComponent: "h4",
-        fontWeight: 700,
-        sizes: {
-            xl: {
-                fontSizeRem: 1.5,
-                lineHeightRem: 2,
-            },
-            lg: {
-                fontSizeRem: 1.25,
-                lineHeightRem: 1.7,
-            },
-            sm: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
-            },
-        },
-    },
-    "object heading": {
-        htmlComponent: "h5",
-        fontWeight: 600,
-        sizes: {
-            xl: {
-                fontSizeRem: 1.25,
-                lineHeightRem: 1.7,
-            },
-            lg: {
-                fontSizeRem: 1.125,
-                lineHeightRem: 1.25,
-            },
-            sm: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
-            },
-        },
-    },
-    "navigation label": {
-        htmlComponent: "h5",
-        fontWeight: 500,
-        sizes: {
-            xl: {
-                fontSizeRem: 1.25,
-                lineHeightRem: 1.7,
-            },
-            lg: {
-                fontSizeRem: 1.125,
-                lineHeightRem: 1.25,
-            },
-            sm: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
-            },
-        },
-    },
-    "label 1": {
-        htmlComponent: "h6",
-        fontWeight: 500,
-        sizes: {
-            xl: {
-                fontSizeRem: 1,
-                lineHeightRem: 1.475,
-            },
-            lg: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
-            },
-            sm: {
-                fontSizeRem: 0.75,
-                lineHeightRem: 1,
+            small: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 48,
+                "line-height": 40,
+                "html-component": "h1",
             },
         },
-    },
-    "label 2": {
-        htmlComponent: "h6",
-        fontWeight: 500,
-        sizes: {
-            xl: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
+        "display/sm": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 45,
+                "line-height": 52,
+                "html-component": "h1",
             },
-            lg: {
-                fontSizeRem: 0.75,
-                lineHeightRem: 1,
+            medium: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 40,
+                "line-height": 48,
+                "html-component": "h1",
             },
-            sm: {
-                fontSizeRem: 0.625,
-                lineHeightRem: 0.69,
-            },
-        },
-    },
-    "body 1": {
-        htmlComponent: "p",
-        fontWeight: 400,
-        sizes: {
-            xl: {
-                fontSizeRem: 1,
-                lineHeightRem: 1.475,
-            },
-            lg: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
-            },
-            sm: {
-                fontSizeRem: 0.75,
-                lineHeightRem: 1,
+            small: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 32,
+                "line-height": 40,
+                "html-component": "h1",
             },
         },
-    },
-    "body 2": {
-        htmlComponent: "p",
-        fontWeight: 400,
-        sizes: {
-            xl: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
+        "heading/xl": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 36,
+                "line-height": 40,
+                "html-component": "h2",
             },
-            lg: {
-                fontSizeRem: 0.75,
-                lineHeightRem: 1,
+            medium: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 32,
+                "line-height": 38,
+                "html-component": "h2",
             },
-            sm: {
-                fontSizeRem: 0.625,
-                lineHeightRem: 0.69,
-            },
-        },
-    },
-    "body 3": {
-        htmlComponent: "p",
-        fontWeight: 400,
-        sizes: {
-            xl: {
-                fontSizeRem: 0.875,
-                lineHeightRem: 1.28,
-            },
-            lg: {
-                fontSizeRem: 0.75,
-                lineHeightRem: 1,
-            },
-            sm: {
-                fontSizeRem: 0.625,
-                lineHeightRem: 0.69,
+            small: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 28,
+                "line-height": 36,
+                "html-component": "h2",
             },
         },
-    },
-    caption: {
-        htmlComponent: "p",
-        fontWeight: 400,
-        sizes: {
-            xl: {
-                fontSizeRem: 0.75,
-                lineHeightRem: 1,
+        "heading/lg": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 28,
+                "line-height": 36,
+                "html-component": "h3",
             },
-            lg: {
-                fontSizeRem: 0.625,
-                lineHeightRem: 0.69,
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 24,
+                "line-height": 32,
+                "html-component": "h3",
             },
-            sm: {
-                fontSizeRem: 0.45,
-                lineHeightRem: 0.75,
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 18,
+                "line-height": 25.5,
+                "html-component": "h3",
             },
         },
-    },
-} satisfies Record<
-    string,
-    {
-        htmlComponent: keyof HTMLElementTagNameMap;
-        fontWeight: 400 | 500 | 600 | 700;
-        sizes: Record<
-            "xl" | "lg" | "sm",
+        "heading/md": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 24,
+                "line-height": 32,
+                "html-component": "h4",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 18,
+                "line-height": 25.5,
+                "html-component": "h4",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "h4",
+            },
+        },
+        "heading/sm": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 20,
+                "line-height": 27.2,
+                "html-component": "h5",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "h5",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "h5",
+            },
+        },
+        "label/xl": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 20,
+                "line-height": 27.2,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+        },
+        "label/lg": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 18,
+                "line-height": 25.5,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+        },
+        "label/md/default": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+        },
+        "label/md/bold": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+        },
+        "label/md/semibold": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+        },
+        "label/sm": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 12,
+                "line-height": 14,
+                "html-component": "span",
+            },
+        },
+        "label/xs": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "medium",
+                "font-size": 12,
+                "line-height": 12,
+                "html-component": "span",
+            },
+        },
+        "copy/lg": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 20,
+                "line-height": 27.2,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 18,
+                "line-height": 25.5,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "p",
+            },
+        },
+        "copy/md": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+        },
+        "copy/sm": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 14,
+                "html-component": "p",
+            },
+        },
+        "copy/xs": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 12,
+                "html-component": "p",
+            },
+        },
+        "copy/md-mono": {
+            large: {
+                "font-family": "secondary",
+                "font-weight": "semi-bold",
+                "font-size": 16,
+                "line-height": 23.5,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "secondary",
+                "font-weight": "semi-bold",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "secondary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+        },
+        "copy/sm-mono": {
+            large: {
+                "font-family": "secondary",
+                "font-weight": "normal",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "secondary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "secondary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 12,
+                "html-component": "p",
+            },
+        },
+        "copy/xs-mono": {
+            large: {
+                "font-family": "secondary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+            medium: {
+                "font-family": "secondary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "p",
+            },
+            small: {
+                "font-family": "secondary",
+                "font-weight": "normal",
+                "font-size": 12,
+                "line-height": 12,
+                "html-component": "p",
+            },
+        },
+        "button/lg": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 16,
+                "line-height": 23.6,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+        },
+        "button/md": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 14,
+                "line-height": 20.5,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 14,
+                "html-component": "span",
+            },
+        },
+        "button/xs": {
+            large: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+            medium: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 16,
+                "html-component": "span",
+            },
+            small: {
+                "font-family": "primary",
+                "font-weight": "semi-bold",
+                "font-size": 12,
+                "line-height": 12,
+                "html-component": "span",
+            },
+        },
+    } as const satisfies Record<
+        string,
+        Record<
+            figmaVariablesCollections_breakpoints.ViewportCategory,
             {
-                fontSizeRem: number;
-                lineHeightRem: number;
+                "font-family": FontFamilyName;
+                "font-weight": FontWeightName;
+                "font-size": number;
+                "line-height": number;
+                "html-component": keyof HTMLElementTagNameMap;
             }
-        >;
-    }
->;
+        >
+    >;
+}
 
 export type Typography = {
-    rootFontSizePx: number;
-    fontFamily: string;
-    variants: Record<
-        Typography.VariantName,
-        {
-            htmlComponent: Typography.HtmlComponent;
-            style: Typography.Style;
-        }
-    >;
+    currentRootFontSizePx: number;
+    fontFamilies: Record<Typography.FontFamilyName, string>;
+    useCases: Record<Typography.UseCaseName, Typography.UseCase>;
 };
 
 export namespace Typography {
-    export type VariantName = keyof typeof srcRecord;
-    export type HtmlComponent =
-        (typeof srcRecord)[keyof typeof srcRecord]["htmlComponent"];
-    export type FontWeight =
-        (typeof srcRecord)[keyof typeof srcRecord]["fontWeight"];
+    export type FontFamilyName = "primary" | "secondary";
+    assert<Equals<FontFamilyName, figmaVariablesCollections.FontFamilyName>>;
+
+    export type UseCaseName =
+        | "display/lg"
+        | "display/sm"
+        | "heading/xl"
+        | "heading/lg"
+        | "heading/md"
+        | "heading/sm"
+        | "label/xl"
+        | "label/lg"
+        | "label/md/default"
+        | "label/md/bold"
+        | "label/md/semibold"
+        | "label/sm"
+        | "label/xs"
+        | "copy/lg"
+        | "copy/md"
+        | "copy/sm"
+        | "copy/xs"
+        | "copy/md-mono"
+        | "copy/sm-mono"
+        | "copy/xs-mono"
+        | "button/lg"
+        | "button/md"
+        | "button/xs";
+    assert<
+        Equals<
+            UseCaseName,
+            keyof typeof figmaVariablesCollections.typographyUseCases
+        >
+    >;
+
+    export type HtmlComponent = "h1" | "h2" | "h3" | "h4" | "h5" | "p" | "span";
+    assert<
+        Equals<
+            HtmlComponent,
+            (typeof figmaVariablesCollections.typographyUseCases)[UseCaseName][figmaVariablesCollections_breakpoints.ViewportCategory]["html-component"]
+        >
+    >;
+
+    export type FontWeight = 400 | 500 | 600 | 700;
+    assert<
+        Equals<
+            FontWeight,
+            (typeof figmaVariablesCollections.fontWeightValues)[figmaVariablesCollections.FontWeightName]
+        >
+    >;
+
+    export type UseCase = {
+        htmlComponent: Typography.HtmlComponent;
+        style: Style;
+    };
+
     export type Style = {
+        fontFamily: string;
         fontWeight: FontWeight;
         fontSize: `${number}px`;
         lineHeight: `${number}px`;
     };
 }
 
-function getScreenSizeName(
-    windowInnerWidth: number,
-): keyof (typeof srcRecord)[keyof typeof srcRecord]["sizes"] {
-    if (windowInnerWidth >= breakpointsValues.xl) {
-        return "xl";
-    }
+export const DEFAULT_ROOT_FONT_SIZE_IN_PX = 16;
 
-    if (windowInnerWidth >= breakpointsValues.lg) {
-        return "lg";
-    }
+function fixedPxToRem(px: number): number {
+    return px / DEFAULT_ROOT_FONT_SIZE_IN_PX;
+}
 
-    return "sm";
+function remToPx(params: {
+    valueRem: number;
+    currentRootFontSizePx: number;
+}): number {
+    const { valueRem, currentRootFontSizePx } = params;
+    return valueRem * currentRootFontSizePx;
+}
+
+function figmaUseCaseToUseCase(params: {
+    useCase_figma: (typeof figmaVariablesCollections.typographyUseCases)[Typography.UseCaseName];
+    fontFamilies: Record<Typography.FontFamilyName, string>;
+    windowInnerWidth: number;
+    currentRootFontSizePx: number;
+}): Typography.UseCase {
+    const {
+        useCase_figma,
+        fontFamilies,
+        windowInnerWidth,
+        currentRootFontSizePx,
+    } = params;
+
+    const o = useCase_figma[getViewPortCategory({ windowInnerWidth })];
+
+    const fixedPxToPx = (px: number) =>
+        remToPx({
+            currentRootFontSizePx,
+            valueRem: fixedPxToRem(px),
+        });
+
+    return {
+        htmlComponent: o["html-component"],
+        style: {
+            fontFamily: fontFamilies[o["font-family"]],
+            fontWeight:
+                figmaVariablesCollections.fontWeightValues[o["font-weight"]],
+            fontSize: `${fixedPxToPx(o["font-size"])}px`,
+            lineHeight: `${fixedPxToPx(o["line-height"])}px`,
+        },
+    };
 }
 
 export function createTypography(params: {
-    fontFamily: string;
+    fontFamilies: Record<Typography.FontFamilyName, string>;
     windowInnerWidth: number;
-    rootFontSizePx: number;
+    currentRootFontSizePx: number;
 }): Typography {
-    const { fontFamily, windowInnerWidth, rootFontSizePx } = params;
-
-    const remToPx = (valueRem: number): `${number}px` =>
-        `${valueRem * rootFontSizePx}px`;
+    const { fontFamilies, windowInnerWidth, currentRootFontSizePx } = params;
 
     const typography: Typography = {
-        fontFamily,
-        rootFontSizePx,
-        variants: {} as any,
+        currentRootFontSizePx,
+        fontFamilies,
+        useCases: {} as any,
     };
 
-    objectKeys(srcRecord).forEach(
-        variantName =>
-            (typography.variants[variantName] = {
-                htmlComponent: srcRecord[variantName].htmlComponent,
-                style: (() => {
-                    const { fontSizeRem, lineHeightRem } =
-                        srcRecord[variantName].sizes[
-                            getScreenSizeName(windowInnerWidth)
-                        ];
-
-                    return {
-                        fontWeight: srcRecord[variantName].fontWeight,
-                        fontSize: remToPx(fontSizeRem),
-                        lineHeight: remToPx(lineHeightRem),
-                    };
-                })(),
-            }),
+    objectKeys(figmaVariablesCollections.typographyUseCases).forEach(
+        useCaseName =>
+            (typography.useCases[useCaseName] = figmaUseCaseToUseCase({
+                useCase_figma:
+                    figmaVariablesCollections.typographyUseCases[useCaseName],
+                fontFamilies,
+                currentRootFontSizePx,
+                windowInnerWidth,
+            })),
     );
 
     return typography;
-}
-
-export function createMuiTypographyOptions(params: {
-    typography: Typography;
-}): MuiTypographyOptions {
-    const { typography } = params;
-    return {
-        fontFamily: typography.fontFamily,
-        fontWeightRegular: 400 satisfies Typography.FontWeight,
-        fontWeightMedium: 500 satisfies Typography.FontWeight,
-        h1: typography.variants["display heading"].style,
-        h2: typography.variants["page heading"].style,
-        h3: typography.variants["subtitle"].style,
-        h4: typography.variants["section heading"].style,
-        h5: typography.variants["object heading"].style,
-        h6: typography.variants["navigation label"].style,
-        subtitle1: typography.variants["label 1"].style,
-        subtitle2: typography.variants["body 2"].style,
-        body1: typography.variants["body 1"].style,
-        body2: typography.variants["body 2"].style,
-        caption: typography.variants["caption"].style,
-        button: typography.variants["label 1"].style,
-    };
 }

@@ -42,7 +42,10 @@ Then tell `onyxia-ui` which font family to use in [src/ui-toolkit.ts](./src/ui-t
 
 ```tsx
 createOnyxiaUi({
-    fontFamily: '"Work Sans", sans-serif',
+    fontFamilies: {
+        primary: '"Work Sans", sans-serif',
+        secondary: "monospace",
+    },
     // Other theme and splash screen options...
 });
 ```
@@ -165,14 +168,15 @@ The app lives in [src/App/](./src/App/). Its `index.ts` re-exports `App`, while
 [App.tsx](./src/App/App.tsx) composes the demos and dismisses the root splash
 screen once the lazy-loaded app is ready.
 
-| Demo                                                           | What it shows                                                                                                              |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [ResponsiveDesignDemo.tsx](./src/App/ResponsiveDesignDemo.tsx) | Use `breakpointsValues` and a `tss.create` closure over `theme.windowInnerWidth` to change the grid without media queries. |
-| [DarkModeDemo.tsx](./src/App/DarkModeDemo.tsx)                 | Read the mode from the tss theme context; get only the setter from `useDarkMode`.                                          |
-| [SplashScreenDemo.tsx](./src/App/SplashScreenDemo.tsx)         | Show a temporary loading overlay and clean up its timer and splash screen when loading ends or the demo unmounts.          |
-| [IconDemo.tsx](./src/App/IconDemo.tsx)                         | Select an icon name at runtime and render its SVG in different sizes.                                                      |
-| [MarkdownDemo.tsx](./src/App/MarkdownDemo.tsx)                 | Render rich Markdown, a code block and inline content.                                                                     |
-| [ThemedImageDemo.tsx](./src/App/ThemedImageDemo.tsx)           | Switch light/dark assets and apply SVG fill/stroke classes using semantic colors or palette tokens.                        |
+| Demo                                                           | What it shows                                                                                                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [ResponsiveDesignDemo.tsx](./src/App/ResponsiveDesignDemo.tsx) | Use `theme.breakpointValues` and a `tss.create` closure over `theme.windowInnerWidth` to change the grid without media queries. |
+| [TypographyDemo.tsx](./src/App/TypographyDemo.tsx)             | Select responsive typography use cases, inherit or customize color, choose HTML semantics and reserve a fixed label size.       |
+| [DarkModeDemo.tsx](./src/App/DarkModeDemo.tsx)                 | Read the mode from the tss theme context; get only the setter from `useDarkMode`.                                               |
+| [SplashScreenDemo.tsx](./src/App/SplashScreenDemo.tsx)         | Show a temporary loading overlay and clean up its timer and splash screen when loading ends or the demo unmounts.               |
+| [IconDemo.tsx](./src/App/IconDemo.tsx)                         | Select an icon name at runtime and render its SVG in different sizes.                                                           |
+| [MarkdownDemo.tsx](./src/App/MarkdownDemo.tsx)                 | Render rich Markdown, a code block and inline content.                                                                          |
+| [ThemedImageDemo.tsx](./src/App/ThemedImageDemo.tsx)           | Switch light/dark assets and apply SVG fill/stroke classes using semantic colors or palette tokens.                             |
 
 ## Theme-aware SVG assets
 

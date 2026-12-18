@@ -606,7 +606,7 @@ const useStyles = tss
                 height: "100%",
                 paddingTop: !isCommandBarEnabled
                     ? 0
-                    : theme.typography.rootFontSizePx * 1.7 +
+                    : theme.legacy.typography.rootFontSizePx * 1.7 +
                       2 * theme.spacing(2) +
                       theme.spacing(2),
                 position: "relative",

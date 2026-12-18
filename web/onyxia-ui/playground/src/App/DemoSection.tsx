@@ -34,11 +34,11 @@ const useStyles = tss.withName({ DemoSection }).create(({ theme }) => ({
         backgroundColor: theme.colors.useCases.surface["surface-primary"],
     },
     title: {
-        ...theme.typography.variants["section heading"].style,
+        ...theme.typography.useCases["heading/md"].style,
         margin: 0,
     },
     description: {
-        ...theme.typography.variants["body 1"].style,
+        ...theme.typography.useCases["copy/md"].style,
         marginTop: theme.spacing(2),
         marginBottom: theme.spacing(3),
         color: theme.colors.useCases.contents["content-secondary"],

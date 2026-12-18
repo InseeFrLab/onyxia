@@ -229,7 +229,7 @@ const useStyles = tss.withName({ S3ShareObjectDialog }).create(({ theme }) => ({
             paddingTop: theme.spacing(1.5),
             paddingBottom: theme.spacing(1.5),
             paddingLeft: theme.spacing(2),
-            ...theme.typography.variants["body 1"].style
+            ...theme.legacy.typography.variants["body 1"].style
         },
         "& .MuiSelect-icon": {
             color: theme.legacy.colors.useCases.typography.textFocus

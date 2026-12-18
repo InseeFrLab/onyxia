@@ -525,7 +525,7 @@ const useStyles_S3DialogTextInput = tss
                 borderColor: theme.legacy.colors.useCases.typography.textFocus
             },
             "& .MuiInputBase-input": {
-                ...theme.typography.variants["body 1"].style,
+                ...theme.legacy.typography.variants["body 1"].style,
                 padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
                 color: theme.legacy.colors.useCases.typography.textPrimary,
                 "&::placeholder": {
@@ -590,7 +590,7 @@ const useStyles_S3DialogCopyField = tss
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
             color: theme.legacy.colors.useCases.typography.textPrimary,
-            ...theme.typography.variants["body 1"].style
+            ...theme.legacy.typography.variants["body 1"].style
         },
         valueMultiline: {
             display: "block",
@@ -600,7 +600,7 @@ const useStyles_S3DialogCopyField = tss
             paddingRight: 150
         },
         copyButton: {
-            ...theme.typography.variants["label 2"].style,
+            ...theme.legacy.typography.variants["label 2"].style,
             flex: "none",
             minHeight: 30,
             gap: 4,
@@ -757,7 +757,7 @@ const useStyles_S3DialogItemSummary = tss
             color: theme.legacy.colors.useCases.typography.textPrimary
         },
         publicPill: {
-            ...theme.typography.variants["label 2"].style,
+            ...theme.legacy.typography.variants["label 2"].style,
             display: "inline-flex",
             alignItems: "center",
             gap: theme.spacing(0.5),

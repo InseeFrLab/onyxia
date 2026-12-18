@@ -4,7 +4,10 @@ import { createTss } from "tss-react";
 import { createGetIconUrl } from "mui-icons-material-lazy";
 
 export const { OnyxiaUi } = createOnyxiaUi({
-    fontFamily: '"Work Sans", sans-serif',
+    fontFamilies: {
+        primary: '"Work Sans", sans-serif',
+        secondary: "monospace",
+    },
     splashScreenParams: {
         assetUrl: logoSvgUrl,
         minimumDisplayDuration: 0,

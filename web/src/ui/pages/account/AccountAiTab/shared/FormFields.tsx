@@ -189,7 +189,7 @@ const useStyles = tss
                 gap: theme.spacing(1)
             },
             label: {
-                ...theme.typography.variants["label 1"].style,
+                ...theme.legacy.typography.variants["label 1"].style,
                 color: theme.legacy.colors.useCases.typography.textPrimary
             },
             input: {
@@ -203,7 +203,7 @@ const useStyles = tss
                 "&.Mui-focused": fieldStyle.frame_focused,
                 "&.Mui-error": fieldStyle.frame_error,
                 "& .MuiInputBase-input": {
-                    ...theme.typography.variants["label 1"].style,
+                    ...theme.legacy.typography.variants["label 1"].style,
                     ...fieldStyle.padding,
                     height: "auto",
                     color: theme.legacy.colors.useCases.typography.textPrimary,
@@ -222,7 +222,7 @@ const useStyles = tss
                 },
                 // NOTE: As specific as MUI's rule, which reserves room for the icon
                 "& .MuiInputBase-root .MuiSelect-select.MuiInputBase-input": {
-                    ...theme.typography.variants["label 1"].style,
+                    ...theme.legacy.typography.variants["label 1"].style,
                     ...fieldStyle.padding,
                     paddingRight: theme.spacing(6),
                     display: "flex",
@@ -245,7 +245,7 @@ const useStyles = tss
             // NOTE: In a scrolling flex column: their height is their content's
             groupLabel: {
                 flexShrink: 0,
-                ...theme.typography.variants["label 1"].style,
+                ...theme.legacy.typography.variants["label 1"].style,
                 padding: theme.spacing(2),
                 borderRadius: theme.spacing(2),
                 backgroundColor: theme.legacy.colors.useCases.surfaces.background,
@@ -254,7 +254,7 @@ const useStyles = tss
             placeholder: fieldStyle.placeholder,
             menuItem: {
                 flexShrink: 0,
-                ...theme.typography.variants["label 1"].style,
+                ...theme.legacy.typography.variants["label 1"].style,
                 minHeight: "auto",
                 gap: theme.spacing(2),
                 padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,

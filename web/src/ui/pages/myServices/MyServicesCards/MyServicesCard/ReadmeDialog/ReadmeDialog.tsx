@@ -133,7 +133,7 @@ const useStyles = tss
         clusterEvent: {
             display: "block",
             marginTop: theme.spacing(2),
-            fontSize: theme.typography.rootFontSizePx * 0.9,
+            fontSize: theme.legacy.typography.rootFontSizePx * 0.9,
             color: (() => {
                 switch (lastClusterEventSeverity) {
                     case "error":
@@ -145,7 +145,7 @@ const useStyles = tss
                         return undefined;
                 }
             })(),
-            height: theme.typography.rootFontSizePx * 5,
+            height: theme.legacy.typography.rootFontSizePx * 5,
             overflow: "auto",
             cursor: "pointer"
         }

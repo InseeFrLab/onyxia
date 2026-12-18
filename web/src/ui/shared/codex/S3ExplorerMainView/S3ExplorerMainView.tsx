@@ -1446,7 +1446,7 @@ const useStyles = tss
             justifyContent: "center"
         },
         dropOverlayTitle: {
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             color: theme.legacy.colors.useCases.typography.textPrimary
         },
         emptyState: {
@@ -1489,7 +1489,7 @@ const useStyles = tss
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         emptyStateTitle: {
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             color: theme.legacy.colors.useCases.typography.textPrimary
         },
         emptyStateDescription: {
@@ -1529,7 +1529,7 @@ const useStyles = tss
             }
         },
         emptyStateChoiceDescription: {
-            ...theme.typography.variants["body 2"].style,
+            ...theme.legacy.typography.variants["body 2"].style,
             color: theme.legacy.colors.useCases.typography.textSecondary,
             lineHeight: 1.45
         },
@@ -1617,7 +1617,7 @@ const useStyles = tss
             boxSizing: "border-box",
             borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             backgroundColor: theme.legacy.colors.useCases.surfaces.background,
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             color: theme.legacy.colors.useCases.typography.textSecondary
         },
         headerCell: {
@@ -1629,7 +1629,7 @@ const useStyles = tss
             boxSizing: "border-box",
             borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             backgroundColor: theme.legacy.colors.useCases.surfaces.background,
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             color: theme.legacy.colors.useCases.typography.textSecondary
         },
         sizeHeaderCell: {},
@@ -1642,7 +1642,7 @@ const useStyles = tss
             alignItems: "center",
             gap: theme.spacing(1),
             color: "inherit",
-            ...theme.typography.variants["label 1"].style
+            ...theme.legacy.typography.variants["label 1"].style
         },
         sortDirection: {
             display: "inline-flex",
@@ -1737,7 +1737,7 @@ const useStyles = tss
             alignItems: "center",
             verticalAlign: "middle",
             boxSizing: "border-box",
-            ...theme.typography.variants["body 2"].style
+            ...theme.legacy.typography.variants["body 2"].style
         },
         sizeCell: {},
         itemIdentity: {
@@ -1776,7 +1776,7 @@ const useStyles = tss
             minWidth: 0
         },
         itemNameButton: {
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             display: "block",
             border: "none",
             background: "transparent",
@@ -1812,7 +1812,7 @@ const useStyles = tss
             color: theme.legacy.colors.useCases.typography.textPrimary,
             whiteSpace: "nowrap",
             flexShrink: 0,
-            ...theme.typography.variants["body 2"].style,
+            ...theme.legacy.typography.variants["body 2"].style,
             marginLeft: theme.spacing(2)
         },
         itemMetaRow: {
@@ -1900,7 +1900,7 @@ const useStyles = tss
             padding: theme.spacing(2)
         },
         rowMenuItem: {
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             minHeight: 32,
             gap: theme.spacing(1),
             padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
@@ -1974,7 +1974,7 @@ const useStyles = tss
             flexShrink: 0
         },
         tooltipText: {
-            ...theme.typography.variants.caption.style,
+            ...theme.legacy.typography.variants.caption.style,
             color: theme.legacy.colors.palette.light.light,
             display: "inline-flex",
             alignItems: "center",
@@ -2027,7 +2027,7 @@ const useStyles = tss
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
         },
         errorTitle: {
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             color: theme.legacy.colors.useCases.typography.textPrimary
         },
         errorDescription: {

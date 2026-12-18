@@ -442,7 +442,7 @@ export const SecretsExplorer = memo((props: SecretsExplorerProps) => {
                     {isNavigating && (
                         <CircularProgress
                             color="textPrimary"
-                            size={theme.typography.rootFontSizePx}
+                            size={theme.legacy.typography.rootFontSizePx}
                             className={classes.circularProgress}
                         />
                     )}

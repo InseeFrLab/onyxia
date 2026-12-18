@@ -1801,7 +1801,7 @@ const useStyles = tss
     .create(({ theme, isEditing }) => {
         const barHeight = 56;
         const accentColor = theme.legacy.colors.useCases.buttons.actionActive;
-        const labelStyle = theme.typography.variants["label 1"].style;
+        const labelStyle = theme.legacy.typography.variants["label 1"].style;
         const publicColor = theme.legacy.colors.useCases.typography.textFocus;
         const publicSurfaceColor = theme.legacy.colors.useCases.surfaces.surfaceFocus1;
         const segmentHoverOverlay = alpha(
@@ -2081,7 +2081,7 @@ const useStyles = tss
                 flexShrink: 0
             },
             copiedPill: {
-                ...theme.typography.variants["label 1"].style,
+                ...theme.legacy.typography.variants["label 1"].style,
                 display: "inline-flex",
                 alignItems: "center",
                 gap: theme.spacing(1),
@@ -2183,7 +2183,7 @@ const useStyles = tss
             },
             hintsLoadingText: {
                 color: theme.legacy.colors.useCases.typography.textSecondary,
-                fontSize: theme.typography.rootFontSizePx * 0.95
+                fontSize: theme.legacy.typography.rootFontSizePx * 0.95
             },
             hintItem: {
                 display: "flex",

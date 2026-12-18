@@ -2,11 +2,11 @@ import { memo, forwardRef, createElement, type ComponentProps } from "react";
 import { assert, type Equals } from "tsafe/assert";
 import { tss } from "../../lib/tss.js";
 import { symToStr } from "tsafe/symToStr";
-import type { Typography } from "../../lib/typography.js";
+import type { LegacyTypography } from "../../lib/typography.legacy.js";
 
 export type TextProps = {
     className?: string;
-    typo: Typography.VariantName;
+    typo: LegacyTypography.VariantName;
     color?: "primary" | "secondary" | "disabled" | "focus";
     children: React.ReactNode;
     htmlComponent?: keyof HTMLElementTagNameMap;
@@ -47,7 +47,8 @@ export const Text = memo(
         });
 
         return createElement(
-            htmlComponent ?? theme.typography.variants[typo].htmlComponent,
+            htmlComponent ??
+                theme.legacy.typography.variants[typo].htmlComponent,
             {
                 className: cx(classes.root, className),
                 ref,
@@ -86,7 +87,7 @@ const useStyles = tss
             children,
         }) => ({
             root: {
-                ...theme.typography.variants[typo].style,
+                ...theme.legacy.typography.variants[typo].style,
                 color: theme.legacy.colors.useCases.typography[
                     (() => {
                         switch (color) {

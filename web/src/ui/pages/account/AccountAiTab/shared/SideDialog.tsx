@@ -2,7 +2,6 @@ import { useId, type ReactNode } from "react";
 import Drawer from "@mui/material/Drawer";
 import { alpha } from "@mui/material/styles";
 import { getIconUrlByName } from "lazy-icons";
-import { breakpointsValues } from "onyxia-ui";
 import { IconButton } from "onyxia-ui/legacy-IconButton";
 import { Text } from "onyxia-ui/legacy-Text";
 import { tss } from "tss";
@@ -77,7 +76,7 @@ const useStyles = tss.withName({ SideDialog }).create(({ theme }) => ({
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         backgroundImage: "none",
         boxShadow: theme.shadows[1],
-        [`@media (max-width: ${breakpointsValues.sm}px)`]: {
+        [`@media (max-width: ${theme.legacy.breakpointValues.sm}px)`]: {
             inset: 0,
             borderRadius: 0,
             padding: `${theme.spacing(4)}px ${theme.spacing(3)}px`

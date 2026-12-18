@@ -479,8 +479,8 @@ const useStyles = tss
         variant: "bar" | "entryPoint";
     }>()
     .create(({ theme, isActive, isReadonly, variant }) => {
-        const labelStyle = theme.typography.variants["label 1"].style;
-        const captionStyle = theme.typography.variants["caption"].style;
+        const labelStyle = theme.legacy.typography.variants["label 1"].style;
+        const captionStyle = theme.legacy.typography.variants["caption"].style;
         const inlineRevealHeight = 22;
         const isBar = variant === "bar";
         const isEntryPoint = variant === "entryPoint";

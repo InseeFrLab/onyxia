@@ -85,7 +85,7 @@ export function Quotas(props: Props) {
                                                     classes.podDeletingCircularProgress
                                                 }
                                                 size={
-                                                    theme.typography.variants[
+                                                    theme.legacy.typography.variants[
                                                         "section heading"
                                                     ].style.fontSize
                                                 }
@@ -160,7 +160,7 @@ const useStyles = tss.withName({ Quotas }).create(({ theme }) => ({
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        height: theme.typography.rootFontSizePx * 10
+        height: theme.legacy.typography.rootFontSizePx * 10
     },
     loading: {
         color: theme.legacy.colors.useCases.typography.textPrimary

@@ -27,7 +27,8 @@
         "strict": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
-        "erasableSyntaxOnly": true,
+        /* The workspace links raw library sources, including runtime TypeScript namespaces. */
+        "erasableSyntaxOnly": false,
         "noFallthroughCasesInSwitch": true
     },
     "include": ["src"]

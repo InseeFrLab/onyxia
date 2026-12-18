@@ -116,7 +116,7 @@ const useStyles = tss
         },
         removeButton: {
             position: "absolute",
-            left: -theme.typography.rootFontSizePx * 2.5
+            left: -theme.legacy.typography.rootFontSizePx * 2.5
         },
         removeButtonIcon: {
             color: theme.legacy.colors.useCases.alertSeverity.error.main
@@ -126,7 +126,7 @@ const useStyles = tss
         },
         errorWrapper: {
             marginTop: theme.spacing(3),
-            minHeight: theme.typography.rootFontSizePx * 1.5
+            minHeight: theme.legacy.typography.rootFontSizePx * 1.5
         },
         error: {
             color: theme.legacy.colors.useCases.alertSeverity.error.main

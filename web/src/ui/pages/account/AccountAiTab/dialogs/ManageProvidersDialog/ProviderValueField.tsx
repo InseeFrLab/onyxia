@@ -191,7 +191,7 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
             padding: 0,
             color: theme.legacy.colors.useCases.typography.textPrimary,
             backgroundColor: "transparent",
-            ...theme.typography.variants["label 1"].style,
+            ...theme.legacy.typography.variants["label 1"].style,
             "&::placeholder": fieldStyle.placeholder,
             "&:disabled": {
                 color: theme.legacy.colors.useCases.typography.textDisabled

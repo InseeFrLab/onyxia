@@ -78,11 +78,12 @@ const useStyles = tss.withName({ DirectoryHeader }).create(({ theme }) => ({
         ...(() => {
             const height =
                 pxToNumber(
-                    theme.typography.variants["object heading"].style
+                    theme.legacy.typography.variants["object heading"].style
                         .lineHeight,
                 ) +
                 pxToNumber(
-                    theme.typography.variants["caption"].style.lineHeight,
+                    theme.legacy.typography.variants["caption"].style
+                        .lineHeight,
                 ) +
                 theme.spacing(2);
 

@@ -155,7 +155,7 @@ const useStyles = tss.withName({ AccountAiTab }).create(({ theme }) => {
             }
         },
         description: {
-            ...theme.typography.variants["body 1"].style,
+            ...theme.legacy.typography.variants["body 1"].style,
             color: theme.legacy.colors.useCases.typography.textSecondary,
             "& > p": {
                 margin: 0

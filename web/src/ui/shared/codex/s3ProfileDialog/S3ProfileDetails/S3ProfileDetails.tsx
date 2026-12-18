@@ -722,7 +722,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         flexShrink: 0
     },
     profileStatus: {
-        ...theme.typography.variants["label 1"].style,
+        ...theme.legacy.typography.variants["label 1"].style,
         display: "inline-flex",
         alignItems: "center",
         minHeight: 28,
@@ -817,7 +817,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
 const useStyles_ProfileDropdown = tss
     .withName({ ProfileDropdown })
     .create(({ theme }) => {
-        const labelStyle = theme.typography.variants["label 1"].style;
+        const labelStyle = theme.legacy.typography.variants["label 1"].style;
 
         return {
             root: {
@@ -1039,7 +1039,7 @@ const useStyles_CompactCopyButton = tss
     .withName({ CompactCopyButton })
     .create(({ theme }) => ({
         root: {
-            ...theme.typography.variants["label 2"].style,
+            ...theme.legacy.typography.variants["label 2"].style,
             flex: "none",
             minHeight: 30,
             gap: 0,

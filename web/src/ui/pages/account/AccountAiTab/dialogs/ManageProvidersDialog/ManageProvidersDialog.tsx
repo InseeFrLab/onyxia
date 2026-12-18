@@ -343,7 +343,7 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
     providerSelect: {
         minWidth: 0,
         color: theme.legacy.colors.useCases.typography.textPrimary,
-        ...theme.typography.variants["object heading"].style,
+        ...theme.legacy.typography.variants["object heading"].style,
         // NOTE: As specific as MUI's rule, which reserves room for the icon
         "& .MuiSelect-select.MuiInputBase-input": {
             padding: 0,
@@ -415,7 +415,7 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         borderRadius: theme.spacing(1),
         backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
         color: theme.legacy.colors.useCases.typography.textFocus,
-        ...theme.typography.variants["caption"].style,
+        ...theme.legacy.typography.variants["caption"].style,
         fontWeight: 500,
         "& svg, & img": {
             flexShrink: 0

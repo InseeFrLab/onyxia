@@ -11,7 +11,10 @@ console.log(tourSvgUrl, servicesSvgUrl);
 
 const { OnyxiaUi: OnyxiaUiWithoutEmotionCache } = createOnyxiaUi({
     isScoped: true,
-    fontFamily: '"Work Sans", sans-serif',
+    fontFamilies: {
+        primary: '"Work Sans", sans-serif',
+        secondary: "monospace",
+    },
 });
 
 export function OnyxiaUi(props: {

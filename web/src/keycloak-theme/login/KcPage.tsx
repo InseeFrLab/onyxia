@@ -158,7 +158,7 @@ const useStyles = tss
                 },
                 kcFormHeaderClass: {
                     "&& h1": {
-                        ...theme.typography.variants["page heading"].style,
+                        ...theme.legacy.typography.variants["page heading"].style,
                         color: theme.legacy.colors.palette.dark.main
                     }
                 },

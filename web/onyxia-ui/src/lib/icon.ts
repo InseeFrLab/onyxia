@@ -1,4 +1,4 @@
-import { breakpointsValues } from "./breakpoints.js";
+import { breakpointValues } from "./breakpoints.js";
 
 export const iconSizeNames = [
     "extra small",
@@ -27,31 +27,31 @@ export const defaultGetIconSizeInPx: GetIconSizeInPx = ({
             case "extra small":
                 return 1;
             case "small":
-                if (windowInnerWidth >= breakpointsValues.lg) {
+                if (windowInnerWidth >= breakpointValues.lg) {
                     return 1.25;
                 }
 
                 return 1;
 
             case "default":
-                if (windowInnerWidth >= breakpointsValues.lg) {
+                if (windowInnerWidth >= breakpointValues.lg) {
                     return 1.5;
                 }
 
                 return 1.25;
             case "medium":
-                if (windowInnerWidth >= breakpointsValues.lg) {
+                if (windowInnerWidth >= breakpointValues.lg) {
                     return 2;
                 }
 
                 return 1.25;
 
             case "large":
-                if (windowInnerWidth >= breakpointsValues.xl) {
+                if (windowInnerWidth >= breakpointValues.xl) {
                     return 2.5;
                 }
 
-                if (windowInnerWidth >= breakpointsValues.lg) {
+                if (windowInnerWidth >= breakpointValues.lg) {
                     return 2;
                 }
 

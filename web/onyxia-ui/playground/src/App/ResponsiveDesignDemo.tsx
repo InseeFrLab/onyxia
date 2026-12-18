@@ -1,4 +1,3 @@
-import { breakpointsValues } from "onyxia-ui";
 import { tss } from "~/ui-toolkit";
 import { DemoSection } from "./DemoSection";
 
@@ -20,8 +19,9 @@ export function ResponsiveDesignDemo() {
                 ))}
             </div>
             <p className={classes.breakpoints}>
-                sm: {breakpointsValues.sm}px · md: {breakpointsValues.md}px ·
-                lg: {breakpointsValues.lg}px · xl: {breakpointsValues.xl}px
+                sm: {theme.breakpointValues.sm}px · md:{" "}
+                {theme.breakpointValues.md}px · lg: {theme.breakpointValues.lg}
+                px · xl: {theme.breakpointValues.xl}px
             </p>
         </DemoSection>
     );
@@ -34,10 +34,14 @@ const useStyles = tss
             display: "grid",
             // OnyxiaUi updates the theme on resize, so this closure runs with the current width.
             gridTemplateColumns: `repeat(${(() => {
-                if (theme.windowInnerWidth >= breakpointsValues.xl) return 6;
-                if (theme.windowInnerWidth >= breakpointsValues.lg) return 4;
-                if (theme.windowInnerWidth >= breakpointsValues.md) return 3;
-                if (theme.windowInnerWidth >= breakpointsValues.sm) return 2;
+                if (theme.windowInnerWidth >= theme.breakpointValues.xl)
+                    return 6;
+                if (theme.windowInnerWidth >= theme.breakpointValues.lg)
+                    return 4;
+                if (theme.windowInnerWidth >= theme.breakpointValues.md)
+                    return 3;
+                if (theme.windowInnerWidth >= theme.breakpointValues.sm)
+                    return 2;
                 return 1;
             })()}, minmax(0, 1fr))`,
             gap: theme.spacing(3),
@@ -51,7 +55,7 @@ const useStyles = tss
             textAlign: "center",
         },
         breakpoints: {
-            ...theme.typography.variants.caption.style,
+            ...theme.typography.useCases["copy/xs"].style,
             color: theme.colors.useCases.contents["content-secondary"],
             marginBottom: 0,
         },

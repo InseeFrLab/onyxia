@@ -169,7 +169,7 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
                 marginRight: theme.spacing(1),
                 padding: 0,
                 borderRadius: 0,
-                ...theme.typography.variants["body 1"].style,
+                ...theme.legacy.typography.variants["body 1"].style,
                 color: theme.legacy.colors.useCases.typography.textPrimary,
                 backgroundColor: "transparent",
                 whiteSpace: "nowrap"
@@ -203,7 +203,7 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
                 gap: theme.spacing(3),
                 padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
                 borderRadius: theme.spacing(2),
-                ...theme.typography.variants["label 1"].style,
+                ...theme.legacy.typography.variants["label 1"].style,
                 color: theme.legacy.colors.useCases.typography.textPrimary
             },
             "& .MuiAutocomplete-option.Mui-focused, & .MuiAutocomplete-option[aria-selected='true'], & .MuiAutocomplete-option[aria-selected='true'].Mui-focused":

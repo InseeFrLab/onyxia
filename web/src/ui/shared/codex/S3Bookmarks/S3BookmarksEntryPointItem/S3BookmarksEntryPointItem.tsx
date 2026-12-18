@@ -122,7 +122,7 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
         gap: theme.spacing(3)
     },
     sectionTitle: {
-        ...theme.typography.variants["section heading"].style,
+        ...theme.legacy.typography.variants["section heading"].style,
         margin: 0,
         fontWeight: 600
     },
@@ -141,7 +141,7 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
         justifyContent: "flex-start"
     },
     emptyState: {
-        ...theme.typography.variants["body 1"].style,
+        ...theme.legacy.typography.variants["body 1"].style,
         color: theme.legacy.colors.useCases.typography.textSecondary,
         padding: theme.spacing(5),
         borderRadius: 16,
