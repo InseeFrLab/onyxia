@@ -48,13 +48,13 @@ const useStyles = tss.withName({ Card }).create(({ theme }) => ({
         flexDirection: "column",
     },
     aboveDivider: {
-        padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
+        padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 4 }),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
         boxSizing: "border-box",
     },
     belowDivider: {
-        padding: theme.spacing(4),
-        paddingTop: theme.spacing(3),
+        padding: theme.legacy.spacing(4),
+        paddingTop: theme.legacy.spacing(3),
         flex: 1,
         display: "flex",
         flexDirection: "column",

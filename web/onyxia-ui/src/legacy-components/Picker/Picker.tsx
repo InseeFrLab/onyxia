@@ -442,7 +442,7 @@ const useStyles = tss.withName("Picker").create(({ theme }) => ({
         alignItems: "center",
     },
     doneButton: {
-        margin: theme.spacing(2),
+        margin: theme.legacy.spacing(2),
     },
 }));
 
@@ -488,7 +488,7 @@ const { NoOptionText } = (() => {
     const useStyles = tss.withName({ NoOptionText }).create(({ theme }) => ({
         root: {
             cursor: "pointer",
-            paddingLeft: theme.spacing(3),
+            paddingLeft: theme.legacy.spacing(3),
         },
     }));
 

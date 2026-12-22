@@ -70,52 +70,44 @@ const langAttrAndValue = languageToSetAsHtmlAttr === undefined ? "" : `lang="${l
 
 	<%
     const FONT = JSON5.parse(import.meta.env.FONT);
-    const { fontFamily, dirUrl } = FONT;
-    const fontWeights = [400, 500, 600, 700];
+    const FONT_SECONDARY = JSON5.parse(import.meta.env.FONT_SECONDARY);
     let fontFaceRules = '';
     let preloadLinks = '';
 
-    fontWeights.forEach(weight => {
-        const normalFontFileBasename = FONT[weight];
-        const italicFontFileBasename = FONT[`${weight}-italic`];
+    for (const font of [FONT, FONT_SECONDARY]) {
+        const { fontFamily, dirUrl } = font;
 
-        ['normal', 'italic'].forEach(fontStyle => {
-            let fontFileBasename;
-            switch (fontStyle) {
-                case 'normal':
-                    fontFileBasename = normalFontFileBasename;
-                    break;
-                case 'italic':
-                    fontFileBasename = italicFontFileBasename;
-                    break;
+        for (const weight of [400, 500, 600, 700]) {
+            for (const fontStyle of ['normal', 'italic']) {
+                const fontFileBasename = font[fontStyle === 'normal' ? weight : `${weight}-italic`];
+
+                if (fontFileBasename === undefined) {
+                    continue;
+                }
+
+                const url = `${dirUrl}/${fontFileBasename}`;
+                const format = fontFileBasename.split('.').pop();
+
+                fontFaceRules += [
+                    ``,
+                    `@font-face {`,
+                    `    font-family: '${fontFamily}';`,
+                    `    font-style: ${fontStyle};`,
+                    `    font-weight: ${weight};`,
+                    `    font-display: swap;`,
+                    `    src: url('${url}') format('${format}');`,
+                    `}\n`
+                ].join("\n");
+
+                if (fontStyle === 'normal') {
+                    preloadLinks += `    <link rel="preload" href="${url}" as="font" type="font/${format}" crossorigin="anonymous">\n`;
+                }
             }
-
-            if(fontFileBasename === undefined){
-                return;
-            }
-
-            const url = `${dirUrl}/${fontFileBasename}`;
-            
-            const format = fontFileBasename.split('.').pop();
-            fontFaceRules += [
-                ``,
-                `@font-face {`,
-                `    font-family: '${fontFamily}';`,
-                `    font-style: ${fontStyle};`,
-                `    font-weight: ${weight};`,
-                `    font-display: swap;`,
-                `    src: url('${url}') format('${format}');`,
-                `}\n`
-            ].join("\n");
-
-            if( fontStyle === 'normal' ){
-                preloadLinks += `    <link rel="preload" href="${url}" as="font" type="font/${format}" crossorigin="anonymous">\n`;
-            }
-
-        });
-    });
+        }
+    }
     %>
-    <meta name="onyxia-font" content="<%= fontFamily %>">
+    <meta name="onyxia-font" content="<%= FONT.fontFamily %>">
+    <meta name="onyxia-font-secondary" content="<%= FONT_SECONDARY.fontFamily %>">
     <meta name="keycloakify-ignore-start">
     <%= preloadLinks %>
     <meta name="keycloakify-ignore-end">

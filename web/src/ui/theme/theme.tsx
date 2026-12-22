@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createOnyxiaUi, defaultSpacingConfig, defaultGetIconSizeInPx } from "onyxia-ui";
+import { createOnyxiaUi, defaultGetIconSizeInPx } from "onyxia-ui";
 import { getColorPaletteOverride } from "./colorPalette";
 import { env } from "env";
 import { loadThemedFavicon as loadThemedFavicon_base } from "./loadThemedFavicon";
@@ -12,13 +12,13 @@ import { css, cx, emotionCache } from "./emotionCache";
 
 const { OnyxiaUi: OnyxiaUiWithoutEmotionCache, evtTheme } = createOnyxiaUi({
     fontFamilies: {
-        primary: `'${env.FONT.fontFamily}'`,
-        secondary: "monospace"
+        primary: `"${env.FONT.fontFamily}", sans-serif`,
+        secondary: `"${env.FONT_SECONDARY.fontFamily}", monospace`
     },
     // Keep typography at XL sizes regardless of viewport width or screen-scaler.
     responsiveness: {
-        adaptFontSizeToScreenSize: false,
-        fontSizeProportionalToRootFontSize: true
+        toRootFontSize: false,
+        toScreenSize: false
     },
     colorPaletteOverride: getColorPaletteOverride,
     splashScreenParams: isStorybook
@@ -29,12 +29,7 @@ const { OnyxiaUi: OnyxiaUiWithoutEmotionCache, evtTheme } = createOnyxiaUi({
               minimumDisplayDuration: 0
           },
     getIconSizeInPx: params =>
-        defaultGetIconSizeInPx({ ...params, windowInnerWidth: targetWindowInnerWidth }),
-    spacingConfig: params =>
-        defaultSpacingConfig({
-            ...params,
-            windowInnerWidth: targetWindowInnerWidth
-        })
+        defaultGetIconSizeInPx({ ...params, windowInnerWidth: targetWindowInnerWidth })
 });
 
 export { evtTheme };

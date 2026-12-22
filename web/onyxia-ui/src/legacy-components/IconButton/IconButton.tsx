@@ -132,7 +132,7 @@ const useStyles = tss
     .withParams<{ disabled: boolean }>()
     .create(({ theme, disabled }) => ({
         root: {
-            padding: theme.spacing(2),
+            padding: theme.legacy.spacing(2),
             "&:hover": {
                 backgroundColor: "unset",
                 "& svg": {

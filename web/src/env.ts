@@ -419,74 +419,12 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
     {
         envName: "FONT",
         isUsedInKeycloakTheme: true,
-        validateAndParseOrGetDefault: ({ envValue, envName }) => {
-            assert(envValue !== "Should have default in .env");
-
-            let parsedValue: unknown;
-
-            try {
-                parsedValue = JSON5.parse(envValue);
-            } catch {
-                throw new Error(`${envName} is not a valid JSON`);
-            }
-
-            type ParsedValue = {
-                fontFamily: string;
-                dirUrl: string;
-                400: string;
-                ["400-italic"]?: string;
-                500?: string;
-                ["500-italic"]?: string;
-                600?: string;
-                ["600-italic"]?: string;
-                700?: string;
-                ["700-italic"]?: string;
-            };
-
-            const zParsedValue = z.object({
-                fontFamily: z.string(),
-                dirUrl: z.string(),
-                "400": z.string(),
-                "400-italic": z.string().optional(),
-                "500": z.string().optional(),
-                "500-italic": z.string().optional(),
-                "600": z.string().optional(),
-                "600-italic": z.string().optional(),
-                "700": z.string().optional(),
-                "700-italic": z.string().optional()
-            });
-
-            {
-                type Got = ReturnType<(typeof zParsedValue)["parse"]>;
-                type Expected = ParsedValue;
-
-                assert<Equals<Expected, Got>>();
-            }
-
-            try {
-                zParsedValue.parse(parsedValue);
-            } catch (error) {
-                throw new Error(
-                    `The format of ${envName} is not valid: ${String(error)}`
-                );
-            }
-            assert(is<ParsedValue>(parsedValue));
-
-            parsedValue.fontFamily = parsedValue.fontFamily.replace(
-                /[^a-zA-Z0-9 \-áéíóúÁÉÍÓÚäëïöüÄËÏÖÜ]/g,
-                ""
-            );
-
-            {
-                const { fontFamily, dirUrl, ...rest } = parsedValue;
-
-                Object.values(rest).forEach(fontFileBasename =>
-                    ensureUrlIsSafe(`${dirUrl}/${fontFileBasename}`)
-                );
-            }
-
-            return parsedValue;
-        }
+        validateAndParseOrGetDefault: parseFont
+    },
+    {
+        envName: "FONT_SECONDARY",
+        isUsedInKeycloakTheme: true,
+        validateAndParseOrGetDefault: parseFont
     },
     {
         envName: "LEFTBAR_LINKS",
@@ -1492,6 +1430,49 @@ export const { env, injectEnvsTransferableToKeycloakTheme } = createParsedEnvs([
         validateAndParseOrGetDefault: ({ envValue }) => envValue
     }
 ]);
+
+function parseFont({ envValue, envName }: { envValue: string; envName: string }) {
+    assert(envValue !== "", "Should have default in .env");
+
+    let value: unknown;
+
+    try {
+        value = JSON5.parse(envValue);
+    } catch {
+        throw new Error(`${envName} is not a valid JSON5 value`);
+    }
+
+    const result = z
+        .object({
+            fontFamily: z.string(),
+            dirUrl: z.string(),
+            "400": z.string(),
+            "400-italic": z.string().optional(),
+            "500": z.string().optional(),
+            "500-italic": z.string().optional(),
+            "600": z.string().optional(),
+            "600-italic": z.string().optional(),
+            "700": z.string().optional(),
+            "700-italic": z.string().optional()
+        })
+        .safeParse(value);
+
+    if (!result.success) {
+        throw new Error(`The format of ${envName} is not valid: ${result.error}`);
+    }
+
+    const { fontFamily, dirUrl, ...files } = result.data;
+
+    for (const file of Object.values(files)) {
+        ensureUrlIsSafe(`${dirUrl}/${file}`);
+    }
+
+    return {
+        fontFamily: fontFamily.replace(/[^a-zA-Z0-9 \-áéíóúÁÉÍÓÚäëïöüÄËÏÖÜ]/g, ""),
+        dirUrl,
+        ...files
+    };
+}
 
 type EnvName = Exclude<
     keyof ImportMetaEnv,

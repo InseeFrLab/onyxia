@@ -6,7 +6,7 @@ import { createGetIconUrl } from "mui-icons-material-lazy";
 export const { OnyxiaUi } = createOnyxiaUi({
     fontFamilies: {
         primary: '"Work Sans", sans-serif',
-        secondary: "monospace",
+        secondary: '"IBM Plex Mono", monospace',
     },
     splashScreenParams: {
         assetUrl: logoSvgUrl,

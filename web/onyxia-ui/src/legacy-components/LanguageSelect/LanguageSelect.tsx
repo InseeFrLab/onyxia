@@ -101,7 +101,7 @@ export function LanguageSelect<Language extends string>(
                             }
                         })()}
                         className={css({
-                            marginLeft: theme.spacing(2),
+                            marginLeft: theme.legacy.spacing(2),
                             textTransform: "capitalize",
                         })}
                     >

@@ -327,7 +327,7 @@ const { CustomButton } = (() => {
                                           return `inset ${theme.shadows[5]}`;
                                   }
                               })(),
-                    padding: theme.spacing(
+                    padding: theme.legacy.spacing(
                         (() => {
                             switch (size) {
                                 case "big":
@@ -519,7 +519,7 @@ const useStyles = tss
                     height: leftArrowHeight || undefined,
                 },
                 content: {
-                    padding: theme.spacing(4),
+                    padding: theme.legacy.spacing(4),
                 },
             };
         },

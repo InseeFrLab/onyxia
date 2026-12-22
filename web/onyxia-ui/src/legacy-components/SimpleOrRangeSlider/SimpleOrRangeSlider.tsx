@@ -159,10 +159,10 @@ const useStyles = tss
     .withParams<{ isRange: boolean }>()
     .create(({ theme, isRange }) => ({
         label: {
-            marginBottom: theme.spacing(3),
+            marginBottom: theme.legacy.spacing(3),
         },
         helpIcon: {
-            marginLeft: theme.spacing(2),
+            marginLeft: theme.legacy.spacing(2),
             color: theme.legacy.colors.useCases.typography.textSecondary,
             verticalAlign: "text-bottom",
         },
@@ -172,8 +172,7 @@ const useStyles = tss
         },
         slider: {
             flex: 1,
-            //"margin": theme.spacing(0, 4),
-            margin: theme.spacing({ topBottom: 0, rightLeft: 4 }),
+            margin: theme.legacy.spacing({ topBottom: 0, rightLeft: 4 }),
             marginLeft: isRange ? undefined : 0,
             minWidth: 150,
         },

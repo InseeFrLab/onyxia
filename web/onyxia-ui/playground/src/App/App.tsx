@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useSplashScreen } from "onyxia-ui";
 import { tss } from "~/ui-toolkit";
+import { RootFontSizeControl } from "./RootFontSizeControl";
 import { ResponsiveDesignDemo } from "./ResponsiveDesignDemo";
+import { SpacingDemo } from "./SpacingDemo";
 import { DarkModeDemo } from "./DarkModeDemo";
 import { SplashScreenDemo } from "./SplashScreenDemo";
 import { IconDemo } from "./IconDemo";
@@ -27,7 +29,9 @@ export function App() {
                     changes live.
                 </p>
             </header>
+            <RootFontSizeControl />
             <ResponsiveDesignDemo />
+            <SpacingDemo />
             <TypographyDemo />
             <DarkModeDemo />
             <SplashScreenDemo />

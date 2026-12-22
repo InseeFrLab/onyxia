@@ -28,7 +28,8 @@ family in the theme does not download the font or declare its `@font-face` rules
 
 Sample font files and stylesheets are provided in [../res/fonts/](../res/fonts/).
 Copy the fonts you need into your app's `public/` directory, as shown in
-[public/fonts/WorkSans/](./public/fonts/WorkSans/).
+[public/fonts/WorkSans/](./public/fonts/WorkSans/) and
+[public/fonts/IBMPlexMono/](./public/fonts/IBMPlexMono/).
 
 We recommend loading the font stylesheet in the HTML `<head>` so loading starts
 before the app's JavaScript runs. See [index.html](./index.html), which also
@@ -36,6 +37,7 @@ preloads the font files:
 
 ```html
 <link rel="stylesheet" href="/fonts/WorkSans/font.css" />
+<link rel="stylesheet" href="/fonts/IBMPlexMono/font.css" />
 ```
 
 Then tell `onyxia-ui` which font family to use in [src/ui-toolkit.ts](./src/ui-toolkit.ts):
@@ -44,7 +46,7 @@ Then tell `onyxia-ui` which font family to use in [src/ui-toolkit.ts](./src/ui-t
 createOnyxiaUi({
     fontFamilies: {
         primary: '"Work Sans", sans-serif',
-        secondary: "monospace",
+        secondary: '"IBM Plex Mono", monospace',
     },
     // Other theme and splash screen options...
 });

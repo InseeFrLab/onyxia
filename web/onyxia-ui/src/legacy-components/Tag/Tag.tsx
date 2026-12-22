@@ -36,8 +36,8 @@ const useStyles = tss.withName({ Tag }).create(({ theme }) => ({
             theme.legacy.colors.palette[
                 theme.isDarkModeEnabled ? "light" : "dark"
             ].main,
-        padding: theme.spacing({ topBottom: 1, rightLeft: 2 }),
-        borderRadius: theme.spacing(3),
+        padding: theme.legacy.spacing({ topBottom: 1, rightLeft: 2 }),
+        borderRadius: theme.legacy.spacing(3),
         display: "inline-block",
         cursor: "pointer",
     },

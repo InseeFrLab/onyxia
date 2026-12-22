@@ -239,7 +239,7 @@ const useStyles = tss
                 })();
 
                 const approxHeight =
-                    2 * theme.spacing(paddingSpacingTopBottom) +
+                    2 * theme.legacy.spacing(paddingSpacingTopBottom) +
                     2 * borderWidth +
                     pxToNumber(
                         theme.legacy.typography.variants["label 1"].style
@@ -267,11 +267,11 @@ const useStyles = tss
                     borderColor: disabled
                         ? "transparent"
                         : hoverBackgroundColor,
-                    ...theme.spacing.topBottom(
+                    ...theme.legacy.spacing.topBottom(
                         "padding",
                         paddingSpacingTopBottom,
                     ),
-                    ...theme.spacing.rightLeft(
+                    ...theme.legacy.spacing.rightLeft(
                         "padding",
                         (() => {
                             if (

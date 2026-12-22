@@ -6,12 +6,8 @@ import { Evt } from "evt";
 
 const { OnyxiaUi, evtTheme } = createOnyxiaUi({
     fontFamilies: {
-        primary: `'${env.FONT.fontFamily}', 'Roboto', sans-serif`,
-        secondary: "monospace"
-    },
-    responsiveness: {
-        adaptFontSizeToScreenSize: false,
-        fontSizeProportionalToRootFontSize: true
+        primary: `"${env.FONT.fontFamily}", sans-serif`,
+        secondary: `"${env.FONT_SECONDARY.fontFamily}", monospace`
     },
     colorPaletteOverride: getColorPaletteOverride,
     splashScreenParams: undefined

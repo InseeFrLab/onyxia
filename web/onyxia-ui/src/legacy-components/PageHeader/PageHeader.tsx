@@ -225,37 +225,39 @@ const useStyles = tss
         root: {
             backgroundColor: "inherit",
             marginBottom:
-                !isTitleCollapsed || !isHelpCollapsed ? theme.spacing(3) : 0,
+                !isTitleCollapsed || !isHelpCollapsed
+                    ? theme.legacy.spacing(3)
+                    : 0,
         },
         title: {
             display: "flex",
             alignItems: "center",
         },
         titleIcon: {
-            marginRight: theme.spacing(3),
+            marginRight: theme.legacy.spacing(3),
         },
         help: {
             display: "flex",
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             alignItems: "start",
-            padding: theme.spacing(3),
+            padding: theme.legacy.spacing(3),
             borderRadius: helperHeight * 0.15,
         },
         helpMiddle: {
             flex: 1,
         },
         helpTitle: {
-            marginBottom: theme.spacing(2),
+            marginBottom: theme.legacy.spacing(2),
         },
         helpIcon: {
-            marginRight: theme.spacing(3),
+            marginRight: theme.legacy.spacing(3),
             color: theme.legacy.colors.useCases.typography.textFocus,
         },
         closeButton: {
             padding: 0,
-            marginLeft: theme.spacing(3),
+            marginLeft: theme.legacy.spacing(3),
         },
         helpCollapsibleWrapper: {
-            marginTop: isHelpCollapsed ? 0 : theme.spacing(3),
+            marginTop: isHelpCollapsed ? 0 : theme.legacy.spacing(3),
         },
     }));

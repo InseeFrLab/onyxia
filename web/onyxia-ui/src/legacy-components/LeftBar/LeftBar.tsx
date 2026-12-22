@@ -107,7 +107,7 @@ export const LeftBar = memo(
                     paddingTopBottomFactor,
                     rootHeight:
                         wrapperHeight +
-                        theme.spacing(paddingTopBottomFactor) * 2,
+                        theme.legacy.spacing(paddingTopBottomFactor) * 2,
                 };
             })(),
             areTransitionEnabled,
@@ -173,7 +173,10 @@ export const LeftBar = memo(
                                                         (isCollapsed
                                                             ? collapsedWidth
                                                             : wrapperWidth) -
-                                                        2 * theme.spacing(2),
+                                                        2 *
+                                                            theme.legacy.spacing(
+                                                                2,
+                                                            ),
                                                 }),
                                             )}
                                             id={item.groupId}
@@ -230,7 +233,10 @@ const useStyles = tss
             nav: {
                 width: rootWidth,
                 height: rootHeight,
-                ...theme.spacing.topBottom("padding", paddingTopBottomFactor),
+                ...theme.legacy.spacing.topBottom(
+                    "padding",
+                    paddingTopBottomFactor,
+                ),
                 transition: areTransitionEnabled ? "width 250ms" : undefined,
                 position: "relative",
                 overflow: "hidden",
@@ -239,13 +245,13 @@ const useStyles = tss
                 position: "absolute",
             },
             button: {
-                marginTop: theme.spacing(2),
+                marginTop: theme.legacy.spacing(2),
             },
             divider: {
-                ...theme.spacing.topBottom("margin", 2),
+                ...theme.legacy.spacing.topBottom("margin", 2),
                 borderColor:
                     theme.legacy.colors.useCases.typography.textTertiary,
-                marginLeft: theme.spacing(2),
+                marginLeft: theme.legacy.spacing(2),
                 transition: "width 250ms",
             },
         }),
@@ -365,7 +371,7 @@ const { CustomButton } = (() => {
                 icon: {
                     position: "relative",
                     zIndex: 2,
-                    ...theme.spacing.topBottom("margin", 2),
+                    ...theme.legacy.spacing.topBottom("margin", 2),
                     ...(isCurrent !== undefined
                         ? {}
                         : {
@@ -394,12 +400,12 @@ const { CustomButton } = (() => {
                 },
 
                 typoWrapper: {
-                    paddingRight: theme.spacing(2),
+                    paddingRight: theme.legacy.spacing(2),
                     flex: 1,
                     borderRadius: "0 10px 10px 0",
                     display: "flex",
                     alignItems: "center",
-                    marginRight: theme.spacing(5),
+                    marginRight: theme.legacy.spacing(5),
                 },
 
                 typo: {
@@ -407,7 +413,7 @@ const { CustomButton } = (() => {
                         ? theme.legacy.colors.useCases.typography.textDisabled
                         : undefined,
                     whiteSpace: "nowrap",
-                    marginRight: theme.spacing(2),
+                    marginRight: theme.legacy.spacing(2),
                 },
             }),
         );

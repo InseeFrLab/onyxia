@@ -33,6 +33,7 @@ import {
     createSpacing,
     createMuiSpacingOptions,
 } from "./spacing.js";
+import { type LegacySpacing, createLegacySpacing } from "./spacing.legacy.js";
 import type { GetIconSizeInPx } from "./icon.js";
 import { defaultGetIconSizeInPx, getIconSizesInPxByName } from "./icon.js";
 import { legacyBreakpointValues } from "./breakpoints.legacy.js";
@@ -67,6 +68,7 @@ export type Theme = {
             }) => ColorUseCasesLegacy;
         };
         typography: LegacyTypography;
+        spacing: LegacySpacing;
         breakpointValues: typeof legacyBreakpointValues;
     };
 };
@@ -238,6 +240,10 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
                         createColorUseCasesLegacy_memoized(isDarkModeEnabled),
                 },
                 typography: legacyTypography,
+                spacing: createLegacySpacing({
+                    windowInnerWidth,
+                    rootFontSizePx,
+                }),
                 breakpointValues: legacyBreakpointValues,
             },
             typography: createTypography({

@@ -275,7 +275,9 @@ const useStyles = tss
             },
         },
         icon: {
-            margin: `${theme.spacing(2) - 2}px ${theme.spacing(3) - 2}px`,
+            margin: `${theme.legacy.spacing(2) - 2}px ${
+                theme.legacy.spacing(3) - 2
+            }px`,
             color: isActive
                 ? theme.legacy.colors.useCases.typography.textFocus
                 : undefined,

@@ -73,8 +73,8 @@ const useStyles = tss.withName({ DirectoryHeader }).create(({ theme }) => ({
         borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
     },
     imageWrapper: {
-        margin: theme.spacing({ topBottom: 4, rightLeft: 3 }),
-        marginLeft: theme.spacing(1),
+        margin: theme.legacy.spacing({ topBottom: 4, rightLeft: 3 }),
+        marginLeft: theme.legacy.spacing(1),
         ...(() => {
             const height =
                 pxToNumber(
@@ -85,7 +85,7 @@ const useStyles = tss.withName({ DirectoryHeader }).create(({ theme }) => ({
                     theme.legacy.typography.variants["caption"].style
                         .lineHeight,
                 ) +
-                theme.spacing(2);
+                theme.legacy.spacing(2);
 
             return {
                 width: height,
@@ -97,7 +97,7 @@ const useStyles = tss.withName({ DirectoryHeader }).create(({ theme }) => ({
         alignItems: "center",
     },
     subtitle: {
-        marginTop: theme.spacing(2),
+        marginTop: theme.legacy.spacing(2),
         color: theme.legacy.colors.useCases.typography.textSecondary,
         textTransform: "capitalize",
     },

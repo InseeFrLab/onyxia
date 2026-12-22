@@ -166,21 +166,21 @@ const useStyles = tss
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             backgroundImage: "unset",
             borderRadius: 5,
-            padding: theme.spacing(4),
-            ...theme.spacing.rightLeft("margin", 4),
+            padding: theme.legacy.spacing(4),
+            ...theme.legacy.spacing.rightLeft("margin", 4),
             visibility: isOpen ? undefined : "hidden",
             position: "relative",
         },
         closeButton: {
             position: "absolute",
-            top: theme.spacing(4) - theme.spacing(2),
-            right: theme.spacing(4) - theme.spacing(2),
+            top: theme.legacy.spacing(4) - theme.legacy.spacing(2),
+            right: theme.legacy.spacing(4) - theme.legacy.spacing(2),
         },
         buttons: {
             display: "flex",
-            marginTop: theme.spacing(4),
+            marginTop: theme.legacy.spacing(4),
             "& .MuiButton-root": {
-                marginLeft: theme.spacing(2),
+                marginLeft: theme.legacy.spacing(2),
             },
             alignItems: "center",
             justifyContent: "end",
@@ -189,10 +189,10 @@ const useStyles = tss
             flex: 1,
         },
         title: {
-            marginBottom: theme.spacing(3),
+            marginBottom: theme.legacy.spacing(3),
         },
         subtitle: {
-            marginBottom: theme.spacing(3),
+            marginBottom: theme.legacy.spacing(3),
         },
         body: {
             color: theme.legacy.colors.useCases.typography.textPrimary,

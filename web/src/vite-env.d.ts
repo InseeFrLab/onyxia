@@ -21,6 +21,7 @@ type ImportMetaEnv = {
   COLOR_PALETTE_OVERRIDE_LIGHT: string
   COLOR_PALETTE_OVERRIDE_DARK: string
   FONT: string
+  FONT_SECONDARY: string
   SPLASHSCREEN_LOGO: string
   SPLASHSCREEN_LOGO_SCALE_FACTOR: string
   FAVICON: string

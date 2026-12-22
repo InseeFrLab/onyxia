@@ -3,10 +3,15 @@ import { assert, type Equals, is } from "tsafe/assert";
 import { exclude } from "tsafe/exclude";
 
 export function injectCustomFontFaceIfNotAlreadyDone(): void {
-    const { fontFamily, dirUrl } = env.FONT;
+    injectFontFace(env.FONT, "onyxia-font");
+    injectFontFace(env.FONT_SECONDARY, "onyxia-font-secondary");
+}
+
+function injectFontFace(font: typeof env.FONT, metaName: string): void {
+    const { fontFamily, dirUrl } = font;
 
     skip_if_already_done: {
-        const metaTag = document.querySelector(`meta[name='onyxia-font']`);
+        const metaTag = document.querySelector(`meta[name='${metaName}']`);
 
         if (metaTag === null) {
             break skip_if_already_done;
@@ -27,8 +32,8 @@ export function injectCustomFontFaceIfNotAlreadyDone(): void {
     const fontFaceRules = ([400, 500, 600, 700] as const)
         .map(weight => ({
             weight,
-            normalFontFileBasename: env.FONT[weight],
-            italicFontFileBasename: env.FONT[`${weight}-italic`]
+            normalFontFileBasename: font[weight],
+            italicFontFileBasename: font[`${weight}-italic`]
         }))
         .map(({ weight, normalFontFileBasename, italicFontFileBasename }) =>
             (["normal", "italic"] as const)
