@@ -107,3 +107,7 @@ export function getViewPortCategory(params: {
 }
 
 export const breakpointValues = figmaVariablesCollections.breakpointValues;
+
+/** When responsiveness is disabled */
+export const DEFAULT_BREAKPOINT_NAME =
+    "xl" satisfies figmaVariablesCollections.BreakpointName;

@@ -20,7 +20,7 @@ import {
     createTypography,
     DEFAULT_ROOT_FONT_SIZE_IN_PX,
 } from "./typography.js";
-import { breakpointValues } from "./breakpoints.js";
+import { breakpointValues, DEFAULT_BREAKPOINT_NAME } from "./breakpoints.js";
 import {
     type LegacyTypography,
     createLegacyTypography,
@@ -28,12 +28,14 @@ import {
 } from "./typography.legacy.js";
 import { createMuiPaletteOptions } from "./color.js";
 import { shadows } from "./shadows.js";
-import { defaultSpacingConfig } from "./spacing.js";
-import type { SpacingConfig, Spacing } from "./spacing.js";
+import {
+    type Spacing,
+    createSpacing,
+    createMuiSpacingOptions,
+} from "./spacing.js";
 import type { GetIconSizeInPx } from "./icon.js";
 import { defaultGetIconSizeInPx, getIconSizesInPxByName } from "./icon.js";
 import { legacyBreakpointValues } from "./breakpoints.legacy.js";
-import { capitalize } from "tsafe/capitalize";
 import type { Theme as MuiTheme } from "@mui/material";
 import type { IconSizeName } from "./icon.js";
 import { useContext, createContext } from "react";
@@ -73,9 +75,9 @@ export type ParamsOfCreateThemeFactory = {
     fontFamilies: Record<Typography.FontFamilyName, string>;
     responsiveness?: {
         /** default: true */
-        adaptFontSizeToScreenSize?: boolean;
+        toRootFontSize?: boolean;
         /** default: true */
-        fontSizeProportionalToRootFontSize: boolean;
+        toScreenSize?: boolean;
     };
     colorPaletteOverride?:
         | DeepPartial<ColorPalette>
@@ -90,7 +92,6 @@ export type ParamsOfCreateThemeFactory = {
                     colorPaletteLegacyOverride: DeepPartial<ColorPaletteLegacy>;
                 }
               | undefined);
-    spacingConfig?: SpacingConfig;
     getIconSizeInPx?: GetIconSizeInPx;
 };
 
@@ -98,11 +99,10 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
     const {
         fontFamilies,
         colorPaletteOverride,
-        spacingConfig = defaultSpacingConfig,
         getIconSizeInPx = defaultGetIconSizeInPx,
         responsiveness: {
-            fontSizeProportionalToRootFontSize = true,
-            adaptFontSizeToScreenSize = true,
+            toRootFontSize: responsiveness_toRootFontSize = true,
+            toScreenSize: responsiveness_toScreenSize = true,
         } = {},
     } = params;
 
@@ -172,20 +172,18 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
     }): Theme {
         const { isDarkModeEnabled, windowInnerWidth, rootFontSizePx } = params;
 
-        const windowInnerWith_typography = adaptFontSizeToScreenSize
+        const windowInnerWith_maybeFixed = responsiveness_toScreenSize
             ? windowInnerWidth
-            : breakpointValues.xl;
+            : breakpointValues[DEFAULT_BREAKPOINT_NAME];
 
-        const rootFontSize_typography = fontSizeProportionalToRootFontSize
+        const rootFontSize_maybeFixed = responsiveness_toRootFontSize
             ? rootFontSizePx
             : DEFAULT_ROOT_FONT_SIZE_IN_PX;
 
         const legacyTypography = createLegacyTypography({
             fontFamily: fontFamilies.primary,
-            windowInnerWidth: adaptFontSizeToScreenSize
-                ? windowInnerWidth
-                : legacyBreakpointValues.xl,
-            rootFontSizePx: rootFontSize_typography,
+            windowInnerWidth: windowInnerWith_maybeFixed,
+            rootFontSizePx: rootFontSize_maybeFixed,
         });
 
         const getColorPalettes_memoized = memoize(
@@ -218,15 +216,10 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
         const colorUseCases = createColorUseCases_memoized(isDarkModeEnabled);
         const colorUseCasesLegacy =
             createColorUseCasesLegacy_memoized(isDarkModeEnabled);
-
-        const spacingConfig_local = (
-            factorOrExplicitNumberOfPx: number | `${number}px`,
-        ) =>
-            spacingConfig({
-                factorOrExplicitNumberOfPx,
-                windowInnerWidth,
-                rootFontSizePx,
-            });
+        const spacing = createSpacing({
+            windowInnerWidth: windowInnerWith_maybeFixed,
+            currentRootFontSizePx: rootFontSize_maybeFixed,
+        });
 
         const muiTheme = createMuiTheme({
             typography: createMuiTypographyOptions({ legacyTypography }),
@@ -242,7 +235,7 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
                           colorPalette: colorPalettes.colorPalette,
                       }),
             }),
-            spacing: spacingConfig_local,
+            spacing: createMuiSpacingOptions({ spacing }),
             breakpoints: {
                 values: { xs: 0, ...legacyBreakpointValues },
             },
@@ -368,66 +361,11 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             },
             typography: createTypography({
                 fontFamilies,
-                windowInnerWidth: windowInnerWith_typography,
-                currentRootFontSizePx: rootFontSize_typography,
+                windowInnerWidth: windowInnerWith_maybeFixed,
+                currentRootFontSizePx: rootFontSize_maybeFixed,
             }),
             shadows,
-            spacing: (() => {
-                const toFinalValue = (value: number | string) =>
-                    typeof value === "number"
-                        ? `${spacingConfig_local(value)}px`
-                        : value;
-
-                const out = ((
-                    valueOrObject:
-                        | number
-                        | Record<"topBottom" | "rightLeft", number | string>,
-                ): string | number => {
-                    if (typeof valueOrObject === "number") {
-                        return spacingConfig_local(valueOrObject);
-                    }
-
-                    const { rightLeft, topBottom } = valueOrObject;
-
-                    return [topBottom, rightLeft, topBottom, rightLeft]
-                        .map(toFinalValue)
-                        .join(" ");
-                }) as any as Spacing;
-
-                const f = (params: {
-                    axis: "vertical" | "horizontal";
-                    kind: "padding" | "margin";
-                    value: number | string;
-                }): Record<string, string> => {
-                    const { axis, kind, value } = params;
-
-                    const finalValue =
-                        typeof value === "number"
-                            ? `${spacingConfig_local(value)}px`
-                            : value;
-
-                    return Object.fromEntries(
-                        (() => {
-                            switch (axis) {
-                                case "horizontal":
-                                    return ["left", "right"];
-                                case "vertical":
-                                    return ["top", "bottom"];
-                            }
-                        })().map(direction => [
-                            `${kind}${capitalize(direction)}`,
-                            finalValue,
-                        ]),
-                    );
-                };
-
-                out.rightLeft = (kind, value) =>
-                    f({ axis: "horizontal", kind, value });
-                out.topBottom = (kind, value) =>
-                    f({ axis: "vertical", kind, value });
-
-                return out;
-            })(),
+            spacing,
             muiTheme,
             iconSizesInPxByName: getIconSizesInPxByName({
                 getIconSizeInPx,

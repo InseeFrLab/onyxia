@@ -710,16 +710,16 @@ export namespace Typography {
 
 export const DEFAULT_ROOT_FONT_SIZE_IN_PX = 16;
 
-function fixedPxToRem(px: number): number {
+export function fixedPxToRem(px: number): number {
     return px / DEFAULT_ROOT_FONT_SIZE_IN_PX;
 }
 
-function remToPx(params: {
+export function remToPx(params: {
     valueRem: number;
     currentRootFontSizePx: number;
 }): number {
     const { valueRem, currentRootFontSizePx } = params;
-    return valueRem * currentRootFontSizePx;
+    return ~~(valueRem * currentRootFontSizePx);
 }
 
 function figmaUseCaseToUseCase(params: {
@@ -737,10 +737,10 @@ function figmaUseCaseToUseCase(params: {
 
     const o = useCase_figma[getViewPortCategory({ windowInnerWidth })];
 
-    const fixedPxToPx = (px: number) =>
+    const fixedPxToPx = (fixedPx: number) =>
         remToPx({
             currentRootFontSizePx,
-            valueRem: fixedPxToRem(px),
+            valueRem: fixedPxToRem(fixedPx),
         });
 
     return {
