@@ -393,7 +393,7 @@ const { i18n } = declareComponentKeys<"add">()({ FormFieldGroupComponent });
 export type I18n = typeof i18n;
 
 const useStyles = tss.withName({ FormFieldGroupComponent }).create(({ theme }) => {
-    const gap = theme.spacing(6);
+    const gap = theme.legacy.spacing(6);
 
     return {
         root: {
@@ -401,7 +401,7 @@ const useStyles = tss.withName({ FormFieldGroupComponent }).create(({ theme }) =
             flexWrap: "wrap",
             gap,
             alignItems: "baseline",
-            paddingLeft: theme.spacing(3)
+            paddingLeft: theme.legacy.spacing(3)
         },
         group: {
             flex: "0 0 100%"

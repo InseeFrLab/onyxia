@@ -469,7 +469,7 @@ const useStyles = tss
             return {
                 cards: {
                     flex: ratio,
-                    marginRight: theme.spacing(5)
+                    marginRight: theme.legacy.spacing(5)
                 },
                 rightPanel: {
                     flex: isSavedConfigsExtended ? 1 : 1 - ratio,

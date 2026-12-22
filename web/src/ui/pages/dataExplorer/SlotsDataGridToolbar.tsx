@@ -41,6 +41,6 @@ function ResizeButton() {
 const useStyles = tss.withName({ SlotsDataGridToolbar }).create(({ theme }) => ({
     root: {
         flex: 1,
-        marginBottom: theme.spacing(2)
+        marginBottom: theme.legacy.spacing(2)
     }
 }));

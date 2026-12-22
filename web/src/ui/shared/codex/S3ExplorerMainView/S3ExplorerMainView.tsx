@@ -1390,10 +1390,10 @@ const useStyles = tss
         selectionBarSlot: {
             display: "flex",
             alignItems: "center",
-            minHeight: theme.spacing(6),
-            padding: `0 ${theme.spacing(2)}`,
+            minHeight: theme.legacy.spacing(6),
+            padding: `0 ${theme.legacy.spacing(2)}`,
             boxSizing: "border-box",
-            marginBottom: theme.spacing(2)
+            marginBottom: theme.legacy.spacing(2)
         },
         contentShell: {
             position: "relative",
@@ -1412,7 +1412,7 @@ const useStyles = tss
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            padding: theme.spacing(3)
+            padding: theme.legacy.spacing(3)
         },
         dropOverlayFrame: {
             width: "100%",
@@ -1422,18 +1422,18 @@ const useStyles = tss
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: theme.spacing(4),
+            padding: theme.legacy.spacing(4),
             boxSizing: "border-box"
         },
         dropOverlayCard: {
             width: "min(440px, 100%)",
             borderRadius: 20,
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
-            padding: theme.spacing(5),
+            padding: theme.legacy.spacing(5),
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             textAlign: "center"
         },
         dropOverlayIcon: {
@@ -1457,8 +1457,8 @@ const useStyles = tss
             alignItems: "center",
             justifyContent: "center",
             textAlign: "center",
-            padding: theme.spacing(4),
-            gap: theme.spacing(1.5)
+            padding: theme.legacy.spacing(4),
+            gap: theme.legacy.spacing(1.5)
         },
         emptyStateDropZone: {
             width: "min(760px, 100%)",
@@ -1472,11 +1472,11 @@ const useStyles = tss
             backgroundColor: isDragActive
                 ? theme.legacy.colors.useCases.surfaces.surfaceFocus1
                 : alpha(theme.legacy.colors.useCases.surfaces.surface1, 0.72),
-            padding: theme.spacing(5),
+            padding: theme.legacy.spacing(5),
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1.5),
             transition: "background-color 160ms ease, border-color 160ms ease"
         },
         emptyStateIcon: {
@@ -1500,7 +1500,7 @@ const useStyles = tss
         },
         emptyStateDropHint: {
             color: theme.legacy.colors.useCases.typography.textSecondary,
-            marginTop: theme.spacing(2),
+            marginTop: theme.legacy.spacing(2),
             fontStyle: "italic"
         },
         emptyStateChoices: {
@@ -1509,8 +1509,8 @@ const useStyles = tss
             alignItems: "flex-start",
             justifyContent: "center",
             flexWrap: "wrap",
-            gap: theme.spacing(3),
-            marginTop: theme.spacing(1)
+            gap: theme.legacy.spacing(3),
+            marginTop: theme.legacy.spacing(1)
         },
         emptyStateChoice: {
             width: "min(318px, 100%)",
@@ -1519,7 +1519,7 @@ const useStyles = tss
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: theme.spacing(1)
+            gap: theme.legacy.spacing(1)
         },
         emptyStateChoiceButton: {
             width: "100%",
@@ -1536,10 +1536,10 @@ const useStyles = tss
         emptyStateActions: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1.5),
             flexWrap: "wrap",
             justifyContent: "center",
-            marginTop: theme.spacing(1)
+            marginTop: theme.legacy.spacing(1)
         },
         tableScrollArea: {
             overflow: "hidden",
@@ -1605,12 +1605,12 @@ const useStyles = tss
             width: "100%",
             backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             "& th:last-of-type": {
-                paddingRight: theme.spacing(3)
+                paddingRight: theme.legacy.spacing(3)
             }
         },
         checkboxHeaderCell: {
             width: 68,
-            padding: `${theme.spacing(1.25)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1.25)} ${theme.legacy.spacing(1.5)}`,
             textAlign: "left",
             display: "flex",
             alignItems: "center",
@@ -1621,7 +1621,7 @@ const useStyles = tss
             color: theme.legacy.colors.useCases.typography.textSecondary
         },
         headerCell: {
-            padding: `${theme.spacing(1.25)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1.25)} ${theme.legacy.spacing(1.5)}`,
             textAlign: "left",
             display: "flex",
             alignItems: "center",
@@ -1640,7 +1640,7 @@ const useStyles = tss
             cursor: "pointer",
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
             color: "inherit",
             ...theme.legacy.typography.variants["label 1"].style
         },
@@ -1671,7 +1671,7 @@ const useStyles = tss
                 borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
             },
             "& td:last-of-type": {
-                paddingRight: theme.spacing(3)
+                paddingRight: theme.legacy.spacing(3)
             },
             "&:hover": {
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
@@ -1709,14 +1709,14 @@ const useStyles = tss
         },
         checkboxCell: {
             width: 68,
-            padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(1.5)}`,
             display: "flex",
             alignItems: "center",
             verticalAlign: "middle",
             boxSizing: "border-box"
         },
         nameCell: {
-            padding: `${theme.spacing(1.25)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1.25)} ${theme.legacy.spacing(1.5)}`,
             minWidth: 240,
             display: "flex",
             alignItems: "center",
@@ -1725,12 +1725,12 @@ const useStyles = tss
         nameCellContent: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             minWidth: 0,
             width: "100%"
         },
         metaCell: {
-            padding: `${theme.spacing(1.25)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1.25)} ${theme.legacy.spacing(1.5)}`,
             color: theme.legacy.colors.useCases.typography.textSecondary,
             whiteSpace: "nowrap",
             display: "flex",
@@ -1743,7 +1743,7 @@ const useStyles = tss
         itemIdentity: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1.5),
             minWidth: 0,
             flex: 1
         },
@@ -1772,7 +1772,7 @@ const useStyles = tss
         itemPrimaryRow: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
             minWidth: 0
         },
         itemNameButton: {
@@ -1804,21 +1804,21 @@ const useStyles = tss
         itemPublicTag: {
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(0.75),
+            gap: theme.legacy.spacing(0.75),
             borderRadius: 999,
-            ...theme.spacing.topBottom("padding", 1),
-            ...theme.spacing.rightLeft("padding", 2),
+            ...theme.legacy.spacing.topBottom("padding", 1),
+            ...theme.legacy.spacing.rightLeft("padding", 2),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus2,
             color: theme.legacy.colors.useCases.typography.textPrimary,
             whiteSpace: "nowrap",
             flexShrink: 0,
             ...theme.legacy.typography.variants["body 2"].style,
-            marginLeft: theme.spacing(2)
+            marginLeft: theme.legacy.spacing(2)
         },
         itemMetaRow: {
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
             flexShrink: 0
         },
         statusPill: {
@@ -1826,8 +1826,8 @@ const useStyles = tss
             alignItems: "center",
             minHeight: 24,
             borderRadius: 999,
-            ...theme.spacing.rightLeft("padding", 2),
-            ...theme.spacing.rightLeft("margin", 2),
+            ...theme.legacy.spacing.rightLeft("padding", 2),
+            ...theme.legacy.spacing.rightLeft("margin", 2),
             fontSize: 12,
             fontWeight: 600,
             lineHeight: 1,
@@ -1839,7 +1839,7 @@ const useStyles = tss
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
         },
         statusPillUploading: {
-            gap: theme.spacing(0.5)
+            gap: theme.legacy.spacing(0.5)
         },
         statusPillLabel: {
             display: "inline-block"
@@ -1867,7 +1867,7 @@ const useStyles = tss
         rowActions: {
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             opacity: 0,
             visibility: "hidden",
             pointerEvents: "none",
@@ -1876,7 +1876,7 @@ const useStyles = tss
             justifyContent: "flex-end",
             color: theme.legacy.colors.useCases.typography.textSecondary,
             flexShrink: 0,
-            paddingRight: theme.spacing(4)
+            paddingRight: theme.legacy.spacing(4)
         },
         rowActionsOpen: {
             opacity: 1,
@@ -1884,7 +1884,7 @@ const useStyles = tss
             pointerEvents: "auto"
         },
         rowMenuPaper: {
-            marginTop: theme.spacing(1),
+            marginTop: theme.legacy.spacing(1),
             width: 300,
             maxWidth: "calc(100vw - 32px)",
             borderRadius: 12,
@@ -1896,14 +1896,14 @@ const useStyles = tss
         rowMenuList: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(1),
-            padding: theme.spacing(2)
+            gap: theme.legacy.spacing(1),
+            padding: theme.legacy.spacing(2)
         },
         rowMenuItem: {
             ...theme.legacy.typography.variants["label 1"].style,
             minHeight: 32,
-            gap: theme.spacing(1),
-            padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
+            gap: theme.legacy.spacing(1),
+            padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(2)}`,
             borderRadius: 8,
             whiteSpace: "normal",
             "&:hover, &.Mui-focusVisible": {
@@ -1933,7 +1933,7 @@ const useStyles = tss
             cursor: "pointer",
             color: "inherit",
             borderRadius: 9999,
-            padding: theme.spacing(0.5),
+            padding: theme.legacy.spacing(0.5),
             width: 32,
             height: 32,
             "&:hover": {
@@ -1965,7 +1965,7 @@ const useStyles = tss
         copiedTooltip: {
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(0.75),
+            gap: theme.legacy.spacing(0.75),
             color: theme.legacy.colors.useCases.alertSeverity.success.main,
             lineHeight: 1
         },
@@ -1985,7 +1985,7 @@ const useStyles = tss
             alignItems: "center",
             justifyContent: "center",
             minHeight: 0,
-            padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(1.5)}`,
             lineHeight: 1,
             boxSizing: "border-box",
             "& > *": {
@@ -2000,7 +2000,7 @@ const useStyles = tss
         copyTooltip: {
             display: "inline-flex",
             alignItems: "baseline",
-            gap: theme.spacing(0.75),
+            gap: theme.legacy.spacing(0.75),
             maxWidth: "calc(100vw - 64px)",
             whiteSpace: "nowrap",
             overflowX: "auto",
@@ -2012,8 +2012,8 @@ const useStyles = tss
             alignItems: "center",
             justifyContent: "center",
             textAlign: "center",
-            padding: theme.spacing(4),
-            gap: theme.spacing(1.5),
+            padding: theme.legacy.spacing(4),
+            gap: theme.legacy.spacing(1.5),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             borderRadius: 20
         },
@@ -2494,7 +2494,7 @@ const useStyles_DeleteSelectionDialog = tss
             minWidth: 520,
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(3),
+            gap: theme.legacy.spacing(3),
             color: theme.legacy.colors.useCases.typography.textPrimary
         },
         description: {
@@ -2503,7 +2503,7 @@ const useStyles_DeleteSelectionDialog = tss
         itemList: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             maxHeight: 240,
             overflow: "auto",
             minWidth: 0

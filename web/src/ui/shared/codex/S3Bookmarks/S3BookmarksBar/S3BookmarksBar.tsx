@@ -358,8 +358,8 @@ const useStyles = tss.withName({ S3BookmarksBar }).create(({ theme }) => {
         },
         itemWrapperWithDivider: {
             position: "relative",
-            paddingLeft: theme.spacing(3),
-            marginLeft: theme.spacing(1),
+            paddingLeft: theme.legacy.spacing(3),
+            marginLeft: theme.legacy.spacing(1),
             "&::before": {
                 content: '""',
                 position: "absolute",
@@ -400,7 +400,7 @@ const useStyles = tss.withName({ S3BookmarksBar }).create(({ theme }) => {
             borderRadius: 12,
             border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             boxShadow: theme.shadows[4],
-            padding: theme.spacing(2),
+            padding: theme.legacy.spacing(2),
             minWidth: 260,
             maxWidth: 360,
             overflow: "hidden"

@@ -64,6 +64,6 @@ const useStyles = tss
             transform: `translateY(${absoluteStart}px)`
         },
         datasetCard: {
-            marginBottom: theme.spacing(3)
+            marginBottom: theme.legacy.spacing(3)
         }
     }));

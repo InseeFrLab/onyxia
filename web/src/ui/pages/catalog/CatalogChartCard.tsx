@@ -109,19 +109,19 @@ const useStyles = tss
             flexDirection: "column"
         },
         aboveDivider: {
-            padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
+            padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 4 }),
             borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
             boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(4)
+            gap: theme.legacy.spacing(4)
         },
         title: {},
         belowDivider: {
-            paddingTop: theme.spacing(3),
-            paddingRight: theme.spacing(4),
-            paddingBottom: theme.spacing(5),
-            paddingLeft: theme.spacing(4),
+            paddingTop: theme.legacy.spacing(3),
+            paddingRight: theme.legacy.spacing(4),
+            paddingBottom: theme.legacy.spacing(5),
+            paddingLeft: theme.legacy.spacing(4),
             flex: 1,
             display: "flex",
             flexDirection: "column",
@@ -139,10 +139,10 @@ const useStyles = tss
         buttonsWrapper: {
             display: "flex",
             justifyContent: "flex-end",
-            marginTop: theme.spacing(4)
+            marginTop: theme.legacy.spacing(4)
         },
         learnMoreButton: {
-            marginRight: theme.spacing(2),
+            marginRight: theme.legacy.spacing(2),
             visibility: "hidden"
         },
         highlightedChar: {

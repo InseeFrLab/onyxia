@@ -138,7 +138,7 @@ const useStyles = tss
             flex: 1
         },
         spacing: {
-            width: theme.spacing(4)
+            width: theme.legacy.spacing(4)
         },
         darkModeSwitch: {
             padding: 0

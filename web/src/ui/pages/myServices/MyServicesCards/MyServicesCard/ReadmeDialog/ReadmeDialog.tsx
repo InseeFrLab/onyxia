@@ -125,14 +125,14 @@ const useStyles = tss
             overflow: "auto"
         },
         circularProgress: {
-            ...theme.spacing.rightLeft("margin", 3)
+            ...theme.legacy.spacing.rightLeft("margin", 3)
         },
         clusterEventWrapper: {
-            marginTop: theme.spacing(5)
+            marginTop: theme.legacy.spacing(5)
         },
         clusterEvent: {
             display: "block",
-            marginTop: theme.spacing(2),
+            marginTop: theme.legacy.spacing(2),
             fontSize: theme.legacy.typography.rootFontSizePx * 0.9,
             color: (() => {
                 switch (lastClusterEventSeverity) {

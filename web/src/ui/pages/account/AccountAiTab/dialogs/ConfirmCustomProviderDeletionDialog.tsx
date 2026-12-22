@@ -73,6 +73,6 @@ const useStyles = tss
     .withName({ ConfirmCustomProviderDeletionDialog })
     .create(({ theme }) => ({
         paper: {
-            borderRadius: theme.spacing(2.5)
+            borderRadius: theme.legacy.spacing(2.5)
         }
     }));

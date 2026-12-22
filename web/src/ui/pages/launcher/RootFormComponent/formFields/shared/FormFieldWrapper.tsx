@@ -122,10 +122,10 @@ const useStyles = tss
             color: theme.legacy.colors.useCases.alertSeverity.error.main
         },
         childrenWrapper: {
-            marginTop: hasEmptyTitle ? undefined : theme.spacing(4)
+            marginTop: hasEmptyTitle ? undefined : theme.legacy.spacing(4)
         },
         errorWrapper: {
-            marginTop: theme.spacing(3),
+            marginTop: theme.legacy.spacing(3),
             minHeight: theme.legacy.typography.rootFontSizePx * 1.5
         },
         error: {

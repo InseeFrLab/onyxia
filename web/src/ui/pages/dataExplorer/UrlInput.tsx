@@ -92,7 +92,7 @@ const useStyles = tss
         },
         loadButton: {
             visibility: hasActionButton ? "visible" : "hidden",
-            marginLeft: theme.spacing(4)
+            marginLeft: theme.legacy.spacing(4)
         }
     }));
 

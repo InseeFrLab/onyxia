@@ -101,7 +101,7 @@ function Catalog() {
         <div className={classes.root}>
             <PageHeader
                 classes={{
-                    root: css({ marginBottom: 0, marginLeft: theme.spacing(1) }),
+                    root: css({ marginBottom: 0, marginLeft: theme.legacy.spacing(1) }),
                     title: css({ paddingBottom: 3 }),
                     helpTitle: css({ display: "none" }),
                     helpIcon: css({ display: "none" })
@@ -252,7 +252,7 @@ const useStyles = tss
         bodyWrapper: {
             flex: 1,
             overflow: "hidden",
-            paddingTop: theme.spacing(3)
+            paddingTop: theme.legacy.spacing(3)
         },
         body: {
             height: "100%",
@@ -263,18 +263,18 @@ const useStyles = tss
             display: "flex"
         },
         searchBar: {
-            marginBottom: theme.spacing(3),
-            marginLeft: theme.spacing(2)
+            marginBottom: theme.legacy.spacing(3),
+            marginLeft: theme.legacy.spacing(2)
         },
         searchResults: {
-            marginBottom: theme.spacing(3)
+            marginBottom: theme.legacy.spacing(3)
         },
         cardsWrapper: {
             flex: 1,
             overflow: "auto",
-            paddingTop: theme.spacing(3),
-            paddingLeft: theme.spacing(2),
-            paddingRight: theme.spacing(3),
+            paddingTop: theme.legacy.spacing(3),
+            paddingLeft: theme.legacy.spacing(2),
+            paddingRight: theme.legacy.spacing(3),
             borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
         },
         cards: {
@@ -296,10 +296,10 @@ const useStyles = tss
 
                           return 2;
                       })()},1fr)`,
-                      gap: theme.spacing(4)
+                      gap: theme.legacy.spacing(4)
                   })
         },
         bottomScrollSpace: {
-            height: theme.spacing(3)
+            height: theme.legacy.spacing(3)
         }
     }));

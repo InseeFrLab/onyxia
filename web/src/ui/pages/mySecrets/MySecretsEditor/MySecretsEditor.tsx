@@ -309,7 +309,7 @@ const useStyles = tss
     .withName({ MySecretsEditor })
     .create(({ theme }) => ({
         root: {
-            padding: theme.spacing(3),
+            padding: theme.legacy.spacing(3),
             "& .MuiTableCell-root": {
                 padding: 0,
                 border: "unset"
@@ -322,13 +322,13 @@ const useStyles = tss
         },
         tableHead: {
             "& .MuiTypography-root": {
-                padding: theme.spacing({ topBottom: 3, rightLeft: 2 })
+                padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 2 })
             }
         },
         buttonWrapper: {
-            marginTop: theme.spacing(4),
+            marginTop: theme.legacy.spacing(4),
             display: "inline-flex",
-            gap: theme.spacing(2)
+            gap: theme.legacy.spacing(2)
         },
         tableContainerRoot: {
             overflow: "visible"

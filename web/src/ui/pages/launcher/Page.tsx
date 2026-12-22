@@ -607,8 +607,8 @@ const useStyles = tss
                 paddingTop: !isCommandBarEnabled
                     ? 0
                     : theme.legacy.typography.rootFontSizePx * 1.7 +
-                      2 * theme.spacing(2) +
-                      theme.spacing(2),
+                      2 * theme.legacy.spacing(2) +
+                      theme.legacy.spacing(2),
                 position: "relative",
                 display: "flex",
                 flexDirection: "column"
@@ -631,7 +631,7 @@ const useStyles = tss
             modeSwitch: {
                 display: "flex",
                 flexDirection: "row",
-                ...theme.spacing.topBottom("margin", 3)
+                ...theme.legacy.spacing.topBottom("margin", 3)
             },
             rootFormWrapper: {
                 flex: 1,
@@ -643,7 +643,7 @@ const useStyles = tss
                 flex: 1,
                 overflow: "visible",
                 position: "relative",
-                marginTop: !hasForm ? theme.spacing(3) : undefined
+                marginTop: !hasForm ? theme.legacy.spacing(3) : undefined
             },
             dataTextEditor: {
                 position: "absolute",

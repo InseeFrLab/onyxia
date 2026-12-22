@@ -247,13 +247,13 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         boxSizing: "border-box"
     },
     folderSection: {
-        paddingBottom: theme.spacing(3),
+        paddingBottom: theme.legacy.spacing(3),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     folderSummary: {
         minHeight: 56,
-        gap: theme.spacing(2.5),
-        marginBottom: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
+        marginBottom: theme.legacy.spacing(2.5),
         "& > :first-child": {
             width: 54,
             height: 54,
@@ -277,9 +277,9 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         display: "grid",
         gridTemplateColumns: "24px minmax(0, 1fr)",
         alignItems: "start",
-        gap: theme.spacing(1.5),
-        marginTop: theme.spacing(2.5),
-        padding: theme.spacing(2),
+        gap: theme.legacy.spacing(1.5),
+        marginTop: theme.legacy.spacing(2.5),
+        padding: theme.legacy.spacing(2),
         borderRadius: 10,
         color: theme.legacy.colors.useCases.alertSeverity.warning.main,
         border: `1px solid ${alpha(
@@ -296,7 +296,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: theme.spacing(1)
+        gap: theme.legacy.spacing(1)
     },
     overwriteWarningText: {
         color: theme.legacy.colors.useCases.typography.textPrimary,
@@ -310,15 +310,15 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
     settingsSection: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2),
-        paddingTop: theme.spacing(3),
-        paddingBottom: theme.spacing(3),
+        gap: theme.legacy.spacing(2),
+        paddingTop: theme.legacy.spacing(3),
+        paddingBottom: theme.legacy.spacing(3),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     settingsGrid: {
         display: "grid",
         gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         "@media (max-width: 600px)": {
             gridTemplateColumns: "minmax(0, 1fr)"
         }
@@ -326,7 +326,7 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
     setting: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0
     },
     settingLabel: {
@@ -353,9 +353,9 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
             display: "flex",
             alignItems: "center",
             minHeight: "unset",
-            paddingTop: theme.spacing(1.5),
-            paddingBottom: theme.spacing(1.5),
-            paddingLeft: theme.spacing(2),
+            paddingTop: theme.legacy.spacing(1.5),
+            paddingBottom: theme.legacy.spacing(1.5),
+            paddingLeft: theme.legacy.spacing(2),
             ...theme.legacy.typography.variants["body 1"].style
         },
         "& .MuiSelect-icon": {
@@ -365,35 +365,35 @@ const useStyles = tss.withName({ S3FileRequestCreationDialog }).create(({ theme 
     linkSection: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         width: "100%",
         maxWidth: "100%",
         minWidth: 0,
         overflow: "hidden",
-        paddingTop: theme.spacing(3),
-        paddingBottom: theme.spacing(3)
+        paddingTop: theme.legacy.spacing(3),
+        paddingBottom: theme.legacy.spacing(3)
     },
     errorBox: {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2),
-        padding: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
+        padding: theme.legacy.spacing(2),
         borderRadius: 10,
         backgroundColor: alpha(theme.legacy.colors.useCases.alertSeverity.error.main, 0.1)
     },
     errorText: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(1.5),
+        gap: theme.legacy.spacing(1.5),
         color: theme.legacy.colors.useCases.alertSeverity.error.main
     },
     infoSection: {
         display: "grid",
         gridTemplateColumns: "32px minmax(0, 1fr)",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         alignItems: "start",
-        paddingTop: theme.spacing(3),
+        paddingTop: theme.legacy.spacing(3),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         color: theme.legacy.colors.useCases.typography.textFocus
     },

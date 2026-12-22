@@ -144,7 +144,7 @@ const useStyles = tss
             height: windowInnerHeight - 200,
             overflowY: "auto",
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
-            ...theme.spacing.rightLeft("padding", 3)
+            ...theme.legacy.spacing.rightLeft("padding", 3)
         },
         warningMessage: {
             color: theme.legacy.colors.useCases.alertSeverity.warning.main

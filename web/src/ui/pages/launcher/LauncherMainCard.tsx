@@ -516,17 +516,17 @@ const useStyles = tss.withName({ LauncherMainCard }).create(({ theme }) => ({
         flexDirection: "column"
     },
     aboveDivider: {
-        padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
+        padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 4 }),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
         boxSizing: "border-box"
     },
     aboveDividerFirstLine: {
         display: "flex",
-        marginBottom: theme.spacing(3)
+        marginBottom: theme.legacy.spacing(3)
     },
     belowDivider: {
-        padding: theme.spacing(4),
-        paddingLeft: theme.spacing(5),
+        padding: theme.legacy.spacing(4),
+        paddingLeft: theme.legacy.spacing(5),
         flex: 1
     },
     logoAndTitleWrapper: {
@@ -535,7 +535,7 @@ const useStyles = tss.withName({ LauncherMainCard }).create(({ theme }) => ({
     title: {
         display: "flex",
         alignItems: "center",
-        marginLeft: theme.spacing(3)
+        marginLeft: theme.legacy.spacing(3)
     },
     textFieldAndButtonWrapper: {
         display: "flex",
@@ -543,31 +543,31 @@ const useStyles = tss.withName({ LauncherMainCard }).create(({ theme }) => ({
     },
     versionSelectWrapper: {
         minWidth: 200,
-        marginLeft: theme.spacing(4)
+        marginLeft: theme.legacy.spacing(4)
     },
     versionSelectHelpIcon: {
         position: "relative",
         top: 2
     },
     isSharedWrapper: {
-        marginLeft: theme.spacing(4)
+        marginLeft: theme.legacy.spacing(4)
     },
     isSharedCheckbox: {
-        padding: theme.spacing(2)
+        padding: theme.legacy.spacing(2)
     },
     isSharedFormHelperText: {
         marginLeft: 0
     },
     launchButton: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     },
     copyCheckmark: {
         color: theme.legacy.colors.useCases.alertSeverity.success.main
     },
     copyAutoLaunchButton: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     },
     saveButton: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     }
 }));

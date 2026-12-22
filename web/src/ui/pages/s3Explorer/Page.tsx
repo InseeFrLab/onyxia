@@ -385,8 +385,8 @@ function S3Explorer() {
                         display: "flex",
                         flexWrap: "nowrap",
                         alignItems: "flex-start",
-                        gap: theme.spacing(3),
-                        marginBottom: theme.spacing(2)
+                        gap: theme.legacy.spacing(3),
+                        marginBottom: theme.legacy.spacing(2)
                     })}
                 >
                     <div
@@ -422,7 +422,7 @@ function S3Explorer() {
                                 minWidth: 0,
                                 height:
                                     theme.legacy.typography.rootFontSizePx * 1.7 +
-                                    2 * theme.spacing(2),
+                                    2 * theme.legacy.spacing(2),
                                 position: "relative"
                             })}
                         >
@@ -460,8 +460,8 @@ function S3Explorer() {
                                     flexDirection: "column",
                                     alignItems: "center",
                                     justifyContent: "center",
-                                    gap: theme.spacing(1.5),
-                                    padding: theme.spacing(4),
+                                    gap: theme.legacy.spacing(1.5),
+                                    padding: theme.legacy.spacing(4),
                                     textAlign: "center"
                                 })}
                             >
@@ -504,7 +504,9 @@ function S3Explorer() {
                                 </div>
                                 {isUserLoggedIn && (
                                     <Button
-                                        className={css({ marginTop: theme.spacing(1) })}
+                                        className={css({
+                                            marginTop: theme.legacy.spacing(1)
+                                        })}
                                         startIcon={getIconUrlByName("Add")}
                                         onClick={() =>
                                             dialogProps.evtS3ProfileDialogOpen.post(
@@ -526,14 +528,14 @@ function S3Explorer() {
                                 minHeight: 0,
                                 display: "flex",
                                 flexDirection: "column",
-                                paddingRight: theme.spacing(3)
+                                paddingRight: theme.legacy.spacing(3)
                             })}
                         >
                             <div
                                 className={css({
                                     display: "flex",
                                     alignItems: "center",
-                                    gap: theme.spacing(2),
+                                    gap: theme.legacy.spacing(2),
                                     width: "100%",
                                     minWidth: 0
                                 })}
@@ -714,8 +716,8 @@ function S3Explorer() {
                                 <S3BookmarksBar
                                     {...props_bookmarkBar}
                                     className={css({
-                                        marginTop: theme.spacing(2),
-                                        marginBottom: theme.spacing(2),
+                                        marginTop: theme.legacy.spacing(2),
+                                        marginBottom: theme.legacy.spacing(2),
                                         minWidth: 0
                                     })}
                                 />
@@ -725,8 +727,8 @@ function S3Explorer() {
                                 <S3BookmarksEntryPointList
                                     {...props_bookmarkBar}
                                     className={css({
-                                        marginTop: theme.spacing(5),
-                                        marginBottom: theme.spacing(2),
+                                        marginTop: theme.legacy.spacing(5),
+                                        marginBottom: theme.legacy.spacing(2),
                                         minWidth: 0,
                                         flex: 1,
                                         overflow: "auto"
@@ -843,7 +845,7 @@ function S3Explorer() {
                                         minHeight: 0,
                                         minWidth: 0,
                                         display: "flex",
-                                        marginTop: theme.spacing(3),
+                                        marginTop: theme.legacy.spacing(3),
                                         overflow: "hidden"
                                     });
 
@@ -856,7 +858,7 @@ function S3Explorer() {
                                                 theme.legacy.colors.useCases.surfaces
                                                     .surface1,
                                             border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
-                                            borderRadius: theme.spacing(1)
+                                            borderRadius: theme.legacy.spacing(1)
                                         })
                                     );
 
@@ -1000,12 +1002,13 @@ function S3Explorer() {
                                                             display: "flex",
                                                             flexDirection: "column",
                                                             alignItems: "center",
-                                                            gap: theme.spacing(2),
+                                                            gap: theme.legacy.spacing(2),
                                                             maxWidth: "min(100%, 420px)",
-                                                            padding: theme.spacing(5),
+                                                            padding:
+                                                                theme.legacy.spacing(5),
                                                             border: 0,
                                                             borderRadius:
-                                                                theme.spacing(1),
+                                                                theme.legacy.spacing(1),
                                                             backgroundColor:
                                                                 theme.legacy.colors
                                                                     .useCases.surfaces
@@ -1089,7 +1092,7 @@ function DataExplorer(props: { className?: string }) {
         <div
             className={cx(
                 css({
-                    marginTop: theme.spacing(3),
+                    marginTop: theme.legacy.spacing(3),
                     overflowY: "hidden",
                     overflowX: "auto"
                 }),

@@ -149,7 +149,7 @@ const { Header } = (() => {
             overflow: "auto",
             display: "flex",
             alignItems: "center",
-            ...theme.spacing.topBottom("padding", 2)
+            ...theme.legacy.spacing.topBottom("padding", 2)
         }
     }));
 
@@ -253,10 +253,10 @@ const { Page } = (() => {
                 alignItems: isPaperBiggerThanContainer ? undefined : "center"
             },
             paper: {
-                padding: theme.spacing(5),
+                padding: theme.legacy.spacing(5),
                 width: 490,
                 height: "fit-content",
-                marginBottom: theme.spacing(4),
+                marginBottom: theme.legacy.spacing(4),
                 borderRadius: 8
             },
             alert: {
@@ -392,8 +392,8 @@ const { Page } = (() => {
             .create(({ theme }) => ({
                 root: {
                     textAlign: "center",
-                    marginTop: theme.spacing(3),
-                    marginBottom: theme.spacing(3)
+                    marginTop: theme.legacy.spacing(3),
+                    marginBottom: theme.legacy.spacing(3)
                 }
             }));
 

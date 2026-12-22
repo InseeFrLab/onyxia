@@ -29,14 +29,14 @@ const useStyles = tss.withName({ Document }).create(({ theme }) => ({
         height: "100%"
     },
     markdown: {
-        borderRadius: theme.spacing(2),
+        borderRadius: theme.legacy.spacing(2),
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         maxWidth: 900,
-        padding: theme.spacing(4),
+        padding: theme.legacy.spacing(4),
         "&:hover": {
             boxShadow: theme.shadows[1]
         },
-        marginBottom: theme.spacing(2),
+        marginBottom: theme.legacy.spacing(2),
         overflow: "auto"
     }
 }));

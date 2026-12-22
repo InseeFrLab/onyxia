@@ -232,7 +232,7 @@ const useStyles = tss.withName({ DirectoryCreationDialog }).create(({ theme }) =
         width: "100%",
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3)
+        gap: theme.legacy.spacing(3)
     },
     description: {
         margin: 0,

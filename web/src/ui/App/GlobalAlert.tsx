@@ -69,7 +69,7 @@ export const GlobalAlert = memo(
             >
                 <LocalizedMarkdown
                     className={css({
-                        "&>p": { ...theme.spacing.topBottom("margin", 2) }
+                        "&>p": { ...theme.legacy.spacing.topBottom("margin", 2) }
                     })}
                 >
                     {message}

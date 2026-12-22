@@ -55,11 +55,11 @@ const useStyles = tss.withName({ AiAlert }).create(({ theme }) => {
         root: {
             display: "flex",
             alignItems: "flex-start",
-            gap: theme.spacing(2.5),
-            padding: theme.spacing(2.5),
+            gap: theme.legacy.spacing(2.5),
+            padding: theme.legacy.spacing(2.5),
             boxSizing: "border-box",
             border: `1px solid ${color}`,
-            borderRadius: theme.spacing(2.5),
+            borderRadius: theme.legacy.spacing(2.5),
             backgroundColor: alpha(color, 0.2),
             color: theme.legacy.colors.useCases.typography.textPrimary
         },

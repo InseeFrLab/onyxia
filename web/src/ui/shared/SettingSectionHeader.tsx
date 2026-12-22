@@ -43,15 +43,15 @@ export const SettingSectionHeader = memo((props: Props) => {
 
 const useStyles = tss.withName({ SettingSectionHeader }).create(({ theme }) => ({
     root: {
-        marginBottom: theme.spacing(4)
+        marginBottom: theme.legacy.spacing(4)
     },
     title: {
         display: "inline-block"
     },
     helperText: {
-        marginTop: theme.spacing(2)
+        marginTop: theme.legacy.spacing(2)
     },
     helpIcon: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     }
 }));

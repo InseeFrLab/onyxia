@@ -167,7 +167,7 @@ const useStyles = tss.withName({ S3ShareObjectDialog }).create(({ theme }) => ({
     },
     objectSummary: {
         minHeight: 56,
-        gap: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
         "& > :first-child": {
             width: 54,
             height: 54,
@@ -181,25 +181,25 @@ const useStyles = tss.withName({ S3ShareObjectDialog }).create(({ theme }) => ({
             lineHeight: 1.35,
             fontWeight: 500
         },
-        marginBottom: theme.spacing(3)
+        marginBottom: theme.legacy.spacing(3)
     },
     linkSection: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         minWidth: 0,
-        ...theme.spacing.topBottom("padding", 3)
+        ...theme.legacy.spacing.topBottom("padding", 3)
     },
     linkHeader: {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         minWidth: 0,
         "@media (max-width: 600px)": {
             alignItems: "stretch",
             flexDirection: "column",
-            gap: theme.spacing(2)
+            gap: theme.legacy.spacing(2)
         }
     },
     validitySelect: {
@@ -226,9 +226,9 @@ const useStyles = tss.withName({ S3ShareObjectDialog }).create(({ theme }) => ({
             display: "flex",
             alignItems: "center",
             minHeight: "unset",
-            paddingTop: theme.spacing(1.5),
-            paddingBottom: theme.spacing(1.5),
-            paddingLeft: theme.spacing(2),
+            paddingTop: theme.legacy.spacing(1.5),
+            paddingBottom: theme.legacy.spacing(1.5),
+            paddingLeft: theme.legacy.spacing(2),
             ...theme.legacy.typography.variants["body 1"].style
         },
         "& .MuiSelect-icon": {
@@ -238,9 +238,9 @@ const useStyles = tss.withName({ S3ShareObjectDialog }).create(({ theme }) => ({
     infoSection: {
         display: "grid",
         gridTemplateColumns: "32px minmax(0, 1fr)",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         alignItems: "start",
-        paddingTop: theme.spacing(3),
+        paddingTop: theme.legacy.spacing(3),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         color: theme.legacy.colors.useCases.typography.textFocus
     },

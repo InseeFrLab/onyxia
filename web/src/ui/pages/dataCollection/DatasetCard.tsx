@@ -207,7 +207,7 @@ const useStyles = tss.withName({ DatasetCard }).create(({ theme }) => ({
         display: "flex",
         flexDirection: "column"
     },
-    content: { padding: theme.spacing(4) },
+    content: { padding: theme.legacy.spacing(4) },
 
     landingPageUrl: {
         display: "flex",
@@ -220,25 +220,25 @@ const useStyles = tss.withName({ DatasetCard }).create(({ theme }) => ({
     keywoardsWrapper: {
         display: "inline-flex",
         flexWrap: "wrap",
-        gap: theme.spacing(1),
-        marginBottom: theme.spacing(2)
+        gap: theme.legacy.spacing(1),
+        marginBottom: theme.legacy.spacing(2)
     },
     keywordsChip: {
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
     },
     distributionTitle: {
-        marginBottom: theme.spacing(2)
+        marginBottom: theme.legacy.spacing(2)
     },
     distributionList: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2)
+        gap: theme.legacy.spacing(2)
     },
     distributionBox: {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        padding: theme.spacing(2),
+        padding: theme.legacy.spacing(2),
         borderLeft: `4px solid ${theme.muiTheme.palette.primary.main}`
     }
 }));

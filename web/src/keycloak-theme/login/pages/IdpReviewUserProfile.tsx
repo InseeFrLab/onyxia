@@ -93,15 +93,15 @@ const useStyles = tss.withName({ IdpReviewUserProfile }).create(({ theme }) => (
     root: {
         "& .MuiTextField-root": {
             width: "100%",
-            marginTop: theme.spacing(6)
+            marginTop: theme.legacy.spacing(6)
         }
     },
     buttonsWrapper: {
-        marginTop: theme.spacing(8),
+        marginTop: theme.legacy.spacing(8),
         display: "flex",
         justifyContent: "flex-end"
     },
     buttonSubmit: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     }
 }));

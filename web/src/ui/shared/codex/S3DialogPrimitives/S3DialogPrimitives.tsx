@@ -442,7 +442,7 @@ const useStyles_S3Dialog = tss.withName({ useS3DialogClasses }).create(({ theme 
         width: 650,
         maxWidth: "calc(100vw - 48px)",
         borderRadius: 12,
-        padding: theme.spacing(4),
+        padding: theme.legacy.spacing(4),
         boxSizing: "border-box"
     },
 
@@ -456,12 +456,12 @@ const useStyles_S3Dialog = tss.withName({ useS3DialogClasses }).create(({ theme 
         }
     },
     title: {
-        marginBottom: theme.spacing(4),
+        marginBottom: theme.legacy.spacing(4),
         color: theme.legacy.colors.useCases.typography.textPrimary
     },
 
     subtitle: {
-        marginBottom: theme.spacing(4),
+        marginBottom: theme.legacy.spacing(4),
         color: theme.legacy.colors.useCases.typography.textPrimary,
         lineHeight: 1.5
     },
@@ -476,8 +476,8 @@ const useStyles_S3Dialog = tss.withName({ useS3DialogClasses }).create(({ theme 
         display: "flex",
         justifyContent: "flex-end",
         alignItems: "center",
-        gap: theme.spacing(2),
-        marginTop: theme.spacing(4),
+        gap: theme.legacy.spacing(2),
+        marginTop: theme.legacy.spacing(4),
         "& .MuiButton-root": {
             marginLeft: 0
         }
@@ -504,7 +504,7 @@ const useStyles_S3DialogTextInput = tss
         root: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             minWidth: 0
         },
         label: {
@@ -526,7 +526,7 @@ const useStyles_S3DialogTextInput = tss
             },
             "& .MuiInputBase-input": {
                 ...theme.legacy.typography.variants["body 1"].style,
-                padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
+                padding: `${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(2)}px`,
                 color: theme.legacy.colors.useCases.typography.textPrimary,
                 "&::placeholder": {
                     color: theme.legacy.colors.useCases.typography.textSecondary,
@@ -556,14 +556,14 @@ const useStyles_S3DialogCopyField = tss
         root: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1.5),
             width: "100%",
             maxWidth: "100%",
             minWidth: 0,
             minHeight: 52,
-            padding: `${theme.spacing(0.75)}px ${theme.spacing(1.5)}px ${theme.spacing(
+            padding: `${theme.legacy.spacing(0.75)}px ${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(
                 0.75
-            )}px ${theme.spacing(2)}px`,
+            )}px ${theme.legacy.spacing(2)}px`,
             borderRadius: 12,
             border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             backgroundColor: theme.legacy.colors.useCases.surfaces.background,
@@ -581,7 +581,7 @@ const useStyles_S3DialogCopyField = tss
             display: "block",
             position: "relative",
             minHeight: 0,
-            padding: `${theme.spacing(3)}px ${theme.spacing(3)}px`
+            padding: `${theme.legacy.spacing(3)}px ${theme.legacy.spacing(3)}px`
         },
         value: {
             minWidth: 0,
@@ -616,8 +616,8 @@ const useStyles_S3DialogCopyField = tss
         },
         copyButtonMultiline: {
             position: "absolute",
-            top: theme.spacing(2),
-            right: theme.spacing(2),
+            top: theme.legacy.spacing(2),
+            right: theme.legacy.spacing(2),
             marginTop: 0,
             "&&": {
                 color: theme.legacy.colors.useCases.typography.textFocus,
@@ -731,7 +731,7 @@ const useStyles_S3DialogItemSummary = tss
         root: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1.5),
             minWidth: 0,
             minHeight: 40
         },
@@ -760,9 +760,9 @@ const useStyles_S3DialogItemSummary = tss
             ...theme.legacy.typography.variants["label 2"].style,
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(0.5),
+            gap: theme.legacy.spacing(0.5),
             minHeight: 24,
-            padding: `0 ${theme.spacing(1)}px`,
+            padding: `0 ${theme.legacy.spacing(1)}px`,
             borderRadius: 999,
             color: theme.legacy.colors.useCases.typography.textPrimary,
             backgroundColor: alpha(

@@ -380,11 +380,11 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2),
-        paddingRight: theme.spacing(2.5),
-        paddingLeft: theme.spacing(2.5),
-        paddingTop: theme.spacing(2),
-        paddingBottom: theme.spacing(2)
+        gap: theme.legacy.spacing(2),
+        paddingRight: theme.legacy.spacing(2.5),
+        paddingLeft: theme.legacy.spacing(2.5),
+        paddingTop: theme.legacy.spacing(2),
+        paddingBottom: theme.legacy.spacing(2)
     },
     headerTitle: {
         ...theme.legacy.typography.variants["label 1"].style,
@@ -393,7 +393,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     headerActions: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         justifyContent: "flex-end"
     },
     headerIconButton: {
@@ -432,8 +432,8 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "space-between",
-        gap: theme.spacing(2),
-        padding: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2),
+        padding: theme.legacy.spacing(2.5),
         "&:not(:last-of-type)": {
             boxShadow: `inset 0 -1px 0 ${theme.legacy.colors.useCases.surfaces.surface2}`
         }
@@ -441,7 +441,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     itemContent: {
         display: "flex",
         alignItems: "flex-start",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         minWidth: 0,
         flex: 1
     },
@@ -463,7 +463,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     itemText: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(0.5),
+        gap: theme.legacy.spacing(0.5),
         justifyContent: "center",
         minWidth: 0,
         flex: 1
@@ -483,7 +483,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
         textOverflow: "ellipsis",
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0,
         fontVariantNumeric: "tabular-nums",
         fontFeatureSettings: '"tnum"'
@@ -497,7 +497,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     metaPrefixUploading: {
         display: "inline-flex",
         alignItems: "center",
-        gap: theme.spacing(0.5)
+        gap: theme.legacy.spacing(0.5)
     },
     metaUploadedSize: {
         display: "inline-block",
@@ -514,7 +514,7 @@ const useStyles = tss.withName({ S3Uploads }).create(({ theme }) => ({
     metaStatus: {
         display: "inline-flex",
         alignItems: "center",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0,
         overflow: "hidden",
         whiteSpace: "nowrap",

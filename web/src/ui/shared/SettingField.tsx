@@ -494,7 +494,7 @@ const useStyles = tss
     .withParams<{ isFlashing: boolean }>()
     .create(({ theme, isFlashing }) => ({
         root: {
-            marginBottom: theme.spacing(3)
+            marginBottom: theme.legacy.spacing(3)
         },
         mainLine: {
             display: "flex",
@@ -502,7 +502,7 @@ const useStyles = tss
                 display: "flex",
                 alignItems: "center"
             },
-            marginBottom: theme.spacing(2)
+            marginBottom: theme.legacy.spacing(2)
         },
         cellTitle: {
             width: 360
@@ -524,7 +524,7 @@ const useStyles = tss
                 : theme.legacy.colors.useCases.buttons.actionActive
         },
         cellActions: {
-            marginRight: theme.spacing(2)
+            marginRight: theme.legacy.spacing(2)
         },
         noText: {
             color: theme.legacy.colors.useCases.typography.textDisabled

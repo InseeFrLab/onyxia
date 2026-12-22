@@ -145,8 +145,8 @@ export function ConfigurationTopLevelGroup(props: Props) {
 
 const useStyles = tss.withName({ ConfigurationTopLevelGroup }).create(({ theme }) => ({
     root: {
-        marginBottom: theme.spacing(4),
-        borderRadius: theme.spacing(2),
+        marginBottom: theme.legacy.spacing(4),
+        borderRadius: theme.legacy.spacing(2),
         overflow: "hidden"
     }
 }));

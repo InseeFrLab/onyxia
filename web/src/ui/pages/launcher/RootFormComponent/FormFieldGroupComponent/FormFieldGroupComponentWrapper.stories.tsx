@@ -19,7 +19,7 @@ function StoryWrapper() {
 
     return (
         <FormFieldGroupComponentWrapper
-            className={css({ marginLeft: theme.spacing(6) })}
+            className={css({ marginLeft: theme.legacy.spacing(6) })}
             title="The Title"
             description="The description"
             onRemove={() => {

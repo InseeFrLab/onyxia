@@ -46,7 +46,7 @@ const useStyles = tss.withName({ PortraitModeUnsupported }).create(({ theme }) =
         textAlign: "center"
     },
     instructions: {
-        marginTop: theme.spacing(3)
+        marginTop: theme.legacy.spacing(3)
     }
 }));
 

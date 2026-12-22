@@ -148,7 +148,7 @@ const useStyles = tss.withName({ AccountAiTab }).create(({ theme }) => {
         providerGrid: {
             display: "grid",
             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             // Below, two cards side by side would be too narrow
             "@container (max-width: 760px)": {
                 gridTemplateColumns: "1fr"

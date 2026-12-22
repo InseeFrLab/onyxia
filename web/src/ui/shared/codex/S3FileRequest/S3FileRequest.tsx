@@ -466,7 +466,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         overflow: "auto",
         boxSizing: "border-box",
         backgroundColor: theme.legacy.colors.useCases.surfaces.background,
-        padding: `${theme.spacing(4)}px ${theme.spacing(3)}px ${theme.spacing(8)}px`
+        padding: `${theme.legacy.spacing(4)}px ${theme.legacy.spacing(3)}px ${theme.legacy.spacing(8)}px`
     },
     content: {
         width: "100%",
@@ -476,21 +476,21 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     card: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3),
-        padding: theme.spacing(4),
+        gap: theme.legacy.spacing(3),
+        padding: theme.legacy.spacing(4),
         borderRadius: 24,
         border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         boxShadow: theme.shadows[3],
         "@media (max-width: 640px)": {
-            padding: theme.spacing(2.5),
+            padding: theme.legacy.spacing(2.5),
             borderRadius: 18
         }
     },
     header: {
         display: "flex",
         alignItems: "flex-start",
-        gap: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
         "@media (max-width: 520px)": {
             flexDirection: "column"
         }
@@ -510,7 +510,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         minWidth: 0,
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1)
+        gap: theme.legacy.spacing(1)
     },
     title: {
         margin: 0,
@@ -524,8 +524,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     destination: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1.25),
-        padding: `${theme.spacing(2)}px ${theme.spacing(2.5)}px`,
+        gap: theme.legacy.spacing(1.25),
+        padding: `${theme.legacy.spacing(2)}px ${theme.legacy.spacing(2.5)}px`,
         borderRadius: 12,
         border: `1px solid ${alpha(theme.legacy.colors.useCases.typography.textFocus, 0.25)}`,
         backgroundColor: alpha(theme.legacy.colors.useCases.typography.textFocus, 0.05)
@@ -534,11 +534,11 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         minWidth: 0,
         display: "flex",
         alignItems: "baseline",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         "@media (max-width: 640px)": {
             flexDirection: "column",
             alignItems: "stretch",
-            gap: theme.spacing(0.5)
+            gap: theme.legacy.spacing(0.5)
         }
     },
     destinationLabel: {
@@ -556,8 +556,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     expiration: {
         display: "flex",
         alignItems: "flex-start",
-        gap: theme.spacing(1.5),
-        padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
+        gap: theme.legacy.spacing(1.5),
+        padding: `${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(2)}px`,
         borderRadius: 12,
         color: theme.legacy.colors.useCases.typography.textSecondary,
         backgroundColor: theme.legacy.colors.useCases.surfaces.background,
@@ -573,7 +573,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     },
     expirationDescription: {
         ...theme.legacy.typography.variants["body 2"].style,
-        marginTop: theme.spacing(0.5)
+        marginTop: theme.legacy.spacing(0.5)
     },
     dropZone: {
         minHeight: 260,
@@ -586,8 +586,8 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         alignItems: "center",
         justifyContent: "center",
         textAlign: "center",
-        gap: theme.spacing(1.25),
-        padding: theme.spacing(4),
+        gap: theme.legacy.spacing(1.25),
+        padding: theme.legacy.spacing(4),
         transition:
             "border-color 160ms ease, background-color 160ms ease, transform 160ms ease"
     },
@@ -603,7 +603,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        marginBottom: theme.spacing(0.5),
+        marginBottom: theme.legacy.spacing(0.5),
         color: theme.legacy.colors.useCases.typography.textFocus,
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         boxShadow: theme.shadows[2]
@@ -615,13 +615,13 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     dropZoneHint: {
         ...theme.legacy.typography.variants["body 2"].style,
         color: theme.legacy.colors.useCases.typography.textSecondary,
-        marginBottom: theme.spacing(1)
+        marginBottom: theme.legacy.spacing(1)
     },
     successNotice: {
         display: "flex",
         alignItems: "flex-start",
-        gap: theme.spacing(1.5),
-        padding: theme.spacing(2),
+        gap: theme.legacy.spacing(1.5),
+        padding: theme.legacy.spacing(2),
         borderRadius: 12,
         color: theme.legacy.colors.useCases.alertSeverity.success.main,
         border: `1px solid ${alpha(
@@ -635,7 +635,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     },
     successNoticeDescription: {
         ...theme.legacy.typography.variants["body 2"].style,
-        marginTop: theme.spacing(0.5)
+        marginTop: theme.legacy.spacing(0.5)
     },
     uploadsSection: {
         display: "flex",
@@ -648,7 +648,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: `${theme.spacing(1.75)}px ${theme.spacing(2)}px`,
+        padding: `${theme.legacy.spacing(1.75)}px ${theme.legacy.spacing(2)}px`,
         backgroundColor: theme.legacy.colors.useCases.surfaces.background
     },
     uploadsTitle: {
@@ -673,9 +673,9 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
     uploadItem: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(1.5),
+        gap: theme.legacy.spacing(1.5),
         minWidth: 0,
-        padding: theme.spacing(2),
+        padding: theme.legacy.spacing(2),
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         "&:not(:last-child)": {
             borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
@@ -697,13 +697,13 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         flex: 1,
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(0.75)
+        gap: theme.legacy.spacing(0.75)
     },
     fileNameRow: {
         minWidth: 0,
         display: "flex",
         alignItems: "baseline",
-        gap: theme.spacing(1.5)
+        gap: theme.legacy.spacing(1.5)
     },
     fileName: {
         ...theme.legacy.typography.variants["label 1"].style,
@@ -723,7 +723,7 @@ const useStyles = tss.withName({ S3FileRequest }).create(({ theme }) => ({
         minWidth: 0,
         display: "flex",
         alignItems: "baseline",
-        gap: theme.spacing(1)
+        gap: theme.legacy.spacing(1)
     },
     status: {
         ...theme.legacy.typography.variants["caption"].style,

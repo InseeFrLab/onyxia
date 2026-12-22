@@ -188,12 +188,12 @@ const useStyles = tss
             },
             display: "flex",
             alignItems: "center",
-            padding: theme.spacing(2),
-            paddingRight: theme.spacing(3)
+            padding: theme.legacy.spacing(2),
+            paddingRight: theme.legacy.spacing(3)
         },
         logo: {
             visibility: hasIcon ? undefined : "hidden",
-            ...theme.spacing.rightLeft("margin", 2)
+            ...theme.legacy.spacing.rightLeft("margin", 2)
         },
         friendlyNameWrapper: {
             flex: 1,
@@ -205,10 +205,10 @@ const useStyles = tss
             textOverflow: "ellipsis"
         },
         linkIcon: {
-            marginRight: theme.spacing(3)
+            marginRight: theme.legacy.spacing(3)
         },
         editIcon: {
-            marginRight: theme.spacing(3)
+            marginRight: theme.legacy.spacing(3)
         },
         linkAndEditButtonWrapper: !isShortVariant
             ? {}

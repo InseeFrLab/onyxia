@@ -78,7 +78,7 @@ export function S3RenameDialog(props: S3RenameDialogProps) {
 }
 const useStyles = tss.withName({ S3RenameDialog }).create(({ theme }) => ({
     root: { minWidth: 0 },
-    body: { display: "flex", flexDirection: "column", gap: theme.spacing(3) }
+    body: { display: "flex", flexDirection: "column", gap: theme.legacy.spacing(3) }
 }));
 const { i18n } = declareComponentKeys<
     "rename folder" | "rename file" | "new name" | "invalid name" | "cancel" | "rename"

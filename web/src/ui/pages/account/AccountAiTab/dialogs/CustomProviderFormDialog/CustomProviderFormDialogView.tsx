@@ -96,7 +96,7 @@ const useStyles = tss.withName({ CustomProviderFormDialogView }).create(({ theme
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         color: theme.legacy.colors.useCases.typography.textPrimary
     },
     body: {
@@ -108,15 +108,15 @@ const useStyles = tss.withName({ CustomProviderFormDialogView }).create(({ theme
         overflowY: "auto",
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(4),
-        paddingBottom: theme.spacing(6)
+        gap: theme.legacy.spacing(4),
+        paddingBottom: theme.legacy.spacing(6)
     },
     footer: {
         flex: "none",
         display: "flex",
         justifyContent: "flex-end",
-        gap: theme.spacing(1),
-        paddingTop: theme.spacing(3),
+        gap: theme.legacy.spacing(1),
+        paddingTop: theme.legacy.spacing(3),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`
     }
 }));

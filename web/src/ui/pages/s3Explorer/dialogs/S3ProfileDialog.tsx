@@ -143,11 +143,11 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
         position: "fixed",
         inset: 0,
         zIndex: theme.muiTheme.zIndex.modal,
-        marginRight: theme.spacing(3),
+        marginRight: theme.legacy.spacing(3),
         display: "flex",
         justifyContent: "flex-end",
         alignItems: "stretch",
-        padding: `64px ${theme.spacing(2)}px 32px`,
+        padding: `64px ${theme.legacy.spacing(2)}px 32px`,
         boxSizing: "border-box",
         backgroundColor: alpha(theme.legacy.colors.useCases.surfaces.background, 0.72),
         backdropFilter: "blur(1px)"
@@ -178,8 +178,8 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2),
-        padding: `${theme.spacing(4)}px ${theme.spacing(4)}px ${theme.spacing(2)}px`,
+        gap: theme.legacy.spacing(2),
+        padding: `${theme.legacy.spacing(4)}px ${theme.legacy.spacing(4)}px ${theme.legacy.spacing(2)}px`,
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`
     },
     title: {
@@ -193,7 +193,7 @@ const useStyles_SideDialog = tss.withName({ SideDialog }).create(({ theme }) => 
         flex: 1,
         minHeight: 0,
         overflow: "auto",
-        padding: `${theme.spacing(3)}px ${theme.spacing(4)}px ${theme.spacing(4)}px`,
+        padding: `${theme.legacy.spacing(3)}px ${theme.legacy.spacing(4)}px ${theme.legacy.spacing(4)}px`,
         boxSizing: "border-box"
     }
 }));

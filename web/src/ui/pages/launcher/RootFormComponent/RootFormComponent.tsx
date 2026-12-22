@@ -44,6 +44,6 @@ export function RootFormComponent(props: Props) {
 const useStyles = tss.withName({ RootFormComponent }).create(({ theme }) => ({
     root: {},
     dependencyTitle: {
-        marginBottom: theme.spacing(3)
+        marginBottom: theme.legacy.spacing(3)
     }
 }));

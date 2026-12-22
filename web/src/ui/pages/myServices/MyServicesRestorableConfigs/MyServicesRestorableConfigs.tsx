@@ -192,10 +192,10 @@ const useStyles = tss.withName({ MyServicesRestorableConfigs }).create(({ theme 
         flexDirection: "column"
     },
     header: {
-        ...theme.spacing.topBottom("margin", 2)
+        ...theme.legacy.spacing.topBottom("margin", 2)
     },
     entry: {
-        marginBottom: theme.spacing(2)
+        marginBottom: theme.legacy.spacing(2)
     },
     movedHighlight: {
         animation: "flash 0.6s ease-out",

@@ -53,7 +53,7 @@ const useStyles = tss
         root: {
             display: "flex",
             justifyContent: "center",
-            ...theme.spacing.topBottom("margin", 2)
+            ...theme.legacy.spacing.topBottom("margin", 2)
         },
         circularProgressInnerWrapper: {
             position: "relative"

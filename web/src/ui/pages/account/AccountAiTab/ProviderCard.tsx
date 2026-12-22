@@ -102,21 +102,21 @@ const useStyles = tss.withName({ ProviderCard }).create(({ theme }) => ({
     root: {
         containerType: "inline-size",
         boxSizing: "border-box",
-        padding: theme.spacing(4),
+        padding: theme.legacy.spacing(4),
         border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
-        borderRadius: theme.spacing(3),
+        borderRadius: theme.legacy.spacing(3),
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
     },
     summary: {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        gap: theme.spacing(4)
+        gap: theme.legacy.spacing(4)
     },
     header: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
         minWidth: 0
     },
     logo: {
@@ -124,7 +124,7 @@ const useStyles = tss.withName({ ProviderCard }).create(({ theme }) => ({
         height: 48,
         flexShrink: 0,
         objectFit: "cover",
-        borderRadius: theme.spacing(2.5)
+        borderRadius: theme.legacy.spacing(2.5)
     },
     identity: {
         flex: 1,
@@ -139,7 +139,7 @@ const useStyles = tss.withName({ ProviderCard }).create(({ theme }) => ({
     footer: {
         display: "flex",
         alignItems: "flex-end",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         [`@container (max-width: ${narrowCardWidth}px)`]: {
             alignItems: "stretch",
             flexDirection: "column"
@@ -200,9 +200,9 @@ const useStyles_ProviderStateChip = tss
         status: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
             flexShrink: 0,
-            padding: `${theme.spacing(1)}px ${theme.spacing(2.5)}px`,
+            padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2.5)}px`,
             ...getFieldStyle({ theme }).pill,
             color: theme.legacy.colors.useCases.typography.textPrimary
         },

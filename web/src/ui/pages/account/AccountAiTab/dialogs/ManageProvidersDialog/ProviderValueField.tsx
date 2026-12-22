@@ -150,14 +150,14 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
         root: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(1)
+            gap: theme.legacy.spacing(1)
         },
         codeFrame: {
             ...fieldStyle.frame,
             ...fieldStyle.padding,
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(2.5),
+            gap: theme.legacy.spacing(2.5),
             minWidth: 0
         },
         codeFrameEditable: {
@@ -200,8 +200,8 @@ const useStyles = tss.withName({ ProviderValueField }).create(({ theme }) => {
         codeFrameIconButton: fieldStyle.embeddedControl,
         codeFrameButton: {
             ...fieldStyle.embeddedControl,
-            paddingTop: theme.spacing(0.5),
-            paddingBottom: theme.spacing(0.5),
+            paddingTop: theme.legacy.spacing(0.5),
+            paddingBottom: theme.legacy.spacing(0.5),
             flexShrink: 0
         },
         codeFrameButtonCopied: {

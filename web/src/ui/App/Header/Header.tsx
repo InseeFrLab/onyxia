@@ -86,13 +86,13 @@ const useStyles = tss.withName({ Header }).create(({ theme }) => ({
         overflow: "auto",
         display: "flex",
         alignItems: "center",
-        ...theme.spacing.topBottom("padding", 2)
+        ...theme.legacy.spacing.topBottom("padding", 2)
     },
     button: {
-        marginBottom: theme.spacing(1)
+        marginBottom: theme.legacy.spacing(1)
     },
     loginLogoutButton: {
-        marginLeft: theme.spacing(3)
+        marginLeft: theme.legacy.spacing(3)
     },
     rightEndActionsContainer: {
         flex: 1,
@@ -103,9 +103,9 @@ const useStyles = tss.withName({ Header }).create(({ theme }) => ({
         minHeight: 47.6
     },
     projectSelect: {
-        marginLeft: theme.spacing(4)
+        marginLeft: theme.legacy.spacing(4)
     },
     regionSelect: {
-        marginLeft: theme.spacing(4)
+        marginLeft: theme.legacy.spacing(4)
     }
 }));

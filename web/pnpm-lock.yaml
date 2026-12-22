@@ -194,8 +194,8 @@ importers:
         specifier: ^2.2.19
         version: 2.2.19
       screen-scaler:
-        specifier: ^2.0.1
-        version: 2.0.1(evt@2.5.9)
+        specifier: ^2.0.2
+        version: 2.0.2(evt@2.5.9)
       streamsaver:
         specifier: ^2.0.6
         version: 2.0.6
@@ -5500,8 +5500,8 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
-  screen-scaler@2.0.1:
-    resolution: {integrity: sha512-IyQGlgwmV/MA5e2uhrGeMPGM3gNvkru8A07Y/oZySTPig1wNJ5VhKnili4Jb7dpk8hyhme7nuzC0Cp18mJBEUQ==}
+  screen-scaler@2.0.2:
+    resolution: {integrity: sha512-cFZmLlo6jT8l6KT0IvHxCBjQu2z0hlvDTE5X9j14yL7BS3PVJKrUg9C5Jp8JrwgAJLhv1YVU/hR9873IB7qnrA==}
     peerDependencies:
       evt: ^2.5.9
 
@@ -12395,7 +12395,7 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  screen-scaler@2.0.1(evt@2.5.9):
+  screen-scaler@2.0.2(evt@2.5.9):
     dependencies:
       evt: 2.5.9
       tsafe: 1.8.12

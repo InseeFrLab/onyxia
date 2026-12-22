@@ -227,7 +227,7 @@ export function S3DirectoryMenu(props: S3DirectoryMenuProps) {
 
 const useStyles = tss.withName({ S3DirectoryMenu }).create(({ theme }) => ({
     root: {
-        marginTop: theme.spacing(1),
+        marginTop: theme.legacy.spacing(1),
         width: 300,
         maxWidth: "calc(100vw - 32px)",
         borderRadius: 12,
@@ -241,14 +241,14 @@ const useStyles = tss.withName({ S3DirectoryMenu }).create(({ theme }) => ({
     list: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1),
-        padding: theme.spacing(2)
+        gap: theme.legacy.spacing(1),
+        padding: theme.legacy.spacing(2)
     },
     item: {
         ...theme.legacy.typography.variants["label 1"].style,
         minHeight: 32,
-        gap: theme.spacing(1),
-        padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
+        gap: theme.legacy.spacing(1),
+        padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(2)}`,
         borderRadius: 8,
         whiteSpace: "normal",
         "&:hover, &.Mui-focusVisible": {

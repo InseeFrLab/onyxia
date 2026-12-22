@@ -96,17 +96,17 @@ const useStyles = tss
     .create(({ theme, globalAlertHeight, isScreenScalerEnabled }) => {
         const footerHeight = 32;
 
-        const rootRightLeftMargin = theme.spacing(4);
+        const rootRightLeftMargin = theme.legacy.spacing(4);
 
         return {
             transfers: {
                 position: "fixed",
-                bottom: theme.spacing(6),
-                right: theme.spacing(4),
+                bottom: theme.legacy.spacing(6),
+                right: theme.legacy.spacing(4),
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "flex-end",
-                gap: theme.spacing(2),
+                gap: theme.legacy.spacing(2),
                 maxHeight: "calc(100vh - 160px)",
                 overflowY: "auto",
                 maxWidth: "calc(100vw - 32px)",
@@ -126,14 +126,16 @@ const useStyles = tss
             },
             header: {
                 marginTop:
-                    globalAlertHeight === 0 ? 0 : globalAlertHeight + theme.spacing(2),
+                    globalAlertHeight === 0
+                        ? 0
+                        : globalAlertHeight + theme.legacy.spacing(2),
                 paddingBottom: 0 //For the LeftBar shadow
             },
             betweenHeaderAndFooter: {
                 flex: 1,
                 overflow: "hidden",
                 display: "flex",
-                paddingTop: theme.spacing(2.3), //For the LeftBar shadow
+                paddingTop: theme.legacy.spacing(2.3), //For the LeftBar shadow
                 paddingBottom: footerHeight
             },
             footer: {
@@ -150,7 +152,7 @@ const useStyles = tss
                 height: "100%",
                 flex: 1,
                 //TODO: See if scroll delegation works if we put auto here instead of "hidden"
-                paddingLeft: theme.spacing(4),
+                paddingLeft: theme.legacy.spacing(4),
                 overflow: "hidden"
             }
         };

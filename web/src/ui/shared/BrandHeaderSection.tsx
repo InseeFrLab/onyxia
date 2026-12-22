@@ -89,12 +89,12 @@ const useStyles = tss
             fontWeight: 600
         },
         text_organization: {
-            ...theme.spacing.rightLeft("margin", 2),
+            ...theme.legacy.spacing.rightLeft("margin", 2),
             ...(doShowOnyxia ? {} : { marginLeft: 0 })
         },
         text_usecase: {
             fontWeight: 500,
-            marginLeft: hasBoldText ? undefined : theme.spacing(2)
+            marginLeft: hasBoldText ? undefined : theme.legacy.spacing(2)
         }
     }));
 

@@ -294,11 +294,11 @@ export default function TextEditor(props: Props) {
 
 const useStyles = tss.withName({ TextEditor }).create(({ theme }) => ({
     root: {
-        borderRadius: theme.spacing(1),
+        borderRadius: theme.legacy.spacing(1),
         overflow: "hidden",
         "& .cm-tooltip-hover": {
-            borderRadius: theme.spacing(2),
-            ...theme.spacing.rightLeft("padding", 3),
+            borderRadius: theme.legacy.spacing(2),
+            ...theme.legacy.spacing.rightLeft("padding", 3),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
             shadow: theme.shadows[1]
         },

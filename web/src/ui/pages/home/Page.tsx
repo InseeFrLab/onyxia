@@ -228,8 +228,8 @@ const useStyles = tss
             backgroundColor: "transparent",
             display: "flex",
             flexDirection: "column",
-            paddingLeft: theme.spacing(2),
-            paddingRight: theme.spacing(3)
+            paddingLeft: theme.legacy.spacing(2),
+            paddingRight: theme.legacy.spacing(3)
         },
         hero: {
             flex: 1,
@@ -251,26 +251,26 @@ const useStyles = tss
             top: env.HOMEPAGE_MAIN_ASSET_Y_OFFSET
         },
         heroTextWrapper: {
-            paddingLeft: theme.spacing(3),
-            paddingTop: hasLogo ? theme.spacing(3) : theme.spacing(7),
+            paddingLeft: theme.legacy.spacing(3),
+            paddingTop: hasLogo ? theme.legacy.spacing(3) : theme.legacy.spacing(7),
             maxWidth: "42%",
             "& > *": {
-                marginBottom: theme.spacing(4)
+                marginBottom: theme.legacy.spacing(4)
             }
         },
         heroSubtitle: {
-            marginBottom: theme.spacing(5)
+            marginBottom: theme.legacy.spacing(5)
         },
         cardsWrapper: {
             borderTop: `1px solid ${theme.legacy.colors.useCases.typography.textPrimary}`,
             display: "flex",
-            ...theme.spacing.topBottom("padding", 4),
-            paddingBottom: theme.spacing(3),
+            ...theme.legacy.spacing.topBottom("padding", 4),
+            paddingBottom: theme.legacy.spacing(3),
             "& > *": {
                 flex: 1
             },
             "& > *:not(:last-child)": {
-                marginRight: theme.spacing(3)
+                marginRight: theme.legacy.spacing(3)
             }
         },
         logo: {
@@ -294,7 +294,7 @@ const Card = memo((props: CardProps) => {
                 css({
                     display: "flex",
                     flexDirection: "column",
-                    padding: theme.spacing(4)
+                    padding: theme.legacy.spacing(4)
                 }),
                 className
             )}
@@ -312,7 +312,7 @@ const Card = memo((props: CardProps) => {
                         flex: 1,
                         display: "flex",
                         alignItems: "center",
-                        ...theme.spacing.rightLeft("padding", 4)
+                        ...theme.legacy.spacing.rightLeft("padding", 4)
                     })}
                 >
                     <Text typo="section heading">
@@ -325,7 +325,7 @@ const Card = memo((props: CardProps) => {
                     flex: 1,
                     display: "flex",
                     flexDirection: "column",
-                    paddingTop: theme.spacing(3)
+                    paddingTop: theme.legacy.spacing(3)
                 })}
             >
                 <div className={css({ flex: 1 })}>
@@ -335,7 +335,7 @@ const Card = memo((props: CardProps) => {
                 </div>
                 <div
                     className={css({
-                        marginTop: theme.spacing(5),
+                        marginTop: theme.legacy.spacing(5),
                         display: "flex"
                     })}
                 >

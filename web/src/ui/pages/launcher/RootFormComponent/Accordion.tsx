@@ -196,8 +196,8 @@ const useStyles = tss
         summaryContent: {
             display: "flex",
             alignItems: "baseline",
-            gap: theme.spacing(2),
-            paddingLeft: theme.spacing(4)
+            gap: theme.legacy.spacing(2),
+            paddingLeft: theme.legacy.spacing(4)
         },
         summaryExpandIconWrapper: {
             color: theme.legacy.colors.useCases.typography.textPrimary,
@@ -206,11 +206,11 @@ const useStyles = tss
             }
         },
         details: {
-            paddingTop: theme.spacing(4),
+            paddingTop: theme.legacy.spacing(4),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
-            paddingLeft: theme.spacing(4)
+            paddingLeft: theme.legacy.spacing(4)
         },
         group: {
-            padding: theme.spacing(2)
+            padding: theme.legacy.spacing(2)
         }
     }));

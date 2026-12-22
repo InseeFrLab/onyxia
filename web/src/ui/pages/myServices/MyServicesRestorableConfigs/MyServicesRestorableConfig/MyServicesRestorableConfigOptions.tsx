@@ -192,7 +192,7 @@ const useStyles = tss
         },
         button: {
             minWidth: "unset",
-            marginLeft: theme.spacing(1)
+            marginLeft: theme.legacy.spacing(1)
         }
     }));
 

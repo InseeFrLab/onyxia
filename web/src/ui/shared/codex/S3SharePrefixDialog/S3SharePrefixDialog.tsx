@@ -62,7 +62,7 @@ const useStyles = tss.withName({ S3SharePrefixDialog }).create(({ theme }) => ({
     },
     prefixSummary: {
         minHeight: 56,
-        gap: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
         "& > :first-child": {
             width: 54,
             height: 54,
@@ -76,18 +76,18 @@ const useStyles = tss.withName({ S3SharePrefixDialog }).create(({ theme }) => ({
             lineHeight: 1.35,
             fontWeight: 500
         },
-        marginBottom: theme.spacing(3)
+        marginBottom: theme.legacy.spacing(3)
     },
     linkSection: {
         minWidth: 0,
-        ...theme.spacing.topBottom("padding", 3)
+        ...theme.legacy.spacing.topBottom("padding", 3)
     },
     infoSection: {
         display: "grid",
         gridTemplateColumns: "32px minmax(0, 1fr)",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         alignItems: "start",
-        paddingTop: theme.spacing(3),
+        paddingTop: theme.legacy.spacing(3),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         color: theme.legacy.colors.useCases.typography.textFocus
     },

@@ -150,10 +150,10 @@ export type I18n = typeof i18n;
 
 const useStyles = tss.withName({ AccountVaultTab }).create(({ theme }) => ({
     divider: {
-        ...theme.spacing.topBottom("margin", 4)
+        ...theme.legacy.spacing.topBottom("margin", 4)
     },
     codeBlockHeaderWrapper: {
         display: "flex",
-        marginBottom: theme.spacing(3)
+        marginBottom: theme.legacy.spacing(3)
     }
 }));

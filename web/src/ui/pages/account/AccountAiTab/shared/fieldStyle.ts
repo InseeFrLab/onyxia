@@ -10,17 +10,17 @@ export function getFieldStyle(params: { theme: Theme }) {
     return {
         frame: {
             boxSizing: "border-box",
-            borderRadius: theme.spacing(2),
+            borderRadius: theme.legacy.spacing(2),
             border: "2px solid transparent",
             backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "background-color 160ms ease, border-color 160ms ease"
         },
         padding: {
-            paddingTop: theme.spacing(2),
-            paddingBottom: theme.spacing(2),
-            paddingLeft: theme.spacing(2.5),
-            paddingRight: theme.spacing(2.5)
+            paddingTop: theme.legacy.spacing(2),
+            paddingBottom: theme.legacy.spacing(2),
+            paddingLeft: theme.legacy.spacing(2.5),
+            paddingRight: theme.legacy.spacing(2.5)
         },
         frame_hover: {
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface2
@@ -41,8 +41,8 @@ export function getFieldStyle(params: { theme: Theme }) {
          * instead of making it taller, so that every field has the height of a line.
          */
         embeddedControl: {
-            marginTop: -theme.spacing(2),
-            marginBottom: -theme.spacing(2)
+            marginTop: -theme.legacy.spacing(2),
+            marginBottom: -theme.legacy.spacing(2)
         },
         placeholder: {
             ...theme.legacy.typography.variants["body 1"].style,
@@ -51,8 +51,8 @@ export function getFieldStyle(params: { theme: Theme }) {
         },
         /** The dropdown of a select or an autocomplete */
         menuPaper: {
-            marginTop: theme.spacing(1),
-            borderRadius: theme.spacing(2.5),
+            marginTop: theme.legacy.spacing(1),
+            borderRadius: theme.legacy.spacing(2.5),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             backgroundImage: "none",
             boxShadow: theme.shadows[2]

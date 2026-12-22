@@ -52,9 +52,9 @@ const useStyles = tss
             height: "100%",
             overflow: "hidden",
             backgroundColor,
-            paddingLeft: theme.spacing(3),
-            paddingTop: theme.spacing(3),
-            borderRadius: theme.spacing(2)
+            paddingLeft: theme.legacy.spacing(3),
+            paddingTop: theme.legacy.spacing(3),
+            borderRadius: theme.legacy.spacing(2)
         },
         duckDbWasmShell: {
             height: "100%"

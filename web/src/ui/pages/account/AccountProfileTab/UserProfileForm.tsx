@@ -119,18 +119,18 @@ const useStyles = tss
     }>()
     .create(({ theme, isThereThingsToSave }) => ({
         header: {
-            marginBottom: theme.spacing(6)
+            marginBottom: theme.legacy.spacing(6)
         },
         buttonWrapper: {
             ...(!isThereThingsToSave
                 ? {}
                 : {
                       position: "sticky",
-                      bottom: theme.spacing(4)
+                      bottom: theme.legacy.spacing(4)
                   }),
-            marginTop: theme.spacing(4),
+            marginTop: theme.legacy.spacing(4),
             display: "inline-flex",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
         }
     }));

@@ -204,23 +204,23 @@ const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
     },
     header: {
         display: "flex",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         alignItems: "center",
-        padding: theme.spacing(1.5),
-        paddingLeft: theme.spacing(3),
+        padding: theme.legacy.spacing(1.5),
+        paddingLeft: theme.legacy.spacing(3),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`,
         "& > span": { flex: 1, fontWeight: 500 }
     },
     list: { maxHeight: "min(60vh, 500px)", overflowY: "auto" },
     operation: {
-        padding: theme.spacing(1.5),
+        padding: theme.legacy.spacing(1.5),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     row: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(2),
-        marginBottom: theme.spacing(1)
+        gap: theme.legacy.spacing(2),
+        marginBottom: theme.legacy.spacing(1)
     },
     icon: {
         display: "flex",
@@ -237,7 +237,7 @@ const useStyles = tss.withName({ S3FileOperations }).create(({ theme }) => ({
         flexDirection: "column",
         minWidth: 0,
         flex: 1,
-        gap: theme.spacing(0.5)
+        gap: theme.legacy.spacing(0.5)
     },
     name: { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
     destination: {

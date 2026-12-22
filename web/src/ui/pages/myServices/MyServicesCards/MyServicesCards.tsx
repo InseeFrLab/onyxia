@@ -175,7 +175,7 @@ const useStyles = tss
             flexDirection: "column"
         },
         header: {
-            ...theme.spacing.topBottom("margin", 3)
+            ...theme.legacy.spacing.topBottom("margin", 3)
         },
         wrapper: {
             overflow: "auto",
@@ -184,12 +184,12 @@ const useStyles = tss
                       flex: 1
                   }
                 : {
-                      paddingRight: theme.spacing(3),
+                      paddingRight: theme.legacy.spacing(3),
                       display: "grid",
                       gridTemplateColumns: "repeat(2,1fr)",
-                      gap: theme.spacing(4)
+                      gap: theme.legacy.spacing(4)
                   }),
-            paddingBottom: theme.spacing(4)
+            paddingBottom: theme.legacy.spacing(4)
         },
         noRunningServices: {
             height: "100%"

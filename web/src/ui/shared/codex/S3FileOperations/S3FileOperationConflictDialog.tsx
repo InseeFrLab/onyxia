@@ -129,20 +129,20 @@ export function S3FileOperationConflictDialog(props: S3FileOperationConflictDial
 }
 const useStyles = tss.withName({ S3FileOperationConflictDialog }).create(({ theme }) => ({
     root: { minWidth: 0 },
-    body: { "& p": { margin: `${theme.spacing(2)}px 0` } },
+    body: { "& p": { margin: `${theme.legacy.spacing(2)}px 0` } },
     paths: {
         display: "grid",
         gridTemplateColumns: "auto minmax(0, 1fr)",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         "& dt": { fontWeight: 600 },
         "& dd": { margin: 0, overflowWrap: "anywhere", fontFamily: "monospace" }
     },
     buttons: {
         display: "flex",
         flexWrap: "wrap",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         justifyContent: "flex-end",
-        marginTop: theme.spacing(3)
+        marginTop: theme.legacy.spacing(3)
     }
 }));
 const { i18n } = declareComponentKeys<

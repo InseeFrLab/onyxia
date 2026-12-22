@@ -570,7 +570,7 @@ const useStyles = tss
                 "&:hover .inlinePath, &:focus-within .inlinePath": {
                     maxHeight: inlineRevealHeight,
                     opacity: 1,
-                    marginTop: theme.spacing(0.5)
+                    marginTop: theme.legacy.spacing(0.5)
                 }
             },
             rootInlineActive: {
@@ -592,14 +592,14 @@ const useStyles = tss
                 flexShrink: 0,
                 minWidth: 0,
                 minHeight: 28,
-                gap: theme.spacing(0.75)
+                gap: theme.legacy.spacing(0.75)
             },
             rootEntryPoint: {
                 alignItems: "flex-start",
                 justifyContent: "flex-start",
-                gap: theme.spacing(2),
+                gap: theme.legacy.spacing(2),
                 borderRadius: 16,
-                padding: theme.spacing(5),
+                padding: theme.legacy.spacing(5),
                 minHeight: 148,
                 width: 280,
                 maxWidth: "100%",
@@ -618,7 +618,7 @@ const useStyles = tss
                 alignItems: "center",
                 justifyContent: "center",
                 color: entryPointFolderColor,
-                marginBottom: theme.spacing(2)
+                marginBottom: theme.legacy.spacing(2)
             },
             entryPointLeadingIconWrapperCustom: {
                 width: 32,
@@ -642,8 +642,8 @@ const useStyles = tss
             },
             entryPointActions: {
                 position: "absolute",
-                top: theme.spacing(5),
-                right: theme.spacing(5),
+                top: theme.legacy.spacing(5),
+                right: theme.legacy.spacing(5),
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center"
@@ -672,14 +672,14 @@ const useStyles = tss
             },
             entryPointMenu: {
                 position: "absolute",
-                top: theme.spacing(3),
+                top: theme.legacy.spacing(3),
                 right: 0,
                 zIndex: 2,
                 minWidth: 156,
                 display: "flex",
                 flexDirection: "column",
-                gap: theme.spacing(1),
-                padding: theme.spacing(2),
+                gap: theme.legacy.spacing(1),
+                padding: theme.legacy.spacing(2),
                 borderRadius: 14,
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
                 color: theme.legacy.colors.useCases.typography.textPrimary,
@@ -690,8 +690,8 @@ const useStyles = tss
                 minHeight: 32,
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(1.5),
-                padding: `${theme.spacing(0.5)}px ${theme.spacing(1)}px`,
+                gap: theme.legacy.spacing(1.5),
+                padding: `${theme.legacy.spacing(0.5)}px ${theme.legacy.spacing(1)}px`,
                 borderRadius: 10,
                 cursor: "pointer",
                 "&:hover, &:focus-visible": {
@@ -759,17 +759,17 @@ const useStyles = tss
                 overflow: "hidden",
                 display: "flex",
                 flexDirection: "column",
-                gap: isBar ? 0 : theme.spacing(0.5)
+                gap: isBar ? 0 : theme.legacy.spacing(0.5)
             },
             labelWrapperEntryPoint: {
                 flex: "0 0 auto",
                 marginTop: "auto",
-                gap: theme.spacing(1)
+                gap: theme.legacy.spacing(1)
             },
             labelRow: {
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 minWidth: 0,
                 width: "100%"
             },
@@ -800,7 +800,7 @@ const useStyles = tss
             inlineActions: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(0.5),
+                gap: theme.legacy.spacing(0.5),
                 flexShrink: 0
             },
             inlineActionButton: {
@@ -841,7 +841,7 @@ const useStyles = tss
                 color: theme.legacy.colors.useCases.typography.textPrimary,
                 boxShadow: theme.shadows[1],
                 borderRadius: 10,
-                padding: theme.spacing(2),
+                padding: theme.legacy.spacing(2),
                 maxWidth: 320,
                 margin: 0,
                 [`.${tooltipClasses.popper}[data-popper-placement*="bottom"] &`]: {
@@ -860,14 +860,14 @@ const useStyles = tss
             tooltipContent: {
                 display: "flex",
                 flexDirection: "column",
-                gap: theme.spacing(0),
+                gap: theme.legacy.spacing(0),
                 minWidth: 0
             },
             tooltipHeader: {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                gap: theme.spacing(3),
+                gap: theme.legacy.spacing(3),
                 minWidth: 0
             },
             tooltipLabel: {
@@ -881,8 +881,8 @@ const useStyles = tss
             tooltipActions: {
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
-                marginLeft: theme.spacing(4),
+                gap: theme.legacy.spacing(1),
+                marginLeft: theme.legacy.spacing(4),
                 flexShrink: 0
             },
             tooltipUrl: {

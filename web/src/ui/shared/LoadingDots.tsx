@@ -28,7 +28,7 @@ const useStyles = tss.withName({ LoadingDots }).create(({ theme }) => ({
         height: 5,
         backgroundColor: "transparent",
         borderRadius: "50%",
-        margin: theme.spacing(1),
+        margin: theme.legacy.spacing(1),
         animation: `${keyframes`
                 0% { background-color: ${theme.legacy.colors.useCases.typography.textFocus}; }
                 50%, 100% { background-color: transparent; }

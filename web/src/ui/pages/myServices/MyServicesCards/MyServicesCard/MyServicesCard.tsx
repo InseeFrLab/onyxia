@@ -410,7 +410,7 @@ const useStyles = tss
             flexDirection: "column"
         },
         aboveDivider: {
-            padding: theme.spacing({ topBottom: 3, rightLeft: 4 }),
+            padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 4 }),
             borderBottom: `1px solid ${theme.legacy.colors.useCases.typography.textTertiary}`,
             boxSizing: "border-box",
             display: "flex",
@@ -419,7 +419,7 @@ const useStyles = tss
             textDecoration: "none"
         },
         title: {
-            marginLeft: theme.spacing(3),
+            marginLeft: theme.legacy.spacing(3),
             "&:hover": {
                 color: isServiceTitleALink
                     ? theme.legacy.colors.useCases.typography.textFocus
@@ -429,31 +429,31 @@ const useStyles = tss
         errorOutlineIcon: !hasBeenRunningForTooLong
             ? { display: "none" }
             : {
-                  marginLeft: theme.spacing(3),
+                  marginLeft: theme.legacy.spacing(3),
                   color: theme.legacy.colors.useCases.alertSeverity.warning.main
               },
         belowDivider: {
-            padding: theme.spacing(4),
-            paddingTop: theme.spacing(3),
+            padding: theme.legacy.spacing(4),
+            paddingTop: theme.legacy.spacing(3),
             flex: 1
         },
         timeAndStatusContainer: {
             flex: 1,
-            paddingLeft: theme.spacing(6)
+            paddingLeft: theme.legacy.spacing(6)
         },
         circularProgress: {
             color: "inherit",
             position: "relative",
             top: 3,
-            left: theme.spacing(2)
+            left: theme.legacy.spacing(2)
         },
         belowDividerTop: {
             display: "flex",
-            marginBottom: theme.spacing(4)
+            marginBottom: theme.legacy.spacing(4)
         },
         captions: {
             display: "inline-block",
-            marginBottom: theme.spacing(2)
+            marginBottom: theme.legacy.spacing(2)
         },
         packageNameWrapper: {
             "& > *": {
@@ -465,6 +465,6 @@ const useStyles = tss
             alignItems: "center"
         },
         friendlyNameTextField: {
-            marginLeft: theme.spacing(3)
+            marginLeft: theme.legacy.spacing(3)
         }
     }));

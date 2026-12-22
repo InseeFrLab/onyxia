@@ -1821,10 +1821,10 @@ const useStyles = tss
                 width: "100%",
                 minWidth: 0,
                 height: barHeight,
-                paddingTop: theme.spacing(1.5),
-                paddingBottom: theme.spacing(1.5),
-                paddingLeft: theme.spacing(2),
-                paddingRight: theme.spacing(2),
+                paddingTop: theme.legacy.spacing(1.5),
+                paddingBottom: theme.legacy.spacing(1.5),
+                paddingLeft: theme.legacy.spacing(2),
+                paddingRight: theme.legacy.spacing(2),
                 boxSizing: "border-box",
                 borderRadius: "16px",
                 border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
@@ -1839,7 +1839,7 @@ const useStyles = tss
             inactiveHomeState: {
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(2),
+                gap: theme.legacy.spacing(2),
                 flex: 1,
                 minWidth: 0
             },
@@ -1875,7 +1875,7 @@ const useStyles = tss
             copiedPathDisplay: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(2),
+                gap: theme.legacy.spacing(2),
 
                 minWidth: 0,
                 flex: "0 0 auto", // ou juste supprimer flex:1
@@ -1883,7 +1883,7 @@ const useStyles = tss
                 maxWidth: "fit-content",
                 marginRight: "auto",
 
-                padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
+                padding: `${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(2)}px`,
                 borderRadius: "12px",
                 backgroundColor:
                     theme.legacy.colors.useCases.alertSeverity.success.background,
@@ -1900,12 +1900,12 @@ const useStyles = tss
             crumbs: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(2)
+                gap: theme.legacy.spacing(2)
             },
             keyGroup: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 height: "36px",
                 paddingLeft: "10px",
                 paddingRight: "10px",
@@ -1917,19 +1917,19 @@ const useStyles = tss
             publicKeyGroup: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 height: "36px",
                 marginRight: "-10px",
                 paddingRight: "10px",
                 borderRadius: "12px",
                 boxSizing: "border-box",
                 backgroundColor: publicSurfaceColor,
-                marginLeft: theme.spacing(2)
+                marginLeft: theme.legacy.spacing(2)
             },
             crumbItem: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(1)
+                gap: theme.legacy.spacing(1)
             },
             segmentGroupTag: {
                 display: "inline-flex",
@@ -1959,13 +1959,13 @@ const useStyles = tss
                 }
             },
             separator: {
-                margin: `0 ${theme.spacing(2)}`,
+                margin: `0 ${theme.legacy.spacing(2)}`,
                 color: theme.legacy.colors.useCases.typography.textSecondary
             },
             segmentButton: {
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 height: "36px",
                 paddingTop: "6px",
                 paddingBottom: "6px",
@@ -2077,16 +2077,16 @@ const useStyles = tss
             trailingActions: {
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 flexShrink: 0
             },
             copiedPill: {
                 ...theme.legacy.typography.variants["label 1"].style,
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 minHeight: 32,
-                padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
+                padding: `${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(2)}px`,
                 borderRadius: 8,
                 backgroundColor:
                     theme.legacy.colors.useCases.alertSeverity.success.background,
@@ -2156,8 +2156,8 @@ const useStyles = tss
                 zIndex: 2,
                 display: "flex",
                 flexDirection: "column",
-                gap: theme.spacing(1),
-                padding: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
+                padding: theme.legacy.spacing(1),
                 width: "fit-content",
                 minWidth: "260px",
                 maxWidth: "calc(100% - 16px)",
@@ -2173,13 +2173,13 @@ const useStyles = tss
                 flexDirection: "column"
             },
             hintsLoadingProgress: {
-                marginBottom: theme.spacing(1),
+                marginBottom: theme.legacy.spacing(1),
                 borderRadius: 999,
                 overflow: "hidden"
             },
             hintsLoadingState: {
                 textAlign: "center",
-                padding: `0 ${theme.spacing(3)} ${theme.spacing(1)}`
+                padding: `0 ${theme.legacy.spacing(3)} ${theme.legacy.spacing(1)}`
             },
             hintsLoadingText: {
                 color: theme.legacy.colors.useCases.typography.textSecondary,
@@ -2188,14 +2188,14 @@ const useStyles = tss
             hintItem: {
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 width: "100%",
                 border: "none",
                 borderRadius: "8px",
                 background: "transparent",
                 color: "inherit",
                 textAlign: "left",
-                padding: `${theme.spacing(2)} ${theme.spacing(1)}`,
+                padding: `${theme.legacy.spacing(2)} ${theme.legacy.spacing(1)}`,
                 cursor: "pointer"
             },
             hintItemActive: {
@@ -2254,7 +2254,7 @@ const useStyles = tss
             },
             ellipsis: {
                 color: theme.legacy.colors.useCases.typography.textSecondary,
-                padding: `${theme.spacing(1)} ${theme.spacing(2)}`
+                padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(2)}`
             },
             srOnly: {
                 position: "absolute",

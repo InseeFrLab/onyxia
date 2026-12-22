@@ -424,35 +424,35 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             display: "flex",
             alignItems: "center",
             width: "100%",
-            minHeight: theme.spacing(6),
+            minHeight: theme.legacy.spacing(6),
             paddingTop: 0,
             paddingBottom: 0,
-            paddingLeft: theme.spacing(1),
-            paddingRight: theme.spacing(1),
+            paddingLeft: theme.legacy.spacing(1),
+            paddingRight: theme.legacy.spacing(1),
             borderRadius: 9999,
             backgroundColor: theme.legacy.colors.useCases.surfaces.background,
             boxShadow: theme.shadows[3],
             boxSizing: "border-box",
-            gap: theme.spacing(7),
+            gap: theme.legacy.spacing(7),
             minWidth: 0
         },
         summaryPill: {
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(2),
-            padding: theme.spacing(1),
+            gap: theme.legacy.spacing(2),
+            padding: theme.legacy.spacing(1),
             borderRadius: 9999,
             backgroundColor: "transparent",
             color: theme.legacy.colors.useCases.typography.textPrimary,
             border: `1px solid ${theme.legacy.colors.useCases.typography.textFocus}`,
             minWidth: 0,
-            paddingRight: theme.spacing(4),
+            paddingRight: theme.legacy.spacing(4),
             "&:hover": {
                 backgroundColor: "transparent"
             }
         },
         summaryPillWithoutClear: {
-            paddingLeft: theme.spacing(4)
+            paddingLeft: theme.legacy.spacing(4)
         },
         clearButton: {
             border: "none",
@@ -478,7 +478,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
         actions: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1.5),
             flexWrap: "nowrap",
             minWidth: 0
         },
@@ -491,7 +491,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             justifyContent: "center",
             width: 36,
             height: 36,
-            padding: theme.spacing(1),
+            padding: theme.legacy.spacing(1),
             borderRadius: 9999,
             flexShrink: 0,
             cursor: "pointer",
@@ -504,7 +504,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             }
         },
         overflowPaper: {
-            marginTop: theme.spacing(1),
+            marginTop: theme.legacy.spacing(1),
             width: 300,
             maxWidth: "calc(100vw - 32px)",
             borderRadius: 12,
@@ -516,14 +516,14 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
         overflowList: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(1),
-            padding: theme.spacing(2)
+            gap: theme.legacy.spacing(1),
+            padding: theme.legacy.spacing(2)
         },
         overflowItem: {
             ...label1Style,
             minHeight: 32,
-            gap: theme.spacing(1),
-            padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
+            gap: theme.legacy.spacing(1),
+            padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(2)}`,
             borderRadius: 8,
             whiteSpace: "normal",
             "&:hover, &.Mui-focusVisible": {
@@ -552,14 +552,14 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             background: "transparent",
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(1),
-            padding: theme.spacing(1.5),
+            gap: theme.legacy.spacing(1),
+            padding: theme.legacy.spacing(1.5),
             borderRadius: 9999,
             cursor: "pointer",
             color: theme.legacy.colors.useCases.typography.textPrimary,
             transition: "background-color 120ms ease, color 120ms ease",
-            paddingRight: theme.spacing(3.5),
-            paddingLeft: theme.spacing(3),
+            paddingRight: theme.legacy.spacing(3.5),
+            paddingLeft: theme.legacy.spacing(3),
             "&:hover": {
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface3
             },
@@ -605,7 +605,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
         copiedTooltip: {
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(0.75),
+            gap: theme.legacy.spacing(0.75),
             color: theme.legacy.colors.useCases.alertSeverity.success.main,
             lineHeight: 1
         },
@@ -625,7 +625,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
             alignItems: "center",
             justifyContent: "center",
             minHeight: 0,
-            padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
+            padding: `${theme.legacy.spacing(1)} ${theme.legacy.spacing(1.5)}`,
             lineHeight: 1,
             boxSizing: "border-box",
             "& > *": {
@@ -640,7 +640,7 @@ const useStyles = tss.withName({ S3SelectionActionBar }).create(({ theme }) => {
         copyTooltip: {
             display: "inline-flex",
             alignItems: "baseline",
-            gap: theme.spacing(0.75),
+            gap: theme.legacy.spacing(0.75),
             maxWidth: "calc(100vw - 64px)",
             whiteSpace: "nowrap",
             overflowX: "auto",

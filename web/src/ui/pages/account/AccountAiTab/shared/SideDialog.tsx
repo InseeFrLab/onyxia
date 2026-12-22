@@ -60,26 +60,26 @@ const useStyles = tss.withName({ SideDialog }).create(({ theme }) => ({
     },
     // NOTE: Positioned by its insets, its size follows from the viewport it floats in
     panel: {
-        top: theme.spacing(4),
-        right: theme.spacing(4),
-        bottom: theme.spacing(4),
+        top: theme.legacy.spacing(4),
+        right: theme.legacy.spacing(4),
+        bottom: theme.legacy.spacing(4),
         height: "auto",
         // The width of the mockup, as long as the screen is wide enough
         width: 657,
         maxWidth: "100%",
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         boxSizing: "border-box",
-        padding: `${theme.spacing(4)}px ${theme.spacing(5)}px`,
-        borderRadius: theme.spacing(3),
+        padding: `${theme.legacy.spacing(4)}px ${theme.legacy.spacing(5)}px`,
+        borderRadius: theme.legacy.spacing(3),
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         backgroundImage: "none",
         boxShadow: theme.shadows[1],
         [`@media (max-width: ${theme.legacy.breakpointValues.sm}px)`]: {
             inset: 0,
             borderRadius: 0,
-            padding: `${theme.spacing(4)}px ${theme.spacing(3)}px`
+            padding: `${theme.legacy.spacing(4)}px ${theme.legacy.spacing(3)}px`
         }
     },
     header: {
@@ -87,7 +87,7 @@ const useStyles = tss.withName({ SideDialog }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2)
+        gap: theme.legacy.spacing(2)
     },
     title: {
         flex: 1,

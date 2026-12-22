@@ -187,7 +187,7 @@ const useStyles = tss.withName({ DataGrid }).create(({ theme }) => ({
     },
     dataGridPanelWrapper: {
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
-        padding: theme.spacing(2)
+        padding: theme.legacy.spacing(2)
     },
     dataGridPanelFooter: {
         "& .MuiButton-root": {

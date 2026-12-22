@@ -373,8 +373,8 @@ const useStyles = tss
         path: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(1),
-            padding: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
+            padding: theme.legacy.spacing(1),
             borderRadius: 12,
             background: theme.legacy.colors.useCases.surfaces.surface2,
             minWidth: 0
@@ -384,19 +384,19 @@ const useStyles = tss
             alignItems: "center",
             justifyContent: "center",
             flexShrink: 0,
-            padding: theme.spacing(2)
+            padding: theme.legacy.spacing(2)
         },
         entryPointHint: {
-            padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
+            padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2)}px`,
             color: theme.legacy.colors.useCases.typography.textSecondary
         },
         bookmarkGroups: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(4)
+            gap: theme.legacy.spacing(4)
         },
         bookmarkHeading: {
-            margin: `0 0 ${theme.spacing(3)}px`,
+            margin: `0 0 ${theme.legacy.spacing(3)}px`,
             fontSize: 16,
             fontWeight: 600,
             color: theme.legacy.colors.useCases.typography.textSecondary
@@ -404,16 +404,16 @@ const useStyles = tss
         bookmarkGrid: {
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 240px), 280px))",
-            gap: theme.spacing(3)
+            gap: theme.legacy.spacing(3)
         },
         bookmarkCard: {
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-start",
-            gap: theme.spacing(3),
+            gap: theme.legacy.spacing(3),
             minWidth: 0,
             minHeight: 144,
-            padding: theme.spacing(4),
+            padding: theme.legacy.spacing(4),
             border: 0,
             borderRadius: 16,
             background: theme.legacy.colors.useCases.surfaces.surface2,
@@ -447,7 +447,7 @@ const useStyles = tss
                 cursor: "pointer",
                 border: 0,
                 borderRadius: 8,
-                padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
+                padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2)}px`,
                 color: theme.legacy.colors.useCases.typography.textPrimary,
                 background: "transparent",
                 "&:hover, &[aria-current]": {
@@ -456,13 +456,13 @@ const useStyles = tss
             }
         },
         separator: {
-            margin: `0 ${theme.spacing(1)}px`,
+            margin: `0 ${theme.legacy.spacing(1)}px`,
             color: theme.legacy.colors.useCases.typography.textSecondary
         },
         editPath: {
             width: "100%",
             display: "flex",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             alignItems: "center",
             "& > label": { flex: 1, minWidth: 0 }
         },
@@ -493,11 +493,11 @@ const useStyles = tss
         },
         message: {
             display: "flex",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             alignItems: "center",
             justifyContent: "center",
             flexDirection: "column",
-            padding: theme.spacing(4),
+            padding: theme.legacy.spacing(4),
             overflowWrap: "anywhere"
         },
         error: {
@@ -507,7 +507,7 @@ const useStyles = tss
         newFolder: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             "& > label": { flex: 1, minWidth: 0 }
         },
         buttons: {
@@ -515,7 +515,7 @@ const useStyles = tss
             flexWrap: "wrap",
             alignItems: "center",
             justifyContent: "flex-end",
-            gap: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
             marginTop: 32
         },
         createButton: { marginRight: "auto" }

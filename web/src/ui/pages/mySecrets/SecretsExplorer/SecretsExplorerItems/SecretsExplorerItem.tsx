@@ -209,7 +209,7 @@ const useStyles = tss
         root: {
             textAlign: "center",
             cursor: "pointer",
-            width: theme.spacing(9)
+            width: theme.legacy.spacing(9)
         },
         frame: {
             borderRadius: "5px",

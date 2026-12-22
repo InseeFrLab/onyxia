@@ -122,7 +122,7 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
 
     return {
         root: {
-            gap: theme.spacing(1)
+            gap: theme.legacy.spacing(1)
         },
         autocomplete: {
             "& .MuiFilledInput-root": {
@@ -146,10 +146,10 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
                 ...fieldStyle.embeddedControl,
                 height: "auto",
                 marginLeft: 0,
-                marginRight: theme.spacing(1),
+                marginRight: theme.legacy.spacing(1),
                 "& .MuiChip-label": {
-                    paddingTop: theme.spacing(1),
-                    paddingBottom: theme.spacing(1)
+                    paddingTop: theme.legacy.spacing(1),
+                    paddingBottom: theme.legacy.spacing(1)
                 },
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
                 color: theme.legacy.colors.useCases.typography.textPrimary
@@ -166,7 +166,7 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
             "& span.MuiAutocomplete-tag": {
                 height: "auto",
                 flexShrink: 0,
-                marginRight: theme.spacing(1),
+                marginRight: theme.legacy.spacing(1),
                 padding: 0,
                 borderRadius: 0,
                 ...theme.legacy.typography.variants["body 1"].style,
@@ -190,19 +190,19 @@ const useStyles = tss.withName({ ModelsSelection }).create(({ theme }) => {
         listbox: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(1),
+            gap: theme.legacy.spacing(1),
             // NOTE: Doubled class, to win over MUI's listbox and option rules
             "&&": {
-                padding: theme.spacing(2)
+                padding: theme.legacy.spacing(2)
             },
             "& .MuiAutocomplete-option.MuiAutocomplete-option": {
                 minHeight: "auto",
                 // In a scrolling flex column: its height is its content's, never less
                 flexShrink: 0,
                 alignItems: "center",
-                gap: theme.spacing(3),
-                padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
-                borderRadius: theme.spacing(2),
+                gap: theme.legacy.spacing(3),
+                padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2)}px`,
+                borderRadius: theme.legacy.spacing(2),
                 ...theme.legacy.typography.variants["label 1"].style,
                 color: theme.legacy.colors.useCases.typography.textPrimary
             },

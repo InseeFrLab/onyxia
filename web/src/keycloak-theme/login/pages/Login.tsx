@@ -206,12 +206,12 @@ const useStyles = tss.withName({ Login }).create(({ theme }) => ({
     root: {
         "& .MuiTextField-root": {
             width: "100%",
-            marginTop: theme.spacing(5)
+            marginTop: theme.legacy.spacing(5)
         }
     },
     rememberMeForgotPasswordWrapper: {
         display: "flex",
-        marginTop: theme.spacing(4)
+        marginTop: theme.legacy.spacing(4)
     },
     forgotPassword: {
         flex: 1,
@@ -220,25 +220,25 @@ const useStyles = tss.withName({ Login }).create(({ theme }) => ({
         alignItems: "center"
     },
     buttonsWrapper: {
-        marginTop: theme.spacing(4),
+        marginTop: theme.legacy.spacing(4),
         display: "flex",
         justifyContent: "flex-end"
     },
     buttonSubmit: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     },
     linkToRegisterWrapper: {
-        marginTop: theme.spacing(5),
+        marginTop: theme.legacy.spacing(5),
         textAlign: "center",
         "& > *": {
             display: "inline-block"
         }
     },
     registerLink: {
-        paddingLeft: theme.spacing(2)
+        paddingLeft: theme.legacy.spacing(2)
     },
     divider: {
-        ...theme.spacing.topBottom("margin", 5)
+        ...theme.legacy.spacing.topBottom("margin", 5)
     },
     providers: {
         listStyleType: "none",
@@ -348,7 +348,7 @@ const { LoginDivider } = (() => {
             flex: 1
         },
         text: {
-            ...theme.spacing.rightLeft("margin", 2),
+            ...theme.legacy.spacing.rightLeft("margin", 2),
             paddingBottom: 2
         }
     }));

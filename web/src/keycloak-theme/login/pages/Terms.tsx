@@ -106,12 +106,12 @@ export default function Terms(
 
 const useStyles = tss.withName({ Terms }).create(({ theme }) => ({
     buttonsWrapper: {
-        marginTop: theme.spacing(4),
+        marginTop: theme.legacy.spacing(4),
         display: "flex",
         justifyContent: "flex-end"
     },
     buttonSubmit: {
-        marginLeft: theme.spacing(2)
+        marginLeft: theme.legacy.spacing(2)
     },
     markdownWrapper: {
         "& a": {

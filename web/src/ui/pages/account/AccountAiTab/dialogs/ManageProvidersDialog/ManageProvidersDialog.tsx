@@ -333,8 +333,8 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         flex: "none",
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(1),
-        paddingBottom: theme.spacing(3),
+        gap: theme.legacy.spacing(1),
+        paddingBottom: theme.legacy.spacing(3),
         [`@container (max-width: ${narrowDialogWidth}px)`]: {
             alignItems: "flex-start",
             flexDirection: "column"
@@ -347,7 +347,7 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         // NOTE: As specific as MUI's rule, which reserves room for the icon
         "& .MuiSelect-select.MuiInputBase-input": {
             padding: 0,
-            paddingRight: theme.spacing(4)
+            paddingRight: theme.legacy.spacing(4)
         }
     },
     deleteButton: {
@@ -373,46 +373,46 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(4),
+        gap: theme.legacy.spacing(4),
         overflowY: "auto",
-        paddingBottom: theme.spacing(3)
+        paddingBottom: theme.legacy.spacing(3)
     },
     section: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3)
+        gap: theme.legacy.spacing(3)
     },
     sectionHeading: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(0.5)
+        gap: theme.legacy.spacing(0.5)
     },
     sectionTitle: {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2)
+        gap: theme.legacy.spacing(2)
     },
     sectionHelper: {
         color: theme.legacy.colors.useCases.typography.textSecondary
     },
     documentationSection: {
-        paddingTop: theme.spacing(4),
+        paddingTop: theme.legacy.spacing(4),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`
     },
     documentationLinks: {
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: theme.spacing(2)
+        gap: theme.legacy.spacing(2)
     },
     documentationLink: {
         maxWidth: "100%",
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(2),
-        padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
-        borderRadius: theme.spacing(1),
+        gap: theme.legacy.spacing(2),
+        padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2)}px`,
+        borderRadius: theme.legacy.spacing(1),
         backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1,
         color: theme.legacy.colors.useCases.typography.textFocus,
         ...theme.legacy.typography.variants["caption"].style,
@@ -430,13 +430,13 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
     fields: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2)
+        gap: theme.legacy.spacing(2)
     },
     sectionActions: {
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "flex-end",
-        gap: theme.spacing(2)
+        gap: theme.legacy.spacing(2)
     },
     refreshCredentialsButton: {
         borderWidth: 0,
@@ -465,7 +465,7 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         }
     },
     testConnectionLoader: {
-        marginRight: theme.spacing(2),
+        marginRight: theme.legacy.spacing(2),
         "&&": {
             color: "inherit"
         }
@@ -474,8 +474,8 @@ const useStyles = tss.withName({ ManageProvidersDialog }).create(({ theme }) => 
         flex: "none",
         display: "flex",
         justifyContent: "flex-end",
-        gap: theme.spacing(1),
-        paddingTop: theme.spacing(3),
+        gap: theme.legacy.spacing(1),
+        paddingTop: theme.legacy.spacing(3),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface3}`
     }
 }));

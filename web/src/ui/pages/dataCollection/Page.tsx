@@ -143,7 +143,7 @@ function DataCollection() {
 
 const useStyles = tss.withName({ DataCollection }).create(({ theme }) => ({
     urlInput: {
-        marginBottom: theme.spacing(4)
+        marginBottom: theme.legacy.spacing(4)
     },
     initializing: {
         display: "flex",

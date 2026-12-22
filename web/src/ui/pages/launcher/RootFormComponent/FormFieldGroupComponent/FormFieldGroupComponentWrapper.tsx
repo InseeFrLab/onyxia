@@ -79,21 +79,21 @@ const useStyles = tss
     .create(({ theme, headingWrapperBackgroundColor, isAutoInjected }) => ({
         root: {
             border: `1px ${isAutoInjected ? "solid" : "dashed"} ${theme.legacy.colors.useCases.typography.textTertiary}`,
-            borderRadius: theme.spacing(3),
+            borderRadius: theme.legacy.spacing(3),
 
             position: "relative"
         },
         headingWrapper: {
-            marginBottom: theme.spacing(2),
+            marginBottom: theme.legacy.spacing(2),
             display: "inline-flex",
             alignItems: "center",
-            gap: theme.spacing(2),
+            gap: theme.legacy.spacing(2),
             position: "relative",
             top: -theme.legacy.typography.rootFontSizePx * 1.1,
-            left: theme.spacing(4),
+            left: theme.legacy.spacing(4),
             backgroundColor: headingWrapperBackgroundColor,
-            borderRadius: theme.spacing(3),
-            ...theme.spacing.rightLeft("padding", 2)
+            borderRadius: theme.legacy.spacing(3),
+            ...theme.legacy.spacing.rightLeft("padding", 2)
         },
         headingTexts: {
             color: isAutoInjected

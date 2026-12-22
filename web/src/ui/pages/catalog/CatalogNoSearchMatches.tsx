@@ -62,10 +62,10 @@ const useStyles = tss.withName({ CatalogNoSearchMatches }).create(({ theme }) =>
         margin: 0
     },
     h2: {
-        ...theme.spacing.topBottom("margin", 4)
+        ...theme.legacy.spacing.topBottom("margin", 4)
     },
     typo: {
-        marginBottom: theme.spacing(1),
+        marginBottom: theme.legacy.spacing(1),
         color: theme.legacy.colors.palette.light.greyVariant3
     },
     link: {

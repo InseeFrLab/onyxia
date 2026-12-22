@@ -202,6 +202,6 @@ const useStyles = tss.withName({ CreateOrRenameBookmarkDialog }).create(({ theme
         width: "100%",
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1.5)
+        gap: theme.legacy.spacing(1.5)
     }
 }));

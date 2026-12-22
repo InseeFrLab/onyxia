@@ -137,7 +137,7 @@ const useStyles = tss
                         visibility: "hidden"
                     },
                     "& #kc-info-message > p:last-child": {
-                        marginTop: theme.spacing(5)
+                        marginTop: theme.legacy.spacing(5)
                     }
                 },
                 kcBodyClass: {
@@ -195,7 +195,7 @@ const useStyles = tss
                 },
                 kcHeaderWrapperClass: {},
                 kcAlertClass: {
-                    marginBottom: theme.spacing(6)
+                    marginBottom: theme.legacy.spacing(6)
                 }
             }) as const satisfies { [key in ClassKey]?: unknown }
     );

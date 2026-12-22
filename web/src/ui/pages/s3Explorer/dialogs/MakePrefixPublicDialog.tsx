@@ -140,7 +140,7 @@ const useStyles = tss.withName({ MakePrefixPublicDialog }).create(({ theme }) =>
     body: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         minWidth: 520,
         lineHeight: 1.5,
         "& p": {

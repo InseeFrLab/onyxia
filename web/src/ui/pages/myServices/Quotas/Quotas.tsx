@@ -151,7 +151,7 @@ export function Quotas(props: Props) {
 const useStyles = tss.withName({ Quotas }).create(({ theme }) => ({
     root: {},
     header: {
-        ...theme.spacing.topBottom("margin", 2)
+        ...theme.legacy.spacing.topBottom("margin", 2)
     },
     checkIcon: {
         color: theme.legacy.colors.useCases.alertSeverity.success.main
@@ -174,10 +174,10 @@ const useStyles = tss.withName({ Quotas }).create(({ theme }) => ({
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "space-between",
-        gap: theme.spacing(3)
+        gap: theme.legacy.spacing(3)
     },
     circularUsage: {
-        flexBasis: `calc(50% - ${theme.spacing(3) / 2}px)`
+        flexBasis: `calc(50% - ${theme.legacy.spacing(3) / 2}px)`
     }
 }));
 

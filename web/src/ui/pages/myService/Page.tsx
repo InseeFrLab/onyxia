@@ -118,7 +118,7 @@ function MyService() {
                                     expandIconButton: classes.commandBarExpendIconButton
                                 }}
                                 entries={commandLogsEntries}
-                                maxHeight={contentWrapperHeight - theme.spacing(4)}
+                                maxHeight={contentWrapperHeight - theme.legacy.spacing(4)}
                                 isExpended={isCommandBarExpanded}
                                 onIsExpendedChange={isExpended => {
                                     if (!isExpended) {
@@ -171,7 +171,7 @@ const useStyles = tss
     .create(({ theme, isCommandBarEnabled, classes }) => ({
         root: {
             height: "100%",
-            paddingRight: theme.spacing(2),
+            paddingRight: theme.legacy.spacing(2),
             overflow: "hidden",
             display: "flex",
             flexDirection: "column"
@@ -181,7 +181,7 @@ const useStyles = tss
         },
         contentWrapper: {
             position: "relative",
-            paddingTop: (isCommandBarEnabled ? 40 : 0) + theme.spacing(2),
+            paddingTop: (isCommandBarEnabled ? 40 : 0) + theme.legacy.spacing(2),
             flex: 1,
             overflow: "hidden"
         },

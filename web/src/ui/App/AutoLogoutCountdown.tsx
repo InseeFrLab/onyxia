@@ -79,7 +79,7 @@ const useStyles = tss.withName({ AutoLogoutCountdown }).create(({ theme }) => ({
         alignItems: "center"
     },
     circularMetric: {
-        marginBottom: theme.spacing(4)
+        marginBottom: theme.legacy.spacing(4)
     },
     textWrapper: {
         textAlign: "center"

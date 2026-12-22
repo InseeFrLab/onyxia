@@ -452,7 +452,7 @@ export const SecretsExplorer = memo((props: SecretsExplorerProps) => {
                     className={cx(
                         css({
                             flex: 1,
-                            paddingRight: theme.spacing(2),
+                            paddingRight: theme.legacy.spacing(2),
                             overflow: "auto"
                         })
                     )}
@@ -579,13 +579,13 @@ const useStyles = tss
             };
         })(),
         breadcrumpWrapper: {
-            marginTop: theme.spacing(3),
-            marginBottom: theme.spacing(4),
+            marginTop: theme.legacy.spacing(3),
+            marginBottom: theme.legacy.spacing(4),
             display: "flex",
             alignItems: "center"
         },
         circularProgress: {
-            marginLeft: theme.spacing(2)
+            marginLeft: theme.legacy.spacing(2)
         },
         fileOrDirectoryIcon: {
             height: "unset",
@@ -798,7 +798,7 @@ const { CreateS3DirectoryDialog } = (() => {
     const useStyles = tss.withName({ CreateS3DirectoryDialog }).create(({ theme }) => ({
         textField: {
             width: 250,
-            margin: theme.spacing(5)
+            margin: theme.legacy.spacing(5)
         }
     }));
 

@@ -158,7 +158,7 @@ const useStyles = tss.withName("DataExplorer").create(({ theme }) => ({
     },
     pageHeaderHelpMiddle: {
         "& > h5": {
-            marginBottom: theme.spacing(2)
+            marginBottom: theme.legacy.spacing(2)
         }
     },
     initializing: {
@@ -168,10 +168,10 @@ const useStyles = tss.withName("DataExplorer").create(({ theme }) => ({
         height: "100%"
     },
     urlInput: {
-        marginBottom: theme.spacing(4)
+        marginBottom: theme.legacy.spacing(4)
     },
     errorAlert: {
-        marginTop: theme.spacing(4),
+        marginTop: theme.legacy.spacing(4),
         maxWidth: 950
     },
     mainArea: {

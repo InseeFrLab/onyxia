@@ -106,7 +106,7 @@ const useStyles = tss.withName({ SliderFormField }).create(({ theme }) => ({
     valueWrapper: {
         display: "flex",
         justifyContent: "center",
-        marginBottom: theme.spacing(2)
+        marginBottom: theme.legacy.spacing(2)
     },
     labelWrapper: {
         display: "flex",

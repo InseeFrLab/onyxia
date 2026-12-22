@@ -414,16 +414,16 @@ const useStyles = tss
         formatWrapper: {
             position: "absolute",
             zIndex: 1,
-            top: theme.spacing(2),
-            right: theme.spacing(2),
+            top: theme.legacy.spacing(2),
+            right: theme.legacy.spacing(2),
             borderRadius: 5,
             border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
             boxShadow: theme.shadows[2],
-            padding: theme.spacing(2),
+            padding: theme.legacy.spacing(2),
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(3),
+            gap: theme.legacy.spacing(3),
             alignItems: "end",
             "& > *": {
                 display: "inline"
@@ -431,10 +431,10 @@ const useStyles = tss
         },
         bottomLeft: {
             position: "absolute",
-            bottom: theme.spacing(3),
-            left: theme.spacing(3),
+            bottom: theme.legacy.spacing(3),
+            left: theme.legacy.spacing(3),
             display: "flex",
-            gap: theme.spacing(3),
+            gap: theme.legacy.spacing(3),
             zIndex: 1
         },
         errorTextWrapper: {
@@ -443,7 +443,7 @@ const useStyles = tss
         },
         errorText: {
             color: theme.legacy.colors.useCases.alertSeverity.error.main,
-            padding: theme.spacing(2),
+            padding: theme.legacy.spacing(2),
             borderRadius: 5,
             border: `1px solid ${theme.legacy.colors.useCases.alertSeverity.error.background}`,
             backgroundColor: theme.legacy.colors.useCases.alertSeverity.error.background,

@@ -60,7 +60,7 @@ const useStyles = tss.withName({ NoRunningService }).create(({ theme }) => ({
         margin: 0
     },
     h2: {
-        ...theme.spacing.topBottom("margin", 5)
+        ...theme.legacy.spacing.topBottom("margin", 5)
     },
     link: {
         cursor: "pointer"

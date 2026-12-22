@@ -162,23 +162,23 @@ const useStyles = tss.withName({ PodLogsTab }).create(({ theme }) => ({
     controlsWrapper: {
         display: "flex",
         justifyContent: "space-between",
-        paddingLeft: theme.spacing(1)
+        paddingLeft: theme.legacy.spacing(1)
     },
     pageAnnotation: {
         position: "absolute",
-        top: theme.spacing(2),
-        right: theme.spacing(2),
+        top: theme.legacy.spacing(2),
+        right: theme.legacy.spacing(2),
         fontStyle: "italic"
     },
     newLogsText: {
-        marginTop: theme.spacing(4),
+        marginTop: theme.legacy.spacing(4),
         fontStyle: "italic",
         color: theme.legacy.colors.useCases.typography.textSecondary
     },
     pre: {
-        padding: theme.spacing(5),
+        padding: theme.legacy.spacing(5),
         backgroundColor: theme.legacy.colors.useCases.surfaces.background,
-        borderRadius: theme.spacing(2),
+        borderRadius: theme.legacy.spacing(2),
         position: "relative",
         flex: 1,
         overflow: "auto",

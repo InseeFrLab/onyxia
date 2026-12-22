@@ -59,15 +59,15 @@ export function CircularUsage(props: Props) {
 const useStyles = tss.withName({ CircularUsage }).create(({ theme }) => ({
     root: {
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
-        borderRadius: theme.spacing(2),
-        padding: theme.spacing(3),
+        borderRadius: theme.legacy.spacing(2),
+        padding: theme.legacy.spacing(3),
         boxShadow: theme.shadows[1],
         "&:hover": {
             boxShadow: theme.shadows[6]
         }
     },
     circularMetric: {
-        ...theme.spacing.topBottom("margin", 2)
+        ...theme.legacy.spacing.topBottom("margin", 2)
     },
     metricsWrapper: {
         display: "flex"

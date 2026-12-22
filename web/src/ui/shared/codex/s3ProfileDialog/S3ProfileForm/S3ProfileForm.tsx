@@ -592,7 +592,7 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
         flex: 1,
         minHeight: 0,
         overflowY: "auto",
-        paddingRight: theme.spacing(0.5),
+        paddingRight: theme.legacy.spacing(0.5),
         display: "flex",
         flexDirection: "column",
         gap: 0,
@@ -601,19 +601,19 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
     fields: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1.5),
+        gap: theme.legacy.spacing(1.5),
         minWidth: 0
     },
     urlStyleOptions: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1.5),
+        gap: theme.legacy.spacing(1.5),
         minWidth: 0
     },
     switchRow: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         cursor: "pointer",
         width: "fit-content",
         maxWidth: "100%"
@@ -625,7 +625,7 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
     credentialsFields: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1.5),
+        gap: theme.legacy.spacing(1.5),
         minWidth: 0
     },
     actions: {
@@ -633,9 +633,9 @@ const useStyles = tss.withName({ S3ProfileForm }).create(({ theme }) => ({
         display: "flex",
         justifyContent: "flex-end",
         alignItems: "center",
-        gap: theme.spacing(2),
-        paddingTop: theme.spacing(2.5),
-        marginTop: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
+        paddingTop: theme.legacy.spacing(2.5),
+        marginTop: theme.legacy.spacing(2),
         borderTop: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
     }
@@ -645,12 +645,12 @@ const useStyles_Section = tss.withName({ Section }).create(({ theme }) => ({
     root: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
         minWidth: 0,
-        paddingBottom: theme.spacing(4),
+        paddingBottom: theme.legacy.spacing(4),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         "& + &": {
-            marginTop: theme.spacing(4)
+            marginTop: theme.legacy.spacing(4)
         },
         "&:last-child": {
             paddingBottom: 0,
@@ -663,7 +663,7 @@ const useStyles_SectionHeading = tss.withName({ SectionHeading }).create(({ them
     root: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(0.5),
+        gap: theme.legacy.spacing(0.5),
         minWidth: 0
     },
     title: {
@@ -678,7 +678,7 @@ const useStyles_FormTextField = tss.withName({ FormTextField }).create(({ theme 
     root: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         minWidth: 0
     },
     input: {
@@ -700,7 +700,7 @@ const useStyles_FormTextField = tss.withName({ FormTextField }).create(({ theme 
         },
         "& .MuiInputBase-input": {
             ...theme.legacy.typography.variants["body 1"].style,
-            padding: `${theme.spacing(1.5)}px ${theme.spacing(2)}px`,
+            padding: `${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(2)}px`,
             color: theme.legacy.colors.useCases.typography.textPrimary,
             "&::placeholder": {
                 color: theme.legacy.colors.useCases.typography.textSecondary,
@@ -720,9 +720,9 @@ const useStyles_UrlStyleOption = tss.withName({ UrlStyleOption }).create(({ them
     root: {
         display: "flex",
         alignItems: "flex-start",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0,
-        padding: `${theme.spacing(3)}px ${theme.spacing(2)}px`,
+        padding: `${theme.legacy.spacing(3)}px ${theme.legacy.spacing(2)}px`,
         borderRadius: 8,
         border: `2px solid transparent`,
         ":hover": {
@@ -741,9 +741,9 @@ const useStyles_UrlStyleOption = tss.withName({ UrlStyleOption }).create(({ them
     text: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(0.75),
+        gap: theme.legacy.spacing(0.75),
         minWidth: 0,
-        paddingTop: theme.spacing(0.75)
+        paddingTop: theme.legacy.spacing(0.75)
     },
     title: {
         color: theme.legacy.colors.useCases.typography.textPrimary

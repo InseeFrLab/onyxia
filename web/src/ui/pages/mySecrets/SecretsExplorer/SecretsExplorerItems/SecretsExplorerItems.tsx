@@ -438,6 +438,6 @@ const useStyles = tss
                   })
         },
         item: {
-            margin: theme.spacing(2)
+            margin: theme.legacy.spacing(2)
         }
     }));

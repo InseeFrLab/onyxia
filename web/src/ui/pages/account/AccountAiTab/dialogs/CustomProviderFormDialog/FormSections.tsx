@@ -147,7 +147,7 @@ export function VerificationSection(props: {
 
             {connectionTest.state === "testing" && (
                 <div className={classes.testingMessage} role="status">
-                    <CircularProgress size={theme.spacing(3)} />
+                    <CircularProgress size={theme.legacy.spacing(3)} />
                     <Text typo="label 1">{t("provider testing")}</Text>
                 </div>
             )}
@@ -232,8 +232,8 @@ const useStyles = tss
         section: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(2.5),
-            paddingBottom: theme.spacing(4),
+            gap: theme.legacy.spacing(2.5),
+            paddingBottom: theme.legacy.spacing(4),
             borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
             "&:last-child": {
                 borderBottom: "none",
@@ -243,22 +243,22 @@ const useStyles = tss
         fields: {
             display: "flex",
             flexDirection: "column",
-            gap: theme.spacing(3)
+            gap: theme.legacy.spacing(3)
         },
         sectionWithAction: {
-            gap: theme.spacing(4)
+            gap: theme.legacy.spacing(4)
         },
         headingRow: {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: theme.spacing(6)
+            gap: theme.legacy.spacing(6)
         },
         testButton: {
             flex: "none",
             ...theme.legacy.typography.variants["label 2"].style,
             borderWidth: 0,
-            padding: `${theme.spacing(1)}px ${theme.spacing(2.5)}px`,
+            padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2.5)}px`,
             // Figma's `surface-action-secondary`: the inverse of the current surface
             backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
             color: theme.legacy.colors.useCases.surfaces.background,
@@ -268,11 +268,11 @@ const useStyles = tss
             },
             "& .MuiButton-startIcon": {
                 marginLeft: 0,
-                marginRight: theme.spacing(1)
+                marginRight: theme.legacy.spacing(1)
             },
             "& .MuiButton-startIcon > *": {
-                width: theme.spacing(3),
-                height: theme.spacing(3)
+                width: theme.legacy.spacing(3),
+                height: theme.legacy.spacing(3)
             },
             "&.Mui-disabled": {
                 backgroundColor: theme.legacy.colors.useCases.typography.textPrimary,
@@ -283,8 +283,8 @@ const useStyles = tss
         testingMessage: {
             display: "flex",
             alignItems: "center",
-            gap: theme.spacing(2),
-            padding: `${theme.spacing(2)}px ${theme.spacing(3)}px`
+            gap: theme.legacy.spacing(2),
+            padding: `${theme.legacy.spacing(2)}px ${theme.legacy.spacing(3)}px`
         }
     }));
 
@@ -294,7 +294,7 @@ const useStyles_SectionHeading = tss.withName({ SectionHeading }).create(({ them
         flex: 1,
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1)
+        gap: theme.legacy.spacing(1)
     }
 }));
 
@@ -302,9 +302,9 @@ const useStyles_SuccessMessage = tss.withName({ SuccessMessage }).create(({ them
     root: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(2),
-        padding: `${theme.spacing(2)}px ${theme.spacing(3)}px`,
-        borderRadius: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
+        padding: `${theme.legacy.spacing(2)}px ${theme.legacy.spacing(3)}px`,
+        borderRadius: theme.legacy.spacing(2),
         boxSizing: "border-box",
         color: theme.legacy.colors.useCases.typography.textPrimary,
         backgroundColor: alpha(
@@ -314,8 +314,8 @@ const useStyles_SuccessMessage = tss.withName({ SuccessMessage }).create(({ them
     },
     dot: {
         flex: "none",
-        width: theme.spacing(3),
-        height: theme.spacing(3),
+        width: theme.legacy.spacing(3),
+        height: theme.legacy.spacing(3),
         borderRadius: "50%",
         backgroundColor: theme.legacy.colors.useCases.alertSeverity.success.main
     }

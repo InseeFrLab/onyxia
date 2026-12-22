@@ -685,32 +685,32 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(3),
+        gap: theme.legacy.spacing(3),
         minWidth: 0,
-        paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(2),
-        paddingBottom: theme.spacing(2),
-        marginBottom: theme.spacing(3),
+        paddingLeft: theme.legacy.spacing(2),
+        paddingRight: theme.legacy.spacing(2),
+        paddingBottom: theme.legacy.spacing(2),
+        marginBottom: theme.legacy.spacing(3),
         borderRadius: 10,
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface2,
-        boxShadow: `0 ${theme.spacing(1)}px ${theme.spacing(2)}px ${
+        boxShadow: `0 ${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2)}px ${
             theme.legacy.colors.useCases.surfaces.surface1
         }`,
         "&::before": {
             content: '""',
             position: "absolute",
             zIndex: -1,
-            top: -theme.spacing(3),
-            right: -theme.spacing(4),
-            bottom: -theme.spacing(1),
-            left: -theme.spacing(4),
+            top: -theme.legacy.spacing(3),
+            right: -theme.legacy.spacing(4),
+            bottom: -theme.legacy.spacing(1),
+            left: -theme.legacy.spacing(4),
             backgroundColor: theme.legacy.colors.useCases.surfaces.surface1
         }
     },
     profileIdentity: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0,
         flex: 1
     },
@@ -718,7 +718,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "flex-end",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         flexShrink: 0
     },
     profileStatus: {
@@ -726,7 +726,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         display: "inline-flex",
         alignItems: "center",
         minHeight: 28,
-        padding: `${theme.spacing(0.5)}px ${theme.spacing(1.5)}px`,
+        padding: `${theme.legacy.spacing(0.5)}px ${theme.legacy.spacing(1.5)}px`,
         borderRadius: 999,
         color: theme.legacy.colors.useCases.typography.textSecondary,
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
@@ -741,12 +741,12 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
     sectionCard: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(2.5),
+        gap: theme.legacy.spacing(2.5),
         minWidth: 0,
-        paddingBottom: theme.spacing(4),
+        paddingBottom: theme.legacy.spacing(4),
         borderBottom: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         "& + &": {
-            marginTop: theme.spacing(4)
+            marginTop: theme.legacy.spacing(4)
         },
         "&:last-child": {
             paddingBottom: 0,
@@ -756,7 +756,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
     fields: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1.5),
+        gap: theme.legacy.spacing(1.5),
         minWidth: 0
     },
     envVarName: {
@@ -768,10 +768,10 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         flexWrap: "wrap",
         minWidth: 0,
-        marginTop: theme.spacing(0.5)
+        marginTop: theme.legacy.spacing(0.5)
     },
     credentialsExpiration: {
         color: theme.legacy.colors.useCases.typography.textSecondary,
@@ -784,7 +784,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: theme.spacing(2),
+        gap: theme.legacy.spacing(2),
         flexWrap: "wrap",
         minWidth: 0
     },
@@ -792,7 +792,7 @@ const useStyles = tss.withName({ S3ProfileDetails }).create(({ theme }) => ({
         display: "flex",
         alignItems: "center",
         justifyContent: "flex-end",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         flexShrink: 0
     },
     technologySelectControl: {
@@ -833,7 +833,7 @@ const useStyles_ProfileDropdown = tss
                 marginRight: 0,
                 display: "inline-flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 minWidth: 0,
                 maxWidth: "100%",
                 cursor: "pointer",
@@ -862,7 +862,7 @@ const useStyles_ProfileDropdown = tss
             },
             dropdown: {
                 position: "absolute",
-                top: `calc(100% + ${theme.spacing(1.5)}px)`,
+                top: `calc(100% + ${theme.legacy.spacing(1.5)}px)`,
                 left: 0,
                 width: "max-content",
                 minWidth: 300,
@@ -870,8 +870,8 @@ const useStyles_ProfileDropdown = tss
                 zIndex: theme.muiTheme.zIndex.modal,
                 display: "flex",
                 flexDirection: "column",
-                gap: theme.spacing(1.5),
-                padding: theme.spacing(1.5),
+                gap: theme.legacy.spacing(1.5),
+                padding: theme.legacy.spacing(1.5),
                 borderRadius: 12,
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
                 boxShadow: theme.shadows[3],
@@ -885,19 +885,19 @@ const useStyles_ProfileDropdown = tss
             list: {
                 display: "flex",
                 flexDirection: "column",
-                gap: theme.spacing(0.5)
+                gap: theme.legacy.spacing(0.5)
             },
             profileRow: {
                 border: "none",
                 width: "100%",
                 textAlign: "left",
-                padding: theme.spacing(1),
-                paddingLeft: theme.spacing(4),
+                padding: theme.legacy.spacing(1),
+                paddingLeft: theme.legacy.spacing(4),
                 borderRadius: 10,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: theme.spacing(1.5),
+                gap: theme.legacy.spacing(1.5),
                 cursor: "pointer",
                 minHeight: 44,
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
@@ -939,12 +939,12 @@ const useStyles_ProfileDropdown = tss
                 border: "none",
                 width: "100%",
                 textAlign: "left",
-                padding: theme.spacing(1),
-                paddingLeft: theme.spacing(3),
+                padding: theme.legacy.spacing(1),
+                paddingLeft: theme.legacy.spacing(3),
                 borderRadius: 10,
                 display: "flex",
                 alignItems: "center",
-                gap: theme.spacing(1),
+                gap: theme.legacy.spacing(1),
                 cursor: "pointer",
                 minHeight: 44,
                 backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
@@ -974,7 +974,7 @@ const useStyles_SectionHeading = tss.withName({ SectionHeading }).create(({ them
     root: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(0.5),
+        gap: theme.legacy.spacing(0.5),
         minWidth: 0
     },
     title: {
@@ -989,7 +989,7 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
     root: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0
     },
     label: {
@@ -999,12 +999,12 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
     valueAndCopy: {
         display: "flex",
         alignItems: "center",
-        gap: theme.spacing(1),
+        gap: theme.legacy.spacing(1),
         minWidth: 0,
         minHeight: 48,
-        padding: `${theme.spacing(0.75)}px ${theme.spacing(1.5)}px ${theme.spacing(
+        padding: `${theme.legacy.spacing(0.75)}px ${theme.legacy.spacing(1.5)}px ${theme.legacy.spacing(
             0.75
-        )}px ${theme.spacing(2)}px`,
+        )}px ${theme.legacy.spacing(2)}px`,
         borderRadius: 8,
         border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,
         backgroundColor: theme.legacy.colors.useCases.surfaces.background,
@@ -1031,7 +1031,7 @@ const useStyles_CopyableField = tss.withName({ CopyableField }).create(({ theme 
     },
     helperText: {
         color: theme.legacy.colors.useCases.typography.textTertiary,
-        paddingLeft: theme.spacing(0.5)
+        paddingLeft: theme.legacy.spacing(0.5)
     }
 }));
 

@@ -114,12 +114,12 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
     root: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(6)
+        gap: theme.legacy.spacing(6)
     },
     section: {
         display: "flex",
         flexDirection: "column",
-        gap: theme.spacing(3)
+        gap: theme.legacy.spacing(3)
     },
     sectionTitle: {
         ...theme.legacy.typography.variants["section heading"].style,
@@ -134,8 +134,8 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
     },
     grid: {
         display: "grid",
-        rowGap: theme.spacing(3),
-        columnGap: theme.spacing(3),
+        rowGap: theme.legacy.spacing(3),
+        columnGap: theme.legacy.spacing(3),
         gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 280px))",
         alignItems: "stretch",
         justifyContent: "flex-start"
@@ -143,7 +143,7 @@ const useStyles = tss.withName({ S3BookmarksEntryPointList }).create(({ theme })
     emptyState: {
         ...theme.legacy.typography.variants["body 1"].style,
         color: theme.legacy.colors.useCases.typography.textSecondary,
-        padding: theme.spacing(5),
+        padding: theme.legacy.spacing(5),
         borderRadius: 16,
         backgroundColor: theme.legacy.colors.useCases.surfaces.surface1,
         border: `1px solid ${theme.legacy.colors.useCases.surfaces.surface2}`,

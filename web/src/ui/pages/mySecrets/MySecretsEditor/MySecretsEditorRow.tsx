@@ -206,7 +206,7 @@ export const MySecretsEditorRow = memo((props: MySecretsEditorRowProps) => {
                     className={cx(
                         classes.dollarSign,
                         css({
-                            padding: theme.spacing({ topBottom: 3, rightLeft: 2 })
+                            padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 2 })
                         })
                     )}
                 >
@@ -218,7 +218,7 @@ export const MySecretsEditorRow = memo((props: MySecretsEditorRowProps) => {
                     <Text
                         typo="body 1"
                         className={css({
-                            padding: theme.spacing({ topBottom: 3, rightLeft: 2 })
+                            padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 2 })
                         })}
                     >
                         {key}
@@ -321,12 +321,12 @@ const useStyles = tss
                 : theme.legacy.colors.useCases.typography.textFocus
         },
         valueAndResolvedValue: {
-            padding: theme.spacing({ topBottom: 3, rightLeft: 2 })
+            padding: theme.legacy.spacing({ topBottom: 3, rightLeft: 2 })
             //"wordBreak": "break-all"
         },
         keyAndValueTableCells: {
             padding: isInEditingState
-                ? theme.spacing({ topBottom: 0, rightLeft: 3 })
+                ? theme.legacy.spacing({ topBottom: 0, rightLeft: 3 })
                 : undefined
         }
     }));

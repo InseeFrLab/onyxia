@@ -186,7 +186,7 @@ const useStyles = tss
 
         return {
             control: {
-                gap: theme.spacing(1)
+                gap: theme.legacy.spacing(1)
             },
             label: {
                 ...theme.legacy.typography.variants["label 1"].style,
@@ -198,7 +198,7 @@ const useStyles = tss
                     marginTop: 0
                 },
                 ...fieldStyle.frame,
-                paddingRight: theme.spacing(2.5),
+                paddingRight: theme.legacy.spacing(2.5),
                 "&:hover": fieldStyle.frame_hover,
                 "&.Mui-focused": fieldStyle.frame_focused,
                 "&.Mui-error": fieldStyle.frame_error,
@@ -224,30 +224,30 @@ const useStyles = tss
                 "& .MuiInputBase-root .MuiSelect-select.MuiInputBase-input": {
                     ...theme.legacy.typography.variants["label 1"].style,
                     ...fieldStyle.padding,
-                    paddingRight: theme.spacing(6),
+                    paddingRight: theme.legacy.spacing(6),
                     display: "flex",
                     alignItems: "center",
-                    gap: theme.spacing(2),
+                    gap: theme.legacy.spacing(2),
                     minHeight: "unset"
                 },
                 "& .MuiSelect-icon": {
                     color: theme.legacy.colors.useCases.typography.textPrimary,
-                    right: theme.spacing(2.5)
+                    right: theme.legacy.spacing(2.5)
                 }
             },
             menu: fieldStyle.menuPaper,
             menuList: {
                 display: "flex",
                 flexDirection: "column",
-                gap: theme.spacing(1),
-                padding: theme.spacing(2)
+                gap: theme.legacy.spacing(1),
+                padding: theme.legacy.spacing(2)
             },
             // NOTE: In a scrolling flex column: their height is their content's
             groupLabel: {
                 flexShrink: 0,
                 ...theme.legacy.typography.variants["label 1"].style,
-                padding: theme.spacing(2),
-                borderRadius: theme.spacing(2),
+                padding: theme.legacy.spacing(2),
+                borderRadius: theme.legacy.spacing(2),
                 backgroundColor: theme.legacy.colors.useCases.surfaces.background,
                 color: theme.legacy.colors.useCases.typography.textTertiary
             },
@@ -256,9 +256,9 @@ const useStyles = tss
                 flexShrink: 0,
                 ...theme.legacy.typography.variants["label 1"].style,
                 minHeight: "auto",
-                gap: theme.spacing(2),
-                padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
-                borderRadius: theme.spacing(2),
+                gap: theme.legacy.spacing(2),
+                padding: `${theme.legacy.spacing(1)}px ${theme.legacy.spacing(2)}px`,
+                borderRadius: theme.legacy.spacing(2),
                 "&.Mui-selected, &.Mui-selected:hover, &.Mui-focusVisible": {
                     backgroundColor: theme.legacy.colors.useCases.surfaces.surfaceFocus1
                 }
