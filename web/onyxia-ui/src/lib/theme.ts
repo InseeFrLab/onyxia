@@ -221,126 +221,7 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             currentRootFontSizePx: rootFontSize_maybeFixed,
         });
 
-        const muiTheme = createMuiTheme({
-            typography: createMuiTypographyOptions({ legacyTypography }),
-            palette: createMuiPaletteOptions({
-                isDarkModeEnabled,
-                ...(colorPalettes.isTruthSourceLegacy
-                    ? {
-                          isLegacyColorPalette: true,
-                          colorPaletteLegacy: colorPalettes.colorPaletteLegacy,
-                      }
-                    : {
-                          isLegacyColorPalette: false,
-                          colorPalette: colorPalettes.colorPalette,
-                      }),
-            }),
-            spacing: createMuiSpacingOptions({ spacing }),
-            breakpoints: {
-                values: { xs: 0, ...legacyBreakpointValues },
-            },
-            components: {
-                MuiLink: {
-                    defaultProps: {
-                        underline: "hover",
-                    },
-                },
-                MuiDataGrid: {
-                    styleOverrides: {
-                        root: (() => {
-                            const set = new WeakSet<
-                                (params: GridRowClassNameParams) => string
-                            >();
-
-                            const borderNone = {
-                                border: "none",
-                                "--DataGrid-rowBorderColor": "transparent",
-                            };
-
-                            return (params: {
-                                ownerState?: {
-                                    getRowClassName?: (
-                                        params: GridRowClassNameParams,
-                                    ) => string;
-                                };
-                            }) => {
-                                const { ownerState } = params;
-
-                                if (ownerState === undefined) {
-                                    return borderNone;
-                                }
-
-                                if (
-                                    ownerState.getRowClassName === undefined ||
-                                    !set.has(ownerState.getRowClassName)
-                                ) {
-                                    const originalGetRowClassName =
-                                        ownerState.getRowClassName;
-
-                                    ownerState.getRowClassName = params => {
-                                        const { indexRelativeToCurrentPage } =
-                                            params;
-
-                                        const parityClassName =
-                                            indexRelativeToCurrentPage % 2 === 0
-                                                ? "even"
-                                                : "odd";
-
-                                        const className =
-                                            originalGetRowClassName?.(params);
-
-                                        return className === undefined
-                                            ? parityClassName
-                                            : `${parityClassName} ${className}`;
-                                    };
-
-                                    set.add(ownerState.getRowClassName);
-                                }
-                                return borderNone;
-                            };
-                        })(),
-                        row: () => {
-                            const hoveredAndSelected = {
-                                "&.Mui-hovered": {
-                                    backgroundColor:
-                                        colorUseCases.surface["surface-hover"],
-                                },
-                                "&.Mui-selected": {
-                                    backgroundColor:
-                                        colorUseCases.surface[
-                                            "surface-selected-primary"
-                                        ],
-                                },
-                            };
-
-                            return {
-                                "&.even": {
-                                    backgroundColor:
-                                        colorUseCases.surface[
-                                            "surface-tertiary"
-                                        ],
-                                    ...hoveredAndSelected,
-                                },
-                                "&.odd": {
-                                    backgroundColor:
-                                        colorUseCases.backgrounds.background,
-                                    ...hoveredAndSelected,
-                                },
-                            };
-                        },
-
-                        cell: {
-                            border: "none",
-                        },
-                        withBorderColor: {
-                            borderColor: "transparent",
-                        },
-                    },
-                },
-            },
-        });
-
-        return {
+        const theme_withoutMui: Omit<Theme, "muiTheme"> = {
             isDarkModeEnabled,
             colors: {
                 palette: colorPalettes.colorPalette,
@@ -366,7 +247,6 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             }),
             shadows,
             spacing,
-            muiTheme,
             iconSizesInPxByName: getIconSizesInPxByName({
                 getIconSizeInPx,
                 windowInnerWidth,
@@ -374,11 +254,150 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             }),
             windowInnerWidth,
         };
+
+        return {
+            ...theme_withoutMui,
+            muiTheme: themeToMuiTheme({
+                theme: theme_withoutMui,
+                isLegacyColorPaletteTheSourceOfTruth:
+                    colorPalettes.isTruthSourceLegacy,
+            }),
+        };
     }
 
     return {
         createTheme,
     };
+}
+
+function themeToMuiTheme(params: {
+    theme: Omit<Theme, "muiTheme">;
+    isLegacyColorPaletteTheSourceOfTruth: boolean;
+}): MuiTheme {
+    const { theme, isLegacyColorPaletteTheSourceOfTruth } = params;
+
+    return createMuiTheme({
+        typography: createMuiTypographyOptions({
+            legacyTypography: theme.legacy.typography,
+        }),
+        palette: createMuiPaletteOptions({
+            isDarkModeEnabled: theme.isDarkModeEnabled,
+            ...(isLegacyColorPaletteTheSourceOfTruth
+                ? {
+                      isLegacyColorPalette: true,
+                      colorPaletteLegacy: theme.legacy.colors.palette,
+                  }
+                : {
+                      isLegacyColorPalette: false,
+                      colorPalette: theme.colors.palette,
+                  }),
+        }),
+        spacing: createMuiSpacingOptions({ spacing: theme.spacing }),
+        breakpoints: {
+            values: { xs: 0, ...legacyBreakpointValues },
+        },
+        components: {
+            MuiLink: {
+                defaultProps: {
+                    underline: "hover",
+                },
+            },
+            MuiDataGrid: {
+                styleOverrides: {
+                    root: (() => {
+                        const set = new WeakSet<
+                            (params: GridRowClassNameParams) => string
+                        >();
+
+                        const borderNone = {
+                            border: "none",
+                            "--DataGrid-rowBorderColor": "transparent",
+                        };
+
+                        return (params: {
+                            ownerState?: {
+                                getRowClassName?: (
+                                    params: GridRowClassNameParams,
+                                ) => string;
+                            };
+                        }) => {
+                            const { ownerState } = params;
+
+                            if (ownerState === undefined) {
+                                return borderNone;
+                            }
+
+                            if (
+                                ownerState.getRowClassName === undefined ||
+                                !set.has(ownerState.getRowClassName)
+                            ) {
+                                const originalGetRowClassName =
+                                    ownerState.getRowClassName;
+
+                                ownerState.getRowClassName = params => {
+                                    const { indexRelativeToCurrentPage } =
+                                        params;
+
+                                    const parityClassName =
+                                        indexRelativeToCurrentPage % 2 === 0
+                                            ? "even"
+                                            : "odd";
+
+                                    const className =
+                                        originalGetRowClassName?.(params);
+
+                                    return className === undefined
+                                        ? parityClassName
+                                        : `${parityClassName} ${className}`;
+                                };
+
+                                set.add(ownerState.getRowClassName);
+                            }
+                            return borderNone;
+                        };
+                    })(),
+                    row: () => {
+                        const hoveredAndSelected = {
+                            "&.Mui-hovered": {
+                                backgroundColor:
+                                    theme.colors.useCases.surface[
+                                        "surface-hover"
+                                    ],
+                            },
+                            "&.Mui-selected": {
+                                backgroundColor:
+                                    theme.colors.useCases.surface[
+                                        "surface-selected-primary"
+                                    ],
+                            },
+                        };
+
+                        return {
+                            "&.even": {
+                                backgroundColor:
+                                    theme.colors.useCases.surface[
+                                        "surface-tertiary"
+                                    ],
+                                ...hoveredAndSelected,
+                            },
+                            "&.odd": {
+                                backgroundColor:
+                                    theme.colors.useCases.backgrounds
+                                        .background,
+                                ...hoveredAndSelected,
+                            },
+                        };
+                    },
+                    cell: {
+                        border: "none",
+                    },
+                    withBorderColor: {
+                        borderColor: "transparent",
+                    },
+                },
+            },
+        },
+    });
 }
 
 export const themeContext = createContext<Theme | undefined>(undefined);
