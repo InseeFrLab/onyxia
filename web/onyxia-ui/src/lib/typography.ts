@@ -1,4 +1,5 @@
 import { assert, type Equals, objectKeys } from "tsafe";
+import type { TypographyOptions as MuiTypographyOptions } from "@mui/material/styles/createTypography";
 
 import {
     figmaVariablesCollections as figmaVariablesCollections_breakpoints,
@@ -780,4 +781,51 @@ export function createTypography(params: {
     );
 
     return typography;
+}
+
+/**
+ * Maps the resolved typography use cases to MUI's standard variants.
+ * MUI h1-h6 follow visual size order: display/lg, display/sm, then the four
+ * heading sizes. These variant names select styles; they do not change the
+ * default HTML elements of the Onyxia typography use cases.
+ *
+ * All measurements and font families are already resolved by createTypography;
+ * do not scale them again here. Disable MUI's additional tracking and uppercase
+ * defaults so its variants use the same typography as the Onyxia components.
+ * There is no light font weight in the design system, so it uses normal.
+ *
+ * @example
+ * const muiTheme = createMuiTheme({ typography: createMuiTypographyOptions({ typography }) });
+ */
+export function createMuiTypographyOptions(params: {
+    typography: Typography;
+}): MuiTypographyOptions {
+    const { typography } = params;
+    const { useCases, fontFamilies } = typography;
+    const { fontWeightValues } = figmaVariablesCollections;
+
+    return {
+        fontFamily: fontFamilies.primary,
+        fontWeightLight: fontWeightValues.normal,
+        fontWeightRegular: fontWeightValues.normal,
+        fontWeightMedium: fontWeightValues.medium,
+        fontWeightBold: fontWeightValues.bold,
+        allVariants: {
+            letterSpacing: "normal",
+            textTransform: "none",
+        },
+        h1: useCases["display/lg"].style,
+        h2: useCases["display/sm"].style,
+        h3: useCases["heading/xl"].style,
+        h4: useCases["heading/lg"].style,
+        h5: useCases["heading/md"].style,
+        h6: useCases["heading/sm"].style,
+        subtitle1: useCases["label/lg"].style,
+        subtitle2: useCases["label/md/default"].style,
+        body1: useCases["copy/md"].style,
+        body2: useCases["copy/sm"].style,
+        caption: useCases["copy/xs"].style,
+        button: useCases["button/md"].style,
+        overline: useCases["label/xs"].style,
+    };
 }

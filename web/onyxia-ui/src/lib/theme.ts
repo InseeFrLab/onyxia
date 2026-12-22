@@ -18,13 +18,13 @@ import {
 import {
     type Typography,
     createTypography,
+    createMuiTypographyOptions,
     DEFAULT_ROOT_FONT_SIZE_IN_PX,
 } from "./typography.js";
 import { breakpointValues, DEFAULT_BREAKPOINT_NAME } from "./breakpoints.js";
 import {
     type LegacyTypography,
     createLegacyTypography,
-    createMuiTypographyOptions,
 } from "./typography.legacy.js";
 import { createMuiPaletteOptions } from "./color.js";
 import { shadows } from "./shadows.js";
@@ -278,7 +278,7 @@ function themeToMuiTheme(params: {
 
     return createMuiTheme({
         typography: createMuiTypographyOptions({
-            legacyTypography: theme.legacy.typography,
+            typography: theme.typography,
         }),
         palette: createMuiPaletteOptions({
             isDarkModeEnabled: theme.isDarkModeEnabled,

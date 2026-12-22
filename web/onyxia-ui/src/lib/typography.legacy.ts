@@ -1,4 +1,3 @@
-import type { TypographyOptions as MuiTypographyOptions } from "@mui/material/styles/createTypography";
 import { legacyBreakpointValues } from "./breakpoints.legacy.js";
 import { objectKeys } from "tsafe/objectKeys";
 
@@ -309,27 +308,4 @@ export function createLegacyTypography(params: {
     );
 
     return typography;
-}
-
-export function createMuiTypographyOptions(params: {
-    legacyTypography: LegacyTypography;
-}): MuiTypographyOptions {
-    const { legacyTypography } = params;
-    return {
-        fontFamily: legacyTypography.fontFamily,
-        fontWeightRegular: 400 satisfies LegacyTypography.FontWeight,
-        fontWeightMedium: 500 satisfies LegacyTypography.FontWeight,
-        h1: legacyTypography.variants["display heading"].style,
-        h2: legacyTypography.variants["page heading"].style,
-        h3: legacyTypography.variants["subtitle"].style,
-        h4: legacyTypography.variants["section heading"].style,
-        h5: legacyTypography.variants["object heading"].style,
-        h6: legacyTypography.variants["navigation label"].style,
-        subtitle1: legacyTypography.variants["label 1"].style,
-        subtitle2: legacyTypography.variants["body 2"].style,
-        body1: legacyTypography.variants["body 1"].style,
-        body2: legacyTypography.variants["body 2"].style,
-        caption: legacyTypography.variants["caption"].style,
-        button: legacyTypography.variants["label 1"].style,
-    };
 }
