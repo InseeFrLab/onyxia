@@ -33,6 +33,7 @@ import {
     createSpacing,
     createMuiSpacingOptions,
 } from "./spacing.js";
+import { type Sizing, createSizing } from "./sizing.js";
 import { type LegacySpacing, createLegacySpacing } from "./spacing.legacy.js";
 import type { GetIconSizeInPx } from "./icon.js";
 import { defaultGetIconSizeInPx, getIconSizesInPxByName } from "./icon.js";
@@ -56,6 +57,7 @@ export type Theme = {
     typography: Typography;
     shadows: typeof shadows;
     spacing: Spacing;
+    sizing: Sizing;
     muiTheme: MuiTheme;
     iconSizesInPxByName: Record<IconSizeName, number>;
     windowInnerWidth: number;
@@ -253,6 +255,10 @@ export function createThemeFactory(params: ParamsOfCreateThemeFactory) {
             }),
             shadows,
             spacing,
+            sizing: createSizing({
+                currentRootFontSizePx: rootFontSize_maybeFixed,
+                windowInnerWidth: windowInnerWith_maybeFixed,
+            }),
             iconSizesInPxByName: getIconSizesInPxByName({
                 getIconSizeInPx,
                 windowInnerWidth,

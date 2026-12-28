@@ -7,6 +7,7 @@ export {
 export type { Typography } from "./typography.js";
 
 export { Spacing } from "./spacing.js";
+export type { Sizing } from "./sizing.js";
 
 export type { IconSizeName, GetIconSizeInPx } from "./icon.js";
 export { defaultGetIconSizeInPx } from "./icon.js";

@@ -4,6 +4,7 @@ import { tss } from "~/ui-toolkit";
 import { RootFontSizeControl } from "./RootFontSizeControl";
 import { ResponsiveDesignDemo } from "./ResponsiveDesignDemo";
 import { SpacingDemo } from "./SpacingDemo";
+import { SizingDemo } from "./SizingDemo";
 import { DarkModeDemo } from "./DarkModeDemo";
 import { SplashScreenDemo } from "./SplashScreenDemo";
 import { IconDemo } from "./IconDemo";
@@ -32,6 +33,7 @@ export function App() {
             <RootFontSizeControl />
             <ResponsiveDesignDemo />
             <SpacingDemo />
+            <SizingDemo />
             <TypographyDemo />
             <DarkModeDemo />
             <SplashScreenDemo />
