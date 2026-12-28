@@ -81,7 +81,10 @@ const useStyles = tss.withName({ Hero }).create(({ theme }) => {
         illustration: {
             flexShrink: 0,
             width: isStacked ? "min(100%, 280px)" : 380,
-            height: "auto"
+            // The illustration is loaded asynchronously: its aspect ratio (the viewBox
+            // of dragon.svg) reserves its space so the page doesn't shift when it arrives.
+            height: "auto",
+            aspectRatio: "688 / 760"
         }
     };
 });

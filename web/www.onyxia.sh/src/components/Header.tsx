@@ -95,7 +95,11 @@ const useStyles = tss.withName({ Header }).create(({ theme }) => {
         },
         logo: {
             height: theme.sizing(6),
-            width: "auto"
+            // The logo is loaded asynchronously: its aspect ratio (the viewBox of logo.svg)
+            // reserves its space so the header doesn't shift when it arrives.
+            width: "auto",
+            aspectRatio: "100 / 69",
+            flexShrink: 0
         },
         nav: {
             display: "flex",
