@@ -74,7 +74,10 @@ matière de traitement des données et de programmation, en favorisant la reprod
 Pour les élèves, Onyxia est une opportunité unique d'autoformation. Grâce à son interface intuitive, les étudiants peuvent explorer, expérimenter et
 approfondir leurs compétences en temps réel, tout en s'adaptant aux standards actuels du monde professionnel.`,
         "Review slide Genes signature":
-            "Groupe des Écoles Nationales d'Économie et Statistique (GENES)"
+            "Groupe des Écoles Nationales d'Économie et Statistique (GENES)",
+        "Review slide UN description": `La Plateforme mondiale des Nations Unies pour les statistiques officielles est une initiative de la Division de statistique du Département des affaires économiques et sociales des Nations Unies.
+
+[United Nations Global Platform for Official Statistics](https://www.officialstatistics.org/)`
     },
     Highlights: {
         "bp title 1": "Onyxia ne cherche pas à se rendre indispensable",

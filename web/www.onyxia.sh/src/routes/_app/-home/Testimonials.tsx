@@ -5,6 +5,7 @@ import logoGenesUrl from "#/assets/img/Logo_Genes.png";
 import logoInseeUrl from "#/assets/img/Logo_Insee.png";
 import logoMercatorUrl from "#/assets/img/Logo_Mercator.jpg";
 import logoStatisticNorwayUrl from "#/assets/img/Logo_StatisticNorway.png";
+import logoUnUrl from "#/assets/img/Logo_UN.svg";
 import { PageSection } from "#/components/PageSection";
 import { useTranslation, declareComponentKeys } from "#/i18n";
 import { tss } from "#/ui-toolkit";
@@ -48,6 +49,13 @@ export function Testimonials(props: Props) {
             organization: "Expertise France",
             description: t("Review slide ExpertiseFrance description"),
             signature: t("Review slide ExpertiseFrance signature")
+        },
+        {
+            logoUrl: logoUnUrl,
+            organization: "United Nations Global Platform for Official Statistics",
+            // TODO: Replace by their testimonial, for now it only introduces the platform.
+            description: t("Review slide UN description"),
+            signature: undefined
         }
     ];
 
@@ -70,12 +78,14 @@ export function Testimonials(props: Props) {
                             <blockquote className={classes.quote}>
                                 <Markdown>{description}</Markdown>
                             </blockquote>
-                            <Typography
-                                typo="label/md/semibold"
-                                htmlComponent="figcaption"
-                            >
-                                {signature}
-                            </Typography>
+                            {signature !== undefined && (
+                                <Typography
+                                    typo="label/md/semibold"
+                                    htmlComponent="figcaption"
+                                >
+                                    {signature}
+                                </Typography>
+                            )}
                         </figure>
                     </li>
                 ))}
@@ -157,6 +167,7 @@ const { i18n } = declareComponentKeys<
     | "Review slide ExpertiseFrance signature"
     | "Review slide Genes description"
     | "Review slide Genes signature"
+    | "Review slide UN description"
 >()({ Testimonials });
 
 export type I18n = typeof i18n;

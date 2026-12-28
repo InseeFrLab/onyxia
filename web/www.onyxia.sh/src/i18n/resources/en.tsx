@@ -67,7 +67,10 @@ The tool allows these administrations to practice manipulating their data to bet
 Beyond simply facilitating access to modern data processing tools, Onyxia actively promotes best practices in data processing and programming, encouraging reproducibility of results.  
 For students, Onyxia is a unique self-training opportunity. With its intuitive interface, students can explore, experiment, and deepen their skills in real-time, while adapting to current professional world standards.`,
         "Review slide Genes signature":
-            "National Schools of Economics and Statistics Group (GENES)"
+            "National Schools of Economics and Statistics Group (GENES)",
+        "Review slide UN description": `The United Nations Global Platform for Official Statistics is an initiative of the Statistics Division of the United Nations Department of Economic and Social Affairs.
+
+[United Nations Global Platform for Official Statistics](https://www.officialstatistics.org/)`
     },
     Highlights: {
         "bp title 1": "We are not trying to lock you in, we are trying to free you out.",
