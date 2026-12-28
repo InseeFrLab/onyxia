@@ -5,12 +5,13 @@ import { createGetIconUrl } from "mui-icons-material-lazy";
 
 export const { OnyxiaUi } = createOnyxiaUi({
     fontFamilies: {
-        primary: '"Work Sans", sans-serif',
+        primary: '"Funnel Display", sans-serif',
         secondary: '"IBM Plex Mono", monospace'
     },
     splashScreenParams: {
         assetUrl: logoSvgUrl,
-        minimumDisplayDuration: 0
+        minimumDisplayDuration: 0,
+        fadeOutDuration: 0
     }
 });
 

@@ -1,0 +1,12 @@
+/*
+Source: https://github.com/google/fonts/tree/main/ofl/funneldisplay
+Variable font (weight axis 300 to 800), latin subset.
+*/
+
+@font-face {
+    font-family: "Funnel Display";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("./FunnelDisplay-Variable.woff2") format("woff2");
+}

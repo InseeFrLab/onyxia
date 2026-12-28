@@ -19,10 +19,7 @@ export const Route = createRootRoute({
         ],
         links: [
             ...[
-                "/fonts/WorkSans/worksans-bold-webfont.woff2",
-                "/fonts/WorkSans/worksans-medium-webfont.woff2",
-                "/fonts/WorkSans/worksans-regular-webfont.woff2",
-                "/fonts/WorkSans/worksans-semibold-webfont.woff2",
+                "/fonts/FunnelDisplay/FunnelDisplay-Variable.woff2",
                 "/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2"
             ].map(href => ({
                 rel: "preload",
@@ -31,7 +28,11 @@ export const Route = createRootRoute({
                 type: "font/woff2",
                 crossOrigin: "anonymous" as const
             })),
-            { rel: "stylesheet", type: "text/css", href: "/fonts/WorkSans/font.css" },
+            {
+                rel: "stylesheet",
+                type: "text/css",
+                href: "/fonts/FunnelDisplay/font.css"
+            },
             { rel: "stylesheet", type: "text/css", href: "/fonts/IBMPlexMono/font.css" },
             { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }
         ]
