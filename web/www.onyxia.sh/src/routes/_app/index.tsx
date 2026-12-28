@@ -1,6 +1,5 @@
-import { useEffect, useId } from "react";
+import { useId } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useSplashScreen } from "onyxia-ui";
 import { Hero } from "./-home/Hero";
 import { Partners } from "./-home/Partners";
 import { InAction } from "./-home/InAction";
@@ -13,13 +12,6 @@ export const Route = createFileRoute("/_app/")({
 });
 
 function Home() {
-    const { hideRootSplashScreen } = useSplashScreen();
-
-    useEffect(() => {
-        // The page is ready. This call is mandatory to dismiss the initial splash screen.
-        void hideRootSplashScreen();
-    }, [hideRootSplashScreen]);
-
     const testimonialsSectionId = `testimonials-${useId()}`;
 
     return (

@@ -1,5 +1,4 @@
 import { createOnyxiaUi, useTheme } from "onyxia-ui";
-import logoSvgUrl from "#/assets/logo.svg?url";
 import { createTss } from "tss-react";
 import { createGetIconUrl } from "mui-icons-material-lazy";
 
@@ -8,13 +7,6 @@ export const { OnyxiaUi } = createOnyxiaUi({
         primary: '"Funnel Display", sans-serif',
         secondary: '"IBM Plex Mono", monospace'
     }
-    /*
-    splashScreenParams: {
-        assetUrl: logoSvgUrl,
-        minimumDisplayDuration: 0,
-        fadeOutDuration: 0
-    }
-    */
 });
 
 export const { tss } = createTss({

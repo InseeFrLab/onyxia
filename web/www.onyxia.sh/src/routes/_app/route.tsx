@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { keyframes } from "tss-react";
 import { Header } from "#/components/Header";
 import { Footer } from "#/components/Footer";
 import { OnyxiaUi, tss } from "#/ui-toolkit";
@@ -37,7 +38,15 @@ const useStyles = tss.withName({ AppLayout }).create({
     root: {
         minHeight: "100vh",
         display: "flex",
-        flexDirection: "column"
+        flexDirection: "column",
+        // The HTML served is only a shell, the page appears once the app is loaded.
+        // Rather than popping in, it is revealed with a short fade in.
+        animation: `${keyframes({
+            from: { opacity: 0 }
+        })} 400ms ease-out backwards`,
+        "@media (prefers-reduced-motion: reduce)": {
+            animation: "none"
+        }
     },
     main: {
         flex: 1
