@@ -1,0 +1,28 @@
+{
+    "include": ["**/*.ts", "**/*.tsx"],
+    "compilerOptions": {
+        "target": "ES2022",
+        "jsx": "react-jsx",
+        "module": "ESNext",
+        "customConditions": ["onyxia-source"],
+        "paths": {
+            "#/*": ["./src/*"],
+            /* Match Vite's React deduplication despite the library's React 18 dev dependencies. */
+            "react": ["./node_modules/@types/react/index.d.ts"],
+            "react/*": ["./node_modules/@types/react/*"]
+        },
+        "lib": ["ES2023", "DOM", "DOM.Iterable"],
+        "types": ["vite/client", "react-syntax-highlighter"],
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true,
+        "allowArbitraryExtensions": true,
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedSideEffectImports": true
+    }
+}

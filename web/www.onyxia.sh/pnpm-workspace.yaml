@@ -1,0 +1,7 @@
+# www.onyxia.sh has its own install, it is deliberately not a member of the ../ workspace:
+# ../ uses a hoisted node_modules pinned to Vite 6 and React 18, TanStack Start would be
+# hoisted there and pick up the wrong vite and react.
+# The local copy of onyxia-ui is consumed from its sources through "link:../onyxia-ui".
+
+onlyBuiltDependencies:
+    - esbuild

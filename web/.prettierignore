@@ -10,3 +10,6 @@ node_modules/
 
 /pnpm-lock.yaml
 /onyxia-ui/
+/www.onyxia.sh/dist/
+/www.onyxia.sh/public/
+/www.onyxia.sh/pnpm-lock.yaml
