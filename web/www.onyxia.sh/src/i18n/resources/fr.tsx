@@ -11,9 +11,9 @@ export const translations: Translations<"fr"> = {
         "edit this website": "Modifier ce site"
     },
     Hero: {
-        tagline: "La stack data science moderne rendue accessible",
+        tagline: "Le cloud data science que vous hébergez vous-même",
         subtitle:
-            "Fournissez un environnement de travail à l'état de l'art à vos data scientists sans dépendre de logiciels propriétaires."
+            "Onyxia transforme votre cluster Kubernetes en plateforme en libre-service pour vos équipes data : VS Code, Jupyter ou RStudio en un clic, déjà connectés à leurs données et à leurs assistants IA. Open source, sur votre infrastructure, même sans accès à Internet."
     },
     Partners: {
         "read testimonials": "Lire les témoignages"
@@ -40,9 +40,11 @@ Onyxia vous permet également de préciser des valeurs à préremplir spécifiqu
 pour l'utilisateur en question.
 Ce mécanisme permet notamment à l'utilisateur d'être déjà authentifié à S3 et d'avoir accès
 à son bucket personnel dès l'ouverture de Jupyter ou RStudio.`,
-        "article 3 title": "Authentification et autorisation polyvalentes",
-        "article 3 body": `Onyxia s'intègre à votre système IAM existant. Que vous utilisiez [Keycloak](https://www.keycloak.org/), Microsoft [Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id),
-[Auth0](https://auth0.com/) ou tout autre fournisseur compatible OpenID Connect/OAuth, Onyxia [s'y connecte en toute transparence](https://docs.onyxia.sh/admin-doc/openid-connect-configuration).`
+        "article 3 title": "Une seule connexion, et tout est relié",
+        "article 3 body": `Vos équipes se connectent avec le fournisseur d'identité que vous avez déjà : [Keycloak](https://www.keycloak.org/), Microsoft [Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id),
+[Auth0](https://auth0.com/) ou tout autre fournisseur OpenID Connect, Onyxia [s'y connecte](https://docs.onyxia.sh/admin-doc/openid-connect-configuration).  
+À partir de cette seule connexion, Onyxia obtient en leur nom les accès à tout le reste : des identifiants S3 temporaires pour leurs données, leurs secrets dans Vault, leur jeton d'API Open WebUI.
+Tout est injecté dans les services qu'ils lancent, personne ne copie de clé à la main.`
     },
     Testimonials: {
         title: "Ils ont leur Datalab Onyxia",
@@ -99,8 +101,9 @@ clés d'API dans Vault et de les rendre accessibles dans les services sous forme
 Modifiez le thème, les liens et le logo de l'entête sans avoir à toucher au code source d'Onyxia. Mais uniquement
 en [modifiant les paramètres de votre instance](https://docs.onyxia.sh/admin-doc/theme).`,
         "bp title 5": "Un environnement de formation",
-        "bp description 5": `Onyxia permet de générer des liens de lancement de service.  
-Cette fonctionalité peut être utilisée pour créer des catalogues de formations comme [celui-là](https://www.sspcloud.fr/catalog).`,
+        "bp description 5": `Préparez un environnement une fois, avec un dépôt Git et un script d'initialisation, et partagez-le sous forme de lien.  
+Chaque étudiant qui l'ouvre obtient le même service, lancé dans son propre namespace : aucun temps n'est perdu en configuration.
+C'est ainsi que sont construits des catalogues de formation comme [celui-ci](https://www.sspcloud.fr/catalog).`,
         "bp title 6": "Technologiquement agnostique",
         "bp description 6": `Avec Onyxia vous n'investissez pas sur une stack technique en particulier sauf Kubernetes et S3.
 Onyxia permet de rendre accessible n'importe quelle technologie cloud native et ne génére

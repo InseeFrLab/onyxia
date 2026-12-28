@@ -72,7 +72,9 @@ const useStyles = tss.withName({ Hero }).create(({ theme }) => {
             gap: theme.spacing(4)
         },
         tagline: {
-            color: theme.colors.useCases.contents["content-focus"]
+            color: theme.colors.useCases.contents["content-focus"],
+            // Avoids a last line with a single word.
+            textWrap: "balance"
         },
         subtitle: {
             marginTop: theme.spacing(6),
