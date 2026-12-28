@@ -1,6 +1,6 @@
 import { ThemedImage } from "onyxia-ui/ThemedImage";
 import { Typography } from "onyxia-ui/Typography";
-import dragoonSvgUrl from "#/assets/dragoon.svg?url";
+import dragonSvgUrl from "#/assets/dragon.svg?url";
 import { PageSection } from "#/components/PageSection";
 import { LinkButton } from "#/components/LinkButton";
 import { DOCUMENTATION_URL, GITHUB_ONYXIA_REPO_URL, SITE_TITLE } from "#/constants";
@@ -39,7 +39,7 @@ export function Hero() {
                     </LinkButton>
                 </div>
             </div>
-            <ThemedImage url={dragoonSvgUrl} alt="" className={classes.illustration} />
+            <ThemedImage url={dragonSvgUrl} alt="" className={classes.illustration} />
         </PageSection>
     );
 }
@@ -79,10 +79,8 @@ const useStyles = tss.withName({ Hero }).create(({ theme }) => {
             gap: theme.spacing(4)
         },
         illustration: {
-            flex: isStacked ? undefined : 1,
-            minWidth: 0,
-            width: isStacked ? "min(100%, 420px)" : undefined,
-            maxWidth: 560,
+            flexShrink: 0,
+            width: isStacked ? "min(100%, 280px)" : 380,
             height: "auto"
         }
     };
