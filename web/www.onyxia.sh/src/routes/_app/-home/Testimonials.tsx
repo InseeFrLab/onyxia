@@ -5,6 +5,7 @@ import logoGenesUrl from "#/assets/img/Logo_Genes.png";
 import logoInseeUrl from "#/assets/img/Logo_Insee.png";
 import logoMercatorUrl from "#/assets/img/Logo_Mercator.jpg";
 import logoStatisticNorwayUrl from "#/assets/img/Logo_StatisticNorway.png";
+import logoBercyUrl from "#/assets/img/Logo_Bercy.svg";
 import logoUnUrl from "#/assets/img/Logo_UN.svg";
 import { PageSection } from "#/components/PageSection";
 import { useTranslation, declareComponentKeys } from "#/i18n";
@@ -17,44 +18,59 @@ type Props = {
 export function Testimonials(props: Props) {
     const { id } = props;
     const { t } = useTranslation({ Testimonials });
-    const { classes } = useStyles();
+    const { classes, cx, css, theme } = useStyles();
 
     const testimonials = [
         {
             logoUrl: logoInseeUrl,
+            logoHeightFactor: 1,
             organization: "Insee",
             description: t("Review slide insee description"),
             signature: t("Review slide insee signature")
         },
         {
             logoUrl: logoStatisticNorwayUrl,
+            logoHeightFactor: 1,
             organization: "Statistics Norway",
             description: t("Review slide Statistic Norway description"),
             signature: t("Review slide Statistic Norway signature")
         },
         {
             logoUrl: logoMercatorUrl,
+            logoHeightFactor: 1,
             organization: "Mercator Ocean International",
             description: t("Review slide Mercator description"),
             signature: t("Review slide Mercator signature")
         },
         {
             logoUrl: logoGenesUrl,
+            logoHeightFactor: 1,
             organization: "GENES",
             description: t("Review slide Genes description"),
             signature: t("Review slide Genes signature")
         },
         {
             logoUrl: logoExpertiseFranceUrl,
+            logoHeightFactor: 1,
             organization: "Expertise France",
             description: t("Review slide ExpertiseFrance description"),
             signature: t("Review slide ExpertiseFrance signature")
         },
         {
             logoUrl: logoUnUrl,
+            logoHeightFactor: 1,
             organization: "United Nations Global Platform for Official Statistics",
             // TODO: Replace by their testimonial, for now it only introduces the platform.
             description: t("Review slide UN description"),
+            signature: undefined
+        },
+        {
+            logoUrl: logoBercyUrl,
+            // A stacked logo: at the height of the others its text would be unreadable.
+            logoHeightFactor: 2,
+            organization: "Bercy Hub, Ministères économiques et financiers",
+            // TODO: Replace by their testimonial, for now it only introduces Nubonyxia.
+            description: t("Review slide Bercy description"),
             signature: undefined
         }
     ];
@@ -65,30 +81,43 @@ export function Testimonials(props: Props) {
                 {t("title")}
             </Typography>
             <ul className={classes.list}>
-                {testimonials.map(({ logoUrl, organization, description, signature }) => (
-                    <li key={organization} className={classes.item}>
-                        <figure className={classes.figure}>
-                            <div className={classes.logoWrapper}>
-                                <img
-                                    className={classes.logo}
-                                    src={logoUrl}
-                                    alt={organization}
-                                />
-                            </div>
-                            <blockquote className={classes.quote}>
-                                <Markdown>{description}</Markdown>
-                            </blockquote>
-                            {signature !== undefined && (
-                                <Typography
-                                    typo="label/md/semibold"
-                                    htmlComponent="figcaption"
-                                >
-                                    {signature}
-                                </Typography>
-                            )}
-                        </figure>
-                    </li>
-                ))}
+                {testimonials.map(
+                    ({
+                        logoUrl,
+                        logoHeightFactor,
+                        organization,
+                        description,
+                        signature
+                    }) => (
+                        <li key={organization} className={classes.item}>
+                            <figure className={classes.figure}>
+                                <div className={classes.logoWrapper}>
+                                    <img
+                                        className={cx(
+                                            classes.logo,
+                                            css({
+                                                height: theme.sizing(8) * logoHeightFactor
+                                            })
+                                        )}
+                                        src={logoUrl}
+                                        alt={organization}
+                                    />
+                                </div>
+                                <blockquote className={classes.quote}>
+                                    <Markdown>{description}</Markdown>
+                                </blockquote>
+                                {signature !== undefined && (
+                                    <Typography
+                                        typo="label/md/semibold"
+                                        htmlComponent="figcaption"
+                                    >
+                                        {signature}
+                                    </Typography>
+                                )}
+                            </figure>
+                        </li>
+                    )
+                )}
             </ul>
         </PageSection>
     );
@@ -143,7 +172,6 @@ const useStyles = tss.withName({ Testimonials }).create(({ theme }) => ({
     },
     logo: {
         display: "block",
-        height: theme.sizing(8),
         width: "auto",
         maxWidth: "100%",
         objectFit: "contain"
@@ -168,6 +196,7 @@ const { i18n } = declareComponentKeys<
     | "Review slide Genes description"
     | "Review slide Genes signature"
     | "Review slide UN description"
+    | "Review slide Bercy description"
 >()({ Testimonials });
 
 export type I18n = typeof i18n;

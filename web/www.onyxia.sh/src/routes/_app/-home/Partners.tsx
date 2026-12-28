@@ -9,6 +9,7 @@ import logoMercatorDarkUrl from "#/assets/img/Logo_Mercator_monochrome_dark.png"
 import logoMercatorLightUrl from "#/assets/img/Logo_Mercator_monochrome_light.png";
 import logoStatisticNorwayDarkUrl from "#/assets/img/Logo_StatisticNorway_monochrome_dark.png";
 import logoStatisticNorwayLightUrl from "#/assets/img/Logo_StatisticNorway_monochrome_light.png";
+import logoBercyUrl from "#/assets/img/Logo_Bercy_monochrome.svg?url";
 import logoUnUrl from "#/assets/img/Logo_UN_monochrome.svg?url";
 import { PageSection } from "#/components/PageSection";
 import { LinkButton } from "#/components/LinkButton";
@@ -49,6 +50,13 @@ const logos = [
         widthFactor: 1.1,
         // SVGs are loaded asynchronously: the aspect ratio (the viewBox) reserves the space.
         aspectRatio: "511.08 / 156"
+    },
+    {
+        // The Bercy Hub runs Nubonyxia.
+        alt: "Ministères économiques et financiers",
+        url: logoBercyUrl,
+        widthFactor: 0.75,
+        aspectRatio: "128.436 / 108.667"
     }
 ];
 

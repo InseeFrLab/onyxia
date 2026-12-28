@@ -70,7 +70,11 @@ For students, Onyxia is a unique self-training opportunity. With its intuitive i
             "National Schools of Economics and Statistics Group (GENES)",
         "Review slide UN description": `The United Nations Global Platform for Official Statistics is an initiative of the Statistics Division of the United Nations Department of Economic and Social Affairs.
 
-[United Nations Global Platform for Official Statistics](https://www.officialstatistics.org/)`
+[United Nations Global Platform for Official Statistics](https://www.officialstatistics.org/)`,
+        "Review slide Bercy description": `Nubonyxia is the secure data science platform built by the Bercy Hub, within the General Secretariat of the French Ministries for the Economy and Finance.  
+It runs Onyxia on Nubo, the cloud of the Directorate General of Public Finances (DGFiP), and gives the State administrations connected to the interministerial network (RIE) a collaborative environment suited to sensitive data.
+
+[Onyxia / NubOnyxia on numerique.gouv.fr](https://www.numerique.gouv.fr/numerique-etat/directions-du-numerique/%C3%A9conomie/)`
     },
     Highlights: {
         "bp title 1": "We are not trying to lock you in, we are trying to free you out.",

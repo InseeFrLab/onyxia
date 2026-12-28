@@ -77,7 +77,11 @@ approfondir leurs compétences en temps réel, tout en s'adaptant aux standards 
             "Groupe des Écoles Nationales d'Économie et Statistique (GENES)",
         "Review slide UN description": `La Plateforme mondiale des Nations Unies pour les statistiques officielles est une initiative de la Division de statistique du Département des affaires économiques et sociales des Nations Unies.
 
-[United Nations Global Platform for Official Statistics](https://www.officialstatistics.org/)`
+[United Nations Global Platform for Official Statistics](https://www.officialstatistics.org/)`,
+        "Review slide Bercy description": `Nubonyxia est la plateforme de datascience sécurisée conçue par le Bercy Hub, au sein du Secrétariat général des ministères économiques et financiers.  
+Elle repose sur Onyxia, hébergé sur Nubo, le cloud de la DGFiP, et offre aux administrations de l'État raccordées au Réseau interministériel de l'État (RIE) un environnement collaboratif adapté au traitement des données sensibles.
+
+[Onyxia / NubOnyxia sur numerique.gouv.fr](https://www.numerique.gouv.fr/numerique-etat/directions-du-numerique/%C3%A9conomie/)`
     },
     Highlights: {
         "bp title 1": "Onyxia ne cherche pas à se rendre indispensable",
