@@ -2,6 +2,9 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 // NOTE: Loaded as a string (not as an url) so it can be inlined in the head of the shell.
 import setColorSchemeAsapScript from "#/setColorSchemeAsap.js?raw";
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "#/constants";
+
+const previewImageUrl = `${SITE_URL}/preview.png`;
 
 export const Route = createRootRoute({
     head: () => ({
@@ -13,9 +16,17 @@ export const Route = createRootRoute({
                 name: "viewport",
                 content: "width=device-width, initial-scale=1"
             },
-            {
-                title: "Onyxia"
-            }
+            { title: SITE_TITLE },
+            { name: "description", content: SITE_DESCRIPTION },
+            { property: "og:url", content: SITE_URL },
+            { property: "og:type", content: "website" },
+            { property: "og:title", content: SITE_TITLE },
+            { property: "og:description", content: SITE_DESCRIPTION },
+            { property: "og:image", content: previewImageUrl },
+            { name: "twitter:card", content: "summary_large_image" },
+            { name: "twitter:title", content: SITE_TITLE },
+            { name: "twitter:description", content: SITE_DESCRIPTION },
+            { name: "twitter:image", content: previewImageUrl }
         ],
         links: [
             ...[

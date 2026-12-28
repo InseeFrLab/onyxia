@@ -4,3 +4,5 @@
 /.nitro/
 .tanstack
 /public/mui-icons-material/
+# Downloaded by scripts/download-assets.mjs
+/src/assets/video/

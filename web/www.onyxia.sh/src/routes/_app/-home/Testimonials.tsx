@@ -1,0 +1,162 @@
+import { Markdown } from "onyxia-ui/Markdown";
+import { Typography } from "onyxia-ui/Typography";
+import logoExpertiseFranceUrl from "#/assets/img/Logo_ExpertiseFrance.jpg";
+import logoGenesUrl from "#/assets/img/Logo_Genes.png";
+import logoInseeUrl from "#/assets/img/Logo_Insee.png";
+import logoMercatorUrl from "#/assets/img/Logo_Mercator.jpg";
+import logoStatisticNorwayUrl from "#/assets/img/Logo_StatisticNorway.png";
+import { PageSection } from "#/components/PageSection";
+import { useTranslation, declareComponentKeys } from "#/i18n";
+import { tss } from "#/ui-toolkit";
+
+type Props = {
+    id: string;
+};
+
+export function Testimonials(props: Props) {
+    const { id } = props;
+    const { t } = useTranslation({ Testimonials });
+    const { classes } = useStyles();
+
+    const testimonials = [
+        {
+            logoUrl: logoInseeUrl,
+            organization: "Insee",
+            description: t("Review slide insee description"),
+            signature: t("Review slide insee signature")
+        },
+        {
+            logoUrl: logoStatisticNorwayUrl,
+            organization: "Statistics Norway",
+            description: t("Review slide Statistic Norway description"),
+            signature: t("Review slide Statistic Norway signature")
+        },
+        {
+            logoUrl: logoMercatorUrl,
+            organization: "Mercator Ocean International",
+            description: t("Review slide Mercator description"),
+            signature: t("Review slide Mercator signature")
+        },
+        {
+            logoUrl: logoGenesUrl,
+            organization: "GENES",
+            description: t("Review slide Genes description"),
+            signature: t("Review slide Genes signature")
+        },
+        {
+            logoUrl: logoExpertiseFranceUrl,
+            organization: "Expertise France",
+            description: t("Review slide ExpertiseFrance description"),
+            signature: t("Review slide ExpertiseFrance signature")
+        }
+    ];
+
+    return (
+        <PageSection id={id} className={classes.root}>
+            <Typography typo="heading/xl" htmlComponent="h2" className={classes.title}>
+                {t("title")}
+            </Typography>
+            <ul className={classes.list}>
+                {testimonials.map(({ logoUrl, organization, description, signature }) => (
+                    <li key={organization} className={classes.item}>
+                        <figure className={classes.figure}>
+                            <div className={classes.logoWrapper}>
+                                <img
+                                    className={classes.logo}
+                                    src={logoUrl}
+                                    alt={organization}
+                                />
+                            </div>
+                            <blockquote className={classes.quote}>
+                                <Markdown>{description}</Markdown>
+                            </blockquote>
+                            <Typography
+                                typo="label/md/semibold"
+                                htmlComponent="figcaption"
+                            >
+                                {signature}
+                            </Typography>
+                        </figure>
+                    </li>
+                ))}
+            </ul>
+        </PageSection>
+    );
+}
+
+const useStyles = tss.withName({ Testimonials }).create(({ theme }) => ({
+    root: {
+        // So that the sticky header doesn't cover the title when navigating to the section.
+        scrollMarginTop: theme.spacing(12),
+        color: theme.colors.useCases.contents["content-primary"]
+    },
+    title: {
+        marginTop: 0,
+        marginBottom: theme.spacing(9),
+        textAlign: "center"
+    },
+    list: {
+        listStyle: "none",
+        margin: 0,
+        padding: 0,
+        display: "grid",
+        gridTemplateColumns: `repeat(${(() => {
+            if (theme.windowInnerWidth >= theme.breakpointValues.lg) {
+                return 3;
+            }
+            if (theme.windowInnerWidth >= theme.breakpointValues.md) {
+                return 2;
+            }
+            return 1;
+        })()}, minmax(0, 1fr))`,
+        gap: theme.spacing(6)
+    },
+    item: {
+        padding: theme.spacing(6),
+        borderRadius: theme.spacing(3),
+        border: `1px solid ${theme.colors.useCases.borders["border-neutral-primary"]}`,
+        backgroundColor: theme.colors.useCases.surface["surface-primary"]
+    },
+    figure: {
+        margin: 0,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        gap: theme.spacing(5)
+    },
+    logoWrapper: {
+        alignSelf: "flex-start",
+        padding: theme.spacing(2),
+        borderRadius: theme.spacing(2),
+        // The logos are designed for a white background.
+        backgroundColor: "white"
+    },
+    logo: {
+        display: "block",
+        height: theme.sizing(8),
+        width: "auto",
+        maxWidth: "100%",
+        objectFit: "contain"
+    },
+    quote: {
+        margin: 0,
+        flex: 1,
+        color: theme.colors.useCases.contents["content-secondary"]
+    }
+}));
+
+const { i18n } = declareComponentKeys<
+    | "title"
+    | "Review slide insee description"
+    | "Review slide insee signature"
+    | "Review slide Mercator description"
+    | "Review slide Mercator signature"
+    | "Review slide Statistic Norway description"
+    | "Review slide Statistic Norway signature"
+    | "Review slide ExpertiseFrance description"
+    | "Review slide ExpertiseFrance signature"
+    | "Review slide Genes description"
+    | "Review slide Genes signature"
+>()({ Testimonials });
+
+export type I18n = typeof i18n;

@@ -7,12 +7,14 @@ export const { OnyxiaUi } = createOnyxiaUi({
     fontFamilies: {
         primary: '"Funnel Display", sans-serif',
         secondary: '"IBM Plex Mono", monospace'
-    },
+    }
+    /*
     splashScreenParams: {
         assetUrl: logoSvgUrl,
         minimumDisplayDuration: 0,
         fadeOutDuration: 0
     }
+    */
 });
 
 export const { tss } = createTss({

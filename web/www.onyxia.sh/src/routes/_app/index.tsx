@@ -1,8 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSplashScreen } from "onyxia-ui";
-import { Typography } from "onyxia-ui/Typography";
-import { tss } from "#/ui-toolkit";
+import { Hero } from "./-home/Hero";
+import { Partners } from "./-home/Partners";
+import { InAction } from "./-home/InAction";
+import { Features } from "./-home/Features";
+import { Testimonials } from "./-home/Testimonials";
+import { Highlights } from "./-home/Highlights";
 
 export const Route = createFileRoute("/_app/")({
     component: Home
@@ -10,29 +14,22 @@ export const Route = createFileRoute("/_app/")({
 
 function Home() {
     const { hideRootSplashScreen } = useSplashScreen();
-    const { classes } = useStyles();
 
     useEffect(() => {
         // The page is ready. This call is mandatory to dismiss the initial splash screen.
         void hideRootSplashScreen();
     }, [hideRootSplashScreen]);
 
+    const testimonialsSectionId = `testimonials-${useId()}`;
+
     return (
-        <main className={classes.root}>
-            <Typography typo="display/lg" htmlComponent="h1">
-                Hello World
-            </Typography>
-        </main>
+        <>
+            <Hero />
+            <Partners testimonialsSectionId={testimonialsSectionId} />
+            <InAction />
+            <Features />
+            <Testimonials id={testimonialsSectionId} />
+            <Highlights />
+        </>
     );
 }
-
-const useStyles = tss.withName({ Home }).create(({ theme }) => ({
-    root: {
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: theme.spacing(4),
-        color: theme.colors.useCases.contents["content-primary"]
-    }
-}));
