@@ -47,8 +47,15 @@ export function Hero() {
 const useStyles = tss.withName({ Hero }).create(({ theme }) => {
     const isStacked = theme.windowInnerWidth < theme.breakpointValues.md;
 
+    // Room to breathe above and below, more than between the other sections.
+    const verticalPadding = isStacked
+        ? theme.spacing(12) + theme.spacing(8)
+        : 2 * theme.spacing(12) + theme.spacing(10);
+
     return {
         root: {
+            paddingTop: verticalPadding,
+            paddingBottom: verticalPadding,
             display: "flex",
             flexDirection: isStacked ? "column" : "row",
             alignItems: "center",
